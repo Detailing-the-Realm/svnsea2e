@@ -101,6 +101,13 @@ This project uses the Vite build tool and Yarn. If you want to get started contr
 5. Run `yarn serve` to start the Dev Server up.
 6. Now you should be able to go to `http://localhost:30001` which proxies the Foundry port 30000 to do reloading while you edit.
 
+### Releases
+
+Publishing a GitHub release runs the release workflow, which tests and builds the tagged
+version and uploads `system.json` and `system.zip`. To retry a missed or failed run, use
+**Actions → Release Creation → Run workflow** and enter the existing release tag. The retry
+replaces those two assets without changing the release notes.
+
 ## Credits
 Developed from then [FoundryVTT System Tutorial](https://gitlab.com/asacolips-projects/foundry-mods/foundryvtt-system-tutorial). With code and ideas from DnD5E System also by Atropos.
 

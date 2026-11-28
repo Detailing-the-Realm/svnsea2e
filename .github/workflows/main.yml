@@ -3,21 +3,44 @@ name: Release Creation
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  checks: write
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
+      - name: Verify release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY"
+
       - name: Checkout repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ format('refs/tags/{0}', github.event.release.tag_name || inputs.tag) }}
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
       - name: Install dependencies
-        uses: borales/actions-yarn@v4
-        with:
-          cmd: install
+        run: yarn install --frozen-lockfile
 
       - name: Run Tests
         run: yarn test:ci
@@ -30,43 +53,30 @@ jobs:
           path: ./reports/*.xml
           reporter: jest-junit
           list-tests: 'failed'
-      
+
       - name: Build System
-        uses: borales/actions-yarn@v4
-        with:
-          cmd: build
+        run: yarn build
 
-      # get part of the tag after the `v`
-      - name: Extract tag version number
-        id: get_version
-        uses: battila7/get-version-action@v2
+      - name: Prepare release manifest
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = 'dist/system.json';
+          const manifest = JSON.parse(fs.readFileSync(path, 'utf8'));
+          const repositoryUrl = `https://github.com/${process.env.GITHUB_REPOSITORY}`;
+          manifest.version = process.env.RELEASE_TAG.replace(/^v/, '');
+          manifest.url = repositoryUrl;
+          manifest.manifest = `${repositoryUrl}/releases/latest/download/system.json`;
+          manifest.download = `${repositoryUrl}/releases/download/${encodeURIComponent(process.env.RELEASE_TAG)}/system.zip`;
+          fs.writeFileSync(path, `${JSON.stringify(manifest, null, 2)}\n`);
+          NODE
 
-      # Substitute the Manifest and Download URLs in the system.json
-      - name: Substitute Manifest and Download Links For Versioned Ones
-        id: sub_manifest_link_version
-        uses: microsoft/variable-substitution@v1
-        with:
-          files: 'dist/system.json'
+      - name: Package system
+        run: |
+          cp LICENSE dist/
+          (cd dist && zip -rq ../system.zip .)
+
+      - name: Upload release assets
         env:
-          version: ${{steps.get_version.outputs.version-without-v}}
-          url: https://github.com/${{github.repository}}
-          manifest: https://github.com/${{github.repository}}/releases/latest/download/system.json
-          download: https://github.com/${{github.repository}}/releases/download/${{github.event.release.tag_name}}/system.zip
-
-      - run: cp LICENSE dist/
-      # Create a zip file with all files required by the system to add to the release
-      - run: zip -r ./system.zip dist/*
-
-      # Create a release for this specific version
-      - name: Update Release with Files
-        id: create_version_release
-        uses: ncipollo/release-action@v1
-        with:
-          allowUpdates: true # Set this to false if you want to prevent updating existing releases
-          name: ${{ github.event.release.name }}
-          draft: ${{ github.event.release.draft }}
-          prerelease: ${{ github.event.release.prerelease }}
-          token: ${{ secrets.GITHUB_TOKEN }}
-          artifacts: './dist/system.json, ./system.zip'
-          tag: ${{ github.event.release.tag_name }}
-          body: ${{ github.event.release.body }}
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$RELEASE_TAG" dist/system.json system.zip --repo "$GITHUB_REPOSITORY" --clobber
