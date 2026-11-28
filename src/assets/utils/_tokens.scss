@@ -79,4 +79,6 @@
   --ss-pip-empty: rgba(237, 230, 216, 0.38);
   --ss-pip-full: var(--ss-gold);
   --ss-focus: var(--ss-gold);
+  // Foundry forces .themed.theme-light (color-scheme: light) on V1 apps; dark native controls to match
+  color-scheme: dark;
 }
