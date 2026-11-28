@@ -28,3 +28,29 @@ export function woundEffects(dramaticWounds, { hardToKill = false } = {}) {
     helpless: dramaticWounds >= (hardToKill ? 5 : 4),
   };
 }
+
+/** Dramatic wounds reached on the track: a Hero's star every 5 boxes, a Villain's every Strength+1 wounds. */
+export function dramaticFromWounds(wounds, woundsMax, dwoundsMax) {
+  return Math.trunc(wounds / Math.ceil(woundsMax / dwoundsMax));
+}
+
+/** Dice in a Risk pool: help dice are worth 3, each rank of Fear removes one (cap. 4). */
+export function computePool({
+  skill = 0, trait = 0, bonus = 0, flair = false, interpretation = false,
+  heroDice = 0, helpDice = 0, fear = 0,
+}) {
+  return Math.max(
+    skill + trait + bonus + flair + interpretation + heroDice + helpDice * 3 - fear,
+    0,
+  );
+}
+
+const VILLAINOUS = ['villain', 'monster', 'brute'];
+
+/** Combat order: most raises first, Villains win ties against Heroes (cap. 4). */
+export function compareInitiative(a, b) {
+  const ia = Number.isFinite(a.initiative) ? a.initiative : -Infinity;
+  const ib = Number.isFinite(b.initiative) ? b.initiative : -Infinity;
+  const villain = (c) => VILLAINOUS.includes(c.actor?.type);
+  return ib - ia || villain(b) - villain(a) || (a.id > b.id ? 1 : -1);
+}

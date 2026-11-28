@@ -1,4 +1,5 @@
 import { ActorType } from '../enums';
+import { computePool } from '../actor/rules.js';
 import { findBestPartition } from './partition.js';
 import { chooseBlindReroll, chooseGroups, chooseReroll } from './choices.js';
 
@@ -20,21 +21,6 @@ function partitionRolls(
     leftovers: result.leftovers,
   };
 }
-
-const _calculBonusDice = function (form) {
-  const flairDice = form.flairDice?.checked ? 1 : 0;
-  const interpretationDice = form.interpretationDice?.checked ? 1 : 0;
-  const heroDices = parseInt(form.useForMe?.value || 0);
-  const helpDices = parseInt(form.useForHelpMe?.value || 0) * 3;
-
-  return (
-    parseInt(form.bonusDice.value) +
-    flairDice +
-    interpretationDice +
-    heroDices +
-    helpDices
-  );
-};
 
 const _hasHeroPoints = function (form, actor) {
   const heroDices = parseInt(form.useForMe?.value || 0);
@@ -90,7 +76,16 @@ export async function roll({
   }
 
   const skillDice = parseInt(rolldata['skilldice']);
-  const nd = skillDice + parseInt(form.trait.value) + _calculBonusDice(form);
+  const nd = computePool({
+    skill: skillDice,
+    trait: parseInt(form.trait.value),
+    bonus: parseInt(form.bonusDice.value) || 0,
+    flair: !!form.flairDice?.checked,
+    interpretation: !!form.interpretationDice?.checked,
+    heroDice: parseInt(form.useForMe?.value || 0),
+    helpDice: parseInt(form.useForHelpMe?.value || 0),
+    fear: parseInt(form.fear?.value || 0),
+  });
 
   const incThreshold =
     form.increaseThreshold !== undefined ? form.increaseThreshold.checked : 0;
@@ -225,6 +220,7 @@ export async function roll({
     rerolled: rerolled,
     reroll: reroll,
     unusedDice,
+    canBuyDice: unusedDice > 0 && actor.type === ActorType.PLAYER,
     dicesNumber: nd,
     threshold: game.i18n.localize('SVNSEA2E.RollThreshold', {
       threshold: thresholdmsg,

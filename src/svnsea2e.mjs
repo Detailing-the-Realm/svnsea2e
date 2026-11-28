@@ -50,7 +50,9 @@ import { ItemSheetSS2eShipBackground } from './item/sheets/shipbackground.js';
 import { ItemSheetSS2eSorcery } from './item/sheets/sorcery.js';
 import { ItemSheetSS2eStory } from './item/sheets/story.js';
 
-import { chatEventHandler } from './eventhandler.js';
+import { chatEventHandler, hideBuyDice } from './eventhandler.js';
+import { compareInitiative } from './actor/rules.js';
+import { updateInitiative } from './combat.js';
 import { ItemSheetSS2eHubris } from './item/sheets/hubris.js';
 import { ItemSheetSS2eVirtue } from './item/sheets/virtue.js';
 import * as migrations from './migration.js';
@@ -74,9 +76,15 @@ Hooks.once('init', async function () {
    * Set an initiative formula for the system
    * @type {String}
    */
+  // Initiative is the raises left, set from roll cards; rolling just copies it
   CONFIG.Combat.initiative = {
-    formula: '1d20',
-    decimals: 2,
+    formula: '@initiative',
+    decimals: 0,
+  };
+  CONFIG.Combat.documentClass = class SvnSea2ECombat extends Combat {
+    _sortCombatants(a, b) {
+      return compareInitiative(a, b);
+    }
   };
 
   CONFIG.SVNSEA2E = SVNSEA2E;
@@ -353,6 +361,21 @@ Hooks.on('preCreateItem', function (document, options, userId) {
 Hooks.on('preCreateActor', function (document, entity, options, userId) {
   document.updateSource({
     img: 'systems/svnsea2e/icons/' + document.type + '.jpg',
+  });
+});
+
+Hooks.on('renderChatMessageHTML', hideBuyDice);
+
+Hooks.on('getCombatantContextOptions', (app, options) => {
+  const combatant = (li) => app.viewed?.combatants.get(li.dataset.combatantId);
+  options.push({
+    label: 'SVNSEA2E.SpendRaise',
+    icon: 'fa-solid fa-bolt',
+    visible: (li) => combatant(li)?.isOwner && combatant(li).initiative > 0,
+    onClick: (event, li) => {
+      const c = combatant(li);
+      updateInitiative(c.actor.id, c.initiative - 1);
+    },
   });
 });
 

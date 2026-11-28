@@ -378,5 +378,10 @@
   "SVNSEA2E.MQUndead": "Undead",
   "SVNSEA2E.MQVenomous": "Venomous",
   "SVNSEA2E.MQWinged": "Winged",
-  "SVNSEA2E.QualityKey": "Rule"
+  "SVNSEA2E.QualityKey": "Rule",
+  "SVNSEA2E.IFail": "I fail",
+  "SVNSEA2E.IFailMessage": "{name} says \"I fail\": no roll, every Consequence applies, +1 Hero Point.",
+  "SVNSEA2E.GMBuyDice": "GM buys the unused dice",
+  "SVNSEA2E.NoDangerPointsActor": "No Danger Points actor in the world: only the Hero Points were added.",
+  "SVNSEA2E.SpendRaise": "Spend a Raise"
 }

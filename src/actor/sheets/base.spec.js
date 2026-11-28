@@ -1,5 +1,6 @@
 jest.mock('../../apps/language-selector.js', () => jest.fn());
 jest.mock('../../roll/roll.js', () => ({ roll: jest.fn() }));
+import { woundEffects } from '../rules';
 
 describe('hero rolls', () => {
   let ActorSheetSS2e;
@@ -22,7 +23,7 @@ describe('hero rolls', () => {
     global.CONFIG = {
       SVNSEA2E: { skills: { aim: 'Aim' }, traits: { wits: 'Wits' } },
     };
-    global.game = { i18n: { localize: (key) => key } };
+    global.game = { i18n: { localize: (key) => key }, user: { targets: new Set() } };
     foundry.applications.handlebars.renderTemplate = jest
       .fn()
       .mockResolvedValue('');
@@ -47,6 +48,7 @@ describe('hero rolls', () => {
           skills: { aim: { value: 2 } },
           traits: { wits: { value: 2 } },
           dwounds: { value: wounds },
+          ...woundEffects(wounds), // derived by the data model
         },
       };
       sheet._onHeroRoll({
@@ -56,6 +58,7 @@ describe('hero rolls', () => {
       const dialog = await dialogReady;
       const form = { trait: { selectedIndex: 0, 0: { text: 'Wits' } } };
       dialog.buttons[0].callback({}, { form });
+      expect(dialog.buttons).toHaveLength(1); // no heropts, no "I fail"
       expect(roll).toHaveBeenCalledWith(
         expect.objectContaining({
           rolldata: expect.objectContaining({ explode: expected }),

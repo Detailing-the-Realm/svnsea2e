@@ -19,7 +19,11 @@
     </div>
     <div class="form-group">
       <label for="bonusDice">{{ localize "SVNSEA2E.BonusDice" }}</label>
-      <input type="number" id="bonusDice" name="bonusDice" value="0" />
+      <input type="number" id="bonusDice" name="bonusDice" value="{{initialBonusDice}}" />
+    </div>
+    <div class="form-group">
+      <label for="fear">{{ localize "SVNSEA2E.Fear" }}</label>
+      <input type="number" id="fear" name="fear" value="{{fear}}" min="0" />
     </div>
   </fieldset>
   <fieldset>

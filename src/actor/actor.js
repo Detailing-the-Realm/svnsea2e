@@ -1,4 +1,5 @@
 import { ActorType } from "../enums";
+import { dramaticFromWounds } from "./rules";
 
 /**
  * Extend the base Actor entity by definin`g` a custom roll data structure which is ideal for the Simple system.
@@ -22,6 +23,23 @@ export class SvnSea2EActor extends Actor {
       this._prepareVillainData(actorData);
     if (this.type === ActorType.BRUTE) this._prepareBruteData(actorData);
     if (this.type === ActorType.SHIP) this._prepareShipData(actorData);
+  }
+
+  /**
+   * Filling a star on the wound track inflicts a Dramatic Wound, whoever
+   * changes the wounds (sheet, token bar, macro). An explicit Dramatic Wound
+   * change wins, so the sheet can still clear a star.
+   * @override
+   */
+  async _preUpdate(changed, options, user) {
+    const wounds = foundry.utils.getProperty(changed, "system.wounds.value");
+    const explicitDw = foundry.utils.getProperty(changed, "system.dwounds.value");
+    if (wounds !== undefined && explicitDw === undefined && this.system.dwounds) {
+      const { wounds: w, dwounds } = this.system;
+      const dw = Math.min(dramaticFromWounds(wounds, w.max, dwounds.max), dwounds.max);
+      if (dw > dwounds.value) foundry.utils.setProperty(changed, "system.dwounds.value", dw);
+    }
+    return super._preUpdate(changed, options, user);
   }
 
   /**

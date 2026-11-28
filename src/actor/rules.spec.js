@@ -1,4 +1,7 @@
 import {
+  computePool,
+  dramaticFromWounds,
+  compareInitiative,
   villainDerived,
   bruteDerived,
   terrifyingFear,
@@ -59,5 +62,50 @@ describe('woundEffects', () => {
       villainBonus: 3,
     });
     expect(woundEffects(5, { hardToKill: true }).helpless).toBe(true);
+  });
+});
+
+describe('dramaticFromWounds', () => {
+  test.each([
+    // wounds, woundsMax, dwoundsMax -> dramatic wounds
+    [4, 20, 4, 0],
+    [5, 20, 4, 1],
+    [19, 20, 4, 3], // John, cap. 4: 19 Ferite = 3 FD
+    [10, 44, 4, 0], // Malvagio Forza 10: l'undicesima Ferita è Drammatica
+    [11, 44, 4, 1],
+    [44, 44, 4, 4],
+  ])('%i/%i Ferite -> %#', (wounds, max, dmax, dw) => {
+    expect(dramaticFromWounds(wounds, max, dmax)).toBe(dw);
+  });
+});
+
+describe('computePool', () => {
+  test('sums every source; help dice count 3 each', () => {
+    expect(
+      computePool({ skill: 2, trait: 3, bonus: 1, flair: true, interpretation: true, heroDice: 1, helpDice: 1 }),
+    ).toBe(12);
+  });
+
+  test('Fear removes dice but never below zero', () => {
+    expect(computePool({ skill: 2, trait: 3, fear: 2 })).toBe(3);
+    expect(computePool({ skill: 1, trait: 1, fear: 5 })).toBe(0);
+  });
+});
+
+describe('compareInitiative', () => {
+  const c = (id, initiative, type) => ({ id, initiative, actor: { type } });
+  const order = (...cs) => cs.sort(compareInitiative).map((x) => x.id);
+
+  test('more raises first', () => {
+    expect(order(c('a', 2, 'playercharacter'), c('b', 5, 'playercharacter'))).toEqual(['b', 'a']);
+  });
+
+  test('villains win ties against heroes', () => {
+    expect(order(c('a', 3, 'playercharacter'), c('b', 3, 'villain'))).toEqual(['b', 'a']);
+    expect(order(c('a', 3, 'monster'), c('b', 3, 'hero'))).toEqual(['a', 'b']);
+  });
+
+  test('no initiative goes last', () => {
+    expect(order(c('a', null, 'villain'), c('b', 0, 'playercharacter'))).toEqual(['b', 'a']);
   });
 });

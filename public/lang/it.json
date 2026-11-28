@@ -340,7 +340,7 @@
   "SVNSEA2E.SkillRank4": "Rank 4: Somma di 15 = 2 Incrementi",
   "SVNSEA2E.SkillRank5": "Rank 5: 10 esplodono (+1 dado)",
   "SVNSEA2E.NumberTraitDice": "Number of Trait Dice",
-  "SVNSEA2E.Fear": "Fear Rank",
+  "SVNSEA2E.Fear": "Grado di Paura",
   "SETTINGS.None": "None",
   "SVNSEA2E.Great": "Great",
   "SVNSEA2E.Small": "Small",
@@ -369,5 +369,10 @@
   "SVNSEA2E.MQUndead": "Non Morto",
   "SVNSEA2E.MQVenomous": "Velenoso",
   "SVNSEA2E.MQWinged": "Alato",
-  "SVNSEA2E.QualityKey": "Regola"
+  "SVNSEA2E.QualityKey": "Regola",
+  "SVNSEA2E.IFail": "Fallisco",
+  "SVNSEA2E.IFailMessage": "{name} dice \"Fallisco\": nessun tiro, subisce tutte le Conseguenze, +1 Punto Eroe.",
+  "SVNSEA2E.GMBuyDice": "Il GM compra i dadi inutilizzati",
+  "SVNSEA2E.NoDangerPointsActor": "Nessun attore Punti Pericolo nel mondo: aggiunti solo i Punti Eroe.",
+  "SVNSEA2E.SpendRaise": "Spendi un Incremento"
 }

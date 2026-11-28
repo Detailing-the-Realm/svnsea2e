@@ -41,4 +41,9 @@
   <button class="initiative-tracker-add" data-raise="{{ raises }}" data-actor="{{ actor.id }}">
     {{ localize "SVNSEA2E.AddToInitiativeTracker" }}
   </button>
+  {{#if canBuyDice}}
+  <button class="gm-buy-dice" data-dice="{{ unusedDice }}" data-actor="{{ actor.id }}">
+    {{ localize "SVNSEA2E.GMBuyDice" }}
+  </button>
+  {{/if}}
 </div>

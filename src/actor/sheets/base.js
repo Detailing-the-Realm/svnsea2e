@@ -185,13 +185,12 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
   _onAddInitiative(event) {
     event.preventDefault();
     const initiative = (this.actor.system.initiative || 0) + 1;
-    console.log('new initiative', initiative);
     updateInitiative(this.actor.id, initiative);
   }
 
   _onMinusInitiative(event) {
     event.preventDefault();
-    const initiative = (this.actor.system.initiative || 0) - 1;
+    const initiative = Math.max((this.actor.system.initiative || 0) - 1, 0);
     updateInitiative(this.actor.id, initiative);
   }
 
@@ -298,12 +297,8 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     const nWoundByStep = Math.ceil(actorData.wounds.max / actorData.dwounds.max);
 
     if (edata.type === 'wounds') {
+      // dramatic wounds follow in SvnSea2EActor._preUpdate
       wounds = eValue;
-      dwounds = actorData.dwounds.value;
-      const dwestimate = Math.trunc(wounds / nWoundByStep);
-
-      if (dwestimate > actorData.dwounds.value) dwounds = dwestimate;
-
       if (edata.value == 1 && actorData.wounds.value == 1) wounds = 0;
     } else {
       // If the event dramatic wound is larger than the current dramatic wound
@@ -317,7 +312,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     }
 
     updateObj['system.wounds.value'] = wounds;
-    updateObj['system.dwounds.value'] = dwounds;
+    if (edata.type !== 'wounds') updateObj['system.dwounds.value'] = dwounds;
 
     actor.update(updateObj);
   }
@@ -623,19 +618,19 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     // if the character's skill is 4 or more then they can get 2 raises when matching to a 15
     if (skillValue >= 4) rolldata['threshold'] = 15;
 
-    if (skillValue >= 5 || data.dwounds.value >= 3)
-      rolldata['explode'] = true;
+    if (skillValue >= 5 || data.explodes) rolldata['explode'] = true;
 
     const traits = {};
     for (const trait of Object.keys(data.traits)) {
       traits[CONFIG.SVNSEA2E.traits[trait]] = data.traits[trait].value;
     }
 
-    const initialBonusDice = data.dwounds.value >= 1 ? 1 : 0;
+    const initialBonusDice = data.bonusDice ?? 0;
+    const fear = maxOverTargets((a) => a.system.fear?.value);
 
     // Render modal dialog
     const template = 'systems/svnsea2e/templates/chats/skill-roll-dialog.hbs';
-    const dialogData = { data, traits, initialBonusDice };
+    const dialogData = { data, traits, initialBonusDice, fear };
 
     const html = await foundry.applications.handlebars.renderTemplate(
       template,
@@ -645,18 +640,22 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     const title = game.i18n.localize('SVNSEA2E.ApproachPromptTitle', {
       skill: CONFIG.SVNSEA2E.skills[dataset.label],
     });
-    return rollDialog(title, html, (form) =>
-      roll({
-        rolldata,
-        actor,
-        data,
-        form,
-        template: 'systems/svnsea2e/templates/chats/roll-card.hbs',
-        title: game.i18n.localize('SVNSEA2E.ApproachRollChatTitle', {
-          trait: form.trait[form.trait.selectedIndex].text,
-          skill: CONFIG.SVNSEA2E.skills[dataset.label],
+    return rollDialog(
+      title,
+      html,
+      (form) =>
+        roll({
+          rolldata,
+          actor,
+          data,
+          form,
+          template: 'systems/svnsea2e/templates/chats/roll-card.hbs',
+          title: game.i18n.localize('SVNSEA2E.ApproachRollChatTitle', {
+            trait: form.trait[form.trait.selectedIndex].text,
+            skill: CONFIG.SVNSEA2E.skills[dataset.label],
+          }),
         }),
-      }),
+      'heropts' in data ? () => declareFailure(actor, title) : null,
     );
   }
 
@@ -684,7 +683,8 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     // Render modal dialog
     const template = 'systems/svnsea2e/templates/chats/trait-roll-dialog.hbs';
 
-    const initialBonusDice = data.dwounds.value >= 1 ? 1 : 0;
+    // Villains roll 2 extra dice (3 vs Hard to Kill) against a Hero with 2+ Dramatic Wounds
+    const initialBonusDice = maxOverTargets((a) => a.system.villainBonus);
 
     const dialogData = {
       data: data,
@@ -719,20 +719,45 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
  * Show a roll dialog; the Roll button hands the dialog form to `onRoll`.
  * onRoll is not awaited so the dialog closes before any reroll prompt opens.
  */
-function rollDialog(title, content, onRoll) {
+function rollDialog(title, content, onRoll, onFail = null) {
+  const buttons = [
+    {
+      action: 'roll',
+      icon: 'fa-solid fa-dice-d10',
+      label: game.i18n.localize('SVNSEA2E.Roll'),
+      callback: (event, button) => {
+        onRoll(button.form);
+      },
+    },
+  ];
+  if (onFail)
+    buttons.push({
+      action: 'fail',
+      icon: 'fa-solid fa-heart-crack',
+      label: game.i18n.localize('SVNSEA2E.IFail'),
+      callback: () => {
+        onFail();
+      },
+    });
   return foundry.applications.api.DialogV2.wait({
     window: { title },
     classes: ['svnsea2e', 'dialog'],
     content,
-    buttons: [
-      {
-        action: 'roll',
-        icon: 'fa-solid fa-dice-d10',
-        label: game.i18n.localize('SVNSEA2E.Roll'),
-        callback: (event, button) => {
-          onRoll(button.form);
-        },
-      },
-    ],
+    buttons,
+  });
+}
+
+/** Highest value `get` returns among the user's targeted tokens, 0 with no target. */
+function maxOverTargets(get) {
+  return Math.max(0, ...[...game.user.targets].map((t) => (t.actor && get(t.actor)) || 0));
+}
+
+/** "I fail": no roll, the Hero takes every Consequence and gains 1 Hero Point (cap. 4). */
+async function declareFailure(actor, title) {
+  await actor.update({ 'system.heropts': actor.system.heropts + 1 });
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    flavor: title,
+    content: `<p>${game.i18n.localize('SVNSEA2E.IFailMessage', { name: actor.name })}</p>`,
   });
 }
