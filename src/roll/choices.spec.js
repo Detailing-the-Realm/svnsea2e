@@ -37,7 +37,7 @@ describe('roll choice dialogs', () => {
   beforeEach(() => {
     actions = [];
     contents = [];
-    global.game = { i18n: { localize: (key) => key } };
+    global.game = { i18n: { localize: (key) => key, format: (key) => key } };
     global.ui = { notifications: { error: jest.fn() } };
     global.foundry = {
       applications: {

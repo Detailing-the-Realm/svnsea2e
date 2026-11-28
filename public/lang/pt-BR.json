@@ -350,5 +350,10 @@
   "SVNSEA2E.JoieDeVivre": "Joie de Vivre",
   "SVNSEA2E.Toolbox": "Toolbox",
   "SVNSEA2E.EmptyToolbox": "Drop some actor here",
-  "SVNSEA2E.OpenToolbox": "Open toolbox"
+  "SVNSEA2E.OpenToolbox": "Open toolbox",
+  "SVNSEA2E.IFail": "Eu falho",
+  "SVNSEA2E.IFailMessage": "{name} diz \"Eu falho\": sem rolagem, todas as Consequências se aplicam, +1 Ponto de Herói.",
+  "SVNSEA2E.GMBuyDice": "O MJ compra os dados não usados",
+  "SVNSEA2E.NoDangerPointsActor": "Nenhum ator de Pontos de Perigo no mundo: só os Pontos de Herói foram adicionados.",
+  "SVNSEA2E.SpendRaise": "Gastar um Incremento"
 }

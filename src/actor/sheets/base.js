@@ -437,7 +437,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     const actorHasDrop = await this._doesActorHaveItem(item.type, item.name);
     if (item.type !== 'sorcery' && actorHasDrop) {
       return ui.notifications.error(
-        game.i18n.localize('SVNSEA2E.ItemExists', {
+        game.i18n.format('SVNSEA2E.ItemExists', {
           type: item.type,
           name: item.name,
         }),
@@ -453,7 +453,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
         (item.system.nation === 'gisles' && !isValidGlamorIsles(this.actor))
       ) {
         return ui.notifications.error(
-          game.i18n.localize('SVNSEA2E.WrongNation', {
+          game.i18n.format('SVNSEA2E.WrongNation', {
             bgnation: game.i18n.localize(
               CONFIG.SVNSEA2E.nations[item.system.nation],
             ),
@@ -508,7 +508,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       // If no source advantage was found, send the user an alert.
       if (!assignedAdvantage) {
         ui.notifications.error(
-          game.i18n.localize('SVNSEA2E.ItemDoesntExist', {
+          game.i18n.format('SVNSEA2E.ItemDoesntExist', {
             name: bAdvantage,
           }),
         );
@@ -522,7 +522,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       // Only Sorcery items can be duplicated, if it is invalid, send the user an alert.
       if (assignedAdvantage.type !== 'sorcery' && actorHas) {
         ui.notifications.error(
-          game.i18n.localize('SVNSEA2E.ItemExists', {
+          game.i18n.format('SVNSEA2E.ItemExists', {
             type: assignedAdvantage.type,
             name: assignedAdvantage.name,
           }),
@@ -637,24 +637,21 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       dialogData,
     );
 
-    const title = game.i18n.localize('SVNSEA2E.ApproachPromptTitle', {
+    const title = game.i18n.format('SVNSEA2E.ApproachPromptTitle', {
       skill: CONFIG.SVNSEA2E.skills[dataset.label],
     });
-    return rollDialog(
-      title,
-      html,
-      (form) =>
-        roll({
-          rolldata,
-          actor,
-          data,
-          form,
-          template: 'systems/svnsea2e/templates/chats/roll-card.hbs',
-          title: game.i18n.localize('SVNSEA2E.ApproachRollChatTitle', {
-            trait: form.trait[form.trait.selectedIndex].text,
-            skill: CONFIG.SVNSEA2E.skills[dataset.label],
-          }),
+    return rollDialog(title, html, (form) =>
+      roll({
+        rolldata,
+        actor,
+        data,
+        form,
+        template: 'systems/svnsea2e/templates/chats/roll-card.hbs',
+        title: game.i18n.format('SVNSEA2E.ApproachRollChatTitle', {
+          trait: form.trait[form.trait.selectedIndex].text,
+          skill: CONFIG.SVNSEA2E.skills[dataset.label],
         }),
+      }),
       'heropts' in data ? () => declareFailure(actor, title) : null,
     );
   }
@@ -697,7 +694,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       dialogData,
     );
 
-    const title = game.i18n.localize('SVNSEA2E.TraitRollTitle', {
+    const title = game.i18n.format('SVNSEA2E.TraitRollTitle', {
       trait: CONFIG.SVNSEA2E.traits[dataset.label],
     });
     return rollDialog(title, html, (form) =>
@@ -754,10 +751,10 @@ function maxOverTargets(get) {
 
 /** "I fail": no roll, the Hero takes every Consequence and gains 1 Hero Point (cap. 4). */
 async function declareFailure(actor, title) {
-  await actor.update({ 'system.heropts': actor.system.heropts + 1 });
+  await actor.update({ 'system.heropts': Math.min(actor.system.heropts + 1, 4) });
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     flavor: title,
-    content: `<p>${game.i18n.localize('SVNSEA2E.IFailMessage', { name: actor.name })}</p>`,
+    content: `<p>${game.i18n.format('SVNSEA2E.IFailMessage', { name: Handlebars.escapeExpression(actor.name) })}</p>`,
   });
 }

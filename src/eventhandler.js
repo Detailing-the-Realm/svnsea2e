@@ -17,20 +17,29 @@ export function hideBuyDice(message, html) {
     html.querySelector('.gm-buy-dice')?.remove();
 }
 
-/** The GM buys the unused dice: +1 Hero Point to the Hero and +1 Danger Point per die (cap. 4). */
+/** Message ids whose dice are being bought right now (blocks a fast second click). */
+const buying = new Set();
+
+/** The GM buys the unused dice: +1 Hero Point to the Hero (cap. 4) and +1 Danger Point per die. */
 async function _onBuyDice(event, target) {
   event.preventDefault();
   if (!game.user.isGM) return;
   const message = game.messages.get(target.closest('[data-message-id]')?.dataset.messageId);
-  if (!message || message.getFlag('svnsea2e', 'diceBought')) return;
+  if (!message || message.getFlag('svnsea2e', 'diceBought') || buying.has(message.id)) return;
   const dice = Number(target.dataset.dice);
   const hero = game.actors.get(target.dataset.actor);
   const danger = game.actors.find((a) => a.type === ActorType.DANGERPOINTS);
   if (!hero) return;
-  await message.setFlag('svnsea2e', 'diceBought', true);
-  await hero.update({ 'system.heropts': hero.system.heropts + dice });
-  if (danger) await danger.update({ 'system.points': danger.system.points + dice });
-  else ui.notifications.warn(game.i18n.localize('SVNSEA2E.NoDangerPointsActor'));
+  buying.add(message.id);
+  try {
+    // Pay first, mark the card last: if a save fails, the button stays and the GM can retry.
+    await hero.update({ 'system.heropts': Math.min(hero.system.heropts + dice, 4) });
+    if (danger) await danger.update({ 'system.points': danger.system.points + dice });
+    else ui.notifications.warn(game.i18n.localize('SVNSEA2E.NoDangerPointsActor'));
+    await message.setFlag('svnsea2e', 'diceBought', true);
+  } finally {
+    buying.delete(message.id);
+  }
 }
 
 function _onAddToInitiativeTracker(event, target) {

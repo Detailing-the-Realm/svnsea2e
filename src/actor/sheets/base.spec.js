@@ -23,7 +23,7 @@ describe('hero rolls', () => {
     global.CONFIG = {
       SVNSEA2E: { skills: { aim: 'Aim' }, traits: { wits: 'Wits' } },
     };
-    global.game = { i18n: { localize: (key) => key }, user: { targets: new Set() } };
+    global.game = { i18n: { localize: (key) => key, format: (key) => key }, user: { targets: new Set() } };
     foundry.applications.handlebars.renderTemplate = jest
       .fn()
       .mockResolvedValue('');

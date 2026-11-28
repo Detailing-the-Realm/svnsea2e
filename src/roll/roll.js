@@ -26,7 +26,7 @@ const _hasHeroPoints = function (form, actor) {
   const heroDices = parseInt(form.useForMe?.value || 0);
   const heroPts = actor.system.heropts || 0;
   if (heroDices > heroPts) {
-    ui.notifications.error(game.i18n.localize('SVNSEA2E.NotEnoughHero', {}));
+    ui.notifications.error(game.i18n.localize('SVNSEA2E.NotEnoughHero'));
     return false;
   }
 
@@ -150,7 +150,7 @@ export async function roll({
       const rerollDice = getSortedRolls(rerollRoll);
       sortedRolls.splice(index, 1, ...rerollDice);
       sortedRolls.sort(rollComparator);
-      reroll = game.i18n.localize('SVNSEA2E.Reroll', {
+      reroll = game.i18n.format('SVNSEA2E.Reroll', {
         roll1: original,
         roll2: rerollDice.join(', '),
       });
@@ -222,7 +222,7 @@ export async function roll({
     unusedDice,
     canBuyDice: unusedDice > 0 && actor.type === ActorType.PLAYER,
     dicesNumber: nd,
-    threshold: game.i18n.localize('SVNSEA2E.RollThreshold', {
+    threshold: game.i18n.format('SVNSEA2E.RollThreshold', {
       threshold: thresholdmsg,
     }),
   };

@@ -374,7 +374,7 @@ Hooks.on('getCombatantContextOptions', (app, options) => {
     visible: (li) => combatant(li)?.isOwner && combatant(li).initiative > 0,
     onClick: (event, li) => {
       const c = combatant(li);
-      updateInitiative(c.actor.id, c.initiative - 1);
+      updateInitiative(c.actorId, c.initiative - 1);
     },
   });
 });

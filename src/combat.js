@@ -4,11 +4,11 @@ export function updateInitiative(actorId, raise) {
 
   if (activeCombat.length > 0) {
     activeCombat.forEach((combat) => {
-      const actors = combat.combatants.filter((c) => c.actor.id === actorId);
+      const actors = combat.combatants.filter((c) => c.actorId === actorId);
 
       if (actors.length > 0) {
         combat.combatants
-          .filter((c) => c.actor.id === actorId)
+          .filter((c) => c.actorId === actorId)
           .map((c) => {
             c.update({ initiative: parseFloat(nRaise) });
           });

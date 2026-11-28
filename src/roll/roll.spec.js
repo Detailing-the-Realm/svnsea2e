@@ -72,6 +72,7 @@ describe('roll', () => {
       user: {},
       i18n: {
         localize: jest.fn().mockImplementation((str) => str),
+        format: jest.fn().mockImplementation((str) => str),
       },
       settings: {
         get: jest.fn(),
@@ -249,7 +250,7 @@ describe('roll', () => {
           for (const args of game.dice3d.showForRoll.mock.calls) {
             expect(args[4]).toBe(true);
           }
-          expect(game.i18n.localize).toHaveBeenCalledWith(
+          expect(game.i18n.format).toHaveBeenCalledWith(
             'SVNSEA2E.Reroll', { roll1: 8, roll2: '3' },
           );
           expect(ChatMessage.applyMode).toHaveBeenCalledWith(

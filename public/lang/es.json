@@ -351,5 +351,10 @@
   "SVNSEA2E.JoieDeVivre": "Joie de Vivre",
   "SVNSEA2E.Toolbox": "Toolbox",
   "SVNSEA2E.EmptyToolbox": "Drop some actor here",
-  "SVNSEA2E.OpenToolbox": "Open toolbox"
+  "SVNSEA2E.OpenToolbox": "Open toolbox",
+  "SVNSEA2E.IFail": "Fallo",
+  "SVNSEA2E.IFailMessage": "{name} dice \"Fallo\": sin tirada, se aplican todas las Consecuencias, +1 Punto de Héroe.",
+  "SVNSEA2E.GMBuyDice": "El DJ compra los dados no usados",
+  "SVNSEA2E.NoDangerPointsActor": "No hay ningún actor de Puntos de Peligro en el mundo: solo se añadieron los Puntos de Héroe.",
+  "SVNSEA2E.SpendRaise": "Gastar un Incremento"
 }

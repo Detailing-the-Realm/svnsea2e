@@ -341,5 +341,10 @@
   "SVNSEA2E.JoieDeVivre": "Joie de Vivre",
   "SVNSEA2E.Toolbox": "Toolbox",
   "SVNSEA2E.EmptyToolbox": "Drop some actor here",
-  "SVNSEA2E.OpenToolbox": "Open toolbox"
+  "SVNSEA2E.OpenToolbox": "Open toolbox",
+  "SVNSEA2E.IFail": "Ich scheitere",
+  "SVNSEA2E.IFailMessage": "{name} sagt \"Ich scheitere\": kein Wurf, jede Konsequenz greift, +1 Heldenpunkt.",
+  "SVNSEA2E.GMBuyDice": "Der SL kauft die ungenutzten Würfel",
+  "SVNSEA2E.NoDangerPointsActor": "Kein Akteur mit Gefahrenpunkten in der Welt: nur die Heldenpunkte wurden hinzugefügt.",
+  "SVNSEA2E.SpendRaise": "Eine Steigerung ausgeben"
 }
