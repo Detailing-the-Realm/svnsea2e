@@ -1,8 +1,8 @@
-<form class="{{cssClass}} flexcol" autocomplete="off">
+<div class="{{cssClass}} flexcol" autocomplete="off">
 
   {{!-- Sheet Header --}}
   <header class="sheet-header">
-    <img class="profile-img" src="{{img}}" data-edit="img" title="{{name}}" height="100" width="100" />
+    <img class="profile-img" src="{{img}}" data-action="editImage" data-edit="img" title="{{name}}" height="100" width="100" />
     <div class="header-fields">
       {{> "systems/svnsea2e/templates/actors/parts/actor-name.hbs"}}
       {{> "systems/svnsea2e/templates/actors/parts/actor-villainy.hbs"}}
@@ -115,4 +115,4 @@
     {{!-- Concept Tab --}}
     {{> "systems/svnsea2e/templates/actors/parts/actor-concept.hbs"}}
   </section>
-</form>
+</div>

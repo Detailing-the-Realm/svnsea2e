@@ -4,27 +4,40 @@ import { ActorType } from '../../enums.js';
 import { getAllPackAdvantages, isValidGlamorIsles } from '../../helpers.js';
 import { roll } from '../../roll/roll.js';
 
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+
 /**
  * Extend the basic ActorSheet class to do all the 7th Sea things!
  * This sheet is an Abstract layer which is not used.
- * @extends {ActorSheet}
+ * Subclasses set `static PARTS` (one `sheet` part) and `static INITIAL_TAB`.
  */
-export default class ActorSheetSS2e extends ActorSheet {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      width: 1050,
-      height: 750,
-    });
+export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
+  foundry.applications.sheets.ActorSheetV2,
+) {
+  static DEFAULT_OPTIONS = {
+    classes: ['svnsea2e', 'sheet', 'actor'],
+    position: { width: 1050, height: 750 },
+    window: { resizable: true },
+    form: { submitOnChange: true },
+  };
+
+  /** First tab shown; null for sheets without tabs. */
+  static INITIAL_TAB = null;
+
+  /** Window title is the document name, as before (the core adds an unlocalized type label). */
+  get title() {
+    return this.document.name;
   }
 
   /* -------------------------------------------- */
 
   /** @override */
-  getData(options) {
-    const data = super.getData(options);
-    const actor = data.document;
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    const actor = this.document;
     const actorData = actor.system;
+    const items = actor.items.contents.sort((a, b) => a.sort - b.sort);
+    const data = { document: actor, items };
 
     const { isOwner: owner, limited } = this.document;
     const sheetData = {
@@ -88,20 +101,7 @@ export default class ActorSheetSS2e extends ActorSheet {
     } else if (actor.type === ActorType.BRUTE) {
       sheetData.ability = actorData.ability;
     }
-    return sheetData;
-  }
-
-  /* -------------------------------------------- */
-
-  _prepareButtonTitles(data) {
-    for (const item of Object.values(data)) {
-      item.editlabel = game.i18n.format('SVNSEA2E.EditLabel', {
-        label: data.name,
-      });
-      item.deletelabel = game.i18n.format('SVNSEA2E.DeleteLabel', {
-        label: data.name,
-      });
-    }
+    return Object.assign(context, sheetData);
   }
 
   /* -------------------------------------------- */
@@ -124,68 +124,62 @@ export default class ActorSheetSS2e extends ActorSheet {
   }
 
   /* -------------------------------------------- */
+
+  /**
+   * Add a listener to every element matching the selector in the rendered sheet.
+   * @protected
+   */
+  _on(selector, handler, type = 'click') {
+    for (const el of this.element.querySelectorAll(selector)) {
+      el.addEventListener(type, handler);
+    }
+  }
+
   /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
+  async _onRender(context, options) {
+    // Core DragDrop binds `.draggable` elements; owned items carry data-item-id.
+    if (this.isEditable) {
+      for (const li of this.element.querySelectorAll('li.item[data-item-id]')) {
+        li.classList.add('draggable');
+      }
+    }
+    await super._onRender(context, options);
+
+    // The templates keep the classic tab markup, so drive it with the core Tabs controller.
+    if (this.constructor.INITIAL_TAB) {
+      new foundry.applications.ux.Tabs({
+        navSelector: '.sheet-tabs',
+        contentSelector: '.sheet-body',
+        initial: this._activeTab ?? this.constructor.INITIAL_TAB,
+        callback: (event, tabs, active) => (this._activeTab = active),
+      }).bind(this.element);
+    }
 
     // Everything below here is only needed if the sheet is editable
-    if (!this.options.editable) return;
+    if (!this.isEditable) return;
 
-    // language Selector
-    html
-      .find('.language-selector')
-      .on('click', this._onLanguageSelector.bind(this));
-
-    html
-      .find('.add-1-initiative')
-      .on('click', this._onAddInitiative.bind(this));
-    html
-      .find('.minus-1-initiative')
-      .on('click', this._onMinusInitiative.bind(this));
-
-    //Create Inventory Item
-    html.find('.item-create').on('click', this._onItemCreate.bind(this));
-
-    // Update Inventory Item
-    html.find('.item-edit').on('click', this._onItemEdit.bind(this));
-
-    // Delete Inventory Item
-    html.find('.item-delete').on('click', this._onItemDelete.bind(this));
-
-    //Expand item summary
-    html
-      .find('.item h4.item-name')
-      .on('click', (event) => this._onItemSummary(event));
+    this._on('.language-selector', this._onLanguageSelector.bind(this));
+    this._on('.add-1-initiative', this._onAddInitiative.bind(this));
+    this._on('.minus-1-initiative', this._onMinusInitiative.bind(this));
+    this._on('.item-create', this._onItemCreate.bind(this));
+    this._on('.item-edit', this._onItemEdit.bind(this));
+    this._on('.item-delete', this._onItemDelete.bind(this));
+    this._on('.item h4.item-name', this._onItemSummary.bind(this));
 
     // Rollable abilities.
     if (this.actor.type === ActorType.PLAYER || this.actor.type === ActorType.HERO) {
-      html.find('.rollable').on('click', this._onHeroRoll.bind(this));
+      this._on('.rollable', this._onHeroRoll.bind(this));
     } else if (this.actor.type === ActorType.VILLAIN || this.actor.type === ActorType.MONSTER) {
-      html.find('.rollable').on('click', this._onVillainRoll.bind(this));
+      this._on('.rollable', this._onVillainRoll.bind(this));
     }
 
-    html
-      .find('.fillable.fa-circle')
-      .on('click', (event) => this._processCircle(event));
-    if (this.actor.type === ActorType.BRUTE) {
-      html
-        .find('.fillable.fa-heart')
-        .on('click', (event) => this._processBruteWounds(event));
-    } else {
-      html
-        .find('.fillable.fa-heart')
-        .on('click', (event) => this._processWounds(event));
-    }
-
-    // Drag events for macros.
-    if (this.actor.isOwner) {
-      const handler = (ev) => this._onDragItemStart(ev);
-      html.find('li.item').each((i, li) => {
-        if (li.classList.contains('inventory-header')) return;
-        li.setAttribute('draggable', true);
-        li.addEventListener('dragstart', handler, false);
-      });
-    }
+    this._on('.fillable.fa-circle', this._processCircle.bind(this));
+    this._on(
+      '.fillable.fa-heart',
+      this.actor.type === ActorType.BRUTE
+        ? this._processBruteWounds.bind(this)
+        : this._processWounds.bind(this),
+    );
   }
 
   _onAddInitiative(event) {
@@ -212,10 +206,6 @@ export default class ActorSheetSS2e extends ActorSheet {
     // Languages only apply to PCs, heroes, or villains.
     if (![ActorType.PLAYER, ActorType.HERO, ActorType.VILLAIN].includes(actor.type))
       return undefined;
-
-    console.log(actor)
-    console.log(actor.system)
-    console.log(actor.system.languages)
 
     return actor.system.languages.reduce(
       (languages, language) => ({
@@ -282,9 +272,9 @@ export default class ActorSheetSS2e extends ActorSheet {
     const actor = this.document;
     const actorData = actor.system;
     let updateObj = {};
-    updateObj['data.wounds.value'] = event.target.dataset.value;
+    updateObj['system.wounds.value'] = event.target.dataset.value;
     if (actorData.wounds.value == 1 && event.target.dataset.value == 1)
-      updateObj['data.wounds.value'] = 0;
+      updateObj['system.wounds.value'] = 0;
 
     actor.update(updateObj);
   }
@@ -367,10 +357,10 @@ export default class ActorSheetSS2e extends ActorSheet {
       name: game.i18n.localize(`SVNSEA2E.New${type}`),
       img: `systems/svnsea2e/icons/${type}.jpg`,
       type: type,
-      data: foundry.utils.deepClone(header.dataset),
+      system: { ...header.dataset },
     };
     // Remove the type from the dataset since it's in the itemData.type prop.
-    delete itemData.data.type;
+    delete itemData.system.type;
 
     // Finally, create the item!
     return this.actor.createEmbeddedDocuments('Item', [itemData]);
@@ -404,8 +394,8 @@ export default class ActorSheetSS2e extends ActorSheet {
     const item = this.actor.items.get(li.dataset.itemId);
 
     if (item) {
-      if (item.system.type === 'background')
-        await this._processBackgroundDelete(item.system.data);
+      if (item.type === 'background')
+        await this._processBackgroundDelete(item);
 
       return item.delete();
     }
@@ -419,88 +409,40 @@ export default class ActorSheetSS2e extends ActorSheet {
    */
   async _onItemSummary(event) {
     event.preventDefault();
-    const li = $(event.currentTarget).closest('.item');
-    const item = this.actor.items.get(li.data('itemId'));
-    const chatData = await item.getChatData({ secrets: this.actor.owner });
+    const li = event.currentTarget.closest('.item');
+    const item = this.actor.items.get(li.dataset.itemId);
 
     // Toggle summary
-    if (li.hasClass('expanded')) {
-      const summary = li.children('.item-summary');
-      summary.slideUp(200, () => summary.remove());
-    } else {
-      const div = $(`<div class="item-summary">${chatData.description}</div>`);
-      const metadata = $(
-        `<div class="item-metdata">${chatData.metadatahtml}</div>`,
+    if (li.classList.toggle('expanded')) {
+      const chatData = await item.getChatData({ secrets: this.actor.isOwner });
+      li.insertAdjacentHTML(
+        'beforeend',
+        `<div class="item-summary">${chatData.description}<div class="item-metdata">${chatData.metadatahtml}</div></div>`,
       );
-      div.append(metadata);
-      li.append(div.hide());
-      div.slideDown(200);
-    }
-    li.toggleClass('expanded');
-  }
-
-  /* -------------------------------------------- */
-
-  /** @override */
-  async _onDrop(event) {
-    event.preventDefault();
-
-    // Get dropped data
-    let data;
-    try {
-      data = JSON.parse(event.dataTransfer.getData('text/plain'));
-    } catch (err) {
-      return false;
-    }
-    if (!data) return false;
-
-    // Case 1 - Dropped Item
-    if (data.type === 'Item') {
-      return this._onDropItem(event, data);
-    }
-
-    // Case 2 - Dropped Actor
-    if (data.type === 'Actor') {
-      return this._onDropActor(event, data);
+    } else {
+      li.querySelector('.item-summary')?.remove();
     }
   }
 
   /* -------------------------------------------- */
 
   /**
-   * Handle dropping an Actor on the sheet to trigger a Polymorph workflow
-   * @param {DragEvent} event   The drop event
-   * @param {Object} data       The data transfer
-   * @return {Object}           OwnedItem data _getIndexeso create
-   * @private
+   * Handle dropping of an item onto an Actor Sheet (called by the core drop handler).
+   * @param {DragEvent} event     The concluding DragEvent
+   * @param {Item} item           The dropped Item document
+   * @override
    */
-  async _onDropActor(event, data) {}
-
-  /* -------------------------------------------- */
-
-  /**
-   * Handle dropping of an item reference or item data onto an Actor Sheet
-   * @param {DragEvent} event     The concluding DragEvent which contains drop data
-   * @param {Object} data         The data transfer extracted from the event
-   * @return {Object}             OwnedItem data to create
-   * @private
-   */
-  async _onDropItem(event, data) {
-    if (!this.actor.isOwner) return false;
-    const item = await Item.implementation.fromDropData(data);
+  async _onDropItem(event, item) {
+    if (!this.actor.isOwner) return null;
 
     // Handle item sorting within the same Actor
-    const actor = this.actor;
-    const sameActor =
-      data.actorId === actor.id ||
-      (actor.isToken && data.tokenId === actor.token.id);
-    if (sameActor) return this._onSortItem(event, item);
+    if (this.actor.uuid === item.parent?.uuid) return this._onSortItem(event, item);
 
     // Non-sorcery items cannot have duplicate entries on the actor.
     const actorHasDrop = await this._doesActorHaveItem(item.type, item.name);
     if (item.type !== 'sorcery' && actorHasDrop) {
       return ui.notifications.error(
-        game.i18n.format('SVNSEA2E.ItemExists', {
+        game.i18n.localize('SVNSEA2E.ItemExists', {
           type: item.type,
           name: item.name,
         }),
@@ -516,7 +458,7 @@ export default class ActorSheetSS2e extends ActorSheet {
         (item.system.nation === 'gisles' && !isValidGlamorIsles(this.actor))
       ) {
         return ui.notifications.error(
-          game.i18n.format('SVNSEA2E.WrongNation', {
+          game.i18n.localize('SVNSEA2E.WrongNation', {
             bgnation: game.i18n.localize(
               CONFIG.SVNSEA2E.nations[item.system.nation],
             ),
@@ -532,7 +474,7 @@ export default class ActorSheetSS2e extends ActorSheet {
       await this._processBackgroundDrop(item);
     }
     // Create the owned item
-    return await this.actor.createEmbeddedDocuments('Item', [item]);
+    return await this.actor.createEmbeddedDocuments('Item', [item.toObject()]);
   }
 
   async _updateBackgroundSkills(item, adj) {
@@ -571,7 +513,7 @@ export default class ActorSheetSS2e extends ActorSheet {
       // If no source advantage was found, send the user an alert.
       if (!assignedAdvantage) {
         ui.notifications.error(
-          game.i18n.format('SVNSEA2E.ItemDoesntExist', {
+          game.i18n.localize('SVNSEA2E.ItemDoesntExist', {
             name: bAdvantage,
           }),
         );
@@ -585,7 +527,7 @@ export default class ActorSheetSS2e extends ActorSheet {
       // Only Sorcery items can be duplicated, if it is invalid, send the user an alert.
       if (assignedAdvantage.type !== 'sorcery' && actorHas) {
         ui.notifications.error(
-          game.i18n.format('SVNSEA2E.ItemExists', {
+          game.i18n.localize('SVNSEA2E.ItemExists', {
             type: assignedAdvantage.type,
             name: assignedAdvantage.name,
           }),
@@ -609,24 +551,14 @@ export default class ActorSheetSS2e extends ActorSheet {
    * Backgrounds increase skills and add advantages
    * @param itemData data for the item that is being deleted
    */
-  async _processBackgroundDelete(bkgData) {
-    const actorData = this.actor.data.data;
-    const updateData = {};
-    for (let i = 0; i < bkgData.skills.length; i++) {
-      const skill = bkgData.skills[i];
-      updateData['skills.' + skill + '.value'] =
-        actorData.skills[skill].value - 1;
-    }
-    await this.actor.update(updateData);
+  async _processBackgroundDelete(item) {
+    await this._updateBackgroundSkills(item, -1);
 
-    const charAdvs = await this._getAdvantages();
-    for (let i = 0; i < bkgData.advantages.length; i++) {
-      for (let j = 0; j < charAdvs.length; j++) {
-        if (charAdvs[j].data.name === bkgData.advantages[i]) {
-          await this.actor.deleteEmbeddedDocuments('Item', [charAdvs[j].id]);
-        }
-      }
-    }
+    const advantageIds = (await this._getAdvantages())
+      .filter((adv) => item.system.advantages.includes(adv.name))
+      .map((adv) => adv.id);
+    if (advantageIds.length)
+      await this.actor.deleteEmbeddedDocuments('Item', advantageIds);
   }
 
   /* -------------------------------------------- */
@@ -705,42 +637,27 @@ export default class ActorSheetSS2e extends ActorSheet {
     const template = 'systems/svnsea2e/templates/chats/skill-roll-dialog.hbs';
     const dialogData = { data, traits, initialBonusDice };
 
-    const html = await renderTemplate(template, dialogData);
+    const html = await foundry.applications.handlebars.renderTemplate(
+      template,
+      dialogData,
+    );
 
-    // Create the Dialog window
-    const title = game.i18n.format('SVNSEA2E.ApproachPromptTitle', {
+    const title = game.i18n.localize('SVNSEA2E.ApproachPromptTitle', {
       skill: CONFIG.SVNSEA2E.skills[dataset.label],
     });
-    return new Promise((resolve) => {
-      new Dialog(
-        {
-          title: title,
-          content: html,
-          buttons: {
-            roll: {
-              icon: '<img src="systems/svnsea2e/icons/d10.svg" class="d10">',
-              label: game.i18n.localize('SVNSEA2E.Roll'),
-              callback: (html) =>
-                roll({
-                  rolldata,
-                  actor,
-                  data,
-                  form: html[0].querySelector('form'),
-                  template: 'systems/svnsea2e/templates/chats/roll-card.hbs',
-                  title: game.i18n.format('SVNSEA2E.ApproachRollChatTitle', {
-                    trait:
-                      html[0].querySelector('form').trait[
-                        html[0].querySelector('form').trait.selectedIndex
-                      ].text,
-                    skill: CONFIG.SVNSEA2E.skills[dataset.label],
-                  }),
-                }),
-            },
-          },
-        },
-        { classes: ['svnsea2e', 'dialog'] },
-      ).render(true);
-    });
+    return rollDialog(title, html, (form) =>
+      roll({
+        rolldata,
+        actor,
+        data,
+        form,
+        template: 'systems/svnsea2e/templates/chats/roll-card.hbs',
+        title: game.i18n.localize('SVNSEA2E.ApproachRollChatTitle', {
+          trait: form.trait[form.trait.selectedIndex].text,
+          skill: CONFIG.SVNSEA2E.skills[dataset.label],
+        }),
+      }),
+    );
   }
 
   /* -------------------------------------------- */
@@ -775,37 +692,47 @@ export default class ActorSheetSS2e extends ActorSheet {
       initialBonusDice,
     };
 
-    const html = await renderTemplate(template, dialogData);
+    const html = await foundry.applications.handlebars.renderTemplate(
+      template,
+      dialogData,
+    );
 
-    // Create the Dialog window
-    const title = game.i18n.format('SVNSEA2E.TraitRollTitle', {
+    const title = game.i18n.localize('SVNSEA2E.TraitRollTitle', {
       trait: CONFIG.SVNSEA2E.traits[dataset.label],
     });
-    return new Promise(() => {
-      new Dialog(
-        {
-          title: title,
-          content: html,
-          buttons: {
-            roll: {
-              icon: '<img src="systems/svnsea2e/icons/d10.svg" class="d10">',
-              label: game.i18n.localize('SVNSEA2E.Roll'),
-              callback: (html) =>
-                roll({
-                  rolldata: rolldata,
-                  actor: actor,
-                  data: data,
-                  form: html[0].querySelector('form'),
-                  template: 'systems/svnsea2e/templates/chats/roll-card.hbs',
-                  title: title,
-                }),
-            },
-          },
-        },
-        { classes: ['svnsea2e', 'dialog'] },
-      ).render(true);
-    });
+    return rollDialog(title, html, (form) =>
+      roll({
+        rolldata,
+        actor,
+        data,
+        form,
+        template: 'systems/svnsea2e/templates/chats/roll-card.hbs',
+        title,
+      }),
+    );
   }
 
   /* -------------------------------------------- */
+}
+
+/**
+ * Show a roll dialog; the Roll button hands the dialog form to `onRoll`.
+ * onRoll is not awaited so the dialog closes before any reroll prompt opens.
+ */
+function rollDialog(title, content, onRoll) {
+  return foundry.applications.api.DialogV2.wait({
+    window: { title },
+    classes: ['svnsea2e', 'dialog'],
+    content,
+    buttons: [
+      {
+        action: 'roll',
+        icon: 'fa-solid fa-dice-d10',
+        label: game.i18n.localize('SVNSEA2E.Roll'),
+        callback: (event, button) => {
+          onRoll(button.form);
+        },
+      },
+    ],
+  });
 }

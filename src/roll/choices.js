@@ -1,22 +1,19 @@
-function dialogChoice(config) {
-  return new Promise((resolve) => {
-    let completed = false;
-    const finish = (value) => {
-      if (!completed) {
-        completed = true;
-        resolve(value);
-      }
-    };
-    const buttons = Object.fromEntries(
-      Object.entries(config.buttons).map(([key, button]) => [
-        key,
-        { ...button, callback: (html) => finish(button.callback(html)) },
-      ]),
-    );
-    new Dialog(
-      { ...config, buttons, close: () => finish(null) },
-      { classes: ['svnsea2e', 'dialog'] },
-    ).render(true);
+/**
+ * Ask the user to pick a button. Resolves to that button's callback result, or null if closed.
+ * Callbacks receive the dialog's form element.
+ */
+function dialogChoice({ title, content, buttons, render, default: def }) {
+  return foundry.applications.api.DialogV2.wait({
+    window: { title },
+    classes: ['svnsea2e', 'dialog'],
+    content,
+    buttons: Object.entries(buttons).map(([action, button]) => ({
+      action,
+      label: button.label,
+      default: action === def,
+      callback: (event, target) => button.callback(target.form),
+    })),
+    render: render && ((event, dialog) => render(dialog.element)),
   });
 }
 
@@ -26,15 +23,15 @@ export async function chooseReroll(dice) {
     .join('');
   return dialogChoice({
     title: game.i18n.localize('SVNSEA2E.ChooseReroll'),
-    content: `<form><div class="form-group"><label for="reroll-die">${game.i18n.localize(
+    content: `<div class="form-group"><label for="reroll-die">${game.i18n.localize(
       'SVNSEA2E.ChooseReroll',
     )}</label><select id="reroll-die" name="die">${options}</select></div><p>${game.i18n.localize(
       'SVNSEA2E.ClosingPostsRoll',
-    )}</p></form>`,
+    )}</p>`,
     buttons: {
       reroll: {
         label: game.i18n.localize('SVNSEA2E.Roll'),
-        callback: (html) => Number(html[0].querySelector('select').value),
+        callback: (form) => Number(form.querySelector('select').value),
       },
       keep: {
         label: game.i18n.localize('SVNSEA2E.KeepDice'),
@@ -110,7 +107,7 @@ export async function chooseGroups(
   while (true) {
     const choice = await dialogChoice({
       title: game.i18n.localize('SVNSEA2E.ChooseGroups'),
-      content: `<form><p>${game.i18n.localize(
+      content: `<p>${game.i18n.localize(
         'SVNSEA2E.GroupInstructions',
       )}</p><p>${game.i18n.localize(
         'SVNSEA2E.ClosingPostsRoll',
@@ -118,14 +115,14 @@ export async function chooseGroups(
         ', ',
       )}</p><div class="form-group"><label for="raise-groups">${game.i18n.localize(
         'SVNSEA2E.RaiseCombos',
-      )}</label><input id="raise-groups" name="groups" type="text" /></div></form>`,
-      render: (html) => {
-        html[0].querySelector('input').value = text;
+      )}</label><input id="raise-groups" name="groups" type="text" /></div>`,
+      render: (element) => {
+        element.querySelector('#raise-groups').value = text;
       },
       buttons: {
         confirm: {
           label: game.i18n.localize('SVNSEA2E.ConfirmGroups'),
-          callback: (html) => html[0].querySelector('input').value,
+          callback: (form) => form.querySelector('#raise-groups').value,
         },
       },
       default: 'confirm',

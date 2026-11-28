@@ -7,7 +7,13 @@ describe('hero rolls', () => {
   let roll;
 
   beforeAll(() => {
-    global.ActorSheet = class {};
+    global.foundry = {
+      applications: {
+        api: { HandlebarsApplicationMixin: (cls) => cls, DialogV2: {} },
+        sheets: { ActorSheetV2: class {} },
+        handlebars: {},
+      },
+    };
     ActorSheetSS2e = require('./base.js').default;
     roll = require('../../roll/roll.js').roll;
   });
@@ -16,18 +22,15 @@ describe('hero rolls', () => {
     global.CONFIG = {
       SVNSEA2E: { skills: { aim: 'Aim' }, traits: { wits: 'Wits' } },
     };
-    global.game = { i18n: { format: (key) => key, localize: (key) => key } };
-    global.renderTemplate = jest.fn().mockResolvedValue('');
+    global.game = { i18n: { localize: (key) => key } };
+    foundry.applications.handlebars.renderTemplate = jest
+      .fn()
+      .mockResolvedValue('');
     let notifyDialog;
     dialogReady = new Promise((resolve) => {
       notifyDialog = resolve;
     });
-    global.Dialog = class {
-      constructor(config) {
-        notifyDialog(config);
-      }
-      render() {}
-    };
+    foundry.applications.api.DialogV2.wait = (config) => notifyDialog(config);
     roll.mockClear();
   });
 
@@ -52,7 +55,7 @@ describe('hero rolls', () => {
       });
       const dialog = await dialogReady;
       const form = { trait: { selectedIndex: 0, 0: { text: 'Wits' } } };
-      dialog.buttons.roll.callback([{ querySelector: () => form }]);
+      dialog.buttons[0].callback({}, { form });
       expect(roll).toHaveBeenCalledWith(
         expect.objectContaining({
           rolldata: expect.objectContaining({ explode: expected }),

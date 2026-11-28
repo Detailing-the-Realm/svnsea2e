@@ -30,8 +30,11 @@
   }
 }
 
-// height is set inline by ItemSheetSS2e.setPosition; only spacing and colour here
+// fills the space left under the header and tabs
 .sheet-body {
+  flex: 1;
+  min-height: 0;
+  height: auto;
   padding: var(--ss-space-3);
   overflow-y: auto;
   background: var(--ss-bg);

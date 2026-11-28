@@ -1,6 +1,6 @@
-<form class="{{cssClass}}" autocomplete="off">
+<div class="{{cssClass}}" autocomplete="off">
   <header class="sheet-header">
-    <img class="profile-img" src="{{img}}" data-edit="img" title="{{name}}" />
+    <img class="profile-img" src="{{img}}" data-action="editImage" data-edit="img" title="{{name}}" />
     <div class="header-fields">
       <h1 class="charname"><input name="name" type="text" value="{{name}}" placeholder="{{localize 'SVNSEA2E.ActorName'}}" /></h1>
       <div class="form-group flex-group">
@@ -64,7 +64,7 @@
       </ol>
     </div>
     <div class="tab cargo" data-group="primary" data-tab="cargo">
-      {{editor cargo target="system.cargo" button=true owner=owner editable=editable}}
+      <prose-mirror name="system.cargo" value="{{cargo}}" toggled {{#unless editable}}disabled{{/unless}}>{{{cargo}}}</prose-mirror>
     </div>
     <div class="tab features" data-group="primary" data-tab="features">
       <ol class="items-list">
@@ -107,4 +107,4 @@
       </ol>
     </div>
   </section>
-</form>
+</div>

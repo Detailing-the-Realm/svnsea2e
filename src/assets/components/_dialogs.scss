@@ -41,12 +41,14 @@
   }
 }
 
-.dialog-buttons {
+.dialog-buttons,
+.form-footer {
   gap: var(--ss-space-2);
   margin-top: var(--ss-space-3);
 }
 
-.dialog-button {
+.dialog-button,
+.form-footer button {
   min-height: 2.25rem;
   color: var(--ss-on-header);
   background: var(--ss-header-bg);

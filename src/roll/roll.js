@@ -40,7 +40,7 @@ const _hasHeroPoints = function (form, actor) {
   const heroDices = parseInt(form.useForMe?.value || 0);
   const heroPts = actor.system.heropts || 0;
   if (heroDices > heroPts) {
-    ui.notifications.error(game.i18n.format('SVNSEA2E.NotEnoughHero', {}));
+    ui.notifications.error(game.i18n.localize('SVNSEA2E.NotEnoughHero', {}));
     return false;
   }
 
@@ -97,8 +97,8 @@ export async function roll({
   const addOneToDice =
     form.addOneToDice !== undefined ? form.addOneToDice.checked : false;
 
-  const rollMode = game.settings.get('core', 'rollMode');
-  const hiddenFromRoller = rollMode === 'blindroll' && !game.user.isGM;
+  const messageMode = game.settings.get('core', 'messageMode');
+  const hiddenFromRoller = messageMode === 'blind' && !game.user.isGM;
   let blindReroll = false;
   if (hiddenFromRoller && rolldata.reroll && nd > 0) {
     blindReroll = await chooseBlindReroll();
@@ -155,7 +155,7 @@ export async function roll({
       const rerollDice = getSortedRolls(rerollRoll);
       sortedRolls.splice(index, 1, ...rerollDice);
       sortedRolls.sort(rollComparator);
-      reroll = game.i18n.format('SVNSEA2E.Reroll', {
+      reroll = game.i18n.localize('SVNSEA2E.Reroll', {
         roll1: original,
         roll2: rerollDice.join(', '),
       });
@@ -214,9 +214,9 @@ export async function roll({
         : game.i18n.localize('SVNSEA2E.UnusedDie'),
     data: data,
     exploded: exploded,
-    explosions: game.i18n.format('SVNSEA2E.RollsExploded'),
+    explosions: game.i18n.localize('SVNSEA2E.RollsExploded'),
     hasAddOneToDice: addOneToDice,
-    addOneToDiced: game.i18n.format('SVNSEA2E.AddOneToDiced'),
+    addOneToDiced: game.i18n.localize('SVNSEA2E.AddOneToDiced'),
     labels: data.labels,
     rolls: sortedRolls,
     raises: raises,
@@ -226,16 +226,19 @@ export async function roll({
     reroll: reroll,
     unusedDice,
     dicesNumber: nd,
-    threshold: game.i18n.format('SVNSEA2E.RollThreshold', {
+    threshold: game.i18n.localize('SVNSEA2E.RollThreshold', {
       threshold: thresholdmsg,
     }),
   };
 
-  const html = await renderTemplate(template, templateData);
+  const html = await foundry.applications.handlebars.renderTemplate(
+    template,
+    templateData,
+  );
   // Basic chat message
   const chatData = {
     user: game.user.id,
-    type: CONST.CHAT_MESSAGE_STYLES.OTHER,
+    style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     content: html,
     image: actor.img,
     speaker: {
@@ -244,12 +247,8 @@ export async function roll({
       alias: actor.name,
     },
     flavor: title,
-    blind: rollMode === 'blindroll',
-    // Toggle default roll mode
-    whisper: ['gmroll', 'blindroll'].includes(rollMode)
-      ? ChatMessage.getWhisperRecipients('GM')
-      : undefined,
   };
+  ChatMessage.applyMode(chatData, messageMode);
 
   await ChatMessage.create(chatData);
   if (closedAfterRoll) {

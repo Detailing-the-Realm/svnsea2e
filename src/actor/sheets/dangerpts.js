@@ -5,34 +5,18 @@ import ActorSheetSS2e from './base.js';
  * @extends {ItemSheet}
  */
 export class ActorSheetSS2eDangerPts extends ActorSheetSS2e {
+  static DEFAULT_OPTIONS = { position: { width: 450, height: 250 } };
+
+  static PARTS = { sheet: { template: 'systems/svnsea2e/templates/actors/dangerpts.hbs' } };
+
   /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ['svnsea2e', 'sheet', 'actor'],
-      template: 'systems/svnsea2e/templates/actors/dangerpts.hbs',
-      tabs: [
-        {
-          contentSelector: '.sheet-body',
-        },
-      ],
-      width: 450,
-      height: 250,
-    });
-  }
-
-  /**
-   * Activate event listeners using the prepared sheet HTML
-   *
-   * @param {JQuery} html The prepared HTML object ready to be rendered into the DOM
-   */
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    html.find('.dpminus').on('click', this._decreaseDP.bind(this, 1));
-    html.find('.dpmminus').on('click', this._decreaseDP.bind(this, 2));
-
-    html.find('.dpplus').on('click', this._increaseDP.bind(this, 1));
-    html.find('.dppplus').on('click', this._increaseDP.bind(this, 2));
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    if (!this.isEditable) return;
+    this._on('.dpminus', this._decreaseDP.bind(this, 1));
+    this._on('.dpmminus', this._decreaseDP.bind(this, 2));
+    this._on('.dpplus', this._increaseDP.bind(this, 1));
+    this._on('.dppplus', this._increaseDP.bind(this, 2));
   }
 
   _decreaseDP(value, event) {
@@ -46,8 +30,7 @@ export class ActorSheetSS2eDangerPts extends ActorSheetSS2e {
         system: {
           points: dp,
         },
-      })
-      .then(this.render(false));
+      });
   }
 
   _increaseDP(value, event) {
@@ -58,7 +41,6 @@ export class ActorSheetSS2eDangerPts extends ActorSheetSS2e {
         system: {
           points: dp,
         },
-      })
-      .then(this.render(false));
+      });
   }
 }

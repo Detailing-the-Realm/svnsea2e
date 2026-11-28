@@ -4,17 +4,7 @@ import ActorSheetSS2e from './base.js';
  * @ext'../../dice.js't}
  */
 export class ActorSheetSS2eBrute extends ActorSheetSS2e {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ['svnsea2e', 'sheet', 'actor', 'brute'],
-      template: 'systems/svnsea2e/templates/actors/brute.hbs',
-      tabs: [
-        {
-          navSelector: '.sheet-tabs',
-          contentS: 'ability',
-        },
-      ],
-    });
-  }
+  static DEFAULT_OPTIONS = { classes: ['brute'] };
+
+  static PARTS = { sheet: { template: 'systems/svnsea2e/templates/actors/brute.hbs' } };
 }

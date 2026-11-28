@@ -6,17 +6,7 @@ import { ItemSheetSS2e } from './base.js';
  * @extends {ItemSheet}
  */
 export class ItemSheetSS2eArtifact extends ItemSheetSS2e {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      template: 'systems/svnsea2e/templates/items/artifact.hbs',
-      tabs: [
-        {
-          navSelector: '.sheet-tabs',
-          contentSelector: '.sheet-body',
-          initial: 'description',
-        },
-      ],
-    });
-  }
+  static PARTS = { sheet: { template: 'systems/svnsea2e/templates/items/artifact.hbs' } };
+
+  static INITIAL_TAB = 'description';
 }

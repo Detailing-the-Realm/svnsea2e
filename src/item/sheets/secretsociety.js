@@ -5,19 +5,9 @@ import { ItemSheetSS2e } from './base.js';
  * @extends {ItemSheet}
  */
 export class ItemSheetSS2eSecretSociety extends ItemSheetSS2e {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      template: 'systems/svnsea2e/templates/items/secretsociety.hbs',
-      width: 800,
-      height: 700,
-      tabs: [
-        {
-          navSelector: '.sheet-tabs',
-          contentSelector: '.sheet-body',
-          initial: 'description',
-        },
-      ],
-    });
-  }
+  static DEFAULT_OPTIONS = { position: { width: 800, height: 700 } };
+
+  static PARTS = { sheet: { template: 'systems/svnsea2e/templates/items/secretsociety.hbs' } };
+
+  static INITIAL_TAB = 'description';
 }

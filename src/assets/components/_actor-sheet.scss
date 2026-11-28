@@ -298,6 +298,7 @@
 // ---- Body & content -------------------------------------------------------
 
 .sheet-body {
+  flex: 1;
   height: auto;
   min-height: 0;
   padding: var(--ss-space-3);

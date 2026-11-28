@@ -159,7 +159,7 @@ export const migrateActorData = function (actor) {
     if (actor.system.crewstatus == null) {
       updateData['crewstatus'] = '';
     }
-    if (aactor.system.wealth == null) {
+    if (actor.system.wealth == null) {
       updateData['wealth'] = '0';
     }
   }

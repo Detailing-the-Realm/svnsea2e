@@ -5,18 +5,9 @@ import { ItemSheetSS2e } from './base.js';
  * @extends {ItemSheet}
  */
 export class ItemSheetSS2eSorcery extends ItemSheetSS2e {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      template: 'systems/svnsea2e/templates/items/sorcery.hbs',
-      width: 750,
-      tabs: [
-        {
-          navSelector: '.sheet-tabs',
-          contentSelector: '.sheet-body',
-          initial: 'description',
-        },
-      ],
-    });
-  }
+  static DEFAULT_OPTIONS = { position: { width: 750 } };
+
+  static PARTS = { sheet: { template: 'systems/svnsea2e/templates/items/sorcery.hbs' } };
+
+  static INITIAL_TAB = 'description';
 }

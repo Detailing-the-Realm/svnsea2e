@@ -1,17 +1,18 @@
 import { updateInitiative } from './combat.js';
 
 export function chatEventHandler() {
-  $(document)
-    .find('#chat')
-    .on('click', '.initiative-tracker-add', _onAddToInitiativeTracker);
+  // Delegated on document so it covers the chat log, its popout and chat notifications.
+  document.addEventListener('click', (event) => {
+    const target = event.target.closest('.initiative-tracker-add');
+    if (target) _onAddToInitiativeTracker(event, target);
+  });
 }
 
-function _onAddToInitiativeTracker(event) {
+function _onAddToInitiativeTracker(event, target) {
   event.stopPropagation();
   event.preventDefault();
 
-  console.log('7th Sea 2E | Add to initiative tracker');
-  const dataset = event.currentTarget.dataset;
+  const dataset = target.dataset;
 
   updateInitiative(dataset.actor, dataset.raise);
 }

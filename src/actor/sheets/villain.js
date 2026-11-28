@@ -5,20 +5,11 @@ import { getItems } from '../../helpers.js';
  * @ext'../../dice.js't}
  */
 export class ActorSheetSS2eVillain extends ActorSheetSS2e {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ['svnsea2e', 'sheet', 'actor', 'villain'],
-      template: 'systems/svnsea2e/templates/actors/villain.hbs',
-      tabs: [
-        {
-          navSelector: '.sheet-tabs',
-          contentSelector: '.sheet-body',
-          initial: 'traits',
-        },
-      ],
-    });
-  }
+  static DEFAULT_OPTIONS = { classes: ['villain'] };
+
+  static PARTS = { sheet: { template: 'systems/svnsea2e/templates/actors/villain.hbs' } };
+
+  static INITIAL_TAB = 'traits';
 
   /**
    * Organize and classify Items for Character sheets.

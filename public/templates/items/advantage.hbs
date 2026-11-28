@@ -1,6 +1,6 @@
-<form class="{{cssClass}}" autocomplete="off">
+<div class="{{cssClass}}" autocomplete="off">
   <header class="sheet-header">
-    <img class="profile-img" src="{{img}}" data-edit="img" title="{{name}}" />
+    <img class="profile-img" src="{{img}}" data-action="editImage" data-edit="img" title="{{name}}" />
     <div class="header-fields">
       {{> "systems/svnsea2e/templates/items/parts/item-header.hbs"}}
     </div>
@@ -21,7 +21,7 @@
 
     {{!-- Description Tab --}}
     <div class="tab" data-group="primary" data-tab="description">
-      {{editor description target="system.description" button=true owner=owner editable=editable}}
+      <prose-mirror name="system.description" value="{{description}}" toggled {{#unless editable}}disabled{{/unless}}>{{{description}}}</prose-mirror>
     </div>
 
     {{!-- Attributes Tab --}}
@@ -44,4 +44,4 @@
       </div>
     </div>
   </section>
-</form>
+</div>

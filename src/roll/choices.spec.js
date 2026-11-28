@@ -39,21 +39,24 @@ describe('roll choice dialogs', () => {
     contents = [];
     global.game = { i18n: { localize: (key) => key } };
     global.ui = { notifications: { error: jest.fn() } };
-    global.Dialog = class {
-      constructor(config) {
-        this.config = config;
-      }
-
-      render() {
-        const field = { value: '' };
-        const html = [{ querySelector: () => field }];
-        contents.push(this.config.content);
-        this.config.render?.(html);
-        const action = actions.shift();
-        if (action.value !== undefined) field.value = action.value;
-        if (action.button) this.config.buttons[action.button].callback(html);
-        this.config.close();
-      }
+    global.foundry = {
+      applications: {
+        api: {
+          DialogV2: {
+            async wait(config) {
+              const field = { value: '' };
+              const element = { querySelector: () => field };
+              contents.push(config.content);
+              config.render?.({}, { element });
+              const action = actions.shift();
+              if (action.value !== undefined) field.value = action.value;
+              if (!action.button) return null;
+              const button = config.buttons.find((b) => b.action === action.button);
+              return button.callback({}, { form: element }) ?? button.action;
+            },
+          },
+        },
+      },
     };
   });
 

@@ -2,6 +2,14 @@ img {
   border: $no-border;
 }
 
+// The template root (once a <form>, now a <div> inside the AppV2 form) fills the window.
+.window-content > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
 h1.charname,
 h3 {
   @include paint-bottom-border;

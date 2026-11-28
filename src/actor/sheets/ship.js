@@ -6,20 +6,11 @@ import { getItems } from '../../helpers.js';
  * @extends {ItemSheet}
  */
 export class ActorSheetSS2eShip extends ActorSheetSS2e {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ['svnsea2e', 'sheet', 'actor', 'ship'],
-      template: 'systems/svnsea2e/templates/actors/ship.hbs',
-      tabs: [
-        {
-          navSelector: '.sheet-tabs',
-          contentSelector: '.sheet-body',
-          initial: 'roster',
-        },
-      ],
-    });
-  }
+  static DEFAULT_OPTIONS = { classes: ['ship'] };
+
+  static PARTS = { sheet: { template: 'systems/svnsea2e/templates/actors/ship.hbs' } };
+
+  static INITIAL_TAB = 'roster';
 
   /**
    * Organize and classify Items for Character sheets.
@@ -254,101 +245,39 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
     sheetData.crew = Object.values(crew);
   }
 
-  /**
-   * Activate event listeners using the prepared sheet HTML
-   *
-   * @param {HTML} html The prepared HTML object ready to be rendered into the DOM
-   */
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    if (!this.options.editable) return;
-
-    html.find('.roster .item-delete').click(this._onRemoveFromCrew.bind(this));
-
-    const crewhandler = (ev) => this._onDragCrewStart(ev);
-    html.find('.roster li.item').each((i, li) => {
-      li.setAttribute('draggable', true);
-      li.addEventListener('dragstart', crewhandler, false);
-    });
-
-    html.find('.roster .items-list').each((i, li) => {
-      li.addEventListener('dragover', this._onCrewDragOver.bind(this), false);
-    });
-
-    html.find('.roster li.item-header').each((i, li) => {
-      li.addEventListener('dragenter', this._onCrewDragEnter, false);
-      li.addEventListener('dragleave', this._onCrewDragLeave, false);
-    });
-  }
-
   /** @override */
-  async _onDrop(event) {
-    event.preventDefault();
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    if (!this.isEditable) return;
 
-    let data;
-    try {
-      data = JSON.parse(event.dataTransfer.getData('text/plain'));
-    } catch (err) {
-      return false;
-    }
-
-    if (!data) return false;
-
-    // Case 1 - Dropped Item
-    if (data.type === 'Item') {
-      return this._onDropItem(event, data);
-    }
-
-    // Case 2 - Dropped Actor
-    if (data.type === 'Actor') {
-      return this._onCrewDrop(event, data);
-    }
+    this._on('.roster .item-delete', this._onRemoveFromCrew.bind(this));
+    this._on('.roster li.item', this._onDragCrewStart.bind(this), 'dragstart');
+    this._on('.roster .items-list', this._onCrewDragOver.bind(this), 'dragover');
+    this._on('.roster li.item-header', this._onCrewDragEnter, 'dragenter');
+    this._on('.roster li.item-header', this._onCrewDragLeave, 'dragleave');
   }
 
   /**
-   * Handles drop events for the Crew list
+   * Handles drop events for the Crew list (called by the core drop handler).
    *
-   * @param {Event}  event The originating drop event
-   * @param {object} data  The data transfer object.
+   * @param {Event} event The originating drop event
+   * @param {Actor} actor The dropped Actor document
+   * @override
    */
-  async _onCrewDrop(event, data) {
-    event.preventDefault();
+  async _onDropActor(event, actor) {
+    event.target.style.background = '';
 
-    $(event.target).css('background', '');
-
-    if (!data.uuid) return false;
-
-    const c = this.actor.getFlag('svnsea2e', 'shipsCrew');
-    let crew;
-
-
-    if (c) crew = foundry.utils.duplicate(c);
-    else {
-      crew = {
-        members: [],
-      };
-    }
-
-    const actor = await Actor.implementation.fromDropData(data);
-    if (!actor) return false;
-
-    if (!crew.members) {
-      crew.members = [actor.id];
-    } else if (!crew.members.includes(actor.id)) {
-      crew.members.push(actor.id);
-    }
+    const crew = foundry.utils.duplicate(
+      this.actor.getFlag('svnsea2e', 'shipsCrew') ?? {},
+    );
+    crew.members ??= [];
+    if (!crew.members.includes(actor.id)) crew.members.push(actor.id);
 
     const role = event.target.dataset.role;
 
     await actor.setCrewMemberRole(this.actor.id, role);
-    this.actor
-      .update({
-        'flags.svnsea2e.shipsCrew': crew,
-      })
-      .then(this.render(false));
-
-    return false;
+    await this.actor.update({ 'flags.svnsea2e.shipsCrew': crew });
+    return actor;
   }
 
   /**
@@ -356,7 +285,7 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
    * @param {Event} event The originating dragenter event
    */
   _onCrewDragEnter(event) {
-    $(event.target).css('background', 'rgba(0,0,0,0.3)');
+    event.target.style.background = 'rgba(0,0,0,0.3)';
   }
 
   /**
@@ -364,7 +293,7 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
    * @param {Event} event The originating dragleave event
    */
   _onCrewDragLeave(event) {
-    $(event.target).css('background', '');
+    event.target.style.background = '';
   }
 
   /**
@@ -376,14 +305,7 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
     const actorId = event.currentTarget.dataset.actorId;
     const actor = game.actors.get(actorId);
 
-    const dragData = {
-      type: 'Actor',
-      id: actor.id,
-      data: actor.data,
-    };
-
-    if (this.actor.isToken) dragData.tokenId = actorId;
-    event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+    event.dataTransfer.setData('text/plain', JSON.stringify(actor.toDragData()));
   }
 
   /**
@@ -418,7 +340,7 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
   async _onRemoveFromCrew(event) {
     event.preventDefault();
 
-    const actorId = $(event.currentTarget).parents('.item').data('actorId');
+    const actorId = event.currentTarget.closest('.item').dataset.actorId;
     const actor = game.actors.get(actorId);
 
     await actor.removeFromCrew();

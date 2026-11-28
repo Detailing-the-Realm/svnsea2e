@@ -6,29 +6,17 @@ import { getItems, skillsToSheetData } from '../../helpers.js';
  * @ext'../../dice.js't}
  */
 export class ActorSheetSS2ePlayerCharacter extends ActorSheetSS2e {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ['svnsea2e', 'sheet', 'actor', 'pc'],
-      template: 'systems/svnsea2e/templates/actors/playercharacter.hbs',
-      tabs: [
-        {
-          navSelector: '.sheet-tabs',
-          contentSelector: '.sheet-body',
-          initial: 'traits',
-        },
-      ],
-    });
-  }
+  static DEFAULT_OPTIONS = { classes: ['pc'] };
+
+  static PARTS = { sheet: { template: 'systems/svnsea2e/templates/actors/playercharacter.hbs' } };
+
+  static INITIAL_TAB = 'traits';
 
   /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
-    if (!this.options.editable) return;
-
-    html
-      .find('.resource-step')
-      .on('click', this._onResourceStep.bind(this));
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    if (!this.isEditable) return;
+    this._on('.resource-step', this._onResourceStep.bind(this));
   }
 
   async _onResourceStep(event) {

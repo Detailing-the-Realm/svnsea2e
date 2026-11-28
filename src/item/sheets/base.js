@@ -1,39 +1,38 @@
 import { SVNSEA2E } from '../../config.js';
 import SkillSelector from '../../apps/skill-selector.js';
 import AdvantageSelector from '../../apps/advantage-selector.js';
+import { getAllPackAdvantages } from '../../helpers.js';
+
+const { HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
- * Extend the basic ItemSheet with some very simple modifications
- * @extends {ItemSheet}
+ * Base item sheet. Subclasses set `static PARTS` (one `sheet` part) and `static INITIAL_TAB`.
  */
-export class ItemSheetSS2e extends ItemSheet {
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ['svnsea2e', 'sheet', 'item'],
-      width: 600,
-      height: 700,
-    });
+export class ItemSheetSS2e extends HandlebarsApplicationMixin(
+  foundry.applications.sheets.ItemSheetV2,
+) {
+  static DEFAULT_OPTIONS = {
+    classes: ['svnsea2e', 'sheet', 'item'],
+    position: { width: 600, height: 700 },
+    window: { resizable: true },
+    form: { submitOnChange: true },
+  };
+
+  static INITIAL_TAB = null;
+
+  /** Window title is the document name, as before (the core adds an unlocalized type label). */
+  get title() {
+    return this.document.name;
   }
 
   /* -------------------------------------------- */
 
   /** @override */
-  getData(options) {
-    const data = super.getData(options);
-    const item = data.document;
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    const item = this.document;
     const itemData = item.system;
     const { isOwner } = this.document;
-
-    // foundry.utils.mergeObject(data, {
-    //   owner: isOwner,
-    //   itemType: SVNSEA2E.itemTypes[data.item.type],
-    //   options: this.options,
-    //   editable: this.isEditable,
-    //   cssClass: isOwner ? "editable" : "locked",
-    //   config: CONFIG.SVNSEA2E,
-    //   dtypes: ["String", "Number", "Boolean"],
-    // });
 
     const sheetData = {
       owner: isOwner,
@@ -86,68 +85,39 @@ export class ItemSheetSS2e extends ItemSheet {
     } else if (item.type === 'artifact') {
       sheetData.artifactType = itemData.artifactType;
     }
-    return sheetData;
+    return Object.assign(context, sheetData);
   }
 
   /* -------------------------------------------- */
 
   /** @override */
-  setPosition(options = {}) {
-    const position = super.setPosition(options);
-    const sheetBody = this.element.find('.sheet-body');
-    const bodyHeight = position.height - 192;
-    sheetBody.css('height', bodyHeight);
-    return position;
-  }
-
-  /* -------------------------------------------- */
-
-  /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    html.find('.skill-selector').on('click', this._onSkillSelector.bind(this));
-    html
-      .find('.advantage-selector')
-      .on('click', this._onAdvantageSelector.bind(this));
-  }
-
-  /* -------------------------------------------- */
-
-  _advCompare(object, value) {
-    for (const property in object) {
-      if (object[property] === value) {
-        return true;
-      }
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    if (this.constructor.INITIAL_TAB) {
+      new foundry.applications.ux.Tabs({
+        navSelector: '.sheet-tabs',
+        contentSelector: '.sheet-body',
+        initial: this._activeTab ?? this.constructor.INITIAL_TAB,
+        callback: (event, tabs, active) => (this._activeTab = active),
+      }).bind(this.element);
     }
-    return false;
+    if (!this.isEditable) return;
+    for (const el of this.element.querySelectorAll('.skill-selector'))
+      el.addEventListener('click', this._onSkillSelector.bind(this));
+    for (const el of this.element.querySelectorAll('.advantage-selector'))
+      el.addEventListener('click', this._onAdvantageSelector.bind(this));
   }
+
+  /* -------------------------------------------- */
 
   async _getAllAdvantages() {
-    const advantages = [];
-    const items = game.items.directory.documents;
-    for (let i = 0; i < items.length; i++) {
-      if (items[i].type === 'advantage') {
-        advantages.push(items[i].name);
-      }
+    const names = game.items
+      .filter((item) => item.type === 'advantage')
+      .map((item) => item.name);
+    for (const adv of await getAllPackAdvantages()) {
+      if (!names.includes(adv.name)) names.push(adv.name);
     }
-
-    const packs = game.packs.entries;
-    const worldAdv = foundry.utils.duplicate(advantages);
-    for (var i = 0; i < packs.length; i++) {
-      const pack = packs[i];
-      if (pack.metadata.entity === 'Item') {
-        const pitems = await pack.getIndex();
-        for (let j = 0; j < pitems.length; j++) {
-          const document = await pack.getDocument(pitems[j]._id);
-          const entry = document.data;
-          if (entry.type === 'advantage' && !worldAdv.includes(entry.name)) {
-            advantages.push(entry.name);
-          }
-        }
-      }
-    }
-    return advantages;
+    return names;
   }
 
   /* -------------------------------------------- */

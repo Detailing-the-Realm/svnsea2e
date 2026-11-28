@@ -60,7 +60,7 @@ describe('roll', () => {
     };
     global.ChatMessage = {
       create: jest.fn(),
-      getWhisperRecipients: jest.fn(() => [{ id: 'gm' }]),
+      applyMode: jest.fn(),
     };
     global.CONFIG = {
       SVNSEA2E,
@@ -72,13 +72,15 @@ describe('roll', () => {
       user: {},
       i18n: {
         localize: jest.fn().mockImplementation((str) => str),
-        format: jest.fn().mockImplementation((str) => str),
       },
       settings: {
         get: jest.fn(),
       },
     };
     global.renderTemplate = jest.fn();
+    global.foundry = {
+      applications: { handlebars: { renderTemplate: global.renderTemplate } },
+    };
     global.ui = uiMock;
     chooseGroups.mockImplementation(async (dice, suggested) => suggested);
     chooseReroll.mockResolvedValue(-1);
@@ -223,7 +225,7 @@ describe('roll', () => {
         });
 
         it('keeps blind results hidden and rerolls the preselected first die', async () => {
-          game.settings.get.mockReturnValue('blindroll');
+          game.settings.get.mockReturnValue('blind');
           game.dice3d = { showForRoll: jest.fn().mockResolvedValue(true) };
           mockTerms[0].results = [8, 2].map((result) => ({ result }));
           chooseBlindReroll.mockResolvedValue(true);
@@ -247,16 +249,17 @@ describe('roll', () => {
           for (const args of game.dice3d.showForRoll.mock.calls) {
             expect(args[4]).toBe(true);
           }
-          expect(game.i18n.format).toHaveBeenCalledWith(
+          expect(game.i18n.localize).toHaveBeenCalledWith(
             'SVNSEA2E.Reroll', { roll1: 8, roll2: '3' },
           );
-          expect(ChatMessage.create).toHaveBeenCalledWith(
-            expect.objectContaining({ blind: true, whisper: [{ id: 'gm' }] }),
+          expect(ChatMessage.applyMode).toHaveBeenCalledWith(
+            expect.any(Object),
+            'blind',
           );
         });
 
         it('keeps blind rolls without reroll eligibility hidden', async () => {
-          game.settings.get.mockReturnValue('blindroll');
+          game.settings.get.mockReturnValue('blind');
           game.dice3d = { showForRoll: jest.fn().mockResolvedValue(true) };
           mockTerms[0].results = [{ result: 10 }];
 
@@ -266,13 +269,14 @@ describe('roll', () => {
           expect(chooseReroll).not.toHaveBeenCalled();
           expect(chooseGroups).not.toHaveBeenCalled();
           expect(game.dice3d.showForRoll.mock.calls[0][4]).toBe(true);
-          expect(ChatMessage.create).toHaveBeenCalledWith(
-            expect.objectContaining({ blind: true, whisper: [{ id: 'gm' }] }),
+          expect(ChatMessage.applyMode).toHaveBeenCalledWith(
+            expect.any(Object),
+            'blind',
           );
         });
 
         it('permits a blind roll to be cancelled before dice or hero points are spent', async () => {
-          game.settings.get.mockReturnValue('blindroll');
+          game.settings.get.mockReturnValue('blind');
           chooseBlindReroll.mockResolvedValue(null);
           const RollConstructor = global.Roll;
           global.Roll = jest.fn(function (formula) { return new RollConstructor(formula); });
@@ -289,7 +293,7 @@ describe('roll', () => {
         });
 
         it('allows a GM to make choices when using blind mode', async () => {
-          game.settings.get.mockReturnValue('blindroll');
+          game.settings.get.mockReturnValue('blind');
           game.user.isGM = true;
           mockTerms[0].results = [{ result: 10 }];
           const config = {

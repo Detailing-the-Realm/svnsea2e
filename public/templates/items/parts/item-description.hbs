@@ -1,3 +1,3 @@
 <div class="tab flexrow active" data-group="primary" data-tab="description">
-    {{editor description target="system.description" button=true owner=owner editable=editable}}
+    <prose-mirror name="system.description" value="{{description}}" toggled {{#unless editable}}disabled{{/unless}}>{{{description}}}</prose-mirror>
 </div>

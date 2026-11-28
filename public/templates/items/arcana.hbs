@@ -1,4 +1,4 @@
-<form
+<div
   class="{{cssClass}}"
   autocomplete="off"
 >
@@ -6,7 +6,7 @@
     <img
       class="profile-img"
       src="{{img}}"
-      data-edit="img"
+      data-action="editImage" data-edit="img"
       title="{{name}}"
     />
     <div class="header-fields">
@@ -34,8 +34,8 @@
       data-group="primary"
       data-tab="description"
     >
-      {{editor description target="system.description" button=true owner=owner editable=editable}}
+      <prose-mirror name="system.description" value="{{description}}" toggled {{#unless editable}}disabled{{/unless}}>{{{description}}}</prose-mirror>
     </div>
   </section>
 
-</form>
+</div>

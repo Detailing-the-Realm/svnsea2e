@@ -31,7 +31,7 @@ export class SvnSea2EItem extends Item {
 
     // Rich text description
     data.metadatahtml = '';
-    data.description = await TextEditor.enrichHTML(data.description, {
+    data.description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.description, {
       htmlOptions,
       async: true,
     });
@@ -101,7 +101,7 @@ export class SvnSea2EItem extends Item {
 
   _duelstyleChatData(data, htmlOptions) {
     data.metadatahtml = `
-    <h5>${game.i18n.format('SVNSEA2E.Bonus')}</h5>
+    <h5>${game.i18n.localize('SVNSEA2E.Bonus')}</h5>
     <p>${data.bonus}</p>
       `;
     return data;
@@ -110,7 +110,7 @@ export class SvnSea2EItem extends Item {
   _schemeChatData(data, htmlOptions) {
     data.metadatahtml =
       '<p>' +
-      game.i18n.format('SVNSEA2E.ChatInfluence', {
+      game.i18n.localize('SVNSEA2E.ChatInfluence', {
         influence: data.influence.toString(),
       }) +
       '</p>';
