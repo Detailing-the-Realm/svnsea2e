@@ -92,7 +92,7 @@
         "htmlFields": ["description"]
       },
       "secretsociety": {
-        "htmlFields": ["description", "concern", "earnfavor", "callupon", "favor"]
+        "htmlFields": ["description", "concern", "earnfavor", "callupon"]
       },
       "shipadventure": {
         "htmlFields": ["description"]

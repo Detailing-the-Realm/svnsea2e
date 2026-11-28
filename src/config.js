@@ -215,6 +215,26 @@ SVNSEA2E.sorcerySubcats = {
   small: 'SVNSEA2E.Small',
 };
 
+SVNSEA2E.monsterQualities = {
+  none: 'SVNSEA2E.Empty',
+  aquatic: 'SVNSEA2E.MQAquatic',
+  chitinous: 'SVNSEA2E.MQChitinous',
+  elemental: 'SVNSEA2E.MQElemental',
+  ethereal: 'SVNSEA2E.MQEthereal',
+  mighty: 'SVNSEA2E.MQMighty',
+  nocturnal: 'SVNSEA2E.MQNocturnal',
+  regenerating: 'SVNSEA2E.MQRegenerating',
+  relentless: 'SVNSEA2E.MQRelentless',
+  shapeshifter: 'SVNSEA2E.MQShapeshifter',
+  swift: 'SVNSEA2E.MQSwift',
+  teleporting: 'SVNSEA2E.MQTeleporting',
+  tentacled: 'SVNSEA2E.MQTentacled',
+  terrifying: 'SVNSEA2E.MQTerrifying',
+  undead: 'SVNSEA2E.MQUndead',
+  venomous: 'SVNSEA2E.MQVenomous',
+  winged: 'SVNSEA2E.MQWinged',
+};
+
 SVNSEA2E.crewStatuses = {
   none: 'SVNSEA2E.Empty',
   happy: 'SVNSEA2E.Happy',

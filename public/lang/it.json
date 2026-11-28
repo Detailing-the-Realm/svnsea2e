@@ -352,5 +352,22 @@
   "SVNSEA2E.Initiative": "Incrementi",
   "SVNSEA2E.Toolbox": "Toolbox",
   "SVNSEA2E.EmptyToolbox": "Drop some actor here",
-  "SVNSEA2E.OpenToolbox": "Open toolbox"
+  "SVNSEA2E.OpenToolbox": "Open toolbox",
+  "SVNSEA2E.MQAquatic": "Acquatico",
+  "SVNSEA2E.MQChitinous": "Chitinoso",
+  "SVNSEA2E.MQElemental": "Elementale",
+  "SVNSEA2E.MQEthereal": "Evanescente",
+  "SVNSEA2E.MQMighty": "Possente",
+  "SVNSEA2E.MQNocturnal": "Notturno",
+  "SVNSEA2E.MQRegenerating": "Rigenerante",
+  "SVNSEA2E.MQRelentless": "Inarrestabile",
+  "SVNSEA2E.MQShapeshifter": "Mutaforma",
+  "SVNSEA2E.MQSwift": "Rapido",
+  "SVNSEA2E.MQTeleporting": "Teletrasportante",
+  "SVNSEA2E.MQTentacled": "Tentacolare",
+  "SVNSEA2E.MQTerrifying": "Terrificante",
+  "SVNSEA2E.MQUndead": "Non Morto",
+  "SVNSEA2E.MQVenomous": "Velenoso",
+  "SVNSEA2E.MQWinged": "Alato",
+  "SVNSEA2E.QualityKey": "Regola"
 }

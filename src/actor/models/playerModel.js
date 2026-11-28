@@ -1,4 +1,5 @@
 import { template_schema_base, template_schema_details, template_schema_features } from "./shared";
+import { woundEffects } from "../rules";
 
 const {
   NumberField,
@@ -19,5 +20,9 @@ const playerSchema = {
 export class PlayerModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return playerSchema;
+  }
+
+  prepareDerivedData() {
+    Object.assign(this, woundEffects(this.dwounds.value));
   }
 }

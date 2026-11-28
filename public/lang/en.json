@@ -361,5 +361,22 @@
   "SVNSEA2E.JoieDeVivre": "Joie de Vivre",
   "SVNSEA2E.Toolbox": "Toolbox",
   "SVNSEA2E.EmptyToolbox": "Drop some actor here",
-  "SVNSEA2E.OpenToolbox": "Open toolbox"
+  "SVNSEA2E.OpenToolbox": "Open toolbox",
+  "SVNSEA2E.MQAquatic": "Aquatic",
+  "SVNSEA2E.MQChitinous": "Chitinous",
+  "SVNSEA2E.MQElemental": "Elemental",
+  "SVNSEA2E.MQEthereal": "Ethereal",
+  "SVNSEA2E.MQMighty": "Mighty",
+  "SVNSEA2E.MQNocturnal": "Nocturnal",
+  "SVNSEA2E.MQRegenerating": "Regenerating",
+  "SVNSEA2E.MQRelentless": "Relentless",
+  "SVNSEA2E.MQShapeshifter": "Shapeshifter",
+  "SVNSEA2E.MQSwift": "Swift",
+  "SVNSEA2E.MQTeleporting": "Teleporting",
+  "SVNSEA2E.MQTentacled": "Tentacled",
+  "SVNSEA2E.MQTerrifying": "Terrifying",
+  "SVNSEA2E.MQUndead": "Undead",
+  "SVNSEA2E.MQVenomous": "Venomous",
+  "SVNSEA2E.MQWinged": "Winged",
+  "SVNSEA2E.QualityKey": "Rule"
 }

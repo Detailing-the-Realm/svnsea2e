@@ -58,16 +58,8 @@ export class SvnSea2EActor extends Actor {
    * Prepare Villain type specific data
    */
   _prepareVillainData(actorData) {
+    // villainy and wounds.max are derived in VillainModel/MonsterModel
     this._prepareTraits(actorData);
-    actorData.villainy =
-      parseInt(actorData.traits.strength.value) +
-      parseInt(actorData.traits.influence.value);
-    actorData.wounds.max = parseInt(actorData.traits.strength.value + 1) * actorData.dwounds.max;
-    actorData.wounds.value = this._validateMinMaxData(
-      actorData.wounds.value,
-      actorData.wounds.min,
-      actorData.wounds.max,
-    );
   }
 
   /**
@@ -79,10 +71,7 @@ export class SvnSea2EActor extends Actor {
       actorData.traits.strength.min,
       actorData.traits.strength.max,
     );
-    actorData.wounds.max = actorData.traits.strength.value;
-    if (parseInt(actorData.wounds.max) < parseInt(actorData.wounds.value)) {
-      actorData.wounds.value = actorData.wounds.max;
-    }
+    // wounds.max is derived in BruteModel
   }
 
   /**

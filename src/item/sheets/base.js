@@ -72,6 +72,8 @@ export class ItemSheetSS2e extends HandlebarsApplicationMixin(
       sheetData.favor = itemData.favor;
       sheetData.earnFavor = itemData.earnfavor;
       sheetData.callUpon = itemData.callupon;
+    } else if (item.type === 'monsterquality') {
+      sheetData.qualityKey = itemData.key;
     } else if (item.type === 'sorcery') {
       sheetData.sorceryType = itemData.sorctype;
       sheetData.sorceryDuration = itemData.sorcdur;

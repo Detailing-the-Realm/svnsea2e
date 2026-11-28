@@ -3,6 +3,12 @@
     <img class="profile-img" src="{{img}}" data-action="editImage" data-edit="img" title="{{name}}" />
     <div class="header-fields">
     {{> "systems/svnsea2e/templates/items/parts/item-header.hbs"}}
+      <div class="form-group flex-group">
+        <label for="system.key">{{localize "SVNSEA2E.QualityKey"}}</label>
+        <select id="system.key" name="system.key">
+          {{selectOptions config.monsterQualities selected=qualityKey localize=true}}
+        </select>
+      </div>
     </div>
   </header>
 

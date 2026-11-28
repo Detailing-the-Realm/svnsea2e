@@ -1,3 +1,5 @@
+import { bruteDerived } from "../rules";
+
 const {
   HTMLField, SchemaField, NumberField, StringField,
 } = foundry.data.fields;
@@ -24,5 +26,12 @@ const bruteSchema = {
 export class BruteModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return bruteSchema;
+  }
+
+  prepareDerivedData() {
+    const d = bruteDerived(this.traits.strength.value, this.wounds.value);
+    this.wounds.max = d.woundsMax;
+    this.wounds.value = Math.min(this.wounds.value, d.woundsMax);
+    this.damage = d.damage;
   }
 }
