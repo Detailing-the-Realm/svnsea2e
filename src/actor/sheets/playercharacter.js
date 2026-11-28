@@ -21,6 +21,31 @@ export class ActorSheetSS2ePlayerCharacter extends ActorSheetSS2e {
     });
   }
 
+  /** @override */
+  activateListeners(html) {
+    super.activateListeners(html);
+    if (!this.options.editable) return;
+
+    html
+      .find('.resource-step')
+      .on('click', this._onResourceStep.bind(this));
+  }
+
+  async _onResourceStep(event) {
+    event.preventDefault();
+    // Disabled while the update is in flight, so fast double clicks can't read a stale value.
+    const button = event.currentTarget;
+    button.disabled = true;
+    const { resource, step } = button.dataset;
+    const currentValue = Number(foundry.utils.getProperty(this.actor, resource)) || 0;
+    const nextValue = Math.max(0, currentValue + Number(step));
+    try {
+      await this.actor.update({ [resource]: nextValue });
+    } finally {
+      button.disabled = false; // a no-op update (e.g. 0 - 1) does not re-render
+    }
+  }
+
   /**
    * Organize and classify Items for Character sheets.
    *

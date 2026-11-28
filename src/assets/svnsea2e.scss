@@ -60,6 +60,10 @@
   @import 'components/actors';
 }
 
+.svnsea2e.sheet.actor.pc {
+  @import 'components/playercharacter';
+}
+
 .item {
   @import 'components/items';
 }

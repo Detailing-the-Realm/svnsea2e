@@ -1,31 +1,37 @@
 {{#if isPlayerCharacter}}
-  <div class="form-group flex-group">
-    <span class="flex-group corruption">
-    <label>{{ localize "SVNSEA2E.CorruptionPoints" }}</label>
-    {{#for 1 10 1}}
-      {{#iff corruptionpts '>=' @index}}
-        <i data-name="system.corruptionpts" data-value="{{@index}}" data-type="corrupt" data-key="corruptionpts" class="fillable fas fa-circle"></i>
-      {{else}}
-        <i data-name="system.corruptionpts" data-value="{{@index}}" data-type="corrupt" data-key="corruptionpts" class="fillable far fa-circle"></i>
-      {{/iff}}
-    {{/for}}
-    </span>
-    <div class="flex-group">
-      <label for="system.heropts" class="icon-label"><i class="fas fa-sun" title="{{localize "SVNSEA2E.HeroPoints"}}"></i></label>
-      <span class="twodigit herospts">
-        <input type="text" name="system.heropts" value="{{heropts}}" id="system.heropts"/>
+  <div class="character-status">
+    <div class="status-panel corruption">
+      <span class="status-label">{{ localize "SVNSEA2E.CorruptionPoints" }}</span>
+      <span class="corruption-track">
+      {{#for 1 10 1}}
+        {{#iff corruptionpts '>=' @index}}
+          <i data-name="system.corruptionpts" data-value="{{@index}}" data-type="corrupt" data-key="corruptionpts" class="fillable fas fa-circle"></i>
+        {{else}}
+          <i data-name="system.corruptionpts" data-value="{{@index}}" data-type="corrupt" data-key="corruptionpts" class="fillable far fa-circle"></i>
+        {{/iff}}
+      {{/for}}
       </span>
     </div>
-    <div class="flex-group">
-      <label for="system.wealth" class="icon-label"><i class="fas fa-coins" title="{{localize "SVNSEA2E.WealthPts"}}"></i></label>
-      <span class="twodigit wealth">
-        <input type="text" name="system.wealth" value="{{wealth}}" data-dtype="String" id="system.wealth" />
-      </span>
+    <div class="status-panel hero-points">
+      <label for="system.heropts"><i class="fas fa-sun"></i> {{localize "SVNSEA2E.HeroPoints"}}</label>
+      <div class="resource-control twodigit herospts">
+        <button type="button" class="resource-step" data-resource="system.heropts" data-step="-1" aria-label="{{localize "SVNSEA2E.HeroPoints"}} -1">-</button>
+        <input type="number" name="system.heropts" value="{{heropts}}" min="0" data-dtype="Number" id="system.heropts"/>
+        <button type="button" class="resource-step" data-resource="system.heropts" data-step="1" aria-label="{{localize "SVNSEA2E.HeroPoints"}} +1">+</button>
+      </div>
     </div>
-    <div class="flex-group raise-tracking">
+    <div class="status-panel wealth-points">
+      <label for="system.wealth"><i class="fas fa-coins"></i> {{localize "SVNSEA2E.WealthPts"}}</label>
+      <div class="resource-control twodigit wealth">
+        <button type="button" class="resource-step" data-resource="system.wealth" data-step="-1" aria-label="{{localize "SVNSEA2E.WealthPts"}} -1">-</button>
+        <input type="number" name="system.wealth" value="{{wealth}}" min="0" data-dtype="Number" id="system.wealth" />
+        <button type="button" class="resource-step" data-resource="system.wealth" data-step="1" aria-label="{{localize "SVNSEA2E.WealthPts"}} +1">+</button>
+      </div>
+    </div>
+    <div class="status-panel raise-tracking">
       <label for="system.initiative">{{ localize "SVNSEA2E.Initiative" }}</label>
-      <span class="twodigit">
-        <button class="minus-1-initiative">-1</button>
+      <span class="initiative-control twodigit">
+        <button type="button" class="minus-1-initiative">-1</button>
         <input
           type="text"
           name="system.initiative"
@@ -33,10 +39,41 @@
           id="system.initiative"
           disabled
         />
-        <button class="add-1-initiative">+1</button>
+        <button type="button" class="add-1-initiative">+1</button>
+      </span>
     </div>
   </div>
-{{/if}}
+  <div class="wounds" aria-label="{{localize "SVNSEA2E.Wounds"}}">
+  <div class="wound-section minor-wounds">
+    <span class="wound-label"><i class="fas fa-heart"></i> {{localize "SVNSEA2E.Minor"}} {{localize "SVNSEA2E.Wounds"}}</span>
+    <span class="wound-track">
+      {{#for 1 wounds.max 1}}
+        {{#iff @remain '!=' 0}}
+          {{#iff wounds.value '>=' @index}}
+            <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" class="fillable fas fa-heart fa-lg"></i>
+          {{else}}
+            <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" class="fillable far fa-heart fa-lg"></i>
+          {{/iff}}
+        {{/iff}}
+      {{/for}}
+    </span>
+  </div>
+  <div class="wound-section dramatic-wounds">
+    <span class="wound-label"><i class="fas fa-heart-pulse"></i> {{localize "SVNSEA2E.DramaWounds"}}</span>
+    <span class="wound-track">
+      {{#for 1 wounds.max 1}}
+        {{#iff @remain '==' 0}}
+          {{#iff dwounds.value '>=' @mod}}
+            <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" class="fillable fas fa-heart fa-lg"></i>
+          {{else}}
+            <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" class="fillable far fa-heart fa-lg"></i>
+          {{/iff}}
+        {{/iff}}
+      {{/for}}
+    </span>
+  </div>
+</div>
+{{else}}
 <div class="flex-group-left wounds">
   {{localize "SVNSEA2E.Wounds" }}
   {{#for 1 wounds.max 1}}
@@ -57,3 +94,4 @@
     {{/iff}}
   {{/for}}
 </div>
+{{/if}}
