@@ -9,6 +9,16 @@ Players take on the roles of heroes thrown into global conspiracies and sinister
 
 Because 7th Sea Second Edition doesn't have an SRD or anything other than the quick start the system lacks compendiums. GMs will need to create all of the advantages, backgrounds and other items they want to use for character creation.
 
+### Rolling
+
+When an eligible skill roll is made, choose a die to reroll or keep the original roll.
+The system then suggests groups that maximize raises. Edit the groups before confirming:
+separate dice with `+` and groups with commas (for example, `9 + 1, 8 + 2`).
+Dice omitted from the groups remain unused. Closing a choice dialog after rolling posts the
+roll with the suggested groups; Hero Points are spent when the roll is made. For blind rolls,
+players choose whether to reroll the first die before rolling, and groups are chosen automatically.
+Closing that pre-roll choice cancels the roll without spending Hero Points.
+
 ### Item Creation
 Items will make character, villain and ship creation simpler because each sheet supports drag and drop items. Some items have interdependance on each other and some are more complex to create than others. Below each item is described.
 

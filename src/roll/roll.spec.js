@@ -1,5 +1,12 @@
 import { roll } from './roll';
 import { SVNSEA2E } from '../config';
+import { chooseBlindReroll, chooseGroups, chooseReroll } from './choices';
+
+jest.mock('./choices', () => ({
+  chooseGroups: jest.fn(),
+  chooseReroll: jest.fn(),
+  chooseBlindReroll: jest.fn(),
+}));
 
 const actor = { update: jest.fn(), system: { heropts: 2 } };
 
@@ -21,7 +28,7 @@ let standardRollConfiguration = {
     increaseThreshold: { checked: false },
     addOneToDice: { checked: false },
     joieDeVivreAdvantage: { checked: false },
-    trait: 3,
+    trait: { value: 3 },
   },
   template: '',
   title: '',
@@ -30,6 +37,8 @@ let standardRollConfiguration = {
 const uiMock = {
   notifications: {
     error: jest.fn(),
+    warn: jest.fn(),
+    info: jest.fn(),
   },
 };
 
@@ -43,12 +52,15 @@ describe('roll', () => {
         results: [],
       },
     ];
-    global.Roll = function () {
+    global.Roll = function (formula) {
       this.evaluate = jest.fn();
-      this.terms = mockTerms;
+      this.terms = formula.startsWith('1d10')
+        ? [{ results: [{ result: Math.floor(Math.random() * 10) + 1 }] }]
+        : mockTerms;
     };
     global.ChatMessage = {
       create: jest.fn(),
+      getWhisperRecipients: jest.fn(() => [{ id: 'gm' }]),
     };
     global.CONFIG = {
       SVNSEA2E,
@@ -68,6 +80,9 @@ describe('roll', () => {
     };
     global.renderTemplate = jest.fn();
     global.ui = uiMock;
+    chooseGroups.mockImplementation(async (dice, suggested) => suggested);
+    chooseReroll.mockResolvedValue(-1);
+    chooseBlindReroll.mockResolvedValue(false);
   });
 
   afterEach(() => {
@@ -76,6 +91,7 @@ describe('roll', () => {
 
   afterEach(() => {
     jest.clearAllMocks();
+    jest.restoreAllMocks();
   });
 
   describe('raise computing', () => {
@@ -127,6 +143,168 @@ describe('roll', () => {
         };
       });
 
+      describe('player choices', () => {
+        it('posts the suggested roll and spends hero points when reroll selection is closed', async () => {
+          mockTerms[0].results = [{ result: 3 }];
+          chooseReroll.mockResolvedValue(null);
+          const config = {
+            ...standardRollConfiguration,
+            rolldata: { ...standardRollConfiguration.rolldata, reroll: true },
+            form: { ...standardRollConfiguration.form, useForMe: { value: 1 } },
+          };
+
+          expect(await roll(config)).toBeTruthy();
+          expect(actor.update).toHaveBeenCalledWith({ 'system.heropts': 1 });
+          expect(chooseGroups).not.toHaveBeenCalled();
+          expect(ChatMessage.create).toHaveBeenCalledTimes(1);
+          expect(ui.notifications.info).toHaveBeenCalled();
+        });
+
+        it('uses the native roll and keeps additional dice when a reroll explodes', async () => {
+          mockTerms[0].results = [2, 8].map((result) => ({ result }));
+          const originalRoll = global.Roll;
+          global.Roll = function (formula) {
+            if (formula === '1d10x') {
+              this.evaluate = jest.fn();
+              this.terms = [{ results: [{ result: 10 }, { result: 4 }] }];
+            } else {
+              return new originalRoll(formula);
+            }
+          };
+          chooseReroll.mockResolvedValue(0);
+          const config = {
+            ...standardRollConfiguration,
+            rolldata: { ...standardRollConfiguration.rolldata, reroll: true, explode: true },
+          };
+
+          await roll(config);
+
+          expect(chooseGroups).toHaveBeenCalledWith(
+            [4, 8, 10], expect.anything(), 10, undefined, 2, false,
+          );
+          expect(renderTemplate).toHaveBeenCalledWith(
+            expect.anything(),
+            expect.objectContaining({ rolls: [4, 8, 10], rerolled: true }),
+          );
+        });
+
+        it('uses the player-selected groups instead of the suggestion', async () => {
+          mockTerms[0].results = [9, 8, 2, 1].map((result) => ({ result }));
+          chooseGroups.mockResolvedValue({
+            raises: 1,
+            groups: [[9, 1]],
+            leftovers: [8, 2],
+          });
+
+          await roll(standardRollConfiguration);
+
+          expect(renderTemplate).toHaveBeenCalledWith(
+            expect.anything(),
+            expect.objectContaining({ raises: 1, combos: ['1 + 9'], unusedDice: 2 }),
+          );
+        });
+
+        it('posts the suggested groups and spends hero points when group selection is closed', async () => {
+          mockTerms[0].results = [{ result: 10 }];
+          chooseGroups.mockResolvedValue(null);
+          const config = {
+            ...standardRollConfiguration,
+            form: { ...standardRollConfiguration.form, useForMe: { value: 1 } },
+          };
+
+          expect(await roll(config)).toBeTruthy();
+          expect(actor.update).toHaveBeenCalledWith({ 'system.heropts': 1 });
+          expect(renderTemplate).toHaveBeenCalledWith(
+            expect.anything(),
+            expect.objectContaining({ raises: 1, combos: ['10'] }),
+          );
+          expect(ChatMessage.create).toHaveBeenCalledTimes(1);
+          expect(ui.notifications.info).toHaveBeenCalled();
+        });
+
+        it('keeps blind results hidden and rerolls the preselected first die', async () => {
+          game.settings.get.mockReturnValue('blindroll');
+          game.dice3d = { showForRoll: jest.fn().mockResolvedValue(true) };
+          mockTerms[0].results = [8, 2].map((result) => ({ result }));
+          chooseBlindReroll.mockResolvedValue(true);
+          jest.spyOn(Math, 'random').mockReturnValue(0.2);
+          const RollConstructor = global.Roll;
+          global.Roll = jest.fn(function (formula) { return new RollConstructor(formula); });
+          const config = {
+            ...standardRollConfiguration,
+            rolldata: { ...standardRollConfiguration.rolldata, reroll: true },
+          };
+
+          await roll(config);
+
+          expect(chooseBlindReroll).toHaveBeenCalledTimes(1);
+          expect(chooseBlindReroll.mock.invocationCallOrder[0]).toBeLessThan(
+            global.Roll.mock.invocationCallOrder[0],
+          );
+          expect(chooseReroll).not.toHaveBeenCalled();
+          expect(chooseGroups).not.toHaveBeenCalled();
+          expect(game.dice3d.showForRoll).toHaveBeenCalledTimes(2);
+          for (const args of game.dice3d.showForRoll.mock.calls) {
+            expect(args[4]).toBe(true);
+          }
+          expect(game.i18n.format).toHaveBeenCalledWith(
+            'SVNSEA2E.Reroll', { roll1: 8, roll2: '3' },
+          );
+          expect(ChatMessage.create).toHaveBeenCalledWith(
+            expect.objectContaining({ blind: true, whisper: [{ id: 'gm' }] }),
+          );
+        });
+
+        it('keeps blind rolls without reroll eligibility hidden', async () => {
+          game.settings.get.mockReturnValue('blindroll');
+          game.dice3d = { showForRoll: jest.fn().mockResolvedValue(true) };
+          mockTerms[0].results = [{ result: 10 }];
+
+          await roll(standardRollConfiguration);
+
+          expect(chooseBlindReroll).not.toHaveBeenCalled();
+          expect(chooseReroll).not.toHaveBeenCalled();
+          expect(chooseGroups).not.toHaveBeenCalled();
+          expect(game.dice3d.showForRoll.mock.calls[0][4]).toBe(true);
+          expect(ChatMessage.create).toHaveBeenCalledWith(
+            expect.objectContaining({ blind: true, whisper: [{ id: 'gm' }] }),
+          );
+        });
+
+        it('permits a blind roll to be cancelled before dice or hero points are spent', async () => {
+          game.settings.get.mockReturnValue('blindroll');
+          chooseBlindReroll.mockResolvedValue(null);
+          const RollConstructor = global.Roll;
+          global.Roll = jest.fn(function (formula) { return new RollConstructor(formula); });
+          const config = {
+            ...standardRollConfiguration,
+            rolldata: { ...standardRollConfiguration.rolldata, reroll: true },
+            form: { ...standardRollConfiguration.form, useForMe: { value: 1 } },
+          };
+
+          expect(await roll(config)).toBe(false);
+          expect(global.Roll).not.toHaveBeenCalled();
+          expect(actor.update).not.toHaveBeenCalled();
+          expect(ChatMessage.create).not.toHaveBeenCalled();
+        });
+
+        it('allows a GM to make choices when using blind mode', async () => {
+          game.settings.get.mockReturnValue('blindroll');
+          game.user.isGM = true;
+          mockTerms[0].results = [{ result: 10 }];
+          const config = {
+            ...standardRollConfiguration,
+            rolldata: { ...standardRollConfiguration.rolldata, reroll: true },
+          };
+
+          await roll(config);
+
+          expect(chooseBlindReroll).not.toHaveBeenCalled();
+          expect(chooseReroll).toHaveBeenCalledTimes(1);
+          expect(chooseGroups).toHaveBeenCalledTimes(1);
+        });
+      });
+
       dicesTestsConfigurations.forEach((testConfig) => {
         it(`should have ${
           testConfig.raises
@@ -170,9 +348,9 @@ describe('roll', () => {
         {
           results: [9, 2, 8, 1],
           raises: 1,
-          combos: ['1 + 2 + 8 + 9'],
-          unusedDice: 0,
-        }, // /!\ Resultat non optimum
+          combos: ['8 + 9'],
+          unusedDice: 2,
+        },
         {
           results: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
           raises: 3,
@@ -228,14 +406,14 @@ describe('roll', () => {
         {
           results: [5, 7, 3, 10],
           raises: 3,
-          combos: ['5 + 10', '3 + 7'],
+          combos: ['10', '3 + 5 + 7'],
           unusedDice: 0,
         },
         { results: [1, 5, 2], raises: 0, combos: [], unusedDice: 3 },
         {
           results: [5, 7, 3, 10, 3],
           raises: 3,
-          combos: ['5 + 10', '3 + 7'],
+          combos: ['10', '3 + 5 + 7'],
           unusedDice: 1,
         },
       ];
@@ -472,6 +650,7 @@ describe('roll', () => {
           jest
             .spyOn(global.Math, 'random')
             .mockReturnValue(testConfig.rerollValue);
+          chooseReroll.mockResolvedValue(testConfig.results.length === 3 ? 1 : 0);
           mockTerms[0].results = testConfig.results.map((d) => ({
             result: d,
           }));

@@ -1,5 +1,5 @@
 .tabs {
-  border-bottom: $brd-s-md-dk;
+  border-bottom: $brd-s-md-glow;
 
   h2 {
     border: $no-border;
@@ -20,6 +20,7 @@
     padding: $padding-sm;
     margin: $padding-sm $padding-xs 0 $padding-xs;
     background: $c-prim;
+    transition: background-color 120ms ease, color 120ms ease;
     flex: 1;
 
     h2 {
@@ -29,10 +30,15 @@
 
     &.active {
       background: $c-sec;
+      border-color: $c-prim-lt;
       text-shadow: none;
       h2 {
-        color: $f-c-dk;
+        color: $c-prim-dk;
       }
+    }
+
+    &:hover:not(.active) {
+      background: $c-prim-dk;
     }
   }
 }

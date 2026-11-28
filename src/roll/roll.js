@@ -1,70 +1,25 @@
-import { ActorType } from "../enums";
+import { ActorType } from '../enums';
+import { findBestPartition } from './partition.js';
+import { chooseBlindReroll, chooseGroups, chooseReroll } from './choices.js';
 
-/**
- * get the indexes in the rolls array that matches the dice combos
- */
-const _getIndexes = function (rolls, tomatch) {
-  const values = [];
-  values.push(rolls.indexOf(tomatch[0]));
-  if (tomatch[0] === tomatch[1]) {
-    values.push(rolls.indexOf(tomatch[1], values[0] + 1));
-  } else {
-    values.push(rolls.indexOf(tomatch[1]));
-  }
-  if (tomatch.length > 2) {
-    if (tomatch[0] === tomatch[2]) {
-      values.push(rolls.indexOf(tomatch[2], values[1] + 1));
-    } else {
-      values.push(rolls.indexOf(tomatch[2]));
-    }
-  }
-  return values;
-};
-
-// Increase the raise value based on the threshold matched.
-const _addRaise = function (threshold = 10, incThreshold = false) {
-  let raises = 1;
-  if ((threshold === 15 && !incThreshold) || (threshold === 20 && incThreshold))
-    raises++;
-  return raises;
-};
-
-const _leftOverDice = function (rolls, threshold = 10, incThreshold = false) {
-  let total = 0;
-  const response = {
-    rolls: [],
-    combos: [],
-    raises: 0,
+function partitionRolls(
+  rolls,
+  skillDice,
+  joieDeVivre,
+  singleThreshold,
+  doubleThreshold,
+) {
+  const special = joieDeVivre ? rolls.filter((die) => die <= skillDice) : [];
+  const remaining = joieDeVivre
+    ? rolls.filter((die) => die > skillDice)
+    : rolls;
+  const result = findBestPartition(remaining, singleThreshold, doubleThreshold);
+  return {
+    raises: result.raises + special.length,
+    groups: [...special.map((die) => [die]), ...result.groups],
+    leftovers: result.leftovers,
   };
-  let currentUsedDice = [];
-
-  //Loop through the left over rolls and create die combos that are greater than the threshold
-  let index = rolls.length;
-  while (index > 0) {
-    index--;
-    if (index > 0 && total === 0) {
-      total += parseInt(rolls[0]) + parseInt(rolls[index]);
-      currentUsedDice.push(rolls.splice(index, 1));
-      currentUsedDice.push(rolls.splice(0, 1));
-      index--; // length needs to shrink twice because we removed two elements from the array
-    } else {
-      total += parseInt(rolls[0]);
-      currentUsedDice.push(rolls.splice(0, 1));
-    }
-
-    if (total >= threshold) {
-      response['raises'] += _addRaise(threshold, incThreshold);
-      response['combos'].push(
-        currentUsedDice.sort((a, b) => a - b).join(' + '),
-      );
-      currentUsedDice = [];
-      total = 0;
-    }
-  }
-
-  response['rolls'] = currentUsedDice;
-  return response;
-};
+}
 
 const _calculBonusDice = function (form) {
   const flairDice = form.flairDice?.checked ? 1 : 0;
@@ -81,7 +36,7 @@ const _calculBonusDice = function (form) {
   );
 };
 
-const _spendHeroPoint = function (form, actor) {
+const _hasHeroPoints = function (form, actor) {
   const heroDices = parseInt(form.useForMe?.value || 0);
   const heroPts = actor.system.heropts || 0;
   if (heroDices > heroPts) {
@@ -89,11 +44,6 @@ const _spendHeroPoint = function (form, actor) {
     return false;
   }
 
-  if (heroDices > 0) {
-    actor.update({
-      data: { heropts: heroPts - heroDices },
-    });
-  }
   return true;
 };
 
@@ -132,11 +82,9 @@ export async function roll({
   title,
 }) {
   //We don't use Hero points with a Villain or a monster
-  if (
-    actor.type !== ActorType.VILLAIN &&
-    actor.type !== ActorType.MONSTER &&
-    !_spendHeroPoint(form, actor)
-  ) {
+  const spendsHeroPoints =
+    actor.type !== ActorType.VILLAIN && actor.type !== ActorType.MONSTER;
+  if (spendsHeroPoints && !_hasHeroPoints(form, actor)) {
     console.error('not enought hero point');
     return false;
   }
@@ -149,162 +97,110 @@ export async function roll({
   const addOneToDice =
     form.addOneToDice !== undefined ? form.addOneToDice.checked : false;
 
+  const rollMode = game.settings.get('core', 'rollMode');
+  const hiddenFromRoller = rollMode === 'blindroll' && !game.user.isGM;
+  let blindReroll = false;
+  if (hiddenFromRoller && rolldata.reroll && nd > 0) {
+    blindReroll = await chooseBlindReroll();
+    if (blindReroll === null) {
+      ui.notifications.warn(game.i18n.localize('SVNSEA2E.RollCancelled'));
+      return false;
+    }
+  }
+
+  if (spendsHeroPoints) {
+    if (!_hasHeroPoints(form, actor)) return false;
+    const heroDice = parseInt(form.useForMe?.value || 0);
+    if (heroDice > 0) {
+      await actor.update({ 'system.heropts': actor.system.heropts - heroDice });
+    }
+  }
+
   const r = new Roll(`${nd}d10${rolldata['explode'] ? 'x' : ''}`);
   await r.evaluate();
-  const rolls = getSortedRolls(r).map((d) => (addOneToDice ? d + 1 : d));
+  const sortedRolls = getSortedRolls(r);
   const exploded = rolldata['explode'];
 
-  // GM spent a danger point and increased the threshold by 5
-  if (incThreshold) rolldata.threshold += 5;
-
-  const matcharr =
-    rolldata['threshold'] === 15
-      ? CONFIG.SVNSEA2E.match15
-      : rolldata['threshold'] === 20
-      ? CONFIG.SVNSEA2E.match20
-      : CONFIG.SVNSEA2E.match10;
-
-  let raises = 0;
-  let combos = [];
-
-  // If the threshold is 10 then count all 10s as raises
-  if (rolldata['threshold'] === 10) {
-    let i = rolls.length;
-    while (i--) {
-      if (rolls[i] >= 10) {
-        raises++;
-        combos.push(rolls[i]);
-        rolls.splice(i, 1);
-      } else if (rolls[i] < 10) {
-        break;
-      }
-    }
+  if (game.dice3d) {
+    await game.dice3d.showForRoll(r, game.user, false, null, hiddenFromRoller);
   }
 
-  // Count all dice <= skills as raise
-  if (form.joieDeVivreAdvantage?.checked) {
-    let i = rolls.length;
-    while (i--) {
-      if (rolls[i] <= skillDice) {
-        raises++;
-        combos.push(rolls[i]);
-        rolls.splice(i, 1);
-      }
-    }
-  }
-
-  // Loop through the dice and add raises for all two dice combos that match the threshold.
-  for (let c = 0; c < matcharr.two.length; c++) {
-    let vals = _getIndexes(rolls, matcharr.two[c]);
-    while (vals[0] > -1 && vals[1] > -1) {
-      raises += _addRaise(rolldata['threshold'], incThreshold);
-      combos.push(
-        rolls[vals[0]].toString() + ' + ' + rolls[vals[1]].toString(),
-      );
-      rolls.splice(vals[0], 1);
-      rolls.splice(rolls.indexOf(matcharr.two[c][1]), 1);
-      vals = _getIndexes(rolls, matcharr.two[c]);
-    }
-  }
-
-  // Loop through the rolls and identify any three die combos and add raises for them.
-  for (let c = 0; c < matcharr.three.length; c++) {
-    var vals = _getIndexes(rolls, matcharr.three[c]);
-    while (vals[0] > -1 && vals[1] > -1 && vals[2] > -1) {
-      raises += _addRaise(rolldata['threshold'], incThreshold);
-      combos.push(
-        rolls[vals[0]].toString() +
-          ' + ' +
-          rolls[vals[1]].toString() +
-          ' + ' +
-          rolls[vals[2]].toString(),
-      );
-      rolls.splice(vals[0], 1);
-      rolls.splice(rolls.indexOf(matcharr.three[c][1]), 1);
-      rolls.splice(rolls.indexOf(matcharr.three[c][2]), 1);
-      vals = _getIndexes(rolls, matcharr.three[c]);
-    }
-  }
-
-  let i = rolls.length;
   let rerolled = false;
   let reroll = '';
-
-  const sortedRolls = getSortedRolls(r);
-
-  // reroll the first unused die in our results
-  if (i > 0 && rolldata['reroll']) {
-    const orgroll = addOneToDice ? rolls[0] - 1 : rolls[0];
-    rolls[0] = Math.floor(Math.random() * 10) + 1;
-
-    reroll = game.i18n.format('SVNSEA2E.Reroll', {
-      roll1: orgroll,
-      roll2: rolls[0],
-    });
-    rerolled = true;
-
-    for (let k = 0; k < sortedRolls.length; k++) {
-      if (sortedRolls[k] == orgroll) {
-        sortedRolls[k] = rolls[0];
-        break;
-      }
+  let closedAfterRoll = false;
+  if (rolldata.reroll && sortedRolls.length > 0) {
+    const index = hiddenFromRoller
+      ? blindReroll
+        ? sortedRolls.indexOf(r.terms[0].results[0].result)
+        : -1
+      : await chooseReroll(
+          sortedRolls.map((die) => die + (addOneToDice ? 1 : 0)),
+        );
+    if (index === null) {
+      closedAfterRoll = true;
     }
-
-    if (addOneToDice) rolls[0] = rolls[0] + 1;
-
-    sortedRolls.sort(rollComparator);
-    rolls.sort(rollComparator);
-  }
-
-  // If the threshold is 10 then count all 10s as raises
-  if (rolldata['threshold'] == 10) {
-    let j = rolls.length;
-    while (j--) {
-      if (rolls[j] >= 10) {
-        raises++;
-        combos.push(rolls[j]);
-        rolls.splice(j, 1);
-        i = rolls.length;
-      } else if (rolls[j] < 10) {
-        break;
+    if (index !== -1 && index !== null) {
+      const original = sortedRolls[index];
+      const rerollRoll = new Roll(`1d10${exploded ? 'x' : ''}`);
+      await rerollRoll.evaluate();
+      if (game.dice3d) {
+        await game.dice3d.showForRoll(
+          rerollRoll,
+          game.user,
+          false,
+          null,
+          hiddenFromRoller,
+        );
       }
+      const rerollDice = getSortedRolls(rerollRoll);
+      sortedRolls.splice(index, 1, ...rerollDice);
+      sortedRolls.sort(rollComparator);
+      reroll = game.i18n.format('SVNSEA2E.Reroll', {
+        roll1: original,
+        roll2: rerollDice.join(', '),
+      });
+      rerolled = true;
     }
   }
 
-  let leftdata = _leftOverDice(rolls, rolldata['threshold'], incThreshold);
-  combos.push(...leftdata['combos']);
-  raises += leftdata['raises'];
-
-  // If the threshold is 15 and we have left over dice check for matching 10s for a single rais
-  if (
-    leftdata['rolls'].length > 0 &&
-    ((!incThreshold && rolldata['threshold'] == 15) ||
-      (incThreshold && rolldata['threshold'] == 20))
-  ) {
-    let leftdata2 = _leftOverDice(
-      leftdata['rolls'],
-      rolldata['threshold'] - 5,
-      incThreshold,
+  const threshold = rolldata.threshold + (incThreshold ? 5 : 0);
+  const doubleThreshold = rolldata.threshold === 15 ? threshold : undefined;
+  const singleThreshold = doubleThreshold ? threshold - 5 : threshold;
+  const effectiveDice = sortedRolls.map((die) => die + (addOneToDice ? 1 : 0));
+  const suggested = partitionRolls(
+    effectiveDice,
+    skillDice,
+    form.joieDeVivreAdvantage?.checked,
+    singleThreshold,
+    doubleThreshold,
+  );
+  let result = suggested;
+  if (!hiddenFromRoller && !closedAfterRoll) {
+    const chosen = await chooseGroups(
+      effectiveDice,
+      suggested,
+      singleThreshold,
+      doubleThreshold,
+      skillDice,
+      form.joieDeVivreAdvantage?.checked,
     );
-    combos.push(...leftdata2['combos']);
-    raises += leftdata2['raises'];
-
-    leftdata = leftdata2;
+    if (chosen === null) closedAfterRoll = true;
+    else result = chosen;
   }
 
-  const messageOptions = {
-    rollmode: 'gmroll',
-  };
-
-  let thresholdmsg = rolldata['threshold'].toString();
+  const raises = result.raises;
+  const combos = result.groups.map((group) =>
+    group.sort(rollComparator).join(' + '),
+  );
+  let thresholdmsg = threshold.toString();
 
   if (incThreshold)
     thresholdmsg =
-      rolldata['threshold'].toString() +
+      threshold.toString() +
       ' ' +
       game.i18n.localize('SVNSEA2E.GMIncreasedThreshold');
 
-  const unusedDice = leftdata['rolls'].length;
+  const unusedDice = result.leftovers.length;
 
   const templateData = {
     actor: actor,
@@ -336,7 +232,6 @@ export async function roll({
   };
 
   const html = await renderTemplate(template, templateData);
-  const rollMode = game.settings.get('core', 'rollMode');
   // Basic chat message
   const chatData = {
     user: game.user.id,
@@ -356,15 +251,9 @@ export async function roll({
       : undefined,
   };
 
-  // Check if the dice3d module exists (Dice So Nice). If it does, post a roll in that and then send to chat after the roll has finished. If not just send to chat.
-  if (game.dice3d) {
-    game.dice3d.showForRoll(r).then(() => {
-      // Create the chat message
-      ChatMessage.create(chatData);
-    });
-  } else {
-    // Create the chat message
-    ChatMessage.create(chatData);
+  await ChatMessage.create(chatData);
+  if (closedAfterRoll) {
+    ui.notifications.info(game.i18n.localize('SVNSEA2E.RollPostedOnClose'));
   }
 
   return r;

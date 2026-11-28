@@ -21,6 +21,33 @@
 }
 /* Styles limited to svnsea2e sheets */
 .svnsea2e {
+  color: $f-c-dk;
+  background-color: $c-sec;
+
+  h1,
+  h2,
+  h3 {
+    color: $c-prim-dk;
+  }
+
+  input[type='text'],
+  input[type='number'],
+  textarea,
+  select {
+    color: $f-c-dk;
+    background-color: $c-sec-lt;
+    border: $brd-s-sm-lt;
+    border-radius: $padding-xs;
+  }
+
+  input[type='text']:focus,
+  input[type='number']:focus,
+  textarea:focus,
+  select:focus {
+    border-color: $c-prim-lt;
+    box-shadow: 0 0 0.25rem rgba(178, 138, 69, 0.4);
+  }
+
   @import 'components/forms';
   @import 'components/tabs';
 }

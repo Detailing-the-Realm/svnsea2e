@@ -691,7 +691,7 @@ export default class ActorSheetSS2e extends ActorSheet {
     // if the character's skill is 4 or more then they can get 2 raises when matching to a 15
     if (skillValue >= 4) rolldata['threshold'] = 15;
 
-    if (skillValue === 5 || data.dwounds.value === 3)
+    if (skillValue >= 5 || data.dwounds.value >= 3)
       rolldata['explode'] = true;
 
     const traits = {};

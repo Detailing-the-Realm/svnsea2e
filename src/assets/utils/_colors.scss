@@ -1,27 +1,26 @@
-$c-prim: #771213; //;
-$c-sec: white;
-$c-prim-lt: #3498db;
-$c-prim-dk: #530202;
-$c-sec-dk: #dbd5b0;
-$c-sec-lt: #fff;
+$c-prim: #641f27;
+$c-sec: #f5ecd8;
+$c-prim-lt: #b28a45;
+$c-prim-dk: #3d151b;
+$c-sec-dk: #d7c49b;
+$c-sec-lt: #fffaf0;
 
 //Backgrounds
 $bg-c-lt: $c-sec;
 $bg-c-dk: $c-prim;
 $bg-c-rgba-dk: rgba(20, 58, 84, 0.7);
-$bg-c-rgba-lt: white;
-//$bg-c-rgba-dk: rgba(52, 152, 219, 0.6);
+$bg-c-rgba-lt: rgba(245, 236, 216, 0.96);
 
 //Borders
 $brd-c-lt: $c-sec-dk;
 $brd-c-dk: $c-prim-dk;
-$brd-c-glow: $c-sec;
+$brd-c-glow: $c-prim-lt;
 
 // Font Colors
-$f-c-dk: #000;
+$f-c-dk: #252a29;
 $f-c-lt: $c-sec;
 
 // Gradients
 
 $g-c-lt: rgba(255, 0, 0, 0);
-$g-c-dk: rgba(52, 152, 219, 0.5);
+$g-c-dk: rgba(100, 31, 39, 0.5);

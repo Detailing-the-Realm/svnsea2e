@@ -46,10 +46,10 @@ header.sheet-header {
       height: 1.8rem;
       margin: 0;
       padding: 0;
-      background-color: white;
+      background-color: $c-sec-lt;
       border-radius: 1rem;
       border: 0px;
-      box-shadow: 1px 1px 4px #771213;
+      box-shadow: 1px 1px 4px rgba(61, 21, 27, 0.45);
     }
 
     input {
