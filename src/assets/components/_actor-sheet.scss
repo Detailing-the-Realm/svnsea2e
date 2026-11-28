@@ -1,0 +1,610 @@
+// Shared actor sheet layout (PC, Hero, Villain, Monster, Brute, Ship, Danger Points).
+// Imported inside `.svnsea2e.sheet.actor`.
+
+.sheet-header {
+  align-items: stretch;
+  gap: var(--ss-space-3);
+  min-height: 9.375rem;
+  padding: var(--ss-space-3);
+  background:
+    linear-gradient(135deg, var(--ss-surface), transparent),
+    repeating-linear-gradient(45deg, rgba(197, 160, 89, 0.05) 0 1px, transparent 1px 5px);
+  border: 1px solid var(--ss-line-strong);
+  border-radius: var(--ss-radius-md);
+  box-shadow: var(--ss-shadow-1);
+
+  .profile-img {
+    margin: 0;
+    border: 0.1875rem solid var(--ss-accent);
+    border-radius: 0.625rem;
+    box-shadow: 0 0 0 0.0625rem var(--ss-line-strong);
+    object-fit: cover;
+
+    &:hover {
+      box-shadow: 0 0 0 0.1875rem var(--ss-focus);
+    }
+  }
+
+  .header-fields {
+    min-width: 0;
+  }
+
+  h1.charname {
+    height: auto;
+    margin: 0 0 var(--ss-space-2);
+    padding: 0 0 var(--ss-space-2);
+    background: none;
+    border-bottom: 0.125rem solid;
+    border-image: linear-gradient(90deg, var(--ss-crimson), var(--ss-gold), transparent) 1;
+
+    input {
+      min-height: 2.75rem;
+      padding: var(--ss-space-1) var(--ss-space-3);
+      color: var(--ss-heading);
+      font-family: var(--ss-font-display);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      letter-spacing: 0.025em;
+      text-align: left;
+      text-indent: 0;
+    }
+  }
+}
+
+// ---- Status bar: corruption, hero points, wealth, initiative (PC) -------
+
+.character-status {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ss-space-2);
+  margin: 0;
+}
+
+.status-panel {
+  min-width: 0;
+  margin: 0;
+  padding: var(--ss-space-2) var(--ss-space-3);
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-sm);
+
+  > label,
+  .status-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--ss-heading);
+    font-size: var(--ss-fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  > label {
+    text-align: center;
+  }
+}
+
+// Hero Points are the currency of heroism: give them the gold frame.
+.hero-points {
+  background: linear-gradient(180deg, rgba(197, 160, 89, 0.22), var(--ss-surface));
+  border-color: var(--ss-accent);
+  box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.35);
+
+  > label .fa-sun {
+    color: var(--ss-accent);
+  }
+}
+
+.corruption {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--ss-space-3);
+  min-width: 0;
+
+  .status-label {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .corruption-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ss-space-1);
+  }
+
+  .fillable.fas {
+    color: var(--ss-danger);
+  }
+}
+
+.resource-control,
+.initiative-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+
+  input[type='text'],
+  input[type='number'] {
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    max-width: none;
+    height: 2.4rem;
+    margin: 0;
+    padding: 0;
+    color: var(--ss-danger);
+    background: var(--ss-input-bg);
+    border: 0.125rem solid var(--ss-accent);
+    border-radius: var(--ss-radius-sm);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+.wealth-points input[type='number'] {
+  color: var(--ss-gold-dk);
+}
+
+.resource-step,
+.raise-tracking button {
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  color: var(--ss-on-header);
+  background: var(--ss-header-bg);
+  border: 1px solid var(--ss-header-border);
+  border-radius: 50%;
+  box-shadow: var(--ss-shadow-1);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+
+  &:hover:not(:disabled) {
+    color: var(--ss-night);
+    background: var(--ss-gold);
+    border-color: var(--ss-gold-dk);
+  }
+
+  // set by _onResourceStep while the update is in flight
+  &:disabled {
+    opacity: 0.5;
+    cursor: progress;
+  }
+}
+
+// ---- Pips (traits, skills, corruption, fear) ------------------------------
+
+.fillable {
+  cursor: pointer;
+  // a pip is ~14px; the padding widens the click target without moving the layout much
+  padding: 0.3rem 0.15rem;
+  transition: color 120ms ease, filter 120ms ease, transform 120ms ease;
+
+  // fas/far are the filled/empty state written by the template: style them, never replace them
+  &.far {
+    color: var(--ss-pip-empty);
+  }
+
+  &.fas {
+    color: var(--ss-pip-full);
+  }
+
+  // after .far/.fas: same specificity, so order decides
+  &:hover {
+    color: var(--ss-accent);
+    filter: drop-shadow(0 0.0625rem 0.125rem rgba(61, 21, 27, 0.28));
+    transform: scale(1.12);
+  }
+}
+
+// ---- Wounds & Death Spiral ------------------------------------------------
+
+// PC: two separate tracks (minor / dramatic).
+.wound-tracks {
+  display: grid;
+  gap: var(--ss-space-2);
+  margin: var(--ss-space-3) 0 0;
+  padding: var(--ss-space-3);
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-sm);
+  // Sections share the parent's columns (subgrid) so both heart rows start at the same x.
+  grid-template-columns: auto 1fr;
+  column-gap: var(--ss-space-3);
+
+  .wound-section {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    row-gap: var(--ss-space-1);
+  }
+
+  .wound-track {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ss-space-1);
+  }
+
+  .wound-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ss-heading);
+    font-size: var(--ss-fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .dramatic-wounds {
+    padding-top: var(--ss-space-2);
+    border-top: 1px dashed var(--ss-line-strong);
+
+    .wound-label {
+      color: var(--ss-danger);
+    }
+  }
+}
+
+// NPC header (monster, ship, brute): one inline track; dramatic hearts carry `.red`.
+.wounds.flex-group-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ss-space-1);
+  color: var(--ss-heading);
+  font-weight: 700;
+}
+
+// Death Spiral: each Dramatic Wound burns hotter; the 4th (Helpless) glows gold.
+.dramatic-wounds .fillable,
+.fillable.red {
+  &.far {
+    // 65% keeps the empty pip at 3:1 against the page in both themes (WCAG 1.4.11)
+    color: color-mix(in srgb, var(--ss-danger) 65%, transparent);
+  }
+
+  &.fas {
+    color: var(--ss-danger);
+  }
+
+  &.fas[data-value='2'] {
+    filter: saturate(1.3) drop-shadow(0 0 0.1rem rgba(139, 38, 53, 0.5));
+  }
+
+  &.fas[data-value='3'] {
+    filter: saturate(1.6) drop-shadow(0 0 0.2rem rgba(139, 38, 53, 0.7));
+    transform: scale(1.08);
+  }
+
+  &.fas[data-value='4'] {
+    filter: drop-shadow(0 0 0.3rem rgba(197, 160, 89, 0.95));
+    transform: scale(1.15);
+  }
+}
+
+.dramatic-wounds:has(.fas[data-value='4']) {
+  background: rgba(139, 38, 53, 0.08);
+  border-radius: var(--ss-radius-sm);
+}
+
+// ---- Body & content -------------------------------------------------------
+
+.sheet-body {
+  height: auto;
+  min-height: 0;
+  padding: var(--ss-space-3);
+  overflow-y: auto;
+  background: var(--ss-bg);
+  border: 1px solid var(--ss-line);
+  border-top: 0;
+  border-radius: 0 0 var(--ss-radius-md) var(--ss-radius-md);
+}
+
+.trait-title,
+.skill-title,
+.language-title,
+.sheet-body h3 {
+  margin: 0 0 0.65rem;
+  padding: var(--ss-space-1) 0.4rem 0.4rem;
+  color: var(--ss-heading);
+  font-family: var(--ss-font-display);
+  letter-spacing: 0.025em;
+  background: none;
+  border-bottom: 0.125rem solid var(--ss-accent);
+  text-shadow: none;
+}
+
+// The five Traits: Brawn, Finesse, Resolve, Wits, Panache.
+.traits-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(8rem, 1fr));
+  gap: 0.65rem;
+  margin: 0 0 var(--ss-space-4);
+}
+
+.trait-card {
+  display: grid;
+  justify-items: center;
+  gap: var(--ss-space-2);
+  min-width: 0;
+  padding: var(--ss-space-3) var(--ss-space-2);
+  background: linear-gradient(180deg, var(--ss-surface), var(--ss-surface-alt));
+  border: 1px solid var(--ss-accent);
+  border-top: 0.25rem solid var(--ss-accent);
+  border-radius: var(--ss-radius-md);
+  box-shadow: var(--ss-shadow-1);
+
+  .trait-name {
+    padding: 0;
+    color: var(--ss-heading);
+    font-family: var(--ss-font-display);
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .trait-values {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .fillable {
+    font-size: 1.15rem;
+  }
+}
+
+// Villain / Monster trait rows (actor-vtraits.hbs)
+.trait.flexrow {
+  align-items: center;
+  gap: var(--ss-space-2);
+  margin: 0 0 var(--ss-space-1);
+  padding: 0.35rem var(--ss-space-2);
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-sm);
+
+  .trait-name {
+    flex: 0 0 9rem;
+    padding-left: 0;
+    color: var(--ss-heading);
+    font-weight: 700;
+  }
+}
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  height: auto;
+  gap: 0.35rem;
+  margin-bottom: var(--ss-space-3);
+}
+
+.skill-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-width: 0;
+  height: auto;
+  padding: 0.45rem var(--ss-space-2);
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-sm);
+
+  &:nth-child(even) {
+    background: var(--ss-surface-alt);
+  }
+
+  &:hover {
+    background: var(--ss-surface-hover);
+    border-color: var(--ss-accent);
+  }
+
+  .skill-name {
+    min-width: 0;
+    height: auto;
+    padding-left: 0;
+    color: var(--ss-heading);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+
+    &:hover {
+      color: var(--ss-danger);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+  }
+
+  .skill-values {
+    display: flex;
+  }
+}
+
+.skills-comment {
+  gap: 0.45rem;
+  margin-top: var(--ss-space-2);
+
+  .skill-note {
+    height: auto;
+    padding: 0.4rem var(--ss-space-2);
+    color: var(--ss-text-muted);
+    background: rgba(27, 54, 93, 0.06);
+    border-left: 0.1875rem solid var(--ss-accent);
+    font-size: 0.76rem;
+    line-height: 1.25;
+    text-align: left;
+  }
+}
+
+.language {
+  align-items: center;
+  gap: var(--ss-space-2);
+  padding: var(--ss-space-2);
+  background: var(--ss-surface);
+  border-radius: var(--ss-radius-sm);
+}
+
+.tag {
+  padding: 0.35rem 0.6rem;
+  color: var(--ss-text);
+  background: rgba(27, 54, 93, 0.1);
+  border: 1px solid rgba(27, 54, 93, 0.2);
+  border-radius: 999px;
+}
+
+.items-list {
+  margin: 0 0 var(--ss-space-4);
+  overflow: visible;
+  line-height: 1.35;
+
+  .item-header {
+    align-items: center;
+    min-height: 2.5rem;
+    padding: var(--ss-space-2) 0.65rem;
+    background: var(--ss-header-bg);
+    border-radius: var(--ss-radius-sm) var(--ss-radius-sm) 0 0;
+
+    h3 {
+      margin: 0;
+      padding: 0;
+      color: var(--ss-on-header);
+      border: 0;
+    }
+
+    .item-controls {
+      flex: 0 0 auto;
+
+      a {
+        padding: 0.3rem var(--ss-space-2);
+        color: var(--ss-on-header);
+        background: rgba(255, 250, 240, 0.12);
+        border-radius: var(--ss-radius-sm);
+
+        &:hover {
+          color: var(--ss-night);
+          background: var(--ss-gold);
+        }
+      }
+    }
+  }
+
+  .item {
+    align-items: center;
+    gap: var(--ss-space-2);
+    min-height: 2.75rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--ss-surface);
+    border-bottom: 1px solid var(--ss-line);
+
+    &:nth-of-type(even) {
+      background: var(--ss-surface-alt);
+    }
+
+    &:hover {
+      background: var(--ss-surface-hover);
+    }
+
+    .item-image {
+      flex-basis: 2rem;
+      margin: 0;
+
+      img {
+        width: 2rem;
+        height: 2rem;
+        border: 1px solid var(--ss-line);
+        border-radius: var(--ss-radius-sm);
+        object-fit: cover;
+      }
+    }
+
+    .item-name {
+      color: var(--ss-text);
+      line-height: 1.25;
+      cursor: pointer;
+    }
+
+    .item-controls {
+      gap: 0.2rem;
+
+      a {
+        padding: 0.3rem;
+        color: var(--ss-danger);
+        border-radius: var(--ss-radius-sm);
+
+        &:hover {
+          background: var(--ss-surface-hover);
+        }
+      }
+    }
+  }
+}
+
+.form-group {
+  align-items: center;
+  gap: var(--ss-space-2);
+  margin: 0 0 0.65rem;
+  padding: var(--ss-space-2) 0.65rem;
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-sm);
+
+  > label {
+    color: var(--ss-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+}
+
+textarea.equipment,
+.tab textarea {
+  min-height: 8rem;
+  padding: 0.65rem;
+  color: var(--ss-text);
+  background: var(--ss-input-bg);
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-sm);
+  line-height: 1.45;
+}
+
+// ---- Responsive -----------------------------------------------------------
+
+@media (max-width: 900px) {
+  .character-status {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .traits-grid {
+    grid-template-columns: repeat(3, minmax(8rem, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  // header.* to beat `header.sheet-header { flex-direction: row }` in _actors.scss
+  header.sheet-header {
+    flex-direction: column;
+  }
+
+  .character-status,
+  .traits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  header.sheet-header .profile-img {
+    align-self: center;
+  }
+
+  .wound-tracks {
+    grid-template-columns: 1fr;
+  }
+}

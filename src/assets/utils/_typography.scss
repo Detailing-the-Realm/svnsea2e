@@ -2,8 +2,8 @@
 
 // Font families
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Trade+Winds&display=swap');
-$f-header: 'Trade Winds', cursive;
-$f-body: 'Roboto', sans-serif;
+$f-header: var(--ss-font-display);
+$f-body: var(--ss-font-body);
 
 /* -------------------------------------------- */
 

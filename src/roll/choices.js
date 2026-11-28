@@ -13,7 +13,10 @@ function dialogChoice(config) {
         { ...button, callback: (html) => finish(button.callback(html)) },
       ]),
     );
-    new Dialog({ ...config, buttons, close: () => finish(null) }).render(true);
+    new Dialog(
+      { ...config, buttons, close: () => finish(null) },
+      { classes: ['svnsea2e', 'dialog'] },
+    ).render(true);
   });
 }
 

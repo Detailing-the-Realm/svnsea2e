@@ -1,33 +1,37 @@
-.window-app {
-  //color: $f-c-dk;
+// Nested inside .svnsea2e: `&` is the app's own root element.
+&.window-app .window-content {
+  color: $f-c-dk;
+  background: var(--ss-bg);
+}
 
-  .window-content {
-    color: $f-c-dk;
-    // This overrides the parchment background.
-    // background: $c-sec;
+&.window-app .window-header {
+  color: var(--ss-on-header);
+  background: var(--ss-header-bg);
+  border-bottom: 0.125rem solid var(--ss-accent);
+
+  .window-title {
+    padding-left: var(--ss-space-1);
+    font-family: var(--ss-font-display);
+    letter-spacing: 0.02em;
   }
 
-  .window-header .window-title,
-  .window-header a {
-    color: $f-c-lt;
-  }
-
-  .window-header .window-title {
-    padding-left: $padding-sm;
-  }
-
-  .window-header {
-    border-bottom: $brd-s-sm-lt;
+  .window-title,
+  a,
+  button {
+    color: var(--ss-on-header);
   }
 }
 
 .rollable {
-  &:focus,
+  cursor: pointer;
+  padding-right: 1.4rem; // room for the d10 hover icon, so hovering does not shift text
+
+  &:focus-visible,
   &:hover {
-    text-shadow: 0 0 0.625rem $c-sec;
-    cursor: pointer;
+    color: var(--ss-danger);
     background-image: url('/systems/svnsea2e/icons/d10.svg');
-    background-size: 20px;
+    background-size: 1.1rem;
     background-repeat: no-repeat;
+    background-position: right center;
   }
 }

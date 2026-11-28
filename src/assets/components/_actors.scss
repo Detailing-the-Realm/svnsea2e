@@ -1,6 +1,5 @@
 header.sheet-header {
-  flex: 0 0 9.375rem;
-
+  flex: 0 0 auto;
   flex-direction: row;
 
   .header-data {
@@ -18,20 +17,14 @@ header.sheet-header {
     }
   }
 
+  // data-edit="img" in the template opens the file picker, or Tokenizer when installed.
   .profile-img {
-    flex: 0 0 $profile-img-lg-size;
-    height: $profile-img-lg-size;
-    width: $profile-img-lg-size;
-    border: $brd-s-lg-dk;
-    border-radius: $profile-img-lg-size;
-  }
-
-  .wounds .pts {
-    padding-left: 0.625rem;
-  }
-
-  .wounds .pts.bigger {
-    padding-left: 2.375rem;
+    flex: 0 0 13rem;
+    width: 13rem;
+    height: auto;
+    min-height: 13rem;
+    align-self: stretch;
+    cursor: pointer;
   }
 
   .raise-tracking {
@@ -39,17 +32,6 @@ header.sheet-header {
 
     label {
       margin-right: 0.4em;
-    }
-    button {
-      width: 1.8rem;
-      font-size: 0.8rem;
-      height: 1.8rem;
-      margin: 0;
-      padding: 0;
-      background-color: $c-sec-lt;
-      border-radius: 1rem;
-      border: 0px;
-      box-shadow: 1px 1px 4px rgba(61, 21, 27, 0.45);
     }
 
     input {
@@ -60,34 +42,49 @@ header.sheet-header {
 
 .danger-points {
   input[type='text'] {
-    font-size: $f-s-4xl;
     height: 8rem;
     width: 8rem;
-    border: $brd-s-lg-dk;
+    color: var(--ss-danger);
+    background: var(--ss-input-bg);
+    border: 0.25rem solid var(--ss-accent);
     border-radius: 2em;
+    box-shadow: var(--ss-shadow-2);
+    font-family: var(--ss-font-display);
+    font-size: $f-s-4xl;
     text-align: center;
   }
 
   button {
-    margin-top: 3em;
     width: auto;
+    margin-top: 3em;
+    padding: var(--ss-space-1) var(--ss-space-3);
+    color: var(--ss-on-header);
+    background: var(--ss-header-bg);
+    border: 1px solid var(--ss-header-border);
+    border-radius: var(--ss-radius-sm);
+    font-weight: 700;
+
+    &:hover {
+      color: var(--ss-night);
+      background: var(--ss-gold);
+    }
   }
 }
 
 .sheet-header.dangerpts {
   flex-direction: row;
-  margin: 0px;
-  gap: $margin-md;
+  min-height: 0;
+  margin: 0;
+  gap: var(--ss-space-2);
 
   .profile-img {
     flex: 0 0 $profile-img-sm-size;
     height: $profile-img-sm-size;
     width: $profile-img-sm-size;
-    border: $brd-s-sm-dk;
-    border-radius: $profile-img-sm-size;
+    border-width: 0.125rem;
   }
 }
 
 .red {
-  color: red;
+  color: var(--ss-danger);
 }

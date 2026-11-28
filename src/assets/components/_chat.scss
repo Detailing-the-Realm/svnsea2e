@@ -1,70 +1,130 @@
-#chat-controls div.roll-type-select select,
-#chat-form textarea,
-#chat-log .message {
-  background: $bg-c-lt;
+// Roll result card (templates/chats/roll-card.hbs). Raises = sets of dice summing to 10+.
+& {
+  color: var(--ss-text);
+  font-family: var(--ss-font-body);
 }
 
-#chat-log {
-  .chat-card.skill-roll {
-    .card-header {
-      @include paint-bottom-border;
-    }
+.chat-card.skill-roll {
+  margin-bottom: var(--ss-space-2);
+  padding: var(--ss-space-2);
+  background: var(--ss-bg);
+  border: 1px solid var(--ss-accent);
+  border-top: 0.25rem solid var(--ss-header-bg);
+  border-radius: var(--ss-radius-md);
+  box-shadow: var(--ss-shadow-1);
+}
 
-    .card-content .raises {
-      font-weight: bold;
-    }
+.dice-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0 0 var(--ss-space-2);
+  padding: var(--ss-space-1) 0 var(--ss-space-2);
+  color: var(--ss-heading);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ss-line);
+  font-size: var(--ss-fs-md);
+  font-weight: 700;
+  text-align: center;
+
+  .raise-count {
+    color: var(--ss-danger);
+    font-family: var(--ss-font-display);
+    font-size: var(--ss-fs-2xl);
+    line-height: 1;
+  }
+}
+
+.dice-rolls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ss-space-1);
+  justify-content: center;
+  margin: 0 0 var(--ss-space-2);
+  padding: 0;
+  list-style: none;
+
+  .roll.die {
+    float: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.9rem;
+    height: 1.9rem;
+    margin: 0;
+    color: var(--ss-on-header);
+    background: var(--ss-header-bg);
+    border-radius: var(--ss-radius-sm);
+    font-weight: 700;
+  }
+}
+
+h6 {
+  margin: 0 0 var(--ss-space-1);
+  color: var(--ss-heading);
+  font-size: var(--ss-fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.raise-combos-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ss-space-1);
+  margin: 0 0 var(--ss-space-2);
+  padding: 0;
+  list-style: none;
+
+  .combo {
+    padding: 0.15rem var(--ss-space-2);
+    color: var(--ss-night);
+    background: var(--ss-gold);
+    border: 1px solid var(--ss-gold-dk);
+    border-radius: 999px;
+    font-weight: 700;
+  }
+}
+
+.rerolled,
+.explosions,
+.threshold {
+  margin-top: var(--ss-space-1);
+  padding: var(--ss-space-1) var(--ss-space-2);
+  font-size: var(--ss-fs-sm);
+  background: var(--ss-surface);
+  border-left: 0.1875rem solid var(--ss-heading);
+  border-radius: 0 var(--ss-radius-sm) var(--ss-radius-sm) 0;
+}
+
+.explosions {
+  border-left-color: var(--ss-danger);
+}
+
+.threshold {
+  border-left-color: var(--ss-accent);
+  color: var(--ss-text-muted);
+}
+
+.initiative-tracker-add {
+  width: 100%;
+  min-height: 2.25rem;
+  color: var(--ss-on-header);
+  background: var(--ss-header-bg);
+  border: 1px solid var(--ss-header-border);
+  border-radius: var(--ss-radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ss-night);
+    background: var(--ss-gold);
   }
 
-  .message {
-    font-size: $f-s-norm;
-    color: $f-c-dk;
-    padding: 0;
-
-    .message-header {
-      color: $f-c-lt;
-      background: $bg-c-dk;
-      padding-left: $padding-md;
-      padding-right: $padding-md;
-
-      .message-sender {
-        padding-bottom: $padding-xs;
-        font-weight: bold;
-        text-indent: 0.4em;
-        line-height: 1.3em;
-        flex: 4;
-      }
-
-      h4 {
-        color: $f-c-lt;
-      }
-    }
-
-    .message-content {
-      padding: $padding-md;
-      margin-top: 0;
-      margin-bottom: $margin-sm;
-
-      h3,
-      h4,
-      h5,
-      h6 {
-        margin-top: 0;
-        margin-bottom: $margin-sm;
-      }
-
-      .raise-combos-list {
-        list-style: none;
-        padding: 0;
-        margin-top: 0;
-        margin-bottom: $margin-sm;
-
-        .combo {
-          padding: $padding-sm;
-          margin: $margin-xs;
-          display: inline-block;
-          background: rgba(0, 0, 0, 0.1);
-        }
-      }
-    }
+  &:focus-visible {
+    outline: 0.1875rem solid var(--ss-focus);
+    outline-offset: 0.125rem;
   }
 }

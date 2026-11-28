@@ -3,26 +3,17 @@
 @import 'utils/typography';
 @import 'utils/mixins';
 @import 'utils/variables';
+@import 'utils/tokens';
 
-/* Global styles */
-@import 'global/global';
-@import 'global/window';
-@import 'global/grid';
-@import 'global/flex';
-
-// @import 'components/sidebar';
-
-.dialog {
-  @import 'components/dialogs';
-}
-
-#chat {
-  @import 'components/chat';
-}
-/* Styles limited to svnsea2e sheets */
+// Every rule below is scoped to a class only this system renders, so Foundry core and other modules are untouched.
 .svnsea2e {
   color: $f-c-dk;
   background-color: $c-sec;
+  font-family: $f-body;
+
+  @import 'global/window';
+  @import 'global/grid';
+  @import 'global/flex';
 
   h1,
   h2,
@@ -36,38 +27,61 @@
   select {
     color: $f-c-dk;
     background-color: $c-sec-lt;
-    border: $brd-s-sm-lt;
-    border-radius: $padding-xs;
+    border: $brd-s-sm-dk;
+    border-radius: var(--ss-radius-sm);
   }
 
   input[type='text']:focus,
   input[type='number']:focus,
   textarea:focus,
   select:focus {
-    border-color: $c-prim-lt;
-    box-shadow: 0 0 0.25rem rgba(178, 138, 69, 0.4);
+    border-color: var(--ss-focus);
+    box-shadow: 0 0 0 0.125rem rgba(197, 160, 89, 0.35);
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible,
+  .fillable:focus-visible,
+  .rollable:focus-visible {
+    outline: 0.1875rem solid var(--ss-focus);
+    outline-offset: 0.125rem;
   }
 
   @import 'components/forms';
   @import 'components/tabs';
 }
 
-.sheet {
+.svnsea2e.dialog {
+  @import 'components/dialogs';
+}
+
+.svnsea2e-roll {
+  @import 'components/chat';
+}
+
+.svnsea2e.sheet {
   @import 'components/sheet';
 }
 
-.actor {
+.svnsea2e.sheet.actor {
   @import 'components/actors';
+  @import 'components/actor-sheet';
 }
 
-.svnsea2e.sheet.actor.pc {
-  @import 'components/playercharacter';
-}
-
-.item {
+.svnsea2e.sheet.item {
   @import 'components/items';
 }
 
-.toolbox {
+#svnsea-toolbox {
   @import 'components/toolbox';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svnsea2e *,
+  .svnsea2e-roll * {
+    transition: none !important;
+  }
 }

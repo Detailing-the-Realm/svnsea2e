@@ -12,3 +12,4 @@ reports/
 # The user's actual Foundry configuration.
 foundryconfig.json
 
+.claude/previews/

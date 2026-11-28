@@ -1,44 +1,61 @@
-.tabs {
-  border-bottom: $brd-s-md-glow;
-
-  h2 {
-    border: $no-border;
-    font-size: $f-s-md;
-    margin: 0;
-  }
+// Ocean tab bar shared by actor and item sheets. Columns adapt to 2, 4, 6 or 8 tabs.
+.sheet-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--ss-space-1);
+  height: auto;
+  margin: var(--ss-space-2) 0 0;
+  padding: var(--ss-space-2) var(--ss-space-2) 0;
+  background: var(--ss-header-bg);
+  border: 1px solid var(--ss-header-border);
+  border-bottom: 0.125rem solid var(--ss-accent);
+  border-radius: var(--ss-radius-md) var(--ss-radius-md) 0 0;
 
   .item {
-    flex: 1;
-    font-weight: bold;
-    text-transform: uppercase;
-    border-top: $brd-s-md-dk;
-    border-left: $brd-s-md-dk;
-    border-right: $brd-s-md-dk;
-    border-bottom: 0;
-    border-top-left-radius: $padding-sm;
-    border-top-right-radius: $padding-sm;
-    padding: $padding-sm;
-    margin: $padding-sm $padding-xs 0 $padding-xs;
-    background: $c-prim;
-    transition: background-color 120ms ease, color 120ms ease;
-    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    margin: 0;
+    padding: var(--ss-space-2) 0.35rem;
+    background: transparent;
+    border: 0;
+    border-radius: var(--ss-radius-sm) var(--ss-radius-sm) 0 0;
+    box-shadow: none;
+    transition: background-color 120ms ease;
 
     h2 {
-      color: $f-c-lt;
+      margin: 0;
+      color: rgba(255, 250, 240, 0.82);
       background: none;
-    }
-
-    &.active {
-      background: $c-sec;
-      border-color: $c-prim-lt;
-      text-shadow: none;
-      h2 {
-        color: $c-prim-dk;
-      }
+      border: 0;
+      font-size: var(--ss-fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      text-align: center;
+      text-transform: uppercase;
     }
 
     &:hover:not(.active) {
-      background: $c-prim-dk;
+      background: rgba(255, 250, 240, 0.1);
     }
+
+    &.active {
+      background: var(--ss-bg);
+      box-shadow: 0 -0.125rem 0 var(--ss-accent);
+
+      h2 {
+        color: var(--ss-danger);
+      }
+    }
+  }
+}
+
+@media (max-width: 620px) {
+  .sheet-tabs {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

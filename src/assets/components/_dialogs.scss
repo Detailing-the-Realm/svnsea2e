@@ -1,14 +1,74 @@
-.dialog-button .d10 {
-  height: 1.5rem;
-  width: 1.5rem;
-  border: 0;
+.window-content {
+  padding: var(--ss-space-3);
 }
 
-.dialog-button.roll {
-  display: flex;
+.roll-dialog {
+  display: grid;
+  gap: var(--ss-space-2);
+
+  .form-group {
+    align-items: center;
+    gap: var(--ss-space-2);
+    margin: 0;
+    padding: var(--ss-space-1) var(--ss-space-2);
+    background: var(--ss-surface);
+    border-radius: var(--ss-radius-sm);
+
+    > label {
+      color: var(--ss-heading);
+      font-weight: 700;
+    }
+  }
+
+  fieldset {
+    display: grid;
+    gap: var(--ss-space-1);
+    margin: 0;
+    padding: var(--ss-space-2);
+    border: 1px solid var(--ss-line-strong);
+    border-radius: var(--ss-radius-sm);
+  }
+
+  legend {
+    padding: 0 var(--ss-space-1);
+    color: var(--ss-danger);
+    font-family: var(--ss-font-display);
+  }
+
+  input[type='number'] {
+    max-width: 3.5rem;
+    text-align: center;
+  }
 }
 
-.roll-dialog input[type='number'] {
-  max-width: 3rem;
-  text-align: center;
+.dialog-buttons {
+  gap: var(--ss-space-2);
+  margin-top: var(--ss-space-3);
+}
+
+.dialog-button {
+  min-height: 2.25rem;
+  color: var(--ss-on-header);
+  background: var(--ss-header-bg);
+  border: 1px solid var(--ss-header-border);
+  border-radius: var(--ss-radius-sm);
+  font-weight: 700;
+
+  &:hover {
+    color: var(--ss-night);
+    background: var(--ss-gold);
+  }
+
+  .d10 {
+    height: 1.5rem;
+    width: 1.5rem;
+    border: 0;
+  }
+
+  &.roll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ss-space-2);
+  }
 }

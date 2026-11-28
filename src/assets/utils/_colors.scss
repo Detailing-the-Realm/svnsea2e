@@ -1,9 +1,11 @@
-$c-prim: #641f27;
-$c-sec: #f5ecd8;
-$c-prim-lt: #b28a45;
-$c-prim-dk: #3d151b;
-$c-sec-dk: #d7c49b;
-$c-sec-lt: #fffaf0;
+// Legacy Sass names, now aliases of the CSS custom properties in _tokens.scss.
+// Don't pass these to Sass colour functions (darken, rgba, ...): they compile to var() strings.
+$c-prim: var(--ss-header-bg);
+$c-sec: var(--ss-bg);
+$c-prim-lt: var(--ss-accent);
+$c-prim-dk: var(--ss-heading);
+$c-sec-dk: var(--ss-line-strong);
+$c-sec-lt: var(--ss-input-bg);
 
 //Backgrounds
 $bg-c-lt: $c-sec;
@@ -12,15 +14,14 @@ $bg-c-rgba-dk: rgba(20, 58, 84, 0.7);
 $bg-c-rgba-lt: rgba(245, 236, 216, 0.96);
 
 //Borders
-$brd-c-lt: $c-sec-dk;
-$brd-c-dk: $c-prim-dk;
+$brd-c-lt: var(--ss-line);
+$brd-c-dk: var(--ss-line-strong);
 $brd-c-glow: $c-prim-lt;
 
 // Font Colors
-$f-c-dk: #252a29;
-$f-c-lt: $c-sec;
+$f-c-dk: var(--ss-text);
+$f-c-lt: var(--ss-on-header);
 
 // Gradients
-
 $g-c-lt: rgba(255, 0, 0, 0);
 $g-c-dk: rgba(100, 31, 39, 0.5);

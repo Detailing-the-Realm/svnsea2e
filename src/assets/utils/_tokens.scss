@@ -1,0 +1,82 @@
+// Design tokens. Scoped to the system's root classes (not :root) so nothing leaks into Foundry core.
+.svnsea2e,
+.svnsea2e-roll,
+#svnsea-toolbox {
+  // Palette
+  --ss-parchment: #f4efe6;
+  --ss-parchment-hi: #fffaf0;
+  --ss-parchment-lo: #e6dbc4;
+  --ss-ink: #252a29;
+  --ss-gold: #c5a059;
+  --ss-gold-dk: #97763b;
+  --ss-ocean: #1b365d;
+  --ss-ocean-dk: #122644;
+  --ss-crimson: #8b2635;
+  --ss-night: #1e2229;
+
+  // Semantic (light)
+  --ss-bg: var(--ss-parchment);
+  --ss-surface: rgba(255, 250, 240, 0.62);
+  --ss-surface-alt: rgba(215, 196, 155, 0.22);
+  --ss-surface-hover: rgba(197, 160, 89, 0.2);
+  --ss-input-bg: #fffdf7;
+  --ss-text: var(--ss-ink);
+  --ss-text-muted: #4f514f;
+  --ss-heading: var(--ss-ocean);
+  --ss-accent: var(--ss-gold);
+  --ss-danger: var(--ss-crimson);
+  --ss-header-bg: var(--ss-ocean);
+  --ss-header-border: var(--ss-ocean-dk);
+  --ss-on-header: var(--ss-parchment-hi);
+  --ss-line: rgba(61, 21, 27, 0.22);
+  --ss-line-strong: rgba(61, 21, 27, 0.58);
+  --ss-pip-empty: rgba(37, 42, 41, 0.55);
+  --ss-pip-full: var(--ss-ocean);
+  --ss-focus: var(--ss-gold-dk);
+
+  // Spacing
+  --ss-space-1: 0.25rem;
+  --ss-space-2: 0.5rem;
+  --ss-space-3: 0.75rem;
+  --ss-space-4: 1rem;
+  --ss-space-5: 1.5rem;
+  --ss-space-6: 2rem;
+
+  // Shape
+  --ss-radius-sm: 0.3rem;
+  --ss-radius-md: 0.5rem;
+  --ss-shadow-1: 0 0.125rem 0.375rem rgba(30, 34, 41, 0.12);
+  --ss-shadow-2: 0 0.25rem 0.75rem rgba(30, 34, 41, 0.18);
+
+  // Typography
+  --ss-font-display: 'Trade Winds', cursive;
+  --ss-font-body: 'Roboto', sans-serif;
+  --ss-fs-xs: 0.72rem;
+  --ss-fs-sm: 0.85rem;
+  --ss-fs-md: 1rem;
+  --ss-fs-lg: 1.2rem;
+  --ss-fs-xl: 1.5rem;
+  --ss-fs-2xl: 2rem;
+}
+
+// Dark mode follows Foundry v13's own theme setting (.theme-dark on body or on the app).
+.theme-dark .svnsea2e,
+.svnsea2e.theme-dark,
+.theme-dark .svnsea2e-roll {
+  --ss-bg: var(--ss-night);
+  --ss-surface: #272c35;
+  --ss-surface-alt: #2f3540;
+  --ss-surface-hover: rgba(197, 160, 89, 0.18);
+  --ss-input-bg: #15181d;
+  --ss-text: #ede6d8;
+  --ss-text-muted: #b5ae9f;
+  --ss-heading: #a9c1e4;
+  --ss-danger: #e07482;
+  --ss-header-bg: var(--ss-ocean-dk);
+  --ss-header-border: #0b1729;
+  --ss-line: rgba(197, 160, 89, 0.22);
+  --ss-line-strong: rgba(197, 160, 89, 0.62);
+  --ss-pip-empty: rgba(237, 230, 216, 0.38);
+  --ss-pip-full: var(--ss-gold);
+  --ss-focus: var(--ss-gold);
+}
