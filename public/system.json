@@ -14,6 +14,7 @@
     { "name": "mattraykowski" },
     { "name": "schmurtz" }
   ],
+  "socket": true,
   "esmodules": [
     "svnsea2e.mjs"
   ],
@@ -58,58 +59,58 @@
       },
       "dangerpts": {},
       "hero": {
-        "htmlFields": ["concept", "arcana.virtue.description"]
+        "htmlFields": ["concept"]
       },
       "monster": {},
       "playercharacter": {
-        "htmlFields": ["concept", "arcana.virtue.description"]
+        "htmlFields": ["concept"]
       },
       "ship": {
         "htmlFields": ["cargo"]
       },
       "villain": {
-        "htmlFields": ["concept", "arcana.virtue.description"]
+        "htmlFields": ["concept"]
       }
     },
     "Item": {
       "advantage": {
-        "htmlFields": ["desciption"]
+        "htmlFields": ["description"]
       },
       "artifact": {
-        "htmlFields": ["desciption"]
+        "htmlFields": ["description"]
       },
       "background": {
-        "htmlFields": ["desciption", "quirk"]
+        "htmlFields": ["description", "quirk"]
       },
       "duelstyle": {
-        "htmlFields": ["desciption", "bonus"]
+        "htmlFields": ["description", "bonus"]
       },
       "monsterquality": {
-        "htmlFields": ["desciption"]
+        "htmlFields": ["description"]
       },
       "scheme": {
-        "htmlFields": ["desciption"]
+        "htmlFields": ["description"]
       },
       "secretsociety": {
-        "htmlFields": ["desciption", "concern", "earnfavor", "callupon", "favor"]
+        "htmlFields": ["description", "concern", "earnfavor", "callupon", "favor"]
       },
       "shipadventure": {
-        "htmlFields": ["desciption"]
+        "htmlFields": ["description"]
       },
       "shipbackground": {
-        "htmlFields": ["desciption"]
+        "htmlFields": ["description"]
       },
       "sorcery": {
-        "htmlFields": ["desciption"]
+        "htmlFields": ["description"]
       },
       "story": {
-        "htmlFields": ["desciption"]
+        "htmlFields": ["description"]
       },
       "virtue": {
-        "htmlFields": ["desciption"]
+        "htmlFields": ["description"]
       },
       "hubris": {
-        "htmlFields": ["desciption"]
+        "htmlFields": ["description"]
       }
       
     }

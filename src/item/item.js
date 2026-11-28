@@ -16,8 +16,6 @@ export class SvnSea2EItem extends Item {
 
     if (this.type === ItemTypes.SCHEME) {
       this._prepareSchemeData(itemData);
-    } else if (itemData.type === ItemTypes.ADVANTAGE) {
-      this._prepareAdvantageData(itemData);
     }
   }
 
@@ -111,7 +109,7 @@ export class SvnSea2EItem extends Item {
     data.metadatahtml =
       '<p>' +
       game.i18n.localize('SVNSEA2E.ChatInfluence', {
-        influence: data.influence.toString(),
+        influence: data.influence.value,
       }) +
       '</p>';
     return data;
@@ -165,17 +163,6 @@ export class SvnSea2EItem extends Item {
       return min;
     }
     return value;
-  }
-
-  /**
-   * Prepare advantage type specific data
-   */
-  _prepareAdvantageData(data) {
-    data.cost.norm = this._validateMinMaxData(
-      data.cost.norm,
-      data.cost.min,
-      data.cost.max,
-    );
   }
 
   /**

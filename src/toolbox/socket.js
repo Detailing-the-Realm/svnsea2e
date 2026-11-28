@@ -12,7 +12,7 @@ export function registerSocketListeners() {
 
       default:
         console.warn(
-          new Error('L5R5E | This socket event is not supported'),
+          new Error('SVNSEA2E | This socket event is not supported'),
           payload,
         );
         break;

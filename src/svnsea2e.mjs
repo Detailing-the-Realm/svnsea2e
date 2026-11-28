@@ -54,7 +54,10 @@ import { chatEventHandler } from './eventhandler.js';
 import { ItemSheetSS2eHubris } from './item/sheets/hubris.js';
 import { ItemSheetSS2eVirtue } from './item/sheets/virtue.js';
 import * as migrations from './migration.js';
-import { emitCharacterChange } from './toolbox/socket.js';
+import {
+  emitCharacterChange,
+  registerSocketListeners,
+} from './toolbox/socket.js';
 import { Toolbox } from './toolbox/toolbox.js';
 
 
@@ -275,17 +278,15 @@ Hooks.once('ready', async function () {
   // Wait to register hotbar drop hook on ready so that
   // modules could register earlier if they want to
   // Hooks.on('hotbarDrop', (bar, data, slot) => createSvnSea2EMacro(data, slot))
-  let currentVersion = game.settings.get('svnsea2e', 'systemMigrationVersion');
-  if (!currentVersion) {
-    currentVersion = '0.6';
+  const storedVersion = game.settings.get('svnsea2e', 'systemMigrationVersion');
+  if (
+    game.user.isGM &&
+    migrations.needsMigration(storedVersion, game.system.version)
+  ) {
+    await migrations.migrateWorld();
   }
 
-  // const needMigration = semver.lt(currentVersion, game.system.version);
-  const needMigration = true;
-  // Perform the migration
-  if (needMigration && game.user.isGM) {
-    migrations.migrateWorld();
-  }
+  registerSocketListeners();
 
   chatEventHandler();
 

@@ -9,7 +9,6 @@ const villainSchema = {
   ...template_schema_details(),
   ...template_schema_vtraits(),
   servants: new StringField(),
-  servants: new StringField(),
 }
 
 export class VillainModel extends foundry.abstract.TypeDataModel {
