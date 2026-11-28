@@ -28,7 +28,7 @@ export class Toolbox extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * Refresh data (used from socket)
+   * Refresh data (called on updateActor)
    */
   async refresh() {
     if (!game.user.isGM) return;

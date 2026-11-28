@@ -7,6 +7,9 @@ describe('needsMigration', () => {
     ['4.2.1', '5.0.0', true],
     ['5.0.0', '5.0.0', false],
     ['5.1.0', '5.0.0', false],
+    ['5.0.0', '5.1.0-beta', true],
+    ['5.1.0-beta', '5.1.0', false],
+    ['5.1.0', '5.1.1-beta', true],
   ])('stored %p, system %p -> %p', (stored, current, expected) => {
     expect(needsMigration(stored, current)).toBe(expected);
   });

@@ -7,8 +7,9 @@ import { ActorType } from './enums';
  */
 export function needsMigration(stored, current) {
   if (!stored) return true;
-  const a = String(stored).split('.').map(Number);
-  const b = String(current).split('.').map(Number);
+  // parseInt so prerelease parts like "1-beta" compare as 1
+  const a = String(stored).split('.').map((p) => parseInt(p, 10));
+  const b = String(current).split('.').map((p) => parseInt(p, 10));
   for (let i = 0; i < Math.max(a.length, b.length); i++) {
     const diff = (a[i] || 0) - (b[i] || 0);
     if (diff !== 0) return diff < 0;

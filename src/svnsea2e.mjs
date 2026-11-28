@@ -54,10 +54,6 @@ import { chatEventHandler } from './eventhandler.js';
 import { ItemSheetSS2eHubris } from './item/sheets/hubris.js';
 import { ItemSheetSS2eVirtue } from './item/sheets/virtue.js';
 import * as migrations from './migration.js';
-import {
-  emitCharacterChange,
-  registerSocketListeners,
-} from './toolbox/socket.js';
 import { Toolbox } from './toolbox/toolbox.js';
 
 
@@ -283,10 +279,13 @@ Hooks.once('ready', async function () {
     game.user.isGM &&
     migrations.needsMigration(storedVersion, game.system.version)
   ) {
-    await migrations.migrateWorld();
+    try {
+      await migrations.migrateWorld();
+    } catch (err) {
+      console.error('SVNSEA2E | World migration failed', err);
+      ui.notifications.error('7th Sea 2E: world migration failed, see console.');
+    }
   }
-
-  registerSocketListeners();
 
   chatEventHandler();
 
@@ -357,8 +356,9 @@ Hooks.on('preCreateActor', function (document, entity, options, userId) {
   });
 });
 
+// updateActor already fires on every client, so no socket is needed
 Hooks.on('updateActor', function () {
-  emitCharacterChange();
+  game.svnsea2e.toolbox.refresh();
 });
 
 Hooks.on('renderActorDirectory', (app, html, data) => {
