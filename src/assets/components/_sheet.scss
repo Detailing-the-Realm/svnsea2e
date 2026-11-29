@@ -167,6 +167,43 @@ nav.sheet-tabs {
       line-height: $f-s-lg;
       padding: $padding-md;
       border-top: $brd-s-lg-lt;
+      overflow: hidden; // the open/close animation runs on height
+      cursor: auto;
+    }
+
+    // .flexrow sets display, which would beat the [hidden] the advantage filter sets
+    &[hidden] {
+      display: none;
+    }
+
+    // Advantage rows open their description on a click anywhere in the row
+    &.advantage[data-action] {
+      cursor: pointer;
+    }
+
+    .item-chevron {
+      font-size: 0.75em;
+      transition: transform 0.2s ease;
+    }
+
+    &.expanded .item-chevron {
+      transform: rotate(90deg);
+    }
+  }
+
+  .advantage-filter {
+    flex: 0 0 12rem;
+    height: 1.5rem;
+    margin: 0 $padding-md;
+  }
+
+  // The Virtue header also holds "Draw an Arcano", wider than the icon-sized controls
+  .item-header .item-controls:has(.draw-arcana) {
+    flex: 0 0 auto;
+
+    a {
+      flex: 0 0 auto;
+      margin-left: $padding-md;
     }
   }
 

@@ -70,6 +70,7 @@ describe('roll', () => {
     };
     global.game = {
       user: {},
+      combats: [],
       i18n: {
         localize: jest.fn().mockImplementation((str) => str),
         format: jest.fn().mockImplementation((str) => str),

@@ -5,6 +5,7 @@ import { getAllPackAdvantages } from '../../helpers.js';
 import { spendHeroPoints, stepCounter } from '../rules.js';
 import { backgroundAllowedFor } from '../../apps/character-creator/rules.js';
 import { roll } from '../../roll/roll.js';
+import { drawArcana } from '../../card/arcana-draw.js';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -42,7 +43,11 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       itemCreate: editable('_onItemCreate'),
       itemEdit: editable('_onItemEdit'),
       itemDelete: editable('_onItemDelete'),
-      itemSummary: editable('_onItemSummary'),
+      // Reading a description changes nothing, so observers can open it too
+      itemSummary: function (event, target) {
+        return this._onItemSummary(event, target);
+      },
+      drawArcana: editable('_onDrawArcana'),
       heroRoll: editable('_onHeroRoll'),
       villainRoll: editable('_onVillainRoll'),
       fillCircle: editable('_processCircle'),
@@ -156,6 +161,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       isVillain: actor.type === ActorType.VILLAIN,
       isMonster: actor.type === ActorType.MONSTER,
       isNotBrute: actor.type !== ActorType.BRUTE,
+      canDrawArcana: this.isEditable && [ActorType.PLAYER, ActorType.HERO].includes(actor.type),
       hasSkills: typeof actorData.skills !== 'undefined',
       hasLanguages: typeof actorData.languages !== 'undefined',
       config: CONFIG.SVNSEA2E,
@@ -260,6 +266,39 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
         callback: (event, tabs, active) => (this._activeTab = active),
       }).bind(this.element);
     }
+
+    // Advantage filter: view state, kept across the re-renders that every change to the actor causes.
+    const filter = this.element.querySelector('.advantage-filter');
+    if (filter) {
+      filter.value = this._advantageFilter ?? '';
+      filter.addEventListener('input', () => this._applyAdvantageFilter(filter.value));
+      // The form submits on change: a field without a name has nothing to submit
+      filter.addEventListener('change', (event) => event.stopPropagation());
+      this._applyAdvantageFilter(filter.value);
+    }
+
+    // Reopen the descriptions that were open before the re-render, without animating them again.
+    for (const id of this._expanded) {
+      const li = this.element.querySelector(`li.item[data-item-id="${id}"]`);
+      if (li) await this._showSummary(li, false);
+      else this._expanded.delete(id);
+    }
+  }
+
+  /** Item ids whose description is open on this sheet. */
+  _expanded = new Set();
+
+  _applyAdvantageFilter(value) {
+    this._advantageFilter = value;
+    const query = value.trim().toLocaleLowerCase();
+    for (const li of this.element.querySelectorAll('li.item.advantage')) {
+      const name = this.actor.items.get(li.dataset.itemId)?.name.toLocaleLowerCase() ?? '';
+      li.hidden = !name.includes(query);
+    }
+  }
+
+  async _onDrawArcana() {
+    return drawArcana(this.actor);
   }
 
   _onInitiativeStep(event, target) {
@@ -479,18 +518,43 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
   async _onItemSummary(event, target) {
     event.preventDefault();
     const li = target.closest('.item');
-    const item = this.actor.items.get(li.dataset.itemId);
+    // A click inside the open description (a link, selecting text) must not close it
+    if (event.target.closest('.item-summary')) return;
+    if (li.classList.contains('expanded')) return this._hideSummary(li);
+    return this._showSummary(li, true);
+  }
 
-    // Toggle summary
-    if (li.classList.toggle('expanded')) {
-      const chatData = await item.getChatData({ secrets: this.actor.isOwner });
-      li.insertAdjacentHTML(
-        'beforeend',
-        `<div class="item-summary">${chatData.description}<div class="item-metdata">${chatData.metadatahtml}</div></div>`,
+  async _showSummary(li, animate) {
+    const item = this.actor.items.get(li.dataset.itemId);
+    if (!item || li.classList.contains('expanded')) return;
+    li.classList.add('expanded');
+    this._expanded.add(item.id);
+    const chatData = await item.getChatData({ secrets: this.actor.isOwner });
+    li.insertAdjacentHTML(
+      'beforeend',
+      `<div class="item-summary">${chatData.description}<div class="item-metdata">${chatData.metadatahtml}</div></div>`,
+    );
+    const summary = li.querySelector('.item-summary');
+    if (animate && !reducedMotion())
+      summary.animate(
+        [{ height: '0px', opacity: 0 }, { height: `${summary.scrollHeight}px`, opacity: 1 }],
+        { duration: 200, easing: 'ease-out' },
       );
-    } else {
-      li.querySelector('.item-summary')?.remove();
-    }
+  }
+
+  async _hideSummary(li) {
+    li.classList.remove('expanded');
+    this._expanded.delete(li.dataset.itemId);
+    const summary = li.querySelector('.item-summary');
+    if (!summary) return;
+    if (!reducedMotion())
+      await summary
+        .animate([{ height: `${summary.scrollHeight}px`, opacity: 1 }, { height: '0px', opacity: 0 }], {
+          duration: 200,
+          easing: 'ease-in',
+        })
+        .finished.catch(() => {});
+    summary.remove();
   }
 
   /* -------------------------------------------- */
@@ -815,6 +879,8 @@ function rollDialog(title, content, onRoll, onFail = null) {
     buttons,
   });
 }
+
+const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 /** Highest value `get` returns among the user's targeted tokens, 0 with no target. */
 function maxOverTargets(get) {

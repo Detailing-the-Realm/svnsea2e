@@ -6,6 +6,11 @@
     "description": "<p>Ottiene un Punto Eroe quando perde le staffe o scatena guai.</p>",
     "infosource": "Manuale Base, cap. 3"
   },
+  "flags": {
+    "svnsea2e": {
+      "arcana": "major-14-the-sun"
+    }
+  },
   "effects": [],
   "_key": "!items!b5640536ff20317b"
 }

@@ -1,4 +1,4 @@
-<div class="svnsea2e sorte-draw{{#if revealed}} is-revealed{{/if}}" data-sorte-id="{{sorteId}}">
+<div class="svnsea2e sorte-draw{{#if revealed}} is-revealed{{/if}}{{#if arcanaDraw}} is-open{{/if}}" data-sorte-id="{{sorteId}}">
   <header class="sorte-draw__title">{{localize "SORTE.Draw.Title"}}</header>
 
   <div class="sorte-draw__body">
@@ -18,11 +18,19 @@
       <div class="sorte-draw__info">
         <h4 class="sorte-draw__name">{{name}}</h4>
         <p class="sorte-draw__orientation">{{orientation}}</p>
-        {{#if isMajor}}
-          <span class="sorte-badge sorte-badge--{{#if reversed}}hubris{{else}}virtue{{/if}}">{{meaningLabel}}</span>
-        {{/if}}
-        {{#if meaning}}
-          <p class="sorte-draw__meaning">{{meaning}}</p>
+        {{#if arcanaDraw}}
+          {{!-- A hero's Arcana draw: the card gives both its Virtue and its Hubris --}}
+          <span class="sorte-badge sorte-badge--virtue">{{localize "SORTE.Card.Virtue"}}</span>
+          <p class="sorte-draw__meaning">{{arcanaDraw.virtue}}</p>
+          <span class="sorte-badge sorte-badge--hubris">{{localize "SORTE.Card.Hubris"}}</span>
+          <p class="sorte-draw__meaning">{{arcanaDraw.hubris}}</p>
+        {{else}}
+          {{#if isMajor}}
+            <span class="sorte-badge sorte-badge--{{#if reversed}}hubris{{else}}virtue{{/if}}">{{meaningLabel}}</span>
+          {{/if}}
+          {{#if meaning}}
+            <p class="sorte-draw__meaning">{{meaning}}</p>
+          {{/if}}
         {{/if}}
       </div>
     {{/if}}
@@ -32,6 +40,7 @@
     <p class="sorte-draw__status">{{localize "SORTE.Action.Discard"}}</p>
   {{/if}}
 
+  {{#unless arcanaDraw}}
   <footer class="sorte-draw__actions">
     <button type="button" data-sorte-action="reveal">{{localize "SORTE.Action.Reveal"}}</button>
     <button type="button" data-sorte-action="interpret">{{localize "SORTE.Action.Interpret"}}</button>
@@ -39,4 +48,5 @@
     <button type="button" data-sorte-action="pass">{{localize "SORTE.Action.PassTo"}}</button>
     <button type="button" data-sorte-action="reshuffle">{{localize "SORTE.Action.Reshuffle"}}</button>
   </footer>
+  {{/unless}}
 </div>

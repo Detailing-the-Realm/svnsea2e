@@ -6,6 +6,11 @@
     "description": "<p><em>Il Mago.</em> Scelto un Malvagio presente, fino a fine Scena l'Eroe rinuncia ai Punti Eroe e il Malvagio ai Punti Pericolo.</p>",
     "infosource": "Manuale Base, cap. 3"
   },
+  "flags": {
+    "svnsea2e": {
+      "arcana": "major-02-the-magician"
+    }
+  },
   "effects": [],
   "_key": "!items!1a68a877de0c7a3c"
 }

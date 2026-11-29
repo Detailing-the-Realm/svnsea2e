@@ -6,6 +6,11 @@
     "description": "<p><em>Il Mendicante.</em> Rivela il tipo di una Squadra di Sgherri, oppure Grado e Vantaggi di un Malvagio.</p>",
     "infosource": "Manuale Base, cap. 3"
   },
+  "flags": {
+    "svnsea2e": {
+      "arcana": "major-07-the-beggar"
+    }
+  },
   "effects": [],
   "_key": "!items!99cc43dcee66ddc3"
 }

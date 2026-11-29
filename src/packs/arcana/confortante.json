@@ -6,6 +6,11 @@
     "description": "<p><em>I Troni.</em> Annulla gli effetti della Paura sull'Eroe e sui suoi alleati.</p>",
     "infosource": "Manuale Base, cap. 3"
   },
+  "flags": {
+    "svnsea2e": {
+      "arcana": "major-12-the-thrones"
+    }
+  },
   "effects": [],
   "_key": "!items!40a4d4552c67ce68"
 }

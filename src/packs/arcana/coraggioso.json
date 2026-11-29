@@ -6,6 +6,11 @@
     "description": "<p><em>L'Eroe.</em> Ottiene Dadi Bonus pari al Grado di Paura dell'avversario.</p>",
     "infosource": "Manuale Base, cap. 3"
   },
+  "flags": {
+    "svnsea2e": {
+      "arcana": "major-17-the-hero"
+    }
+  },
   "effects": [],
   "_key": "!items!b0dae9f0a49d32c1"
 }

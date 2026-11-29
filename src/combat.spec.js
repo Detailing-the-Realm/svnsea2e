@@ -1,4 +1,4 @@
-import { updateInitiative, resetRaisesForRound, spendRaise, hudCombatants } from './combat.js';
+import { updateInitiative, resetRaisesForRound, spendRaise, hudCombatants, setRaisesFromRoll } from './combat.js';
 
 describe('updateInitiative', () => {
   it('still updates the fight when a combatant has lost its actor', () => {
@@ -90,5 +90,38 @@ describe('hudCombatants', () => {
 
   it('shows nothing without an active fight', () => {
     expect(hudCombatants(null, { isGM: false })).toEqual([]);
+  });
+});
+
+describe('setRaisesFromRoll', () => {
+  const mk = (initiative, active = true) => {
+    const c = { actorId: 'a1', initiative, update: jest.fn() };
+    const actorUpdate = jest.fn();
+    global.game = {
+      combats: [{ active, combatants: [c] }],
+      actors: new Map([['a1', { update: actorUpdate }]]),
+    };
+    return { c, actorUpdate };
+  };
+
+  test.each([[null], [0]])('sets the Raises when the actor has none yet (%p)', (initiative) => {
+    const { c, actorUpdate } = mk(initiative);
+    setRaisesFromRoll('a1', 3);
+    expect(c.update).toHaveBeenCalledWith({ initiative: 3 });
+    expect(actorUpdate).toHaveBeenCalledWith({ system: { initiative: 3 } });
+  });
+
+  test('does not overwrite Raises still being spent this Round', () => {
+    const { c, actorUpdate } = mk(2);
+    setRaisesFromRoll('a1', 5);
+    expect(c.update).not.toHaveBeenCalled();
+    expect(actorUpdate).not.toHaveBeenCalled();
+  });
+
+  test('does nothing out of combat', () => {
+    const { c, actorUpdate } = mk(null, false);
+    setRaisesFromRoll('a1', 3);
+    expect(c.update).not.toHaveBeenCalled();
+    expect(actorUpdate).not.toHaveBeenCalled();
   });
 });

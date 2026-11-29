@@ -10,6 +10,8 @@ const {
   orientation,
   isReadingLayout,
   isFreshReveal,
+  arcanaPairs,
+  pickArcana,
 } = require('./sorte-deck-logic.js');
 
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'sorte-manifest.json'), 'utf8'));
@@ -109,5 +111,35 @@ describe('isFreshReveal', () => {
 
   test('does not fire for a card first seen already revealed (chat reload)', () => {
     expect(isFreshReveal(new Set(), 'm2', true)).toBe(false);
+  });
+});
+
+describe('Arcana draw', () => {
+  const e = (type, name, arcana) => ({ type, name, flags: { svnsea2e: { arcana } } });
+
+  test('keeps only complete pairs, first entry of a kind wins', () => {
+    const pairs = arcanaPairs([
+      e('virtue', 'Scaltro', 'fool'),
+      e('hubris', 'Curioso', 'fool'),
+      e('hubris', 'Copia', 'fool'),
+      e('virtue', 'Solo', 'sun'),
+      e('advantage', 'X', 'sun'),
+      { type: 'hubris', name: 'Senza flag' },
+    ]);
+    expect(Object.keys(pairs)).toEqual(['fool']);
+    expect(pairs.fool.hubris.name).toBe('Curioso');
+  });
+
+  test('picks one pair, null when empty', () => {
+    const pairs = { a: { virtue: 1, hubris: 2 }, b: { virtue: 3, hubris: 4 } };
+    expect(pickArcana(pairs, () => 0.99)).toEqual({ sorteId: 'b', virtue: 3, hubris: 4 });
+    expect(pickArcana({})).toBeNull();
+  });
+
+  test('every Arcano in the compendium has both a Virtue and a Hubris', () => {
+    const dir = path.join(__dirname, '../packs/arcana');
+    const items = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+    expect(items.every((i) => i.flags?.svnsea2e?.arcana)).toBe(true);
+    expect(Object.keys(arcanaPairs(items))).toHaveLength(20);
   });
 });
