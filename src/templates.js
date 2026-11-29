@@ -17,6 +17,7 @@ export const preloadHandlebarsTemplates = async function () {
     'systems/svnsea2e/templates/actors/parts/actor-villainy.hbs',
     'systems/svnsea2e/templates/actors/parts/actor-vtraits.hbs',
     'systems/svnsea2e/templates/actors/parts/actor-wounds.hbs',
+    'systems/svnsea2e/templates/actors/parts/actor-effects.hbs',
 
     // Item Sheet Partials
     'systems/svnsea2e/templates/items/parts/item-header.hbs',

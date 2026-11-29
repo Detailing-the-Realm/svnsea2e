@@ -89,6 +89,13 @@ Hooks.once('init', async function () {
     }
   };
 
+  // 7th Sea conditions next to the core ones; helpless is toggled from Dramatic Wounds
+  CONFIG.statusEffects.push(
+    { id: 'helpless', name: 'SVNSEA2E.Helpless', img: 'icons/svg/unconscious.svg' },
+    { id: 'pressured', name: 'SVNSEA2E.Pressured', img: 'icons/svg/hazard.svg' },
+    { id: 'mutinous', name: 'SVNSEA2E.Mutinous', img: 'icons/svg/combat.svg' },
+  );
+
   CONFIG.SVNSEA2E = SVNSEA2E;
   CONFIG.SVNSEA2E.natTypes = foundry.utils.duplicate(SVNSEA2E.nations);
   CONFIG.SVNSEA2E.natTypes.gisles = 'SVNSEA2E.RegionGlamourIsles';
@@ -382,8 +389,12 @@ Hooks.on('getCombatantContextOptions', (app, options) => {
 });
 
 // updateActor already fires on every client, so no socket is needed
-Hooks.on('updateActor', function () {
+Hooks.on('updateActor', function (actor, changes, options, userId) {
   game.svnsea2e.toolbox.refresh();
+  // Only the client that made the change mirrors Helpless as a status, to avoid duplicate effects
+  const helpless = actor.system.helpless;
+  if (userId === game.user.id && helpless !== undefined && helpless !== actor.statuses.has('helpless'))
+    actor.toggleStatusEffect('helpless', { active: helpless });
 });
 
 Hooks.on('renderActorDirectory', (app, html) => {

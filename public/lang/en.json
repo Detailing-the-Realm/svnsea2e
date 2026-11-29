@@ -458,5 +458,12 @@
   "SVNSEA2E.Creator.ErrLanguages": "Too many languages for your Wits.",
   "SVNSEA2E.Creator.ErrIncomplete": "Some steps are not complete yet.",
   "SVNSEA2E.Creator.ErrCreate": "The Hero could not be created: {error}",
-  "SVNSEA2E.Creator.ErrNotBlank": "This Hero already has items: the creator only fills in an empty Hero."
+  "SVNSEA2E.Creator.ErrNotBlank": "This Hero already has items: the creator only fills in an empty Hero.",
+  "SVNSEA2E.Helpless": "Helpless",
+  "SVNSEA2E.Pressured": "Pressured",
+  "SVNSEA2E.Effects": "Effects",
+  "SVNSEA2E.AddEffect": "Add effect",
+  "SVNSEA2E.NewEffect": "New effect",
+  "SVNSEA2E.ToggleEffect": "Enable/disable",
+  "SVNSEA2E.EffectSource": "Source"
 }

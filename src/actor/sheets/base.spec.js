@@ -67,3 +67,28 @@ describe('hero rolls', () => {
     },
   );
 });
+
+describe('effects tab', () => {
+  it('lists owned and item-transferred effects, naming the source item', () => {
+    global.foundry = {
+      applications: {
+        api: { HandlebarsApplicationMixin: (cls) => cls, DialogV2: {} },
+        sheets: { ActorSheetV2: class {} },
+        handlebars: {},
+      },
+    };
+    const ActorSheetSS2e = require('./base.js').default;
+    const actor = { id: 'a1', name: 'Hero' };
+    const item = { id: 'i1', name: 'Duro da Uccidere' };
+    const own = { id: 'e1', parent: actor, name: 'Bless', img: 'x.svg', disabled: false };
+    const fromItem = { id: 'e2', parent: item, name: 'Tough', img: 'y.svg', disabled: true };
+    actor.allApplicableEffects = function* () { yield own; yield fromItem; };
+    const sheet = Object.create(ActorSheetSS2e.prototype);
+    Object.defineProperty(sheet, 'actor', { value: actor });
+
+    expect(sheet._prepareEffects()).toEqual([
+      { id: 'e1', parentId: 'a1', name: 'Bless', img: 'x.svg', disabled: false, source: null },
+      { id: 'e2', parentId: 'i1', name: 'Tough', img: 'y.svg', disabled: true, source: 'Duro da Uccidere' },
+    ]);
+  });
+});

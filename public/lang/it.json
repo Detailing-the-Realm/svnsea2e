@@ -449,5 +449,12 @@
   "SVNSEA2E.Creator.ErrLanguages": "Troppe lingue per il tuo Acume.",
   "SVNSEA2E.Creator.ErrIncomplete": "Alcuni passi non sono ancora completi.",
   "SVNSEA2E.Creator.ErrCreate": "Impossibile creare l’Eroe: {error}",
-  "SVNSEA2E.Creator.ErrNotBlank": "Questo Eroe ha già degli oggetti: la creazione guidata compila solo un Eroe vuoto."
+  "SVNSEA2E.Creator.ErrNotBlank": "Questo Eroe ha già degli oggetti: la creazione guidata compila solo un Eroe vuoto.",
+  "SVNSEA2E.Helpless": "Inerme",
+  "SVNSEA2E.Pressured": "Sotto pressione",
+  "SVNSEA2E.Effects": "Effetti",
+  "SVNSEA2E.AddEffect": "Aggiungi effetto",
+  "SVNSEA2E.NewEffect": "Nuovo effetto",
+  "SVNSEA2E.ToggleEffect": "Attiva/disattiva",
+  "SVNSEA2E.EffectSource": "Origine"
 }

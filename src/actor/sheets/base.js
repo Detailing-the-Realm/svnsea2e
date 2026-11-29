@@ -20,7 +20,52 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     position: { width: 1050, height: 750 },
     window: { resizable: true },
     form: { submitOnChange: true },
+    actions: {
+      effectCreate: ActorSheetSS2e.#onEffectCreate,
+      effectEdit: ActorSheetSS2e.#onEffectEdit,
+      effectToggle: ActorSheetSS2e.#onEffectToggle,
+      effectDelete: ActorSheetSS2e.#onEffectDelete,
+    },
   };
+
+  /** Owned effects and those transferred by items, as the sheet's Effects tab lists them. */
+  _prepareEffects() {
+    return [...this.actor.allApplicableEffects()].map((effect) => ({
+      id: effect.id,
+      parentId: effect.parent.id,
+      name: effect.name,
+      img: effect.img,
+      disabled: effect.disabled,
+      source: effect.parent === this.actor ? null : effect.parent.name,
+    }));
+  }
+
+  /** The ActiveEffect a clicked row stands for (on the actor or on one of its items). */
+  _effectFromRow(target) {
+    const { effectId, parentId } = target.closest('[data-effect-id]').dataset;
+    const parent = parentId === this.actor.id ? this.actor : this.actor.items.get(parentId);
+    return parent?.effects.get(effectId);
+  }
+
+  static async #onEffectCreate() {
+    const [effect] = await this.actor.createEmbeddedDocuments('ActiveEffect', [
+      { name: game.i18n.localize('SVNSEA2E.NewEffect'), img: 'icons/svg/aura.svg' },
+    ]);
+    effect?.sheet.render({ force: true });
+  }
+
+  static #onEffectEdit(event, target) {
+    this._effectFromRow(target)?.sheet.render({ force: true });
+  }
+
+  static #onEffectToggle(event, target) {
+    const effect = this._effectFromRow(target);
+    return effect?.update({ disabled: !effect.disabled });
+  }
+
+  static #onEffectDelete(event, target) {
+    return this._effectFromRow(target)?.deleteDialog();
+  }
 
   /** First tab shown; null for sheets without tabs. */
   static INITIAL_TAB = null;
@@ -83,6 +128,8 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
 
       // Fate Tab
       redemption: actorData.redemption,
+
+      effects: this._prepareEffects(),
     };
 
     // Prepare items.
