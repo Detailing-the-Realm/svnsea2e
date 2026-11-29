@@ -3,7 +3,7 @@ import { getItems, skillsToSheetData } from '../../helpers.js';
 import CharacterCreatorApp, { isBlankHero } from '../../apps/character-creator/creator-app.js';
 
 /**
- * Extend the basic ActorSheet with some very simple modifications
+ * Extend the base ActorSheetSS2e with some very simple modifications
  * @ext'../../dice.js't}
  */
 export class ActorSheetSS2ePlayerCharacter extends ActorSheetSS2e {

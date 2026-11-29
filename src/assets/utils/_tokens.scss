@@ -71,7 +71,7 @@
   --ss-suit-wands: #6b4a2b;
 }
 
-// Dark mode follows Foundry v13's own theme setting (.theme-dark on body or on the app).
+// Dark mode follows Foundry v14's own theme setting (.theme-dark on body or on the app).
 .theme-dark .svnsea2e,
 .svnsea2e.theme-dark,
 .theme-dark .svnsea2e-roll {
@@ -92,6 +92,6 @@
   --ss-pip-empty: rgba(237, 230, 216, 0.38);
   --ss-pip-full: var(--ss-gold);
   --ss-focus: var(--ss-gold);
-  // Foundry forces .themed.theme-light (color-scheme: light) on V1 apps; dark native controls to match
+  // A .themed.theme-light ancestor sets color-scheme: light; dark native controls to match
   color-scheme: dark;
 }

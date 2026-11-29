@@ -53,7 +53,10 @@ async function openSidebar(tab = 'chat') {
 test.beforeAll(async ({ browser }) => {
   page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
-  page.on('console', (msg) => msg.type() === 'error' && errors.push(`console: ${msg.text()}`));
+  // Foundry logs deprecations (logCompatibilityWarning) as warnings: on v14 any of them fails the test too
+  page.on('console', (msg) => {
+    if (msg.type() === 'error' || /deprecated/i.test(msg.text())) errors.push(`console ${msg.type()}: ${msg.text()}`);
+  });
 
   await page.goto('/join');
   await expect(page, 'the world must be launched (not on /setup)').toHaveURL(/\/join/);

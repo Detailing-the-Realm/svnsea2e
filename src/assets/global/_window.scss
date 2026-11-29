@@ -1,11 +1,9 @@
 // Nested inside .svnsea2e: `&` is the app's own root element (.application for AppV2).
-&.window-app .window-content,
 &.application .window-content {
   color: $f-c-dk;
   background: var(--ss-bg);
 }
 
-&.window-app .window-header,
 &.application .window-header {
   color: var(--ss-on-header);
   background: var(--ss-header-bg);

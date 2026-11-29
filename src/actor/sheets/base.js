@@ -19,7 +19,7 @@ export const editable = (method) =>
   };
 
 /**
- * Extend the basic ActorSheet class to do all the 7th Sea things!
+ * Extend ActorSheetV2 to do all the 7th Sea things!
  * This sheet is an Abstract layer which is not used.
  * Subclasses set `static PARTS` (one `sheet` part) and `static INITIAL_TAB`.
  */

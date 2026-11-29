@@ -1,0 +1,69 @@
+{
+  "_id": "90cc50e322d03c8f",
+  "name": "Guida al Combattimento",
+  "pages": [
+    {
+      "_id": "2bf202f987506b93",
+      "name": "Sequenza d'Azione",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Quando più Eroi sono coinvolti, o un Eroe affronta un Malvagio, il tempo si misura in <strong>Round</strong>. Ogni Round ha cinque passi.</p><ol><li><strong>Approccio.</strong> Ognuno dichiara cosa vuole fare; il GM indica la combinazione Tratto + Abilità.</li><li><strong>Conseguenze e Opportunità.</strong> Il GM dice cosa succede se non si interviene, ed eventuali Limiti di Tempo.</li><li><strong>Tiri e Incrementi.</strong> Tutti tirano insieme e contano gli Incrementi.</li><li><strong>Azioni.</strong> Agisce chi ha più Incrementi rimasti e ne spende almeno uno. A parità decidono gli Eroi; i Malvagi vincono sempre i pareggi contro gli Eroi.</li><li><strong>Fine del Round.</strong> Chi non ha più Incrementi non agisce. Quando tutti li hanno finiti, si decide se proseguire.</li></ol><p>Più Incrementi su un'unica Azione si spendono tutti insieme: non si può rinforzare un'Azione dopo.</p>"
+      },
+      "sort": 100000,
+      "_key": "!journal.pages!90cc50e322d03c8f.2bf202f987506b93"
+    },
+    {
+      "_id": "5abf146e892ab9a4",
+      "name": "Incrementi e Iniziativa",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Dopo aver tirato la Riserva di Rischio, si formano somme di dadi pari o superiori a 10. Ogni 10 (o più) ottenuto è un <strong>Incremento</strong>. I dadi che non formano una somma da 10 non danno Incrementi.</p><p>Non esiste un tiro d'iniziativa separato: agisce per primo chi ha più Incrementi rimasti.</p>"
+      },
+      "sort": 200000,
+      "_key": "!journal.pages!90cc50e322d03c8f.5abf146e892ab9a4"
+    },
+    {
+      "_id": "6f157e6ebf88487f",
+      "name": "Ferite e Ferite Drammatiche",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Chi infligge danni spende Incrementi: <strong>1 Incremento = 1 Ferita</strong>. Chi le subisce può evitarle subito spendendo i propri Incrementi, uno a uno, anche fuori dal proprio turno.</p><p>Le armi da fuoco di Eroi e Malvagi aggiungono 1 Ferita Drammatica che non si può evitare; ricaricare costa 5 Incrementi.</p><p>Le Ferite riempiono la Spirale della Morte; ogni stella è una <strong>Ferita Drammatica</strong>:</p><ul><li>1+: 1 dado bonus su tutti i Rischi;</li><li>2+: i Malvagi ricevono 2 dadi bonus contro l'Eroe;</li><li>3+: i 10 esplodono;</li><li>4: l'Eroe è <strong>Inerme</strong>.</li></ul>"
+      },
+      "sort": 300000,
+      "_key": "!journal.pages!90cc50e322d03c8f.6f157e6ebf88487f"
+    },
+    {
+      "_id": "210807720cdc2540",
+      "name": "Squadre di Sgherri",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Una Squadra ha un solo valore, la <strong>Forza</strong>, pari al numero dei suoi membri.</p><ul><li>Ogni Incremento speso contro la Squadra ne riduce la Forza di 1.</li><li>Se non è stata ridotta a zero, infligge a un singolo Eroe Ferite pari alla Forza attuale.</li><li>Tra un Round e l'altro le Squadre possono unirsi o dividersi.</li></ul>"
+      },
+      "sort": 400000,
+      "_key": "!journal.pages!90cc50e322d03c8f.210807720cdc2540"
+    }
+  ],
+  "sort": 100000,
+  "flags": {},
+  "_key": "!journal!90cc50e322d03c8f"
+}

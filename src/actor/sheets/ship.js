@@ -23,8 +23,8 @@ const CREW_ROLES = [
 ];
 
 /**
- * Extend the basic ItemSheet with some very simple modifications
- * @extends {ItemSheet}
+ * Extend the base ActorSheetSS2e with some very simple modifications
+ * @extends {ActorSheetSS2e}
  */
 export class ActorSheetSS2eShip extends ActorSheetSS2e {
   static DEFAULT_OPTIONS = {
