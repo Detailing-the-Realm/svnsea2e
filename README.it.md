@@ -100,6 +100,16 @@ Le storie si creano meglio nella scheda del personaggio giocatore, non nella dir
 
 ![scheda della nave](https://user-images.githubusercontent.com/1393032/97649212-231ebe80-1a2d-11eb-927f-e304dcce6b9b.png)
 
+### Battaglie navali
+
+Le battaglie navali (manuale base, cap. 07) usano le regole del manuale, senza motori esterni.
+
+* **Sequenza d'Azione:** una battaglia è una normale Sequenza d'Azione. Approcci, Tratto + Abilità e iniziativa per numero di Incrementi (10+). Non c'è iniziativa d20.
+* **Traccia della nave:** 5 Colpi valgono 1 Colpo Critico (6 per un'origine Castille). 4 Colpi Critici (5 con il background Battaglia Famosa) rendono la nave **Danneggiata**: non spara e non previene i Colpi. Il Colpo successivo la **affonda**.
+* **Ciurme:** l'Equipaggio è 10 (+5 per Eisen), diviso in Ciurme che agiscono come Squadre di Bruti a fine Round. Una Ciurma tira dadi pari alla propria Forza e spende tutti gli Incrementi su un bersaglio: 1 Incremento = 1 Colpo o 1 Ferita. Ogni Ferita subita toglie 1 di Forza.
+* **Ruoli a bordo** (Capitano, Nostromo, Cannoniere…) e **Conseguenze** (timone, albero, mitraglia) sono narrativi. Origini, background e avventure sono bonus decisi dal GM. Sono automatizzati solo la traccia e il +1 delle avventure di combattimento.
+* **Fuori dal manuale:** speronamento, tabelle dei danni critici, movimento e vento non sono implementati, perché il cap. 07 non li prevede.
+
 ### Punti Pericolo
 
 ![punti pericolo](https://user-images.githubusercontent.com/1393032/97649281-53665d00-1a2d-11eb-8b9c-c629d51a025d.png)
@@ -136,6 +146,16 @@ Il mazzo viene generato dal PDF del manuale in tre passaggi. Ogni passaggio usa 
 3. `node tools/build-sorte-deck.mjs` scrive il compendio `src/packs/sorte-deck/sorte-deck.json` e sincronizza le chiavi `SORTE.*` in `public/lang/en.json` e `it.json`. Poi esegui `npm test` per verificare il mazzo e le chiavi di lingua.
 
 `npm run build` compila poi tutti i compendi, compreso quello della Sorte.
+
+### Test E2E
+
+I test end-to-end usano Playwright contro un'istanza Foundry in esecuzione su `http://localhost:30000`, con il mondo `svnsea2e-test` già avviato.
+
+1. Esegui `npm run build` e ricarica Foundry: il server serve la cartella `dist`, quindi una build vecchia fa fallire i test.
+2. Se il mondo richiede una password, impostala in `FOUNDRY_PASSWORD`.
+3. Lancia il test delle battaglie navali con `npx playwright test tests/e2e/naval-combat.e2e.js --headed --project=chromium`. `SLOWMO` (predefinito 250 ms) rallenta le azioni: `SLOWMO=0` per un run rapido.
+
+I test creano documenti temporanei (scene, attori, combattimenti) e li eliminano a fine run. Screenshot in `tests/screenshots/`. I file `*.e2e.js` non sono eseguiti da Jest, che cerca `*.spec.js`.
 
 ### Release
 

@@ -1,5 +1,5 @@
 jest.mock('./combat.js', () => ({ updateInitiative: jest.fn(), actorFromRef: jest.fn() }));
-import { registerWoundsQuery, resolveWounds } from './wounds-chat.js';
+import { crewAttack, hideWoundsControls, registerWoundsQuery, resolveWounds } from './wounds-chat.js';
 
 describe('taking Wounds on the GM client', () => {
   let target;
@@ -102,10 +102,90 @@ describe('taking Hits on a ship', () => {
     expect(ship.update).toHaveBeenCalledWith({ 'system.wounds.value': 3, 'system.dwounds.value': 0 });
   });
 
+  it('hides the prevent field from an owner without a Hero, who could not spend Raises', () => {
+    const card = () => {
+      const prevent = { remove: jest.fn() };
+      const html = {
+        querySelector: (sel) => (sel === '[name=prevent]' ? { closest: () => prevent } : null),
+      };
+      return { html, prevent };
+    };
+    ship.isOwner = true;
+    global.game.user = { character: null };
+    const lonely = card();
+    hideWoundsControls(message, lonely.html);
+    expect(lonely.prevent.remove).toHaveBeenCalled();
+
+    global.game.user = { character: hero };
+    const crewed = card();
+    hideWoundsControls(message, crewed.html);
+    expect(crewed.prevent.remove).not.toHaveBeenCalled();
+  });
+
   it('lets nobody prevent Hits on a Damaged ship, and the Hit sinks her', async () => {
     Object.assign(ship.system, { damaged: true, wounds: { value: 20, max: 20 }, dwounds: { value: 4, max: 4 } });
     await resolveWounds({ messageId: 'm1', prevent: 3, apply: 'hull', userId: 'owner' });
     expect(updateInitiative).not.toHaveBeenCalled();
     expect(ship.update).toHaveBeenCalledWith(expect.objectContaining({ 'system.sunk': true }));
+  });
+});
+
+describe('a Crew acting at the end of the Round', () => {
+  let ship;
+  let enemy;
+  let prompt;
+
+  beforeEach(() => {
+    enemy = { uuid: 'Actor.e1', type: 'ship', name: 'Nemica', system: { wounds: { value: 0 }, crews: [], damaged: false } };
+    ship = {
+      isOwner: true,
+      system: { damaged: false, sunk: false, crews: [{ name: 'Prua', strength: 4 }, { name: '', strength: 0 }] },
+    };
+    prompt = jest.fn(async () => 0);
+    global.Roll = class {
+      constructor(formula) {
+        this.formula = formula;
+      }
+      async evaluate() {
+        // 9+1 and 5+5: two Raises
+        this.dice = [{ results: [9, 1, 5, 5].map((result) => ({ result })) }];
+        return this;
+      }
+    };
+    global.ChatMessage = { create: jest.fn(async (data) => data), getSpeaker: () => ({}) };
+    global.ui = { notifications: { warn: jest.fn() } };
+    global.game = {
+      user: { targets: { size: 1, first: () => ({ actor: enemy }) } },
+      i18n: { localize: (k) => k },
+    };
+    global.fromUuidSync = () => enemy;
+    global.foundry = {
+      applications: { api: { DialogV2: { prompt } }, handlebars: { renderTemplate: jest.fn(async () => '') } },
+    };
+  });
+
+  it('rolls its Strength and posts its Raises, plus the Adventure bonus', async () => {
+    await crewAttack(ship, 0);
+    expect(ChatMessage.create.mock.calls[0][0].flags.svnsea2e.wounds).toMatchObject({
+      target: 'Actor.e1', wounds: 2, crew: 'Prua', dice: [9, 5, 5, 1],
+    });
+
+    prompt.mockResolvedValue(1);
+    await crewAttack(ship, 0);
+    expect(ChatMessage.create.mock.calls[1][0].flags.svnsea2e.wounds.wounds).toBe(3);
+  });
+
+  it('does not act for a Damaged or sunk ship, a Crew with no Strength, or a wrong index', async () => {
+    await crewAttack(ship, 1);
+    await crewAttack(ship, 7);
+    await crewAttack({ ...ship, system: { ...ship.system, damaged: true } }, 0);
+    await crewAttack({ ...ship, system: { ...ship.system, sunk: true } }, 0);
+    expect(ChatMessage.create).not.toHaveBeenCalled();
+  });
+
+  it('posts nothing when the dialog is closed', async () => {
+    prompt.mockResolvedValue(null);
+    await crewAttack(ship, 0);
+    expect(ChatMessage.create).not.toHaveBeenCalled();
   });
 });

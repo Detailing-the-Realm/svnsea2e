@@ -9,6 +9,8 @@ import {
   stepCounter,
   shipDerived,
   shipTrack,
+  shipOriginKey,
+  shipOriginLabels,
   shipHitsUpdate,
   crewWoundsUpdate,
   spendHeroPoints,
@@ -161,6 +163,33 @@ describe('shipTrack', () => {
     const { hitsMax, criticalsMax } = shipTrack({ castille: true });
     expect(dramaticFromWounds(6, hitsMax, criticalsMax)).toBe(1);
     expect(dramaticFromWounds(5, hitsMax, criticalsMax)).toBe(0);
+  });
+});
+
+describe('shipOriginKey', () => {
+  const labels = { castille: 'Castille', vesten: 'Vestenmennavenjar' };
+
+  test.each([
+    ['castille', 'castille'],
+    ['  Castille ', 'castille'],
+    ['Castilla', 'castille'], // a Spanish client's label: same track for an Italian GM
+    ['Castilha', 'castille'],
+    ['vestenmennavenjar', 'vesten'],
+    ['Atlantide', null],
+    ['', null],
+    [undefined, null],
+  ])('%p -> %p', (origin, key) => {
+    expect(shipOriginKey(origin, labels)).toBe(key);
+  });
+});
+
+describe('shipOriginLabels', () => {
+  it('turns localization keys into names in the current language', () => {
+    const origins = { castille: 'SVNSEA2E.NationCastille', vesten: 'SVNSEA2E.NationVesten' };
+    const names = { 'SVNSEA2E.NationCastille': 'Castiglia', 'SVNSEA2E.NationVesten': 'Vesten' };
+    const labels = shipOriginLabels(origins, (key) => names[key]);
+    expect(labels).toEqual({ castille: 'Castiglia', vesten: 'Vesten' });
+    expect(shipOriginKey('castiglia', labels)).toBe('castille');
   });
 });
 

@@ -118,8 +118,11 @@ async function askCrewBonus() {
 /** Only the target's owners see the controls, and only until the Wounds are taken. */
 export function hideWoundsControls(message, html) {
   const state = stateOf(message);
-  if (state && (state.result || !fromUuidSync(state.target)?.isOwner))
-    html.querySelector('.wounds-take')?.remove();
+  if (!state) return;
+  const target = fromUuidSync(state.target);
+  if (state.result || !target?.isOwner) return html.querySelector('.wounds-take')?.remove();
+  // Hits on a ship are prevented with this user's own Hero: without one the field would be ignored
+  if (isShip(target) && !game.user.character) html.querySelector('[name=prevent]')?.closest('label')?.remove();
 }
 
 export function woundsChatHandler() {

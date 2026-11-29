@@ -1,6 +1,6 @@
-import { template_schema_base, template_schema_details, template_schema_features } from "./shared";
+import { template_schema_base } from "./shared";
 
-import { shipDerived, shipTrack } from "../rules";
+import { shipDerived, shipOriginKey, shipOriginLabels, shipTrack } from "../rules";
 
 const {
   ArrayField,
@@ -32,13 +32,6 @@ const shipSchema = {
 // Ship Backgrounds are hand-made or from the compendium: only the name identifies them
 const FAMOUS_BATTLE_NAMES = ["battaglia famosa", "famous battle"];
 
-/** The origin field is free text: Castille by its key or its label in the current language. */
-function isCastillian(origin) {
-  const value = origin?.trim().toLowerCase();
-  if (!value) return false;
-  return value === "castille" || value === game.i18n?.localize("SVNSEA2E.NationCastille").toLowerCase();
-}
-
 export class ShipModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return shipSchema;
@@ -49,7 +42,9 @@ export class ShipModel extends foundry.abstract.TypeDataModel {
     const famousBattle = !!this.parent?.items?.some(
       (i) => i.type === "shipbackground" && FAMOUS_BATTLE_NAMES.includes(i.name?.trim().toLowerCase()),
     );
-    const track = shipTrack({ castille: isCastillian(this.origin), famousBattle });
+    const labels = shipOriginLabels(CONFIG.SVNSEA2E?.shipOrigins, (text) => game.i18n?.localize(text) ?? text);
+    const castille = shipOriginKey(this.origin, labels) === "castille";
+    const track = shipTrack({ castille, famousBattle });
     this.wounds.max = track.hitsMax;
     this.wounds.value = Math.min(this.wounds.value, track.hitsMax);
     this.dwounds.max = track.criticalsMax;

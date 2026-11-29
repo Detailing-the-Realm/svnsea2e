@@ -41,4 +41,26 @@ describe('SvnSea2EActor._preUpdate', () => {
     await hero()._preUpdate(changed, {}, {});
     expect(changed.system.dwounds.value).toBe(0);
   });
+
+  const sunkShip = () => {
+    const actor = Object.create(SvnSea2EActor.prototype);
+    actor.type = 'ship';
+    actor.system = { wounds: { value: 20, max: 20 }, dwounds: { value: 4, max: 4 }, sunk: true };
+    return actor;
+  };
+
+  it('refloats a sunk ship when her Hits go back below the full track', async () => {
+    const changed = { system: { wounds: { value: 19 } } };
+    await sunkShip()._preUpdate(changed, {}, {});
+    expect(changed.system.sunk).toBe(false);
+  });
+
+  it('leaves sunk alone when the update sets it or the track stays full', async () => {
+    const sinking = { system: { wounds: { value: 20 }, sunk: true } };
+    await sunkShip()._preUpdate(sinking, {}, {});
+    expect(sinking.system.sunk).toBe(true);
+    const full = { system: { wounds: { value: 20 } } };
+    await sunkShip()._preUpdate(full, {}, {});
+    expect(full.system.sunk).toBeUndefined();
+  });
 });

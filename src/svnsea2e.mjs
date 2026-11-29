@@ -56,7 +56,7 @@ import { SorteCardModel } from './card/card-sorte-model.js';
 import { animateSorteReveal, hideSorteActions, postSorteDraw, registerSorteQuery, sorteChatHandler } from './card/sorte-chat.js';
 import { SorteReadingApp } from './card/sorte-reading-app.js';
 import { compareInitiative } from './actor/rules.js';
-import { resetRaisesForRound, spendRaise } from './combat.js';
+import { clearRaisesAfterCombat, resetRaisesForRound, spendRaise } from './combat.js';
 import { hideWoundsControls, inflictWounds, registerWoundsQuery, woundsChatHandler } from './wounds-chat.js';
 import { ItemSheetSS2eHubris } from './item/sheets/hubris.js';
 import { ItemSheetSS2eVirtue } from './item/sheets/virtue.js';
@@ -410,6 +410,9 @@ Hooks.on('renderCardsDirectory', (app) => {
 Hooks.on('updateCombat', (combat, changes, options) => {
   if ('round' in changes && options.direction === 1) resetRaisesForRound(combat);
 });
+
+// deleteCombat reaches every client; the active GM does the write, checked inside
+Hooks.on('deleteCombat', clearRaisesAfterCombat);
 
 // V14 names this hook after the app class (get{Class}ContextOptions), not after the Combatant
 Hooks.on('getCombatTrackerContextOptions', (app, options) => {

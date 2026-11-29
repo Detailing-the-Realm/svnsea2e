@@ -46,6 +46,12 @@ export function resetRaisesForRound(combat) {
   for (const c of combat.combatants) c.actor?.update({ system: { initiative: 0 } });
 }
 
+/** A deleted fight leaves no Raises on its actors, or they could still be spent out of combat: the active GM clears them. */
+export function clearRaisesAfterCombat(combat) {
+  if (!game.users.activeGM?.isSelf) return;
+  for (const c of combat.combatants) if (c.actor?.system.initiative) c.actor.update({ system: { initiative: 0 } });
+}
+
 /** Who the combat HUD shows: a player their own combatants, the GM (who owns everyone) only whoever acts now. */
 export function hudCombatants(combat, user) {
   if (!combat) return [];

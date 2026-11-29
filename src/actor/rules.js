@@ -75,6 +75,28 @@ export function shipTrack({ castille = false, famousBattle = false } = {}) {
   return { hitsPerCritical, criticalsMax, hitsMax: hitsPerCritical * criticalsMax };
 }
 
+// shortcut: only Castille has a rule on the track, so only its translated labels are listed; add others when an Origin gains one
+const ORIGIN_ALIASES = { castille: ['castilla', 'castilha'] };
+
+/** The Origins' names in the current language, from their localization keys (`localize` is game.i18n.localize). */
+export function shipOriginLabels(origins = {}, localize = (text) => text) {
+  return Object.fromEntries(Object.entries(origins).map(([key, text]) => [key, localize(text)]));
+}
+
+/**
+ * The Origin key of a ship's free-text origin: the key itself, its name in `labels` (from shipOriginLabels),
+ * or a known translation, so every client finds the same Origin whatever its language.
+ */
+export function shipOriginKey(origin, labels = {}) {
+  const value = origin?.trim().toLowerCase();
+  if (!value) return null;
+  return (
+    Object.keys(labels).find(
+      (k) => k === value || String(labels[k]).toLowerCase() === value || ORIGIN_ALIASES[k]?.includes(value),
+    ) ?? null
+  );
+}
+
 /** Actor update for `hits` more Hits on a ship: any Hit once she is Damaged (or past the track) sinks her (cap. 7). */
 export function shipHitsUpdate(system, hits) {
   const update = woundsUpdate(system, hits, 0);

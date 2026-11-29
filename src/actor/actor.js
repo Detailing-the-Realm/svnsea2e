@@ -37,6 +37,10 @@ export class SvnSea2EActor extends Actor {
       const dw = Math.min(dramaticFromWounds(wounds, w.max, dwounds.max), dwounds.max);
       if (dw > dwounds.value) foundry.utils.setProperty(changed, "system.dwounds.value", dw);
     }
+    // Hits taken back below a full track refloat a ship (a wrong Hit, a new hull); sinking sets sunk explicitly
+    const sunk = foundry.utils.getProperty(changed, "system.sunk");
+    if (this.type === ActorType.SHIP && wounds !== undefined && sunk === undefined && wounds < this.system.wounds.max)
+      foundry.utils.setProperty(changed, "system.sunk", false);
     return super._preUpdate(changed, options, user);
   }
 

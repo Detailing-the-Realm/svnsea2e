@@ -1,4 +1,27 @@
-import { actorFromRef, updateInitiative, resetRaisesForRound, spendRaise, hudCombatants, setRaisesFromRoll } from './combat.js';
+import { actorFromRef, updateInitiative, resetRaisesForRound, spendRaise, hudCombatants, setRaisesFromRoll, clearRaisesAfterCombat } from './combat.js';
+
+describe('clearRaisesAfterCombat', () => {
+  const fight = () => {
+    const hero = { system: { initiative: 3 }, update: jest.fn() };
+    const idle = { system: { initiative: 0 }, update: jest.fn() };
+    return { hero, idle, combat: { combatants: [{ actor: hero }, { actor: idle }, { actor: null }] } };
+  };
+
+  it('the active GM clears the Raises left on the actors of a deleted fight', () => {
+    const { hero, idle, combat } = fight();
+    global.game = { users: { activeGM: { isSelf: true } } };
+    clearRaisesAfterCombat(combat);
+    expect(hero.update).toHaveBeenCalledWith({ system: { initiative: 0 } });
+    expect(idle.update).not.toHaveBeenCalled();
+  });
+
+  it('other clients do nothing', () => {
+    const { hero, combat } = fight();
+    global.game = { users: { activeGM: { isSelf: false } } };
+    clearRaisesAfterCombat(combat);
+    expect(hero.update).not.toHaveBeenCalled();
+  });
+});
 
 describe('updateInitiative', () => {
   it('still updates the fight when a combatant has lost its actor', () => {

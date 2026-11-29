@@ -1,6 +1,7 @@
 import ActorSheetSS2e, { editable } from './base.js';
 import { getItems } from '../../helpers.js';
 import { crewAttack } from '../../wounds-chat.js';
+import { shipOriginKey, shipOriginLabels } from '../rules.js';
 
 /** Crew roles in roster order, with their label keys. */
 const CREW_ROLES = [
@@ -79,8 +80,7 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
     sheetData.actorId = this.actor.id;
     const origins = CONFIG.SVNSEA2E.shipOrigins;
     sheetData.shipOrigins = Object.values(origins);
-    const origin = actorData.origin?.trim().toLowerCase();
-    const key = Object.keys(origins).find((k) => k === origin || origins[k].toLowerCase() === origin);
+    const key = shipOriginKey(actorData.origin, shipOriginLabels(origins, (text) => game.i18n.localize(text)));
     sheetData.originHint = key ? game.i18n.localize(`SVNSEA2E.ShipOriginHint.${key}`) : '';
   }
 

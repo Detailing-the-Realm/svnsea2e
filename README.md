@@ -87,6 +87,16 @@ Stories are a type best created in the player character sheet and not added to t
 ### Ship Creation
 ![ship sheet](https://user-images.githubusercontent.com/1393032/97649212-231ebe80-1a2d-11eb-927f-e304dcce6b9b.png)
 
+### Naval Battles
+
+Naval battles (core rulebook, cap. 07) use the rulebook's rules, implemented natively, with no external combat engine.
+
+* **Action Sequence:** a battle is a normal Action Sequence: approaches, Trait + Skill and initiative by number of Raises (10+). There is no d20 initiative.
+* **Ship track:** 5 Hits make 1 Critical Hit (6 for a Castillian origin). 4 Critical Hits (5 with the Battaglia Famosa background) make the ship **Damaged**: it can't fire or prevent Hits. The next Hit **sinks** her.
+* **Crews:** the Crew totals 10 (+5 for Eisen), split into Crews that act as Brute squads at the end of the Round. A Crew rolls dice equal to its Strength and spends all its Raises on one target: 1 Raise = 1 Hit or 1 Wound. Each Wound taken costs 1 Strength.
+* **Shipboard roles** (Captain, Bosun, Gunner…) and **consequences** (rudder, mast, grapeshot) are narrative. Origins, backgrounds and adventures are situational bonuses decided by the GM. Only the track and the +1 of combat adventures are automated.
+* **Out of scope:** ramming, critical damage tables, movement and wind are not implemented, because cap. 07 does not cover them.
+
 ### Danger Points
 ![danger points](https://user-images.githubusercontent.com/1393032/97649281-53665d00-1a2d-11eb-8b9c-c629d51a025d.png)
 
@@ -122,6 +132,16 @@ The deck is generated from the rulebook PDF in three steps. Each step needs the 
 3. `node tools/build-sorte-deck.mjs` writes the compendium `src/packs/sorte-deck/sorte-deck.json` and syncs the `SORTE.*` keys in `public/lang/en.json` and `it.json`. Then run `npm test` to check the deck and the locale keys.
 
 `npm run build` then compiles every compendium, Sorte included.
+
+### End-to-end tests
+
+The E2E tests use Playwright against a running Foundry instance at `http://localhost:30000`, with the `svnsea2e-test` world already launched.
+
+1. Run `npm run build` and reload Foundry: the server serves the `dist` folder, so a stale build makes the tests fail.
+2. If the world asks for a password, set it in `FOUNDRY_PASSWORD`.
+3. Run the naval battle test with `npx playwright test tests/e2e/naval-combat.e2e.js --headed --project=chromium`. `SLOWMO` (default 250 ms) slows the actions down: use `SLOWMO=0` for a fast run.
+
+The tests create temporary documents (scenes, actors, combats) and delete them at the end of the run. Screenshots go to `tests/screenshots/`. The `*.e2e.js` files are not run by Jest, which looks for `*.spec.js`.
 
 ### Releases
 
