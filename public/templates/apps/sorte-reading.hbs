@@ -1,0 +1,28 @@
+<section class="sorte-reading">
+  <p class="sorte-reading__note">{{localize "SORTE.Reading.HouseRule"}}</p>
+
+  <nav class="sorte-reading__layouts" aria-label="{{localize "SORTE.Reading.Layout"}}">
+    {{#each layouts}}
+      <button type="button" data-action="setLayout" data-layout="{{value}}" class="{{#if active}}is-active{{/if}}">{{label}}</button>
+    {{/each}}
+  </nav>
+
+  <div class="sorte-reading__spread">
+    {{#each cards}}
+      <figure class="sorte-reading__slot{{#if reversed}} is-reversed{{/if}}">
+        <button type="button" data-action="flip" data-index="{{index}}">
+          <img src="{{#if revealed}}{{face}}{{else}}{{back}}{{/if}}" alt="{{#if revealed}}{{name}}{{else}}{{localize "SORTE.Draw.Hidden"}}{{/if}}">
+        </button>
+        {{#if revealed}}
+          <figcaption>{{name}} · {{orientation}}</figcaption>
+        {{/if}}
+      </figure>
+    {{/each}}
+  </div>
+
+  <footer class="sorte-reading__actions">
+    <button type="button" data-action="draw">{{localize "SORTE.Reading.Draw"}}</button>
+    <button type="button" data-action="drawChat">{{localize "SORTE.Action.DrawToChat"}}</button>
+    <button type="button" data-action="publish">{{localize "SORTE.Reading.Publish"}}</button>
+  </footer>
+</section>

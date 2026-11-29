@@ -83,6 +83,9 @@
   @import 'components/toolbox';
 }
 
+// Top level, not nested: the Sorte chat cards and app carry their own class names.
+@import 'components/sorte';
+
 @media (prefers-reduced-motion: reduce) {
   .svnsea2e *,
   .svnsea2e-roll * {

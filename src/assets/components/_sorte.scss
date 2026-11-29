@@ -1,0 +1,121 @@
+// Carte della Sorte: chat cards, reading of Fate and the sidebar button. Card art is 898x1488 (about 0.6).
+$sorte-card-w: 120px;
+$sorte-card-h: calc(#{$sorte-card-w} * 1488 / 898);
+
+.sorte-draw,
+.sorte-reading-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: center;
+
+  &__card,
+  .sorte-reading-chat__card img,
+  .sorte-reading__slot img {
+    width: $sorte-card-w;
+    height: $sorte-card-h;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  .is-reversed > img,
+  &__card.is-reversed,
+  .sorte-reading__slot.is-reversed img {
+    transform: rotate(180deg);
+  }
+
+  &__meaning {
+    display: none;
+    font-size: 0.9em;
+  }
+
+  &.is-open &__meaning {
+    display: block;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+}
+
+.sorte-reading-chat {
+  &__cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: $sorte-card-w;
+  }
+
+  &__name,
+  &__orientation {
+    font-size: 0.85em;
+  }
+}
+
+.sorte-reading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &__note {
+    font-size: 0.85em;
+    opacity: 0.8;
+    margin: 0;
+  }
+
+  &__layouts {
+    display: flex;
+    gap: 0.25rem;
+
+    button.is-active {
+      font-weight: bold;
+    }
+  }
+
+  &__spread {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  &__slot {
+    margin: 0;
+    text-align: center;
+    width: $sorte-card-w;
+
+    button {
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    figcaption {
+      font-size: 0.8em;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.25rem;
+  }
+}
+
+.sorte-sidebar-open {
+  margin: 0.25rem 0;
+}

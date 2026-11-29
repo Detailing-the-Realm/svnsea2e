@@ -52,6 +52,9 @@ import { ItemSheetSS2eSorcery } from './item/sheets/sorcery.js';
 import { ItemSheetSS2eStory } from './item/sheets/story.js';
 
 import { chatEventHandler, hideBuyDice } from './eventhandler.js';
+import { SorteCardModel } from './card/card-sorte-model.js';
+import { hideSorteActions, registerSorteQuery, sorteChatHandler } from './card/sorte-chat.js';
+import { SorteReadingApp } from './card/sorte-reading-app.js';
 import { compareInitiative } from './actor/rules.js';
 import { updateInitiative } from './combat.js';
 import { ItemSheetSS2eHubris } from './item/sheets/hubris.js';
@@ -126,6 +129,7 @@ Hooks.once('init', async function () {
   CONFIG.Item.dataModels[ItemTypes.HUBRIS] = HubrisModel;
   CONFIG.Item.dataModels[ItemTypes.SORCERY] = SorceryModel;
   CONFIG.Item.dataModels[ItemTypes.STORY] = StoryModel;
+  CONFIG.Card.dataModels.sorte = SorteCardModel;
 
   // Register System Settings
   registerSystemSettings();
@@ -305,6 +309,8 @@ Hooks.once('ready', async function () {
   }
 
   chatEventHandler();
+  sorteChatHandler();
+  registerSorteQuery();
 
   game.svnsea2e.toolbox.render(true);
 });
@@ -374,6 +380,19 @@ Hooks.on('preCreateActor', function (document, entity, options, userId) {
 });
 
 Hooks.on('renderChatMessageHTML', hideBuyDice);
+Hooks.on('renderChatMessageHTML', hideSorteActions);
+
+// Entry point to the Sorte from the Cards sidebar: opens the reading of Fate.
+Hooks.on('renderCardsDirectory', (app) => {
+  const header = app.element.querySelector('.directory-header') ?? app.element;
+  if (header.querySelector('.sorte-sidebar-open')) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'sorte-sidebar-open';
+  button.textContent = game.i18n.localize('SORTE.Sidebar.Open');
+  button.addEventListener('click', () => new SorteReadingApp().render({ force: true }));
+  header.prepend(button);
+});
 
 Hooks.on('getCombatantContextOptions', (app, options) => {
   const combatant = (li) => app.viewed?.combatants.get(li.dataset.combatantId);
