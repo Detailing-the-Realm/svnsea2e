@@ -1,0 +1,15 @@
+{
+  "_id": "8ac249d458ae0267",
+  "name": "Ceolmund il Protettore",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Simbolo del sacrificio: morì incassando i colpi destinati ai compagni. Tratto Maggiore: Risolutezza. Tratto Minore: Grazia.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!8ac249d458ae0267"
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "b13161c134658cea",
+  "name": "Cipiglio d'Inverno",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Diventa una lama di ghiaccio monouso: se ferisce un non-morto, questo resta stordito e non agisce per il resto del Round. Unguento Minore: dura fino a fine Round salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!b13161c134658cea"
+}

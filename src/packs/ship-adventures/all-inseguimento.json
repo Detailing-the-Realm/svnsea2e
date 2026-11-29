@@ -1,0 +1,11 @@
+{
+  "_id": "1ed694d1826ab6a6",
+  "name": "All'Inseguimento",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: fuggire da una città inseguiti dalle autorità. Premio: la Nave torna a pieno Equipaggio in 12 ore invece di 24.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!1ed694d1826ab6a6"
+}

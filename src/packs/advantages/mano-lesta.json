@@ -1,0 +1,18 @@
+{
+  "_id": "cc41505fdd25930d",
+  "name": "Mano Lesta",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe sottrae o infila un oggetto addosso a un personaggio senza essere notato.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!cc41505fdd25930d"
+}

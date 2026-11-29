@@ -1,0 +1,12 @@
+{
+  "_id": "cbc0b6d06f8af14b",
+  "name": "Eisenfaust",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Stile difensivo eiseniano: spadone a una mano e guanto d'arme (panzerhand) per deviare o afferrare l'arma nemica e punire gli errori dell'avversario.</p>",
+    "bonus": "<p><strong>Risposta di Ferro</strong>: con arma pesante a una mano e panzerhand, sostituisce la Risposta; previene Ferite pari a Risolutezza+Mischia e ne infligge pari a Vigore+Mischia, una volta per Round.</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!cbc0b6d06f8af14b"
+}

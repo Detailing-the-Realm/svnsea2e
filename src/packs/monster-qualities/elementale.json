@@ -1,0 +1,12 @@
+{
+  "_id": "903c1bc4278033bd",
+  "name": "Elementale",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Il GM sceglie un elemento: usandolo o esposto a esso il Malvagio tira 5 Dadi Bonus, la Squadra infligge Ferite doppie. Ignora le Ferite causate dal proprio elemento.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "elemental"
+  },
+  "effects": [],
+  "_key": "!items!903c1bc4278033bd"
+}

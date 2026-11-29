@@ -1,0 +1,11 @@
+{
+  "_id": "a884392cd4532357",
+  "name": "Catturata dai Pirati",
+  "type": "shipbackground",
+  "system": {
+    "description": "<p>La Nave è passata per mani pirata e ha comparti segreti: 1 Carico (o persone) nascosto lì durante una Scena non può essere trovato se non da chi sa esattamente dove cercare. Non aumenta la capacità di carico.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!a884392cd4532357"
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "1b1c5e90375a4d68",
+  "name": "Hexe",
+  "type": "background",
+  "system": {
+    "description": "<p>Esperto di Hexenwerk, la stregoneria legata ai morti.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando mette da parte ogni altro dovere per dare pace ai morti.</p>",
+    "skills": [
+      "weaponry",
+      "notice",
+      "tempt",
+      "athletics",
+      "intimidate"
+    ],
+    "advantages": [
+      "Stomaco di Ferro",
+      "Stregoneria",
+      "Stregoneria"
+    ],
+    "nation": "eisen"
+  },
+  "effects": [],
+  "_key": "!items!1b1c5e90375a4d68"
+}

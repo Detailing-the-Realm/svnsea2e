@@ -1,0 +1,11 @@
+{
+  "_id": "b2228df1bb7b584b",
+  "name": "Fiducioso",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando crede senza riserve a una bugia o accetta un patto chiaramente truccato.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!b2228df1bb7b584b"
+}

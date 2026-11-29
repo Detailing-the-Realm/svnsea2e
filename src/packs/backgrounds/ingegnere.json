@@ -1,0 +1,24 @@
+{
+  "_id": "6b89bc5a28bdb550",
+  "name": "Ingegnere",
+  "type": "background",
+  "system": {
+    "description": "<p>Usa scienza, matematica e inventiva per risolvere problemi pratici.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando risolve un problema con le sue conoscenze tecniche.</p>",
+    "skills": [
+      "scholarship",
+      "aim",
+      "warfare",
+      "ride",
+      "convince"
+    ],
+    "advantages": [
+      "Mastro Artigiano",
+      "Orologio Biologico",
+      "Senso dell'Orientamento"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!6b89bc5a28bdb550"
+}

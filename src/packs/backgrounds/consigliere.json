@@ -1,0 +1,24 @@
+{
+  "_id": "d0225762b4e70a27",
+  "name": "Consigliere",
+  "type": "background",
+  "system": {
+    "description": "<p>Braccio destro di un Principe Mercante.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando corre un grosso rischio per proteggere i segreti di altri.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "notice",
+      "tempt",
+      "ride"
+    ],
+    "advantages": [
+      "Non Siamo Poi Tanto Diversi",
+      "Scafato"
+    ],
+    "nation": "vodacce"
+  },
+  "effects": [],
+  "_key": "!items!d0225762b4e70a27"
+}

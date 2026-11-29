@@ -1,0 +1,24 @@
+{
+  "_id": "e4560471b5d0d0ec",
+  "name": "Poseł (Inviato)",
+  "type": "background",
+  "system": {
+    "description": "<p>Consiglia tutti i votanti della Confederazione.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando insiste per una soluzione democratica anche quando non votare converrebbe.</p>",
+    "skills": [
+      "empathy",
+      "perform",
+      "intimidate",
+      "tempt",
+      "convince"
+    ],
+    "advantages": [
+      "Comando",
+      "Scuola di Maniere"
+    ],
+    "nation": "sarmatia"
+  },
+  "effects": [],
+  "_key": "!items!e4560471b5d0d0ec"
+}

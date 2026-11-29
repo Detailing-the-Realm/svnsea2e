@@ -1,0 +1,15 @@
+{
+  "_id": "d4c7ad5ea7e8d1a6",
+  "name": "Patto del Mare: Favori Minori",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Esempi: localizzare ogni nave entro 10 miglia, agitare o calmare le acque, respirare sott'acqua per una Scena, alzare o abbassare il livello dell'acqua, purificare un recipiente d'acqua. Si invoca con 1 Punto Eroe (più 1 Incremento in una Sequenza d'Azione); il dievas chiede in cambio un piccolo gesto.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sanderis",
+    "sorccat": "favor",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!d4c7ad5ea7e8d1a6"
+}

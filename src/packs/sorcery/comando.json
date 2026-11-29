@@ -1,0 +1,15 @@
+{
+  "_id": "21de39a12eeb770d",
+  "name": "Comando",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Richiama un animale della specie scelta e gli impartisce ordini; nei Rischi l'animale tira 5 dadi (+2 Dadi Bonus se il compito gli è congeniale). Attivarlo costa 1 Punto Eroe.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "gift",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!21de39a12eeb770d"
+}

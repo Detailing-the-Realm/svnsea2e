@@ -1,0 +1,15 @@
+{
+  "_id": "18b01c2937dcc2da",
+  "name": "Sete Rossa",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Spendendo 1 Incremento per spalmarselo addosso, tutti i non-morti presenti devono attaccare chi lo indossa. Unguento Minore: dura fino a fine Round salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!18b01c2937dcc2da"
+}

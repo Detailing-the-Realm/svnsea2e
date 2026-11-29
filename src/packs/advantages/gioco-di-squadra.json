@@ -1,0 +1,18 @@
+{
+  "_id": "1b58e78301e6846a",
+  "name": "Gioco di Squadra",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Quando crea un'Opportunità può spendere un secondo Incremento per attivarla a favore di un altro Eroe consenziente.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!1b58e78301e6846a"
+}

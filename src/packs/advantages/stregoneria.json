@@ -1,0 +1,18 @@
+{
+  "_id": "40896f23fe30083e",
+  "name": "Stregoneria",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Dà accesso alla Stregoneria della propria Nazione (vedi cap. 5). Può essere preso più volte per ottenere o potenziare capacità; dopo la creazione si acquisisce solo tramite una Storia. Molti Background lo elencano due volte di proposito.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": true
+  },
+  "effects": [],
+  "_key": "!items!40896f23fe30083e"
+}

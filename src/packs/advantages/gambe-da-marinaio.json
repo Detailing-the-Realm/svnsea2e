@@ -1,0 +1,18 @@
+{
+  "_id": "41f1901f8e9513cb",
+  "name": "Gambe da Marinaio",
+  "type": "advantage",
+  "system": {
+    "description": "<p>1 Dado Bonus in tutti i Rischi fisici svolti a bordo di una nave.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 1,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!41f1901f8e9513cb"
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "611f49b583af5338",
+  "name": "Mercenario",
+  "type": "background",
+  "system": {
+    "description": "<p>Mette la sua esperienza militare al servizio di chi paga meglio.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando sceglie un motivo più nobile del denaro.</p>",
+    "skills": [
+      "weaponry",
+      "notice",
+      "brawl",
+      "athletics",
+      "intimidate"
+    ],
+    "advantages": [
+      "Duro da Uccidere",
+      "Stomaco di Ferro"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!611f49b583af5338"
+}

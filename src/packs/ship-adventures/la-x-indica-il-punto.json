@@ -1,0 +1,11 @@
+{
+  "_id": "a4f120e4d2b22421",
+  "name": "La X Indica il Punto",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: trovare un tesoro sepolto. Premio: la Tesoreria della Nave guadagna Ricchezza 10.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!a4f120e4d2b22421"
+}

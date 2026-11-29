@@ -1,0 +1,12 @@
+{
+  "_id": "bc330cef696b3bbf",
+  "name": "Torres",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Stile castilliano nato dalla corrida: stocco in una mano e cappa nell'altra per nascondere i movimenti della lama.</p>",
+    "bonus": "<p><strong>Svolazzo del Matador</strong>: con una spada da scherma, la mano libera e una cappa, una volta per Round previene Ferite pari al Grado di Atletica.</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!bc330cef696b3bbf"
+}

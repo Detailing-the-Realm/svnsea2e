@@ -1,0 +1,23 @@
+{
+  "_id": "031b9bcfa0228157",
+  "name": "Dottore",
+  "type": "background",
+  "system": {
+    "description": "<p>Si prende cura di malati e feriti.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando cura le ferite di un Malvagio o quelle delle sue vittime innocenti.</p>",
+    "skills": [
+      "empathy",
+      "scholarship",
+      "notice",
+      "ride",
+      "convince"
+    ],
+    "advantages": [
+      "Fautore di Miracoli",
+      "Orologio Biologico"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!031b9bcfa0228157"
+}

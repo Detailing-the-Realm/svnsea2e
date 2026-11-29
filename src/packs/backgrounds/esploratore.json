@@ -1,0 +1,23 @@
+{
+  "_id": "f3ff43280e22b31a",
+  "name": "Esploratore",
+  "type": "background",
+  "system": {
+    "description": "<p>Il suo scopo è raggiungere gli angoli più remoti del mondo.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando vede un luogo che pochissimi a Théah hanno mai visto.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "sailing",
+      "athletics",
+      "ride"
+    ],
+    "advantages": [
+      "Lavorare sui Tetti",
+      "Riflessi Rapidi"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!f3ff43280e22b31a"
+}

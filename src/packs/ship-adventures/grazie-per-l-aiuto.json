@@ -1,0 +1,11 @@
+{
+  "_id": "9c979228d867ec1d",
+  "name": "Grazie per l'Aiuto",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: salvare l'equipaggio di una nave che affonda in condizioni disperate. Premio: tutti gli Eroi ottengono il Vantaggio Contatto con l'equipaggio salvato, che diventa un alleato fedele.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!9c979228d867ec1d"
+}

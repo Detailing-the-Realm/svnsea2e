@@ -1,0 +1,23 @@
+{
+  "_id": "142825351a85cbd2",
+  "name": "Ufficiale dell'Esercito",
+  "type": "background",
+  "system": {
+    "description": "<p>Arruolato nell'esercito, è salito in fretta a un ruolo di comando.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando prende il comando in una situazione pericolosa o violenta.</p>",
+    "skills": [
+      "ride",
+      "intimidate",
+      "aim",
+      "warfare",
+      "athletics"
+    ],
+    "advantages": [
+      "Accademia Militare",
+      "Senso dell'Orientamento"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!142825351a85cbd2"
+}

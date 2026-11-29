@@ -1,0 +1,12 @@
+{
+  "_id": "8eb4170f1620af27",
+  "name": "Ambrogia",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Stile vodacce fondato da una celebre cortigiana: spada nella mano sinistra, pugnale nella destra e nessuno scrupolo pur di vincere.</p>",
+    "bonus": "<p><strong>Inganno di Veronica</strong>: con spada da scherma nella sinistra e pugnale nella destra, per la Riserva di Mischia usa a scelta Grazia o Acume; spendendo 1 Punto Eroe li usa entrambi.</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!8eb4170f1620af27"
+}

@@ -1,0 +1,24 @@
+{
+  "_id": "9545a7788a45ffdf",
+  "name": "Bearsark",
+  "type": "background",
+  "system": {
+    "description": "<p>In battaglia cade in una furia quasi impossibile da controllare.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando lascia decidere al GM la sua prossima azione.</p>",
+    "skills": [
+      "weaponry",
+      "sailing",
+      "brawl",
+      "warfare",
+      "intimidate"
+    ],
+    "advantages": [
+      "Bevitore Emerito",
+      "Duro da Uccidere"
+    ],
+    "nation": "vesten"
+  },
+  "effects": [],
+  "_key": "!items!9545a7788a45ffdf"
+}

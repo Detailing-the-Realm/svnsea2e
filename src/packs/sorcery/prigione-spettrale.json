@@ -1,0 +1,15 @@
+{
+  "_id": "017febe7cf3bb028",
+  "name": "Prigione Spettrale",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Una linea tracciata con questa pasta non può essere attraversata dai non-morti, né questi possono usare poteri soprannaturali oltre di essa finché resta intatta. Unguento Maggiore: dura fino a fine Scena salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "major",
+    "sorcdur": "scene"
+  },
+  "effects": [],
+  "_key": "!items!017febe7cf3bb028"
+}

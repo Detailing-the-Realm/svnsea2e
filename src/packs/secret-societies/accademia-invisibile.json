@@ -1,0 +1,15 @@
+{
+  "_id": "aa8ca8e81f8ec3c2",
+  "name": "Accademia Invisibile",
+  "type": "secretsociety",
+  "system": {
+    "description": "<p>Rete clandestina di studiosi in fuga dall'Inquisizione di Verdugo; i membri comunicano in codice e ciascuno ne conosce solo altri due, per pseudonimo.</p>",
+    "concern": "<p>Scambiare informazioni, salvare il sapere scientifico e restituire alla Chiesa la sua antica apertura.</p>",
+    "earnfavor": "<ul><li>Informazioni o Segreti che riguardano l'Inquisizione: +1 Favore.</li><li>Salvare un'importante scoperta scientifica e condividerla: 6 Favore.</li><li>Regole comuni: Informazione utile 2, aiutare un Agente 4, Segreto 6.</li></ul>",
+    "callupon": "Recapitare un messaggio o piccolo pacco quasi ovunque (1), conoscere un segreto pericoloso (5); Informazione (1), Agente Forza 6 (3), Segreto (5)",
+    "favor": 0,
+    "infosource": "Manuale Base, cap. 8"
+  },
+  "effects": [],
+  "_key": "!items!aa8ca8e81f8ec3c2"
+}

@@ -1,0 +1,11 @@
+{
+  "_id": "0df747e1e09719da",
+  "name": "Avventuriera",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: completare 5 Avventure. Premio: ogni Eroe ottiene a scelta Bevitore Emerito, Stomaco di Ferro o Gambe da Marinaio.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!0df747e1e09719da"
+}

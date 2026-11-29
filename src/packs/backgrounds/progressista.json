@@ -1,0 +1,25 @@
+{
+  "_id": "ddd4752eeb484c1a",
+  "name": "Progressista",
+  "type": "background",
+  "system": {
+    "description": "<p>Gira Théah in cerca di innovazioni per modernizzare la sua patria.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando rischia la vita per procurarsi una tecnologia avanzata.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "tempt",
+      "athletics",
+      "ride"
+    ],
+    "advantages": [
+      "Contatto",
+      "Famiglia Allargata",
+      "Manualità"
+    ],
+    "nation": "ussura"
+  },
+  "effects": [],
+  "_key": "!items!ddd4752eeb484c1a"
+}

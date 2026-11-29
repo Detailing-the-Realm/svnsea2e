@@ -1,0 +1,11 @@
+{
+  "_id": "5a1f4e1e63868cdf",
+  "name": "Manipolatore",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando prova a far fare il lavoro sporco ad altri e il piano gli si ritorce contro.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!5a1f4e1e63868cdf"
+}

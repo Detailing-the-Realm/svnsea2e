@@ -1,0 +1,12 @@
+{
+  "_id": "6fba70a98a8b839a",
+  "name": "Mantovani",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Stile vodacce basato sulla frusta, reso famoso dai romanzi popolari: usa l'ambiente e colpisce la mano armata dell'avversario.</p>",
+    "bonus": "<p><strong>Sferzata Mantovani</strong>: con una frusta, una volta per Round infligge 1 Ferita e sceglie una Manovra (base o di Stile) che il bersaglio non potrà eseguire.</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!6fba70a98a8b839a"
+}

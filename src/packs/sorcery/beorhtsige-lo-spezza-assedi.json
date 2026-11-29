@@ -1,0 +1,15 @@
+{
+  "_id": "ff227ed33e61dcd2",
+  "name": "Beorhtsige lo Spezza-assedi",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Leggendario rompitore di assedi, sempre in prima fila contro le mura nemiche. Tratto Maggiore: Panache. Tratto Minore: Vigore.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!ff227ed33e61dcd2"
+}

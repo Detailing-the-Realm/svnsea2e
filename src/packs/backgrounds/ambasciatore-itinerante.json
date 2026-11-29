@@ -1,0 +1,24 @@
+{
+  "_id": "6b3b52bbac10da7b",
+  "name": "Ambasciatore Itinerante",
+  "type": "background",
+  "system": {
+    "description": "<p>Viaggia per il mondo in rappresentanza di un Principe Mercante.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando risolve un problema con conoscenze o oggetti che vengono da fuori Théah.</p>",
+    "skills": [
+      "empathy",
+      "intimidate",
+      "sailing",
+      "tempt",
+      "convince"
+    ],
+    "advantages": [
+      "Linguista",
+      "Scuola di Maniere"
+    ],
+    "nation": "vodacce"
+  },
+  "effects": [],
+  "_key": "!items!6b3b52bbac10da7b"
+}

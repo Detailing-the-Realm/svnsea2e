@@ -1,0 +1,11 @@
+{
+  "_id": "a8f5b6840f6daa54",
+  "name": "Fortunato",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>La Ruota.</em> Rimanda di 1 Azione un'Opportunità o una Conseguenza.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!a8f5b6840f6daa54"
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "30475f7d6ccd3b7e",
+  "name": "Studioso",
+  "type": "background",
+  "system": {
+    "description": "<p>Studia e documenta le meraviglie del mondo.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando si caccia nei guai per imparare qualcosa.</p>",
+    "skills": [
+      "perform",
+      "scholarship",
+      "notice",
+      "convince",
+      "empathy"
+    ],
+    "advantages": [
+      "Linguista",
+      "Università"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!30475f7d6ccd3b7e"
+}

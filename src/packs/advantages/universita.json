@@ -1,0 +1,18 @@
+{
+  "_id": "7c1106627f61e4a5",
+  "name": "Università",
+  "type": "advantage",
+  "system": {
+    "description": "<p>+1 al risultato di tutti i dadi nei Rischi di Istruzione, Empatia e Notare.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 4,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!7c1106627f61e4a5"
+}

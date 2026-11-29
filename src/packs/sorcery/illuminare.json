@@ -1,0 +1,15 @@
+{
+  "_id": "7f16c2f15cac2ec1",
+  "name": "Illuminare",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Riempie l'area di una luce magica uniforme; i non-morti presenti subiscono 5 Ferite e tirano 2 dadi in meno finché dura. Attivarlo costa 1 Punto Eroe.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "gift",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!7f16c2f15cac2ec1"
+}

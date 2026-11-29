@@ -1,0 +1,15 @@
+{
+  "_id": "3c27acca82c0e35a",
+  "name": "Porridge da Funerale",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Infligge subito una Ferita Drammatica; se chi lo mangia muore entro un giorno, risorge come non-morto al servizio dell'hexe. Prepararlo e somministrarlo causano Corruzione. Unguento Maggiore: dura fino a fine Scena salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "major",
+    "sorcdur": "scene"
+  },
+  "effects": [],
+  "_key": "!items!3c27acca82c0e35a"
+}

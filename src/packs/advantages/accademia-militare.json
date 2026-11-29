@@ -1,0 +1,18 @@
+{
+  "_id": "a3fcf1777d21404e",
+  "name": "Accademia Militare",
+  "type": "advantage",
+  "system": {
+    "description": "<p>+1 al risultato di tutti i dadi nei Rischi di Atletica, Cavalcare e Arte della Guerra.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 4,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!a3fcf1777d21404e"
+}

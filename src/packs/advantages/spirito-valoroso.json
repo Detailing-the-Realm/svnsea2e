@@ -1,0 +1,18 @@
+{
+  "_id": "e51cfb743fdb4990",
+  "name": "Spirito Valoroso",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Inizia ogni sessione con 2 Punti Eroe anziché 1.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!e51cfb743fdb4990"
+}

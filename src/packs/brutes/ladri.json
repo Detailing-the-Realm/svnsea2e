@@ -1,0 +1,21 @@
+{
+  "_id": "ece16331b0824650",
+  "name": "Ladri",
+  "type": "brute",
+  "system": {
+    "traits": {
+      "strength": {
+        "value": 5,
+        "min": 1,
+        "max": 20
+      }
+    },
+    "ability": {
+      "name": "Borseggio",
+      "description": "<p>Con 1 Punto Pericolo rubano un oggetto a un Eroe; la Forza della Squadra cala di 1.</p>"
+    }
+  },
+  "items": [],
+  "effects": [],
+  "_key": "!actors!ece16331b0824650"
+}

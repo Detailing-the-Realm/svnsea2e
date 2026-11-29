@@ -1,0 +1,15 @@
+{
+  "_id": "3bf0306eb21597de",
+  "name": "Patto del Fuoco: Favori Minori",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Esempi: controllare o spegnere fiamme, incendiare gli abiti di qualcuno (2 Ferite per Azione), ricostruire un oggetto bruciato, rendere un'arma fiammeggiante (+1 Ferita) per una Scena. Si invoca con 1 Punto Eroe (più 1 Incremento in una Sequenza d'Azione); il dievas chiede in cambio un piccolo gesto.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sanderis",
+    "sorccat": "favor",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!3bf0306eb21597de"
+}

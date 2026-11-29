@@ -1,0 +1,11 @@
+{
+  "_id": "66eed9b8a0cf69ac",
+  "name": "Sfidare il Fato",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: trasportare una Strega della Sorte PNG da un porto all'altro. Premio: a inizio sessione ogni Eroe tira un dado; il risultato più alto (senza pareggi) parte con 1 Punto Eroe extra.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!66eed9b8a0cf69ac"
+}

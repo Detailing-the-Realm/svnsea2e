@@ -1,0 +1,11 @@
+{
+  "_id": "bbd3d0334c282fe1",
+  "name": "Avventato",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando l'eccesso di sicurezza mette nei guai lui e qualcun altro.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!bbd3d0334c282fe1"
+}

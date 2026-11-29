@@ -1,0 +1,18 @@
+{
+  "_id": "c8893148283963f9",
+  "name": "Oriundo",
+  "type": "advantage",
+  "system": {
+    "description": "<p>L'Eroe è cresciuto in una Nazione diversa da quella d'origine (da indicare): 1 Dado Bonus quando la doppia appartenenza lo avvantaggia.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 1,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": true
+  },
+  "effects": [],
+  "_key": "!items!c8893148283963f9"
+}

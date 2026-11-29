@@ -1,0 +1,23 @@
+{
+  "_id": "ef51b4a0912c58d6",
+  "name": "Cacciatore",
+  "type": "background",
+  "system": {
+    "description": "<p>Vive all'aperto e si procura da solo di che mangiare.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando il suo istinto di cacciatore toglie qualcuno dai guai.</p>",
+    "skills": [
+      "aim",
+      "hide",
+      "notice",
+      "ride",
+      "intimidate"
+    ],
+    "advantages": [
+      "Cecchino",
+      "Fatto!"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!ef51b4a0912c58d6"
+}

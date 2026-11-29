@@ -1,0 +1,15 @@
+{
+  "_id": "9df6767aea6f9c17",
+  "name": "Eadburg il Ricco",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Ex mercante che rinunciò a ogni ricchezza; il suo tesoro è spirituale. Tratto Maggiore: Panache. Tratto Minore: Acume.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!9df6767aea6f9c17"
+}

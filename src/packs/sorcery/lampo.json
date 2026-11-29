@@ -1,0 +1,15 @@
+{
+  "_id": "cef2ece27672fa78",
+  "name": "Lampo",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Grazia. Conta come avere Incrementi extra pari al Grado solo per stabilire l'ordine d'azione. Costa 1 Punto Eroe; una volta per Scena.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!cef2ece27672fa78"
+}

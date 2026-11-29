@@ -1,0 +1,11 @@
+{
+  "_id": "502030276662e95a",
+  "name": "Capitano Eroico",
+  "type": "shipbackground",
+  "system": {
+    "description": "<p>Un ex Capitano della Nave era famosissimo. Spendendo 1 Incremento o Punto Eroe all'incontro con un vecchio marinaio o capitano a riposo, il PNG ricorda la Nave con favore ed è ben disposto.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!502030276662e95a"
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "42cc7e6ce02c6eda",
+  "name": "Mercante",
+  "type": "background",
+  "system": {
+    "description": "<p>Viaggia per terra e per mare vendendo la sua merce.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando cede un oggetto per molto meno del suo valore a chi ne ha disperatamente bisogno.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "intimidate",
+      "tempt",
+      "ride"
+    ],
+    "advantages": [
+      "Orologio Biologico",
+      "Scuola di Maniere"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!42cc7e6ce02c6eda"
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "ce5c2924869a129a",
+  "name": "Baleniere",
+  "type": "background",
+  "system": {
+    "description": "<p>Caccia con l'arpione le creature marine più pericolose nelle gelide acque di Ussura.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando affronta una creatura abbastanza grande da inghiottire un uomo.</p>",
+    "skills": [
+      "notice",
+      "brawl",
+      "athletics",
+      "weaponry",
+      "sailing"
+    ],
+    "advantages": [
+      "Bevitore Emerito",
+      "Gambe da Marinaio",
+      "Mecenate"
+    ],
+    "nation": "ussura"
+  },
+  "effects": [],
+  "_key": "!items!ce5c2924869a129a"
+}

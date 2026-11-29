@@ -1,0 +1,15 @@
+{
+  "_id": "2aa6ad8de4cdf1d6",
+  "name": "Dunstan lo Straniero",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Cavaliere venuto da terre lontane, prova che il Graal non sceglie solo Avaloniani. Tratto Maggiore: Vigore. Tratto Minore: Acume.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!2aa6ad8de4cdf1d6"
+}

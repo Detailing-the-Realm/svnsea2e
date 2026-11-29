@@ -1,0 +1,12 @@
+{
+  "_id": "b7cebfc6fff53fdd",
+  "name": "Teletrasportante",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Con 1 Punto Pericolo entra o esce da una Scena anche quando sarebbe impossibile.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "teleporting"
+  },
+  "effects": [],
+  "_key": "!items!b7cebfc6fff53fdd"
+}

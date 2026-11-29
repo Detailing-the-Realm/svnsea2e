@@ -1,0 +1,15 @@
+{
+  "_id": "33505cac1da6fd0a",
+  "name": "Nessuna Paura",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Risolutezza. Riduce la Paura subita di un valore pari al Grado fino a fine Scena. Costa 1 Punto Eroe; una volta per Scena.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!33505cac1da6fd0a"
+}

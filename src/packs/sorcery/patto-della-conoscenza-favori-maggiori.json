@@ -1,0 +1,15 @@
+{
+  "_id": "b587513bba7332a6",
+  "name": "Patto della Conoscenza: Favori Maggiori",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Esempi: separare la mente di qualcuno dal corpo, alterare un ricordo in moltissime persone. Un Favore Maggiore ha sempre un prezzo pesante scelto dal dievas e infligge sempre 1 Punto di Corruzione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sanderis",
+    "sorccat": "favor",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!b587513bba7332a6"
+}

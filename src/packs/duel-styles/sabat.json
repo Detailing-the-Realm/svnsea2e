@@ -1,0 +1,12 @@
+{
+  "_id": "6392ff6986a36c2d",
+  "name": "Sabat",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Stile difensivo ispirato agli scacchi: logora l'avversario e lo chiude con un singolo colpo decisivo.</p>",
+    "bonus": "<p><strong>Gambetto Sabat</strong>: con un'arma pesante in una mano sostituisce l'Affondo e infligge Ferite pari a Mischia+Grazia+Incrementi spesi.</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!6392ff6986a36c2d"
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "6bfcffdcf444a8eb",
+  "name": "Sorcier Porté",
+  "type": "background",
+  "system": {
+    "description": "<p>Esperto del Porté, la magia che apre varchi.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando chiude una Blessure aperta da un Malvagio.</p>",
+    "skills": [
+      "scholarship",
+      "hide",
+      "tempt",
+      "ride",
+      "empathy"
+    ],
+    "advantages": [
+      "Orologio Biologico",
+      "Stregoneria",
+      "Stregoneria"
+    ],
+    "nation": "montaigne"
+  },
+  "effects": [],
+  "_key": "!items!6bfcffdcf444a8eb"
+}

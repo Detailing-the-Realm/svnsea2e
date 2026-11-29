@@ -1,0 +1,12 @@
+{
+  "_id": "bf429aa2e0491469",
+  "name": "Notturno",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Di notte o al buio completo il Malvagio tira 5 Dadi Bonus in ogni Rischio; la Squadra infligge Ferite doppie.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "nocturnal"
+  },
+  "effects": [],
+  "_key": "!items!bf429aa2e0491469"
+}

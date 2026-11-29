@@ -1,0 +1,15 @@
+{
+  "_id": "9ddb8111cf86ba90",
+  "name": "Figlie di Sofia",
+  "type": "secretsociety",
+  "system": {
+    "description": "<p>Ramo vodacce dei Liberatori, nato da un'alleanza segreta tra la moglie e l'amante di un Principe Mercante; quasi tutte le affiliate sono donne.</p>",
+    "concern": "<p>Mettere in salvo le Streghe della Sorte fuori da Vodacce e sostenere il potere femminile nelle altre Nazioni.</p>",
+    "earnfavor": "<ul><li>Portare una Strega della Sorte fuori da Vodacce fino a un rifugio sicuro: 10 Favore.</li><li>Sabotare i piani di un Principe Mercante: 6 Favore.</li><li>Regole comuni: Informazione utile 2, aiutare un Agente 4, Segreto 6.</li></ul>",
+    "callupon": "Aiuto di una Strega della Sorte Forza 6 (3), nominare un Amico di Sofia (come Amico di Uppman); Informazione (1), Agente Forza 6 (3), Segreto (5)",
+    "favor": 0,
+    "infosource": "Manuale Base, cap. 8"
+  },
+  "effects": [],
+  "_key": "!items!9ddb8111cf86ba90"
+}

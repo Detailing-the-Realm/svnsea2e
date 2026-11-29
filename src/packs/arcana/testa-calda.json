@@ -1,0 +1,11 @@
+{
+  "_id": "b5640536ff20317b",
+  "name": "Testa Calda",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando perde le staffe o scatena guai.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!b5640536ff20317b"
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "4ff522939bf5b563",
+  "name": "Cortigiano",
+  "type": "background",
+  "system": {
+    "description": "<p>Volto noto a corte e abile diplomatico all'estero.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando evita uno scoppio di violenza grazie a fascino e stile.</p>",
+    "skills": [
+      "empathy",
+      "perform",
+      "weaponry",
+      "tempt",
+      "ride"
+    ],
+    "advantages": [
+      "Amicizie Altolocate",
+      "Un Semplice Malinteso"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!4ff522939bf5b563"
+}

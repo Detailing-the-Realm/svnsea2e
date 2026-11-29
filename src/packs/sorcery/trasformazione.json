@@ -1,0 +1,15 @@
+{
+  "_id": "f573b251cbb3fe03",
+  "name": "Trasformazione",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Assume la forma dell'animale scelto per una Scena, mantenendo le proprie Abilità; +2 Dadi Bonus se la forma è vantaggiosa. Attivarlo costa 1 Punto Eroe.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "gift",
+    "sorcsubcat": "",
+    "sorcdur": "scene"
+  },
+  "effects": [],
+  "_key": "!items!f573b251cbb3fe03"
+}

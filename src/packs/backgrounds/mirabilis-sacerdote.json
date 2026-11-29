@@ -1,0 +1,24 @@
+{
+  "_id": "78557f20c99b63d5",
+  "name": "Mirabilis (Sacerdote)",
+  "type": "background",
+  "system": {
+    "description": "<p>Studioso di spicco della Chiesa del Vaticinio, membro dell'Ordo Doctorem Mirabilis.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando mostra l'amore e la compassione della Chiesa.</p>",
+    "skills": [
+      "empathy",
+      "perform",
+      "scholarship",
+      "ride",
+      "convince"
+    ],
+    "advantages": [
+      "Consacrato",
+      "Lampo di Genio"
+    ],
+    "nation": "castille"
+  },
+  "effects": [],
+  "_key": "!items!78557f20c99b63d5"
+}

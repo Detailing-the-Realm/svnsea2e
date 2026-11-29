@@ -1,0 +1,18 @@
+{
+  "_id": "9f3f200888151a65",
+  "name": "Seidr",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Solo Vesten. Con 1 Punto Eroe: conferisce un Grado di Fama a un personaggio con un discorso, pone al GM una domanda sì/no sul futuro, oppure scopre il vero nome di una persona e la riconosce per la Scena.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 4,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!9f3f200888151a65"
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "8dde0f469391b796",
+  "name": "Onestà",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Limite: mai mentire né nascondere la verità. Penitenza: passare un mese intero senza mentire.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "restriction",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!8dde0f469391b796"
+}

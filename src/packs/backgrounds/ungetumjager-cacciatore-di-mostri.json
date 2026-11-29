@@ -1,0 +1,24 @@
+{
+  "_id": "6a6aa1515636be78",
+  "name": "Ungetümjäger (Cacciatore di Mostri)",
+  "type": "background",
+  "system": {
+    "description": "<p>Ha giurato di distruggere le creature innaturali che infestano la sua patria.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando dà la caccia a una creatura inumana per fermarne il male.</p>",
+    "skills": [
+      "weaponry",
+      "notice",
+      "brawl",
+      "athletics",
+      "aim"
+    ],
+    "advantages": [
+      "Non Morirò Qui",
+      "Volontà Indomabile"
+    ],
+    "nation": "eisen"
+  },
+  "effects": [],
+  "_key": "!items!6a6aa1515636be78"
+}

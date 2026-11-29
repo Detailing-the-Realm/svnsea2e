@@ -1,0 +1,23 @@
+{
+  "_id": "170523958a89cae1",
+  "name": "Sacerdote",
+  "type": "background",
+  "system": {
+    "description": "<p>Ogni suo gesto è al servizio di una causa più alta.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando mette in pratica le virtù che predica, anziché limitarsi a parlarne.</p>",
+    "skills": [
+      "empathy",
+      "perform",
+      "scholarship",
+      "tempt",
+      "ride"
+    ],
+    "advantages": [
+      "Consacrato",
+      "Ispirare Generosità"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!170523958a89cae1"
+}

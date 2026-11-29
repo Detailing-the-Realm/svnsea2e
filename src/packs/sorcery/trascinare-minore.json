@@ -1,0 +1,15 @@
+{
+  "_id": "ddd13d0524063ab8",
+  "name": "Trascinare (Minore)",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Con 1 Staffilata trascina un bersaglio visibile verso di sé: perde 1 Incremento (e subisce 1 Ferita se attraversa un ostacolo fragile). Richiede di aver Letto il bersaglio; in Sequenza d'Azione costa anche 1 Incremento.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sorte",
+    "sorccat": "tesse",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!ddd13d0524063ab8"
+}

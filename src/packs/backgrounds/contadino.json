@@ -1,0 +1,23 @@
+{
+  "_id": "46a0e1658cebacd1",
+  "name": "Contadino",
+  "type": "background",
+  "system": {
+    "description": "<p>Viene da una piccola fattoria e conosce la fatica più dell'avventura.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando supera un problema complicato con un rimedio contadino semplice e collaudato.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "perform",
+      "athletics",
+      "ride"
+    ],
+    "advantages": [
+      "Esperto di Sopravvivenza",
+      "Tratto Leggendario"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!46a0e1658cebacd1"
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "b8967be777c658f0",
+  "name": "Svanire",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Grazia. Per un'ora per Grado nessuno riesce a rintracciare l'Eroe, con mezzi normali o soprannaturali; non rende invisibili. Costa 1 Punto Eroe; una volta per Scena.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!b8967be777c658f0"
+}

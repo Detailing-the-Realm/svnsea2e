@@ -1,0 +1,12 @@
+{
+  "_id": "2fe99ff5d667793f",
+  "name": "Leegstra",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Antico stile vesten formalizzato a Thorshofn: un'arma pesante per mano e un'aggressività quasi suicida.</p>",
+    "bonus": "<p><strong>Schianto Leegstra</strong>: con un'arma pesante in ciascuna mano, una volta per Round infligge Ferite pari al Grado di Mischia.</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!2fe99ff5d667793f"
+}

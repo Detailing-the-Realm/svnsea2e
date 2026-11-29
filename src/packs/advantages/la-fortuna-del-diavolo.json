@@ -1,0 +1,22 @@
+{
+  "_id": "e7c6181d7bc1260f",
+  "name": "La Fortuna del Diavolo",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Dopo un Rischio, con 1 Punto Eroe ritira i dadi che vuole tenendo il nuovo risultato; una volta per Scena. Costa 3 per chi proviene dalle Isole Incantate.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 5,
+      "reducecost": 3,
+      "reducedFor": [
+        "avalon",
+        "inismore",
+        "highland"
+      ]
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!e7c6181d7bc1260f"
+}

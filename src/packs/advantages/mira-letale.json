@@ -1,0 +1,18 @@
+{
+  "_id": "70eb17e5afcdee11",
+  "name": "Mira Letale",
+  "type": "advantage",
+  "system": {
+    "description": "<p>1 Dado Bonus nei Rischi di Mira con pistola, archibugio o armi da lancio.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!70eb17e5afcdee11"
+}

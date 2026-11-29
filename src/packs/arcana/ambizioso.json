@@ -1,0 +1,11 @@
+{
+  "_id": "2a9de851afa8f26a",
+  "name": "Ambizioso",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando la sua sete di potere lo espone al pericolo o crea guai.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!2a9de851afa8f26a"
+}

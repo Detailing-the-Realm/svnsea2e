@@ -1,0 +1,11 @@
+{
+  "_id": "b65242ab57693c35",
+  "name": "Attraverso lo Specchio",
+  "type": "shipbackground",
+  "system": {
+    "description": "<p>La Nave ha superato le acque gelate dello Specchio e porta il titolo vesten di isabrot. Spendendo 1 Incremento o Punto Eroe all'incontro con un PNG Vesten, questi rispetta Eroi, Nave ed Equipaggio.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!b65242ab57693c35"
+}

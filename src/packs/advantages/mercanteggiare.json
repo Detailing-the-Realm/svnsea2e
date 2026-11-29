@@ -1,0 +1,22 @@
+{
+  "_id": "464af6e8f6ba7849",
+  "name": "Mercanteggiare",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe ottiene un affare, uno sconto ragionevole o la fiducia di un interlocutore. Costa 1 per chi proviene dalle Isole Incantate.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": 1,
+      "reducedFor": [
+        "avalon",
+        "inismore",
+        "highland"
+      ]
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!464af6e8f6ba7849"
+}

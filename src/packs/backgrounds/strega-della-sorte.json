@@ -1,0 +1,24 @@
+{
+  "_id": "90b61cbfb38d6c34",
+  "name": "Strega della Sorte",
+  "type": "background",
+  "system": {
+    "description": "<p>Percepisce e piega i fili del Fato con la volontà, pagandone il prezzo. Solo per Eroi di sesso femminile.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando segue una strada pericolosa convinta che sia la volontà del destino.</p>",
+    "skills": [
+      "perform",
+      "hide",
+      "tempt",
+      "ride"
+    ],
+    "advantages": [
+      "Orologio Biologico",
+      "Stregoneria",
+      "Stregoneria"
+    ],
+    "nation": "vodacce"
+  },
+  "effects": [],
+  "_key": "!items!90b61cbfb38d6c34"
+}

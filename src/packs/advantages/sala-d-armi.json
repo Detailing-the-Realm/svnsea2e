@@ -1,0 +1,18 @@
+{
+  "_id": "b602f76bd0f71369",
+  "name": "Sala d'Armi",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Ottiene uno Stile di Duello (vedi cap. 6); ogni acquisto successivo ne aggiunge un altro.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 5,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!b602f76bd0f71369"
+}

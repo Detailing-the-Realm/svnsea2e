@@ -1,0 +1,11 @@
+{
+  "_id": "e0a34ac1b4c8cd5f",
+  "name": "Umile",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>La Torre.</em> La prossima volta che attiva la sua Hubris o una Peculiarità, l'Eroe ottiene 1 Punto Eroe in più.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!e0a34ac1b4c8cd5f"
+}

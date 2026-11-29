@@ -1,0 +1,15 @@
+{
+  "_id": "699376c250f35ad4",
+  "name": "Più Forte di Te",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Vigore. Aggiunge Grado + 1 dadi a un Rischio di Vigore. Costa 1 Punto Eroe; una volta per Scena.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!699376c250f35ad4"
+}

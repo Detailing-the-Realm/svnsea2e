@@ -1,0 +1,11 @@
+{
+  "_id": "99cc43dcee66ddc3",
+  "name": "Perspicace",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>Il Mendicante.</em> Rivela il tipo di una Squadra di Sgherri, oppure Grado e Vantaggi di un Malvagio.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!99cc43dcee66ddc3"
+}

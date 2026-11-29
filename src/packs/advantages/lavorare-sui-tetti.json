@@ -1,0 +1,18 @@
+{
+  "_id": "421fe10afcb61d78",
+  "name": "Lavorare sui Tetti",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe trova un accesso a un edificio o area sorvegliata, portando con sé al massimo un altro personaggio.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!421fe10afcb61d78"
+}

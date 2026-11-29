@@ -1,0 +1,11 @@
+{
+  "_id": "373d8e76ba13add3",
+  "name": "Sfortunato",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe in più quando sceglie di fallire un Rischio importante senza tirare i dadi.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!373d8e76ba13add3"
+}

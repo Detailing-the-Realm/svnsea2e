@@ -1,0 +1,24 @@
+{
+  "_id": "41918164c9da6fc5",
+  "name": "Révolutionnaire",
+  "type": "background",
+  "system": {
+    "description": "<p>Ha giurato di liberare la patria dalla tirannia dei nobili.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando si sacrifica per la libertà.</p>",
+    "skills": [
+      "hide",
+      "notice",
+      "weaponry",
+      "ride",
+      "theft"
+    ],
+    "advantages": [
+      "Divincolarsi",
+      "Joie de Vivre"
+    ],
+    "nation": "montaigne"
+  },
+  "effects": [],
+  "_key": "!items!41918164c9da6fc5"
+}

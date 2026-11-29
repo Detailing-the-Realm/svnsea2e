@@ -1,0 +1,25 @@
+{
+  "_id": "8cb11addc305887e",
+  "name": "Bardo",
+  "type": "background",
+  "system": {
+    "description": "<p>Racconta le storie delle Leggende perché l'anima di Avalon non vada perduta.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando risolve un problema seguendo l'esempio di una Leggenda.</p>",
+    "skills": [
+      "perform",
+      "aim",
+      "ride",
+      "convince",
+      "empathy"
+    ],
+    "advantages": [
+      "Bevitore Emerito",
+      "Mercanteggiare",
+      "Virtuoso"
+    ],
+    "nation": "inismore"
+  },
+  "effects": [],
+  "_key": "!items!8cb11addc305887e"
+}

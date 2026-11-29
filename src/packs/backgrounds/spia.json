@@ -1,0 +1,23 @@
+{
+  "_id": "a438f6f7076435a4",
+  "name": "Spia",
+  "type": "background",
+  "system": {
+    "description": "<p>Si infiltra tra i nemici della sua Nazione per carpirne i segreti.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando corre un grande rischio per scoprire un segreto.</p>",
+    "skills": [
+      "theft",
+      "hide",
+      "notice",
+      "tempt",
+      "empathy"
+    ],
+    "advantages": [
+      "Immunità ai Veleni",
+      "Opportunista"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!a438f6f7076435a4"
+}

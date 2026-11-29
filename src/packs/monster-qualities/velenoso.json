@@ -1,0 +1,12 @@
+{
+  "_id": "ee260586a840e0cb",
+  "name": "Velenoso",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Con 1 Punto Pericolo a inizio Round, chi subisce le sue Ferite perde anche 1 Incremento.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "venomous"
+  },
+  "effects": [],
+  "_key": "!items!ee260586a840e0cb"
+}

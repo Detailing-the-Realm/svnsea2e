@@ -1,0 +1,11 @@
+{
+  "_id": "f52e3f5d50bf4155",
+  "name": "L'Oro Fa Sognare un Uomo",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: ricavare Ricchezza 10 vendendo Carico in un solo Viaggio. Premio: la Nave trasporta 1 Carico in più.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!f52e3f5d50bf4155"
+}

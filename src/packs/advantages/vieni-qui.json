@@ -1,0 +1,18 @@
+{
+  "_id": "91771e305907a392",
+  "name": "Vieni Qui",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe attira un personaggio in una stanza appartata e ne esce da solo, togliendolo dalla Scena.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!91771e305907a392"
+}

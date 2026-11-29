@@ -1,0 +1,18 @@
+{
+  "_id": "8f770ffc1e44c0f7",
+  "name": "Vista d'Aquila",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Vede nitidamente fino a circa due chilometri (con un cannocchiale coglie dettagli minimi) e ottiene 1 Dado Bonus quando la vista acuta conta.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": true
+  },
+  "effects": [],
+  "_key": "!items!8f770ffc1e44c0f7"
+}

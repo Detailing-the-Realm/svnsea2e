@@ -1,0 +1,18 @@
+{
+  "_id": "240341e2f33efe4f",
+  "name": "Cecchino",
+  "type": "advantage",
+  "system": {
+    "description": "<p>1 Dado Bonus nei Rischi di Mira con moschetto, arco lungo o balestra.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!240341e2f33efe4f"
+}

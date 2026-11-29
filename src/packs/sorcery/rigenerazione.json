@@ -1,0 +1,15 @@
+{
+  "_id": "41cdff93f66813cd",
+  "name": "Rigenerazione",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Guarisce una Ferita Drammatica per attivazione, rigenerando anche arti e organi perduti. Attivarlo costa 1 Punto Eroe.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "gift",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!41cdff93f66813cd"
+}

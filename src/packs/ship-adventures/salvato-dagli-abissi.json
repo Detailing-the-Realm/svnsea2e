@@ -1,0 +1,11 @@
+{
+  "_id": "597acee5ddd2f314",
+  "name": "Salvato dagli Abissi",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: salvare un PNG naufrago o disperso. Premio: la Forza dell'Equipaggio aumenta di 1.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!597acee5ddd2f314"
+}

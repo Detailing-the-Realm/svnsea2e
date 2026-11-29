@@ -1,0 +1,24 @@
+{
+  "_id": "75eb319d79a42f7f",
+  "name": "Cosacco",
+  "type": "background",
+  "system": {
+    "description": "<p>Viene dalle steppe orientali di Ussura, terra di allevatori di cavalli e di guerrieri.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando si separa da qualcosa di importante per viaggiare più leggero.</p>",
+    "skills": [
+      "weaponry",
+      "notice",
+      "brawl",
+      "ride",
+      "intimidate"
+    ],
+    "advantages": [
+      "Aggressione Sconsiderata",
+      "Forte Come Dieci Uomini"
+    ],
+    "nation": "ussura"
+  },
+  "effects": [],
+  "_key": "!items!75eb319d79a42f7f"
+}

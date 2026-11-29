@@ -1,0 +1,15 @@
+{
+  "_id": "5b098d7a298d6e3e",
+  "name": "Lingua di Cadavere",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Permette all'hexe di interrogare un cadavere: due domande per Grado di Risolutezza, a cui il morto risponde con sincerità; poi il corpo si sbriciola. Unguento Maggiore: dura fino a fine Scena salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "major",
+    "sorcdur": "scene"
+  },
+  "effects": [],
+  "_key": "!items!5b098d7a298d6e3e"
+}

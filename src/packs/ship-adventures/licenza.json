@@ -1,0 +1,11 @@
+{
+  "_id": "3034753c12cc0a79",
+  "name": "Licenza",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: intonare un canto marinaresco in una taverna di porto durante una licenza. Premio: una volta per sessione un Eroe spende 1 Punto Eroe per riportare una Ciurma a piena Forza.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!3034753c12cc0a79"
+}

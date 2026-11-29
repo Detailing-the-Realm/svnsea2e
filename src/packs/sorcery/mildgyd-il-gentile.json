@@ -1,0 +1,15 @@
+{
+  "_id": "397d7d4ba206ebec",
+  "name": "Mildgyd il Gentile",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Gigante buono, spesso frainteso dai Sidhe. Tratto Maggiore: Vigore. Tratto Minore: da verificare sul manuale.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!397d7d4ba206ebec"
+}

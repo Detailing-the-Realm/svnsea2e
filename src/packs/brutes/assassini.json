@@ -1,0 +1,21 @@
+{
+  "_id": "60273d020d521573",
+  "name": "Assassini",
+  "type": "brute",
+  "system": {
+    "traits": {
+      "strength": {
+        "value": 5,
+        "min": 1,
+        "max": 20
+      }
+    },
+    "ability": {
+      "name": "Colpo Anticipato",
+      "description": "<p>Con 1 Punto Pericolo agiscono subito prima dell'Eroe più veloce e infliggono immediatamente le loro Ferite.</p>"
+    }
+  },
+  "items": [],
+  "effects": [],
+  "_key": "!actors!60273d020d521573"
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "2512c245ec410bab",
+  "name": "Patto dell'Amore: Favori Maggiori",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Esempi: far innamorare qualcuno in modo ossessivo, far impazzire ogni creatura entro 150 metri. Un Favore Maggiore ha sempre un prezzo pesante scelto dal dievas e infligge sempre 1 Punto di Corruzione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sanderis",
+    "sorccat": "favor",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!2512c245ec410bab"
+}

@@ -1,0 +1,20 @@
+{
+  "_id": "0685c388334ff027",
+  "name": "Cameratismo",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Quando spende un Punto Eroe per aiutare un alleato, questi riceve 4 dadi invece di 3. Costa 2 per i Montaigne.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": 2,
+      "reducedFor": [
+        "montaigne"
+      ]
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!0685c388334ff027"
+}

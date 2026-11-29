@@ -1,0 +1,15 @@
+{
+  "_id": "f2bd0c3c409dd5bf",
+  "name": "Ricucire",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Riporta un oggetto toccato al suo stato originale, senza migliorarlo oltre. Attivarlo costa 1 Punto Eroe.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "gift",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!f2bd0c3c409dd5bf"
+}

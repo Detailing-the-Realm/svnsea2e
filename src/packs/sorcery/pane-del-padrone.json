@@ -1,0 +1,15 @@
+{
+  "_id": "974bc8077a372e3a",
+  "name": "Pane del Padrone",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Chi lo mangia impartisce un unico ordine a una Squadra di Mostri non-morti, oppure ottiene 1 Incremento bonus nei Rischi sociali contro un Malvagio non-morto. Unguento Maggiore: dura fino a fine Scena salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "major",
+    "sorcdur": "scene"
+  },
+  "effects": [],
+  "_key": "!items!974bc8077a372e3a"
+}

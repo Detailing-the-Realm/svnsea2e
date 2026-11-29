@@ -1,0 +1,11 @@
+{
+  "_id": "10ac4709f7e0177d",
+  "name": "Leale",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando torna indietro per un compagno caduto o non vuole abbandonare un ferito.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!10ac4709f7e0177d"
+}

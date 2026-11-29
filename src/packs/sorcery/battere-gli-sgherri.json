@@ -1,0 +1,15 @@
+{
+  "_id": "2ea4bb35f5b82e6d",
+  "name": "Battere gli Sgherri",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Vigore. Elimina una Squadra di Sgherri con Forza non superiore al Grado. Costa 1 Punto Eroe; una volta per Scena.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!2ea4bb35f5b82e6d"
+}

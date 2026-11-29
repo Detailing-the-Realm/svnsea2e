@@ -1,0 +1,12 @@
+{
+  "_id": "61c25b1a147ab563",
+  "name": "Inarrestabile",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Nascondersi o fuggire da lui costa 2 Incrementi invece di 1; con 1 Punto Pericolo compare all'improvviso nella Scena, se fisicamente possibile.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "relentless"
+  },
+  "effects": [],
+  "_key": "!items!61c25b1a147ab563"
+}

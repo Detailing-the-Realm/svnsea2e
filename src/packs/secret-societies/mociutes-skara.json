@@ -1,0 +1,15 @@
+{
+  "_id": "a448fa450f1c82e3",
+  "name": "Močiutės Skara",
+  "type": "secretsociety",
+  "system": {
+    "description": "<p>Lo \"Scialle della Nonna\": movimento sarmatiano senza gerarchia nato per soccorrere le vittime della guerra, che oggi cerca anche di impedire nuovi conflitti.</p>",
+    "concern": "<p>Soccorso in guerre e disastri e prevenzione dei conflitti, anche con sabotaggio o ricatto.</p>",
+    "earnfavor": "<ul><li>Portare cibo, acqua e cure a una comunità in difficoltà: 5 Favore.</li><li>Impedire che un esercito scenda in battaglia: 10 Favore.</li><li>Regole comuni: Informazione utile 2, aiutare un Agente 4, Segreto 6.</li></ul>",
+    "callupon": "Informazioni, segreti o un Agente di un'altra Società Segreta (al costo normale, niente oggetti riservati); Informazione (1), Agente Forza 6 (3), Segreto (5)",
+    "favor": 0,
+    "infosource": "Manuale Base, cap. 8"
+  },
+  "effects": [],
+  "_key": "!items!a448fa450f1c82e3"
+}

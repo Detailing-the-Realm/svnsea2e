@@ -1,0 +1,15 @@
+{
+  "_id": "0f1d0fc2fdd65015",
+  "name": "Mitico",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Fortuna. Dopo un Rischio col Tratto Maggiore, rilancia tanti dadi quanto il Grado scegliendo per ciascuno il risultato migliore. Costa 1 Punto Eroe; una volta per Episodio.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!0f1d0fc2fdd65015"
+}

@@ -1,0 +1,12 @@
+{
+  "_id": "b69416986df37524",
+  "name": "Evanescente",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Seguirne le tracce costa 2 Incrementi invece di 1.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "ethereal"
+  },
+  "effects": [],
+  "_key": "!items!b69416986df37524"
+}

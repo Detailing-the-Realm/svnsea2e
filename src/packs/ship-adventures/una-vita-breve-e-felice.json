@@ -1,0 +1,11 @@
+{
+  "_id": "b86fe333299c88b5",
+  "name": "Una Vita Breve e Felice",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: convincere (con trattative, minacce o coercizione) l'Equipaggio di una nave ostile a passare dalla parte degli Eroi. Premio: la Forza dell'Equipaggio aumenta di 5.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!b86fe333299c88b5"
+}

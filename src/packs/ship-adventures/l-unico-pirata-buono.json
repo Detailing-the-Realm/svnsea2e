@@ -1,0 +1,11 @@
+{
+  "_id": "cf5e90816d37fb6a",
+  "name": "L'Unico Pirata Buono",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: Danneggiare una nave pirata. Premio: contro una Squadra di Sgherri pirata, il primo Incremento che un Eroe usa per abbatterne la Forza toglie 1 punto extra.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!cf5e90816d37fb6a"
+}

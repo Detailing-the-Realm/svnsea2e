@@ -1,0 +1,11 @@
+{
+  "_id": "b040d890c66c6de0",
+  "name": "Testardo",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando si ostina a non cambiare idea davanti all'evidenza.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!b040d890c66c6de0"
+}

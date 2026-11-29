@@ -1,0 +1,15 @@
+{
+  "_id": "55cb971a01c41ddf",
+  "name": "Patto dell'Oscurità: Favori Maggiori",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Esempi: provocare un'eclissi su una città, evocare una belva d'ombra che dia la caccia a un bersaglio. Un Favore Maggiore ha sempre un prezzo pesante scelto dal dievas e infligge sempre 1 Punto di Corruzione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sanderis",
+    "sorccat": "favor",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!55cb971a01c41ddf"
+}

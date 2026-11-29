@@ -1,0 +1,11 @@
+{
+  "_id": "b9c99a6e5401434c",
+  "name": "Scaltro",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>Il Matto.</em> Una volta per sessione l'Eroe si sottrae al pericolo della Scena in corso; salva solo sé stesso.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!b9c99a6e5401434c"
+}

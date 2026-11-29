@@ -1,0 +1,25 @@
+{
+  "_id": "9011dd672dba0dec",
+  "name": "Vitalienbruder (Pirata)",
+  "type": "background",
+  "system": {
+    "description": "<p>Pirata eiseniano che si batte per un commercio più giusto e una divisione equa del bottino.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando ruba ai ricchi per dare ai poveri.</p>",
+    "skills": [
+      "sailing",
+      "brawl",
+      "warfare",
+      "theft",
+      "hide"
+    ],
+    "advantages": [
+      "Comando",
+      "Gambe da Marinaio",
+      "Scafato"
+    ],
+    "nation": "eisen"
+  },
+  "effects": [],
+  "_key": "!items!9011dd672dba0dec"
+}

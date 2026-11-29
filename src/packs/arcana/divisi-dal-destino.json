@@ -1,0 +1,11 @@
+{
+  "_id": "6a395e07528ee154",
+  "name": "Divisi dal Destino",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando si innamora della persona sbagliata.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!6a395e07528ee154"
+}

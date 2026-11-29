@@ -1,0 +1,15 @@
+{
+  "_id": "2cb9cdaab97a0d1e",
+  "name": "Fortuna Folle",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Fortuna. Tira tanti dadi quanto il Grado e passa i risultati ad altri Eroi, che possono aggiungerli ai loro Rischi per la Scena. Costa 1 Punto Eroe; una volta per Episodio.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!2cb9cdaab97a0d1e"
+}

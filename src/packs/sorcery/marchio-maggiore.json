@@ -1,0 +1,15 @@
+{
+  "_id": "e88904863c971f97",
+  "name": "Marchio Maggiore",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe marchia un luogo, una persona o un oggetto grande, verso cui potrà Camminare. Ogni Grado di Stregoneria consente 1 Marchio Maggiore attivo; i parenti stretti contano come Marchi Maggiori gratuiti.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "porte",
+    "sorccat": "mark",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!e88904863c971f97"
+}

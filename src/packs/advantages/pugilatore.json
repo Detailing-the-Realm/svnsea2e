@@ -1,0 +1,18 @@
+{
+  "_id": "9ad402723c4cc59d",
+  "name": "Pugilatore",
+  "type": "advantage",
+  "system": {
+    "description": "<p>1 Dado Bonus nei Rischi di Rissa a mani nude.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!9ad402723c4cc59d"
+}

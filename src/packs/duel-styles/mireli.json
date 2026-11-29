@@ -1,0 +1,12 @@
+{
+  "_id": "ed06fbd36d177f77",
+  "name": "Mireli",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Stile ussurano nato dalla danza delle spade di una ballerina circense; la sua scuola non ha sede fissa e si impara seguendo i suoi allievi itineranti.</p>",
+    "bonus": "<p><strong>Revisione di Mireli</strong>: con un'arma pesante in una mano o una per mano, può eseguire una Manovra speciale che vale, a scelta, come Botta o come Parata.</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!ed06fbd36d177f77"
+}

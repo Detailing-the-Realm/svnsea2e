@@ -1,0 +1,11 @@
+{
+  "_id": "62ebd276118a72f2",
+  "name": "Superstizioso",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando rifiuta di risolvere un problema con Stregoneria, artefatti o altri mezzi mistici di cui diffida.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!62ebd276118a72f2"
+}

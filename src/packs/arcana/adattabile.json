@@ -1,0 +1,11 @@
+{
+  "_id": "cf9aacab73d2de53",
+  "name": "Adattabile",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>Le Monete.</em> Nel Round in corso la prima Azione dell'Eroe avviene prima di quella di chiunque altro.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!cf9aacab73d2de53"
+}

@@ -1,0 +1,12 @@
+{
+  "_id": "1222186e81a8d304",
+  "name": "Possente",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Con 1 Punto Pericolo raddoppia le Ferite di un colpo andato a segno.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "mighty"
+  },
+  "effects": [],
+  "_key": "!items!1222186e81a8d304"
+}

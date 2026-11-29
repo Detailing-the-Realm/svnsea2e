@@ -1,0 +1,11 @@
+{
+  "_id": "20efe43ede4bc163",
+  "name": "Doppiato il Corno",
+  "type": "shipbackground",
+  "system": {
+    "description": "<p>La Nave ha un portafortuna esotico di Ifri e ha Buona Sorte: una volta per partita un Eroe a bordo spende 1 Punto Eroe per ritirare quanti dadi vuole di un Rischio appena tirato.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!20efe43ede4bc163"
+}

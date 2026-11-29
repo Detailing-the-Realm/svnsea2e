@@ -1,0 +1,20 @@
+{
+  "_id": "450af531eb977763",
+  "name": "Non Morirò Qui",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe ignora per un Round gli effetti negativi delle Ferite Drammatiche. Costa 3 per gli Eiseniani.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 5,
+      "reducecost": 3,
+      "reducedFor": [
+        "eisen"
+      ]
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!450af531eb977763"
+}

@@ -1,0 +1,24 @@
+{
+  "_id": "679bcbe9de119888",
+  "name": "Quartiermastro",
+  "type": "background",
+  "system": {
+    "description": "<p>A bordo si occupa di tutto ciò che il resto dell'equipaggio trascura.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando risolve un problema dell'equipaggio.</p>",
+    "skills": [
+      "sailing",
+      "brawl",
+      "warfare",
+      "aim",
+      "hide"
+    ],
+    "advantages": [
+      "Fatto!",
+      "Gambe da Marinaio",
+      "Manualità"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!679bcbe9de119888"
+}

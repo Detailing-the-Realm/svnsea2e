@@ -1,0 +1,15 @@
+{
+  "_id": "8ea68dce4825c248",
+  "name": "Patto della Tempesta: Favori Minori",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Esempi: un vento costante, calmare o rinforzare una tempesta, tuoni e lampi come distrazione, salti e cadute impossibili, un fulmine che respinge un bersaglio (3 Ferite contro un ostacolo). Si invoca con 1 Punto Eroe (più 1 Incremento in una Sequenza d'Azione); il dievas chiede in cambio un piccolo gesto.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sanderis",
+    "sorccat": "favor",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!8ea68dce4825c248"
+}

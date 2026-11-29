@@ -1,0 +1,15 @@
+{
+  "_id": "785a45aba5d2d3d3",
+  "name": "Sangue del Morto",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Somministrato in grande quantità a un non-morto, lo rende Inerme per il resto della Scena. Non funziona spalmato su un'arma. Unguento Maggiore: dura fino a fine Scena salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "major",
+    "sorcdur": "scene"
+  },
+  "effects": [],
+  "_key": "!items!785a45aba5d2d3d3"
+}

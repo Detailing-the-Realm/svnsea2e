@@ -1,0 +1,18 @@
+{
+  "_id": "85105c9cc5f95f79",
+  "name": "Mano Pesante",
+  "type": "advantage",
+  "system": {
+    "description": "<p>1 Dado Bonus nei Rischi di Mischia con armi a due mani (claymore, zweihander, ascia, alabarda…).</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!85105c9cc5f95f79"
+}

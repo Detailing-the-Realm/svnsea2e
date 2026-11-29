@@ -1,0 +1,18 @@
+{
+  "_id": "b5fe4926f352895e",
+  "name": "Solo Contro Tutti",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Quando subisce Ferite da una Squadra di Sgherri le riduce della propria Risolutezza (minimo 1).</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 4,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!b5fe4926f352895e"
+}

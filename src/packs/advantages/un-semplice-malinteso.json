@@ -1,0 +1,18 @@
+{
+  "_id": "a17025d0d679ac49",
+  "name": "Un Semplice Malinteso",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe trasforma una frase appena detta (sua o altrui) in un complimento sincero.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!a17025d0d679ac49"
+}

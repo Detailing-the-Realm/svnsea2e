@@ -1,0 +1,15 @@
+{
+  "_id": "76d9c5ead2a9c7a3",
+  "name": "Vista",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Percepisce il mondo con i sensi dell'esemplare più vicino della specie scelta; +2 Dadi Bonus se l'animale è adatto al Rischio. Attivarlo costa 1 Punto Eroe.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "gift",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!76d9c5ead2a9c7a3"
+}

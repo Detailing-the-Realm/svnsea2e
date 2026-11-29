@@ -1,0 +1,15 @@
+{
+  "_id": "6f6002076a16ad62",
+  "name": "Die Kreuzritter",
+  "type": "secretsociety",
+  "system": {
+    "description": "<p>Cavalieri eiseniani nati per difendere Eisen dagli orrori della Wälder, poi bollati come traditori: oggi cacciano mostri e magia oscura restando nell'ombra.</p>",
+    "concern": "<p>Mostri, stregoni oscuri, artefatti pericolosi e il recupero del dracheneisen.</p>",
+    "earnfavor": "<ul><li>Informazioni su un mostro, uno stregone oscuro o un artefatto: +2 Favore (4 in tutto) quando la minaccia viene eliminata o l'artefatto recuperato.</li><li>Procurare del dracheneisen: 10 Favore.</li><li>Regole comuni: Informazione utile 2, aiutare un Agente 4, Segreto 6.</li></ul>",
+    "callupon": "Accesso a un reliquiario per una missione (4), posizione di un'arma in dracheneisen con Storia di 10+ Atti (9); Informazione (1), Agente Forza 6 (3), Segreto (5)",
+    "favor": 0,
+    "infosource": "Manuale Base, cap. 8"
+  },
+  "effects": [],
+  "_key": "!items!6f6002076a16ad62"
+}

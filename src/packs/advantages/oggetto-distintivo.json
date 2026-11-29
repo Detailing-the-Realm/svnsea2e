@@ -1,0 +1,18 @@
+{
+  "_id": "7266a0f603bb2044",
+  "name": "Oggetto Distintivo",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Un oggetto caro all'Eroe. Con Punti Eroe può: recuperarlo dopo averlo perso; ottenere 2 Dadi Bonus quando è coinvolto; usarlo per infliggere o evitare Ferite pari agli Incrementi spesi più il Tratto più alto.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!7266a0f603bb2044"
+}

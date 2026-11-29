@@ -1,0 +1,12 @@
+{
+  "_id": "2f57890415752e08",
+  "name": "Tentacolare",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Ha un tentacolo ogni 5 punti di Forza; ognuno agisce come un Malvagio minore con Forza 5 e viene distrutto da una Ferita Drammatica.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "tentacled"
+  },
+  "effects": [],
+  "_key": "!items!2f57890415752e08"
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "a71b7a4d1c207546",
+  "name": "Toccato da Matushka",
+  "type": "background",
+  "system": {
+    "description": "<p>Matushka gli ha dato un grande potere, a caro prezzo.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando impartisce una lezione di cui Matushka sarebbe fiera.</p>",
+    "skills": [
+      "theft",
+      "intimidate",
+      "tempt",
+      "athletics",
+      "perform"
+    ],
+    "advantages": [
+      "Esperto di Sopravvivenza",
+      "Stregoneria",
+      "Stregoneria"
+    ],
+    "nation": "ussura"
+  },
+  "effects": [],
+  "_key": "!items!a71b7a4d1c207546"
+}

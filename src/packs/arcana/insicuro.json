@@ -1,0 +1,11 @@
+{
+  "_id": "4a5f0141e0feed85",
+  "name": "Insicuro",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando si convince di non farcela da solo e pretende l'aiuto di un altro (Dadi Bonus, Vantaggi…).</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!4a5f0141e0feed85"
+}

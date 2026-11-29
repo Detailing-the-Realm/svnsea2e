@@ -1,0 +1,18 @@
+{
+  "_id": "96f3394083446c79",
+  "name": "Duro da Uccidere",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Ha un livello di Ferite in più: diventa Inerme solo alla quinta Ferita Drammatica; dalla quarta i Malvagi ottengono 3 Dadi Bonus contro di lui.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 4,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!96f3394083446c79"
+}

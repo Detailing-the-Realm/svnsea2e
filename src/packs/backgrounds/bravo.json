@@ -1,0 +1,24 @@
+{
+  "_id": "1b5c2475973d386e",
+  "name": "Bravo",
+  "type": "background",
+  "system": {
+    "description": "<p>Guardia del corpo che ha giurato di proteggere una persona e non la lascia mai.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando rischia per salvare la vita della persona che ha giurato di difendere.</p>",
+    "skills": [
+      "intimidate",
+      "weaponry",
+      "notice",
+      "athletics",
+      "empathy"
+    ],
+    "advantages": [
+      "Duro da Uccidere",
+      "Immunità ai Veleni"
+    ],
+    "nation": "vodacce"
+  },
+  "effects": [],
+  "_key": "!items!1b5c2475973d386e"
+}

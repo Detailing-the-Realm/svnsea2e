@@ -1,0 +1,18 @@
+{
+  "_id": "345f64080324129f",
+  "name": "Ispirare Generosità",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe convince un personaggio a regalargli un oggetto, già posseduto o da procurare.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!345f64080324129f"
+}

@@ -1,0 +1,12 @@
+{
+  "_id": "e5597121ab58a3ac",
+  "name": "Drexel",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Stile mercenario eiseniano per la zweihander, versatile grazie a tre diverse guardie da alternare secondo la situazione.</p>",
+    "bonus": "<p><strong>Guardie Drexel</strong>: con un'arma pesante a due mani sceglie a inizio Round una guardia (cambiarla costa 1 Incremento). <em>Bittner</em>: le Manovre difensive prevengono Ferite extra pari a Risolutezza, ma niente Fendenti. <em>Metzger</em>: agisce come se avesse Incrementi extra pari ad Acume (solo per l'ordine di azione), ma niente Parate. <em>Gerbeck</em>: +1 Ferita alle Manovre offensive, ma agisce con 1 Incremento in meno (minimo 1).</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!e5597121ab58a3ac"
+}

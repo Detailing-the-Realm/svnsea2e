@@ -1,0 +1,15 @@
+{
+  "_id": "ab4d64dbeab7ac83",
+  "name": "Wilfrith la Volitiva",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Resistette a quindici anni di prigionia senza tradire. Tratto Maggiore: Risolutezza. Tratto Minore: da verificare sul manuale.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!ab4d64dbeab7ac83"
+}

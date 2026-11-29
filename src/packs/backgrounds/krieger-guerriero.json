@@ -1,0 +1,24 @@
+{
+  "_id": "7371e5fc5164d1be",
+  "name": "Krieger (Guerriero)",
+  "type": "background",
+  "system": {
+    "description": "<p>Veterano della Guerra della Croce, segnato da molte battaglie.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando sceglie di combattere per proteggere gli inermi o impedire una distruzione.</p>",
+    "skills": [
+      "ride",
+      "aim",
+      "weaponry",
+      "warfare",
+      "athletics"
+    ],
+    "advantages": [
+      "Accademia Militare",
+      "Sguardo di Ghiaccio"
+    ],
+    "nation": "eisen"
+  },
+  "effects": [],
+  "_key": "!items!7371e5fc5164d1be"
+}

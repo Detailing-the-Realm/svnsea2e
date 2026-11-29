@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "7th Sea Game System for the FoundryVTT platform.",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && node tools/packs.mjs build",
+    "build:packs": "node tools/packs.mjs build",
+    "extract:packs": "node tools/packs.mjs extract",
     "serve": "vite serve",
     "prepare": "husky install",
     "format": "prettier --write \"**\"",
@@ -26,6 +28,7 @@
     "@babel/node": "^7.17.10",
     "@babel/plugin-transform-runtime": "^7.17.12",
     "@babel/preset-env": "^7.17.12",
+    "@foundryvtt/foundryvtt-cli": "^3.0.5",
     "@league-of-foundry-developers/foundry-vtt-types": "12.331.3-beta",
     "@types/jest": "^27.5.1",
     "@typescript-eslint/eslint-plugin": "^2.34.0",

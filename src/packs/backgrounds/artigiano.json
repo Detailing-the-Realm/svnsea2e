@@ -1,0 +1,23 @@
+{
+  "_id": "f83ae648dc7c6d31",
+  "name": "Artigiano",
+  "type": "background",
+  "system": {
+    "description": "<p>Passa le giornate a fabbricare oggetti pratici.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando risolve con un'idea semplice da artigiano un problema che sembrava troppo complicato.</p>",
+    "skills": [
+      "perform",
+      "scholarship",
+      "notice",
+      "athletics",
+      "convince"
+    ],
+    "advantages": [
+      "Manualità",
+      "Mastro Artigiano"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!f83ae648dc7c6d31"
+}

@@ -1,0 +1,11 @@
+{
+  "_id": "367b75e2eb2f5666",
+  "name": "Arrogante",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando sottovaluta o disprezza un Malvagio o chi minaccia i suoi amici.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!367b75e2eb2f5666"
+}

@@ -1,0 +1,12 @@
+{
+  "_id": "991aa2f679e3bf66",
+  "name": "Rapido",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Con 1 Punto Pericolo agisce subito, ignorando l'ordine di iniziativa.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "swift"
+  },
+  "effects": [],
+  "_key": "!items!991aa2f679e3bf66"
+}

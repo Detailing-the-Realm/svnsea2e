@@ -1,0 +1,24 @@
+{
+  "_id": "6901e3abf5889b28",
+  "name": "Corsaro",
+  "type": "background",
+  "system": {
+    "description": "<p>Ha una lettera di corsa che lo autorizza ad affondare le navi nemiche di Avalon.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando sconfigge un nemico di Avalon.</p>",
+    "skills": [
+      "weaponry",
+      "sailing",
+      "notice",
+      "ride",
+      "convince"
+    ],
+    "advantages": [
+      "Equilibrio Perfetto",
+      "La Fortuna del Diavolo"
+    ],
+    "nation": "highland"
+  },
+  "effects": [],
+  "_key": "!items!6901e3abf5889b28"
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "d35771109e21a763",
+  "name": "Aristocratico",
+  "type": "background",
+  "system": {
+    "description": "<p>Membro della nobiltà, è di casa nelle corti del proprio paese.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando mostra che la nobiltà è fatta di qualcosa di più di abiti e balli.</p>",
+    "skills": [
+      "empathy",
+      "scholarship",
+      "aim",
+      "ride",
+      "convince"
+    ],
+    "advantages": [
+      "Ricco",
+      "Sorriso Disarmante"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!d35771109e21a763"
+}

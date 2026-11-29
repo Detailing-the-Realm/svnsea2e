@@ -1,0 +1,15 @@
+{
+  "_id": "8920fab3020ea210",
+  "name": "Camminare",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Al costo di una Ferita Drammatica (più 1 Incremento in Sequenza d'Azione) apre un portale e riappare vicino a un Marchio Maggiore; ogni accompagnatore costa 1 Punto Eroe. Se l'uscita è bloccata si rischia di restare intrappolati nel Passaggio.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "porte",
+    "sorccat": "",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!8920fab3020ea210"
+}

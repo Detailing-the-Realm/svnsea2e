@@ -1,0 +1,12 @@
+{
+  "_id": "b7958d5d6be11946",
+  "name": "Donovan",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Stile da guardia del corpo nato dalla Sala Donovan di Carleon, dove si entra solo dopo un severo colloquio con il fondatore.</p>",
+    "bonus": "<p><strong>Baluardo di Donovan</strong>: con un'arma pesante sostituisce la Parata e previene Ferite pari al Grado di Mischia per sé o per un alleato a portata; con 1 Punto Eroe può bloccare l'arma nemica, ed entrambi perdono gli Incrementi residui e le Azioni del Round.</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!b7958d5d6be11946"
+}

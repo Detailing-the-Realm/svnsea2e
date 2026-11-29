@@ -1,0 +1,18 @@
+{
+  "_id": "d88d7147f16ef975",
+  "name": "Fautore di Miracoli",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Spendendo 1 Punto Eroe e 1 Incremento cura 1 Ferita Drammatica a un altro Eroe che sta toccando.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 4,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!d88d7147f16ef975"
+}

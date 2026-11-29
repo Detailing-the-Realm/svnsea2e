@@ -1,0 +1,11 @@
+{
+  "_id": "88710f7e15ef433a",
+  "name": "Glorioso",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>Il Sole.</em> Quando è al centro dell'attenzione, nel prossimo Rischio ogni dado vale un Incremento senza tirarlo.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!88710f7e15ef433a"
+}

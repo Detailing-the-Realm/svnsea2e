@@ -1,0 +1,15 @@
+{
+  "_id": "3b83316b913caa39",
+  "name": "Maledizione (Maggiore)",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Con un bacio e 1 o più Staffilate maledice il bersaglio: dopo un suo Rischio la Strega gli toglie 1 Incremento per Grado. Richiede di aver Letto il bersaglio; in Sequenza d'Azione costa anche 1 Incremento.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sorte",
+    "sorccat": "tesse",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!3b83316b913caa39"
+}

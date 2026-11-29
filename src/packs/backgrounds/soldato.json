@@ -1,0 +1,23 @@
+{
+  "_id": "9296947400a0d558",
+  "name": "Soldato",
+  "type": "background",
+  "system": {
+    "description": "<p>Si guadagna da vivere combattendo agli ordini dei signori.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando porta avanti il piano nonostante i rischi personali.</p>",
+    "skills": [
+      "aim",
+      "weaponry",
+      "notice",
+      "warfare",
+      "intimidate"
+    ],
+    "advantages": [
+      "Bevitore Emerito",
+      "Solo Contro Tutti"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!9296947400a0d558"
+}

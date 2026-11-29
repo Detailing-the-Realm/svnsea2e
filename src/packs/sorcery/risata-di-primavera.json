@@ -1,0 +1,15 @@
+{
+  "_id": "56d643e2ba7b75fd",
+  "name": "Risata di Primavera",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Rende immuni alla Paura dei non-morti per una Scena. Unguento Minore: dura fino a fine Round salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!56d643e2ba7b75fd"
+}

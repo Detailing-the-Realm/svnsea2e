@@ -1,0 +1,25 @@
+{
+  "_id": "7a9202f09c435c5b",
+  "name": "Tremtis (Esule)",
+  "type": "background",
+  "system": {
+    "description": "<p>Ha lasciato la Confederazione dopo la Libertà Dorata e ha cercato rifugio altrove.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando il suo passato torna a tormentarlo.</p>",
+    "skills": [
+      "notice",
+      "brawl",
+      "empathy",
+      "theft",
+      "hide"
+    ],
+    "advantages": [
+      "Contatto",
+      "Oriundo",
+      "Scafato"
+    ],
+    "nation": "sarmatia"
+  },
+  "effects": [],
+  "_key": "!items!7a9202f09c435c5b"
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "16af800a41b67221",
+  "name": "L'Ami du Roi (Cortigiano)",
+  "type": "background",
+  "system": {
+    "description": "<p>Gode del favore personale dell'Empereur.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando usa il favore del sovrano per risolvere un problema.</p>",
+    "skills": [
+      "perform",
+      "weaponry",
+      "tempt",
+      "ride",
+      "convince"
+    ],
+    "advantages": [
+      "Amicizie Altolocate",
+      "Contatto",
+      "Linguista"
+    ],
+    "nation": "montaigne"
+  },
+  "effects": [],
+  "_key": "!items!16af800a41b67221"
+}

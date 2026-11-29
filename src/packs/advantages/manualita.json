@@ -1,0 +1,18 @@
+{
+  "_id": "916ebca03a83cf75",
+  "name": "Manualità",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe ripara alla meglio un oggetto, che funziona fino a fine Scena; se si danneggia di nuovo diventa inutilizzabile fino a vere riparazioni.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!916ebca03a83cf75"
+}

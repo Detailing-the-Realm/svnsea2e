@@ -1,0 +1,12 @@
+{
+  "_id": "0fc54ed0ee5f3ad8",
+  "name": "Aldana",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Stile castilliano da scherma che tiene la mano libera dietro la schiena e mostra solo il profilo, muovendosi al ritmo di una melodia interiore che lo rende imprevedibile.</p>",
+    "bonus": "<p><strong>Stratagemma Aldana</strong>: con una spada da scherma e la mano libera, una volta per Round aggiunge il proprio Grado di Panache alle Ferite del prossimo attacco contro l'avversario.</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!0fc54ed0ee5f3ad8"
+}

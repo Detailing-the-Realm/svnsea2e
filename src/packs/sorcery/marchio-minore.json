@@ -1,0 +1,15 @@
+{
+  "_id": "0cab6141a62dc3a0",
+  "name": "Marchio Minore",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Con una goccia di sangue e 1 Punto Eroe il sorcier marchia un oggetto tenibile in mano: ne conosce sempre direzione e distanza e può Trarlo a sé. Ogni Grado di Stregoneria consente 2 Marchi Minori attivi.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "porte",
+    "sorccat": "mark",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!0cab6141a62dc3a0"
+}

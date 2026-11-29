@@ -1,0 +1,15 @@
+{
+  "_id": "bef7d613c60c1d45",
+  "name": "Velo della Vedova",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Rende immuni al primo attacco o effetto soprannaturale di un non-morto, poi si dissolve. Unguento Minore: dura fino a fine Round salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!bef7d613c60c1d45"
+}

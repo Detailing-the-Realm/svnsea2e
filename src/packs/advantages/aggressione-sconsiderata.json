@@ -1,0 +1,18 @@
+{
+  "_id": "1463ff51eaea692e",
+  "name": "Aggressione Sconsiderata",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe sconfigge all'istante un'intera Squadra di Sgherri, qualunque sia la Forza, subendo 1 Ferita Drammatica.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!1463ff51eaea692e"
+}

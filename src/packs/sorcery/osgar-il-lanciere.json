@@ -1,0 +1,15 @@
+{
+  "_id": "0b2a510c3e0ab3bf",
+  "name": "Osgar il Lanciere",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>L'unico Cavaliere armato di lancia, che zittì i derisori abbattendo un cinghiale enorme. Tratto Maggiore: Grazia. Tratto Minore: da verificare sul manuale.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!0b2a510c3e0ab3bf"
+}

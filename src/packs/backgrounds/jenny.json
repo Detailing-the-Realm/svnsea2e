@@ -1,0 +1,23 @@
+{
+  "_id": "c3a36a4873459890",
+  "name": "Jenny",
+  "type": "background",
+  "system": {
+    "description": "<p>Usa la seduzione per piacere e per denaro.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando chiude un conflitto con la seduzione.</p>",
+    "skills": [
+      "empathy",
+      "perform",
+      "aim",
+      "tempt",
+      "athletics"
+    ],
+    "advantages": [
+      "Approccio Dinamico",
+      "Vieni Qui"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!c3a36a4873459890"
+}

@@ -1,0 +1,20 @@
+{
+  "_id": "33123d31a15e642e",
+  "name": "Comando",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe dà ordini ragionevoli a un gruppo neutrale o amichevole che lo sente, e il gruppo obbedisce. Costa 1 per i Sarmatiani.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": 1,
+      "reducedFor": [
+        "sarmatia"
+      ]
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!33123d31a15e642e"
+}

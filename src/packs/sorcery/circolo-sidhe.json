@@ -1,0 +1,15 @@
+{
+  "_id": "2a32d72ee595fe71",
+  "name": "Circolo Sidhe",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Acume. Crea un cerchio di 3 metri da cui i Sidhe sono esclusi e in cui la loro magia non agisce, per un numero di tramonti pari al Grado o finché l'Eroe non si sposta. Costa 1 Punto Eroe; una volta per Episodio.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!2a32d72ee595fe71"
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "f4c39ab787db45be",
+  "name": "Veglia Eterna",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Risolutezza. Finché resta in un'area di 3 metri e per un numero di albe e tramonti pari al Grado, l'Eroe non può morire né diventare Inerme; le Ferite accumulate si fanno sentire alla fine. Costa 1 Punto Eroe; una volta per Episodio.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!f4c39ab787db45be"
+}

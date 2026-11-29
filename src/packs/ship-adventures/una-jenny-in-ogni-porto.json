@@ -1,0 +1,11 @@
+{
+  "_id": "54a6f158738abc74",
+  "name": "Una Jenny in Ogni Porto",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: attraccare in ogni Nazione di Théah. Premio: in una città di Théah un Eroe spende 1 Incremento o Punto Eroe e le autorità portuali conoscono e trattano bene Nave ed Equipaggio, salvo provocazioni.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!54a6f158738abc74"
+}

@@ -1,0 +1,12 @@
+{
+  "_id": "1287c114446cc078",
+  "name": "Alato",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Volando, il Mostro Malvagio tira 5 Dadi Bonus in ogni Rischio finché non ha subito 2 Ferite Drammatiche; per ferire una Squadra alata serve un Incremento in più.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "winged"
+  },
+  "effects": [],
+  "_key": "!items!1287c114446cc078"
+}

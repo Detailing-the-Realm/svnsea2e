@@ -1,0 +1,18 @@
+{
+  "_id": "6f25efb0739aa74c",
+  "name": "Compagno Fidato",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Un alleato devoto (persona, gruppo o animale): 1 Dado Bonus quando aiuta direttamente, tira 5 dadi se agisce da solo e regge 5 Ferite prima di diventare Inerme.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 4,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!6f25efb0739aa74c"
+}

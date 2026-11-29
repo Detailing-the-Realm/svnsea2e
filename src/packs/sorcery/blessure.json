@@ -1,0 +1,15 @@
+{
+  "_id": "e23c755645b7f741",
+  "name": "Blessure",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Un portale aperto squarciando il mondo invece di sé stessi: il sorcier non subisce la Ferita Drammatica, ma l'atto causa sempre Corruzione. Pratica dei sorcier Malvagi.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "porte",
+    "sorccat": "",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!e23c755645b7f741"
+}

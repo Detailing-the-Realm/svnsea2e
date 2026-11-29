@@ -1,0 +1,15 @@
+{
+  "_id": "13a3f071d907a363",
+  "name": "Gentilezza",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Limite: aiutare sempre chiunque sia in difficoltà. Penitenza: aiutare qualcuno che ha fatto un torto all'Eroe.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "restriction",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!13a3f071d907a363"
+}

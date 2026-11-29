@@ -1,0 +1,24 @@
+{
+  "_id": "6ac398d6e4ca1ede",
+  "name": "Agente Unificatore",
+  "type": "background",
+  "system": {
+    "description": "<p>Incaricato dalla Corona di Avalon di mantenere la pace tra le Isole.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando rafforza l'alleanza tra le Isole Incantate.</p>",
+    "skills": [
+      "scholarship",
+      "aim",
+      "notice",
+      "tempt",
+      "empathy"
+    ],
+    "advantages": [
+      "Esperto di Sopravvivenza",
+      "Università"
+    ],
+    "nation": "avalon"
+  },
+  "effects": [],
+  "_key": "!items!6ac398d6e4ca1ede"
+}

@@ -1,0 +1,20 @@
+{
+  "_id": "e410ed1c87b6052b",
+  "name": "Immunità ai Veleni",
+  "type": "advantage",
+  "system": {
+    "description": "<p>I veleni gli causano al massimo un lieve malessere. Costa 1 per i Vodacce.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": 1,
+      "reducedFor": [
+        "vodacce"
+      ]
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!e410ed1c87b6052b"
+}

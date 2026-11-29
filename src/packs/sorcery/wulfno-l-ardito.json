@@ -1,0 +1,15 @@
+{
+  "_id": "d397b1dd9df6d7b4",
+  "name": "Wulfnoð l'Ardito",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Impulsivo e sempre primo nella mischia, vinceva cogliendo il nemico di sorpresa. Tratto Maggiore: Vigore. Tratto Minore: Grazia.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!d397b1dd9df6d7b4"
+}

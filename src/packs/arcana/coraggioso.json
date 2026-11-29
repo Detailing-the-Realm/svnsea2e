@@ -1,0 +1,11 @@
+{
+  "_id": "b0dae9f0a49d32c1",
+  "name": "Coraggioso",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>L'Eroe.</em> Ottiene Dadi Bonus pari al Grado di Paura dell'avversario.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!b0dae9f0a49d32c1"
+}

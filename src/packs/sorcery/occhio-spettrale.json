@@ -1,0 +1,15 @@
+{
+  "_id": "d419d10846bdcf50",
+  "name": "Occhio Spettrale",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Spalmato sulle palpebre, rende visibili per una Scena spiriti, fantasmi e altri Mostri invisibili. Unguento Maggiore: dura fino a fine Scena salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "major",
+    "sorcdur": "scene"
+  },
+  "effects": [],
+  "_key": "!items!d419d10846bdcf50"
+}

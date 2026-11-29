@@ -1,0 +1,15 @@
+{
+  "_id": "119b8e6f2f5d6216",
+  "name": "Piccola Fortuna",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Fortuna. Per la Scena, dopo un Rischio col Tratto Minore, sostituisce un dado con 1 + Grado. Costa 1 Punto Eroe; una volta per Scena.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!119b8e6f2f5d6216"
+}

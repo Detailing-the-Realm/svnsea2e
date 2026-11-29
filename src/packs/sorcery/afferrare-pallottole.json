@@ -1,0 +1,15 @@
+{
+  "_id": "f7119bbe95b205c4",
+  "name": "Afferrare Pallottole",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Acume. Afferra anche le pallottole, negando la Ferita Drammatica automatica delle armi da fuoco; un numero di volte per Episodio pari al Grado. Costa 1 Punto Eroe; una volta per Episodio.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!f7119bbe95b205c4"
+}

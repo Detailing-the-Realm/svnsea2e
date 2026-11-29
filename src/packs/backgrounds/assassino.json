@@ -1,0 +1,23 @@
+{
+  "_id": "53b03bacb5e219f4",
+  "name": "Assassino",
+  "type": "background",
+  "system": {
+    "description": "<p>Uccide su commissione muovendosi nell'ombra senza farsi notare.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando si mette in gioco per risparmiare la vita a un nemico o rinuncia a un piano che causerebbe morti inutili.</p>",
+    "skills": [
+      "intimidate",
+      "weaponry",
+      "hide",
+      "athletics",
+      "empathy"
+    ],
+    "advantages": [
+      "Psst, da Questa Parte",
+      "Schermidore"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!53b03bacb5e219f4"
+}

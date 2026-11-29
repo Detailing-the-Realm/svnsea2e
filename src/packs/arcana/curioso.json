@@ -1,0 +1,11 @@
+{
+  "_id": "a89d3f1c051a5c8e",
+  "name": "Curioso",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando indaga su qualcosa di strano, soprattutto se rischioso.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!a89d3f1c051a5c8e"
+}

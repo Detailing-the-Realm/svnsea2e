@@ -1,0 +1,15 @@
+{
+  "_id": "e9b9aa8133fdf037",
+  "name": "Ealdræd il Vecchio",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Maestro di spada del giovane Elilodd, custode dell'antica saggezza. Tratto Maggiore: Acume. Tratto Minore: Grazia.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!e9b9aa8133fdf037"
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "efb1d268a120a6f8",
+  "name": "Servitore",
+  "type": "background",
+  "system": {
+    "description": "<p>Esegue la volontà del suo signore, qualunque essa sia.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando si espone al pericolo per aiutare qualcuno in un compito difficile.</p>",
+    "skills": [
+      "theft",
+      "hide",
+      "notice",
+      "tempt",
+      "ride"
+    ],
+    "advantages": [
+      "Gioco di Squadra",
+      "In Balia degli Eventi"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!efb1d268a120a6f8"
+}

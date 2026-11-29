@@ -1,0 +1,20 @@
+{
+  "_id": "5ff6d4bd3d5d219c",
+  "name": "Joie de Vivre",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Prima di affrontare un Malvagio, con 1 Punto Eroe e una battuta brillante fa sì che gli Eroi che lo sentono contino come 10 i dadi pari o inferiori alla propria Abilità nel tiro successivo. Costa 3 per i Montaigne.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 5,
+      "reducecost": 3,
+      "reducedFor": [
+        "montaigne"
+      ]
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!5ff6d4bd3d5d219c"
+}

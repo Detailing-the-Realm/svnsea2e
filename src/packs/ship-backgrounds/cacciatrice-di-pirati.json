@@ -1,0 +1,11 @@
+{
+  "_id": "7c2d27e73dbf2a11",
+  "name": "Cacciatrice di Pirati",
+  "type": "shipbackground",
+  "system": {
+    "description": "<p>La Nave ha dato la caccia ai pirati: nei tiri dell'Equipaggio contro pirati, i 10 esplodono.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!7c2d27e73dbf2a11"
+}

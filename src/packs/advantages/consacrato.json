@@ -1,0 +1,20 @@
+{
+  "_id": "33be4bb4206c5912",
+  "name": "Consacrato",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Ha preso i voti: ospitalità e accesso alle biblioteche in ogni chiesa, 2 Dadi Bonus nei Rischi sociali verso fedeli della sua stessa fede. Costa 2 per i Castilliani.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": 2,
+      "reducedFor": [
+        "castille"
+      ]
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!33be4bb4206c5912"
+}

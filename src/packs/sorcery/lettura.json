@@ -1,0 +1,15 @@
+{
+  "_id": "eb9d472dc57e61c9",
+  "name": "Lettura",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Trama nota a ogni Strega, gratuita (1 Incremento in Sequenza d'Azione): per la Scena vede gli Arcani. Serve prima di qualsiasi altra Trama e richiede la vista.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sorte",
+    "sorccat": "tesse",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!eb9d472dc57e61c9"
+}

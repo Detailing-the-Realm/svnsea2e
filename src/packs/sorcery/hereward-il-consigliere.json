@@ -1,0 +1,15 @@
+{
+  "_id": "a05789fc81c5d708",
+  "name": "Hereward il Consigliere",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Stratega paziente, contraltare di Hildræd. Tratto Maggiore: Acume. Tratto Minore: Panache (da verificare).</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!a05789fc81c5d708"
+}

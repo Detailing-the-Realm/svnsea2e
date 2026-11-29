@@ -1,0 +1,20 @@
+{
+  "_id": "56cc3c4bd6a79268",
+  "name": "Famiglia Allargata",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe rivela che un lontano parente vive nei paraggi e può offrire informazioni, risorse o rifugio. Costa 1 per gli Ussurani.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": 1,
+      "reducedFor": [
+        "ussura"
+      ]
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!56cc3c4bd6a79268"
+}

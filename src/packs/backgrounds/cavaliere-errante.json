@@ -1,0 +1,25 @@
+{
+  "_id": "7ccfa600508a158a",
+  "name": "Cavaliere Errante",
+  "type": "background",
+  "system": {
+    "description": "<p>Porta in sé la magia leggendaria dei Cavalieri di Re Elilodd.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando difende un ideale cavalleresco e per questo finisce nei guai.</p>",
+    "skills": [
+      "weaponry",
+      "brawl",
+      "warfare",
+      "ride",
+      "intimidate"
+    ],
+    "advantages": [
+      "Senso dell'Orientamento",
+      "Stregoneria",
+      "Stregoneria"
+    ],
+    "nation": "avalon"
+  },
+  "effects": [],
+  "_key": "!items!7ccfa600508a158a"
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "ae17590b6b927e18",
+  "name": "Æsc delle Foreste",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Cavaliere dei boschi, portavoce delle creature naturali e fatate a corte. Tratto Maggiore: Risolutezza. Tratto Minore: Panache.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!ae17590b6b927e18"
+}

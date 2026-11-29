@@ -114,6 +114,26 @@
       
     }
   },
+  "packs": [
+    { "name": "advantages", "label": "Vantaggi", "path": "packs/advantages", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "backgrounds", "label": "Background", "path": "packs/backgrounds", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "arcana", "label": "Arcani (Virtù e Hubris)", "path": "packs/arcana", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "sorcery", "label": "Stregoneria", "path": "packs/sorcery", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "duel-styles", "label": "Stili di Duello", "path": "packs/duel-styles", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "secret-societies", "label": "Società Segrete", "path": "packs/secret-societies", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "ship-backgrounds", "label": "Background della Nave", "path": "packs/ship-backgrounds", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "ship-adventures", "label": "Avventure della Nave", "path": "packs/ship-adventures", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "monster-qualities", "label": "Qualità Mostruose", "path": "packs/monster-qualities", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
+    { "name": "brutes", "label": "Squadre di Sgherri", "path": "packs/brutes", "type": "Actor", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } }
+  ],
+  "packFolders": [
+    {
+      "name": "7th Sea 2e",
+      "sorting": "m",
+      "color": "#1d3557",
+      "packs": ["advantages", "backgrounds", "arcana", "sorcery", "duel-styles", "secret-societies", "ship-backgrounds", "ship-adventures", "monster-qualities", "brutes"]
+    }
+  ],
   "gridDistance": 5,
   "gridUnits": "ft",
   "primaryTokenAttribute": "wounds",

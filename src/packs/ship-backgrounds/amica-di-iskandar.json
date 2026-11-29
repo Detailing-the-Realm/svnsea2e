@@ -1,0 +1,11 @@
+{
+  "_id": "d47fc55442197c53",
+  "name": "Amica di Iskandar",
+  "type": "shipbackground",
+  "system": {
+    "description": "<p>La Nave porta il titolo di Sadiq Iskandar. Spendendo 1 Incremento o Punto Eroe all'incontro con un PNG dell'Impero della Mezzaluna, questi resta amichevole finché non riceve motivi contrari.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!d47fc55442197c53"
+}

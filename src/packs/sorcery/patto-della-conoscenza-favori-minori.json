@@ -1,0 +1,15 @@
+{
+  "_id": "62c6a00e9502b71c",
+  "name": "Patto della Conoscenza: Favori Minori",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Esempi: una risposta sì/no su fatti passati, trovare un oggetto, scoprire un'informazione perduta, cancellare un ricordo, restituire lucidità a una mente per una Scena. Si invoca con 1 Punto Eroe (più 1 Incremento in una Sequenza d'Azione); il dievas chiede in cambio un piccolo gesto.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sanderis",
+    "sorccat": "favor",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!62c6a00e9502b71c"
+}

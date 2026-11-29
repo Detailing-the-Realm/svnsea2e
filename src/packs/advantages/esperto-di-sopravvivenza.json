@@ -1,0 +1,18 @@
+{
+  "_id": "d84341afa86fabd7",
+  "name": "Esperto di Sopravvivenza",
+  "type": "advantage",
+  "system": {
+    "description": "<p>In territori selvaggi procura cibo per sé e altre cinque persone; in condizioni estreme per sé e due compagni.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 1,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!d84341afa86fabd7"
+}

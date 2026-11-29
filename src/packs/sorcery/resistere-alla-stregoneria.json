@@ -1,0 +1,15 @@
+{
+  "_id": "a39334c84c1dfed0",
+  "name": "Resistere alla Stregoneria",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Panache. Rende inefficace una Stregoneria usata direttamente contro l'Eroe; utilizzabile una volta per Grado per sessione. Costa 1 Punto Eroe; una volta per Episodio.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!a39334c84c1dfed0"
+}

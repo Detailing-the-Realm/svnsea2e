@@ -1,0 +1,18 @@
+{
+  "_id": "eee033569cdec784",
+  "name": "Minuto",
+  "type": "advantage",
+  "system": {
+    "description": "<p>1 Dado Bonus nei Rischi facilitati dalla piccola taglia. Non cumulabile con Colosso.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 1,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": true
+  },
+  "effects": [],
+  "_key": "!items!eee033569cdec784"
+}

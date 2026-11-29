@@ -1,0 +1,23 @@
+{
+  "_id": "308bcd54180771e1",
+  "name": "Orfano",
+  "type": "background",
+  "system": {
+    "description": "<p>Rimasto senza genitori da bambino, ha imparato a cavarsela da solo.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando rischia per evitare che qualcun altro resti solo.</p>",
+    "skills": [
+      "intimidate",
+      "hide",
+      "brawl",
+      "athletics",
+      "empathy"
+    ],
+    "advantages": [
+      "Aggressione Sconsiderata",
+      "Mano Lesta"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!308bcd54180771e1"
+}

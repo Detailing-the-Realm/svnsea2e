@@ -1,0 +1,15 @@
+{
+  "_id": "14474956a3253113",
+  "name": "Hildræd la Comandante",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Comandante impetuosa, contraltare di Hereward. Tratto Maggiore: Grazia. Tratto Minore: Vigore (da verificare).</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!14474956a3253113"
+}

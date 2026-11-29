@@ -1,0 +1,15 @@
+{
+  "_id": "46aca23d39289579",
+  "name": "Trascinare (Maggiore)",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe e Staffilate trascina più bersagli (1 Ferita ciascuno), anche Sgherri pari alle Staffilate; può immobilizzare un bersaglio contro un ostacolo. Richiede di aver Letto il bersaglio; in Sequenza d'Azione costa anche 1 Incremento.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sorte",
+    "sorccat": "tesse",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!46aca23d39289579"
+}

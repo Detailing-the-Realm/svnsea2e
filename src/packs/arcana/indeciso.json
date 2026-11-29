@@ -1,0 +1,11 @@
+{
+  "_id": "a09881dc6053aabd",
+  "name": "Indeciso",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando perde un'Azione tentennando per il dubbio.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!a09881dc6053aabd"
+}

@@ -1,0 +1,11 @@
+{
+  "_id": "40a4d4552c67ce68",
+  "name": "Confortante",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>I Troni.</em> Annulla gli effetti della Paura sull'Eroe e sui suoi alleati.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!40a4d4552c67ce68"
+}

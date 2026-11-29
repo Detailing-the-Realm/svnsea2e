@@ -1,0 +1,15 @@
+{
+  "_id": "13ced21ab06c9fd0",
+  "name": "Cerhelm l'Acuto",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Lingua e lama più rapide della corte, maestro nel cacciarsi nei guai e uscirne. Tratto Maggiore: Grazia. Tratto Minore: Acume.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!13ced21ab06c9fd0"
+}

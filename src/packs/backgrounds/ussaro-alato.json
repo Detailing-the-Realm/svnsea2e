@@ -1,0 +1,24 @@
+{
+  "_id": "466d478b9392e1d3",
+  "name": "Ussaro Alato",
+  "type": "background",
+  "system": {
+    "description": "<p>Membro del celebre reggimento di cavalleria d'élite sarmatiano.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando carica a testa bassa in uno scontro insieme al suo cavallo, senza pensare ai rischi.</p>",
+    "skills": [
+      "convince",
+      "weaponry",
+      "notice",
+      "warfare",
+      "ride"
+    ],
+    "advantages": [
+      "Gioco di Squadra",
+      "L'Unione Fa la Forza"
+    ],
+    "nation": "sarmatia"
+  },
+  "effects": [],
+  "_key": "!items!466d478b9392e1d3"
+}

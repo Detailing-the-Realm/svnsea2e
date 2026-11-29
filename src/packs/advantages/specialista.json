@@ -1,0 +1,18 @@
+{
+  "_id": "8001861823ef754f",
+  "name": "Specialista",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Scelta un'Abilità con almeno 3 Gradi, può Improvvisare con essa senza spendere Incrementi. Una sola specializzazione; riacquistarlo la cambia.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 4,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!8001861823ef754f"
+}

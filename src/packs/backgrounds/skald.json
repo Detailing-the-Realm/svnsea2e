@@ -1,0 +1,24 @@
+{
+  "_id": "ec4e1b5e33be4180",
+  "name": "Skald",
+  "type": "background",
+  "system": {
+    "description": "<p>Legge i misteri di fuoco e ossa e tramanda racconti di gloria e di sconfitta.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando usa il Seidr per aiutare un altro Eroe a risolvere un problema o a battere un Malvagio.</p>",
+    "skills": [
+      "weaponry",
+      "sailing",
+      "brawl",
+      "perform",
+      "intimidate"
+    ],
+    "advantages": [
+      "Gambe da Marinaio",
+      "Seidr"
+    ],
+    "nation": "vesten"
+  },
+  "effects": [],
+  "_key": "!items!ec4e1b5e33be4180"
+}

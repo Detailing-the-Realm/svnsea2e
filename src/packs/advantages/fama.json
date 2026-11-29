@@ -1,0 +1,18 @@
+{
+  "_id": "c1e021b29202f76e",
+  "name": "Fama",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Si sceglie un aggettivo che definisce la reputazione: 1 Dado Bonus nei Rischi sociali in cui la sfrutta. Acquistabile più volte (più dadi o nuova Fama).</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!c1e021b29202f76e"
+}

@@ -1,0 +1,21 @@
+{
+  "_id": "4c7af89a64c13d4a",
+  "name": "Duellanti",
+  "type": "brute",
+  "system": {
+    "traits": {
+      "strength": {
+        "value": 5,
+        "min": 1,
+        "max": 20
+      }
+    },
+    "ability": {
+      "name": "Secondo Attacco",
+      "description": "<p>Con 1 Punto Pericolo attaccano una seconda volta, lo stesso Eroe o un altro.</p>"
+    }
+  },
+  "items": [],
+  "effects": [],
+  "_key": "!actors!4c7af89a64c13d4a"
+}

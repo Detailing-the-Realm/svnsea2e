@@ -1,0 +1,11 @@
+{
+  "_id": "dc6081dece90488f",
+  "name": "Invidioso",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando brama qualcosa e agisce in modo sconsiderato per averla.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!dc6081dece90488f"
+}

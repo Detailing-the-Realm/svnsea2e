@@ -1,0 +1,24 @@
+{
+  "_id": "d4d4a0436380b7ad",
+  "name": "Ufficiale di Marina",
+  "type": "background",
+  "system": {
+    "description": "<p>Entrato in marina, ha fatto carriera fino a comandare una nave.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando mette i bisogni dell'equipaggio prima della missione.</p>",
+    "skills": [
+      "sailing",
+      "notice",
+      "warfare",
+      "intimidate",
+      "weaponry"
+    ],
+    "advantages": [
+      "Equilibrio Perfetto",
+      "Mercanteggiare",
+      "Gambe da Marinaio"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!d4d4a0436380b7ad"
+}

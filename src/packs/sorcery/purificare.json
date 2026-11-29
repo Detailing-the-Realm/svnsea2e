@@ -1,0 +1,15 @@
+{
+  "_id": "1343ff1c68f90c69",
+  "name": "Purificare",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Sterilizza completamente una stanza da veleni, malattie e sporcizia, alcol compreso. Attivarlo costa 1 Punto Eroe.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "gift",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!1343ff1c68f90c69"
+}

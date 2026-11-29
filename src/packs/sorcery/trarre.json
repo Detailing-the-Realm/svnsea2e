@@ -1,0 +1,15 @@
+{
+  "_id": "9a655f7e426f6e00",
+  "name": "Trarre",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Aprendo un piccolo portale col proprio sangue (una Ferita Drammatica, più 1 Incremento in Sequenza d'Azione) il sorcier afferra un oggetto Marchiato sollevabile con una mano.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "porte",
+    "sorccat": "",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!9a655f7e426f6e00"
+}

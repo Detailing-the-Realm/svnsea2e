@@ -1,0 +1,18 @@
+{
+  "_id": "5d30402a42ce8d50",
+  "name": "Affascinare",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe monopolizza l'attenzione di un personaggio fino a fine Scena o finché smette di interagire con lui.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!5d30402a42ce8d50"
+}

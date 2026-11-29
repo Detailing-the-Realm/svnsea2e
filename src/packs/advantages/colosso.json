@@ -1,0 +1,18 @@
+{
+  "_id": "bcedb2b554819506",
+  "name": "Colosso",
+  "type": "advantage",
+  "system": {
+    "description": "<p>1 Dado Bonus nei Rischi in cui la grande stazza aiuta. Non cumulabile con Minuto.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 1,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": true
+  },
+  "effects": [],
+  "_key": "!items!bcedb2b554819506"
+}

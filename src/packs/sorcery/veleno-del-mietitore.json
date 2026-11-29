@@ -1,0 +1,15 @@
+{
+  "_id": "14e522d6394832ce",
+  "name": "Veleno del Mietitore",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Veleno da lanciare contro un non-morto: se ferisce, gli infligge 1 Ferita non negabile ogni volta che agisce fino a fine Round. Unguento Minore: dura fino a fine Round salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!14e522d6394832ce"
+}

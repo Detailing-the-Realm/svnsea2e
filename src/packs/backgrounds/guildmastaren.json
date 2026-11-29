@@ -1,0 +1,24 @@
+{
+  "_id": "a2564328c7fecbc5",
+  "name": "Guildmästaren",
+  "type": "background",
+  "system": {
+    "description": "<p>Lavora per la Lega Vendel con un incarico amministrativo nelle Gilde.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando usa le risorse della Lega per uno scopo più nobile del profitto.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "scholarship",
+      "tempt",
+      "ride"
+    ],
+    "advantages": [
+      "Mastro Artigiano",
+      "Ricco"
+    ],
+    "nation": "vesten"
+  },
+  "effects": [],
+  "_key": "!items!a2564328c7fecbc5"
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "8cb97c1aa97812aa",
+  "name": "Intrattenitore",
+  "type": "background",
+  "system": {
+    "description": "<p>Lavora senza sosta per emozionare il suo pubblico.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando usa il suo talento per qualcosa che vada oltre il guadagno.</p>",
+    "skills": [
+      "empathy",
+      "perform",
+      "theft",
+      "tempt",
+      "athletics"
+    ],
+    "advantages": [
+      "Ispirare Generosità",
+      "Virtuoso"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!8cb97c1aa97812aa"
+}

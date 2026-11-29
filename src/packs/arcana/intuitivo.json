@@ -1,0 +1,11 @@
+{
+  "_id": "8b8dae994eb10390",
+  "name": "Intuitivo",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>La Strega.</em> L'Eroe fa al GM una domanda sì/no su un PNG; il GM risponde con sincerità, aggiungendo dettagli se può.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!8b8dae994eb10390"
+}

@@ -1,0 +1,12 @@
+{
+  "_id": "3d7c2a9f1533c751",
+  "name": "Chitinoso",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Con 1 Punto Pericolo annulla tutte le Ferite di un singolo attacco.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "chitinous"
+  },
+  "effects": [],
+  "_key": "!items!3d7c2a9f1533c751"
+}

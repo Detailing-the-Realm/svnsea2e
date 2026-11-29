@@ -1,0 +1,18 @@
+{
+  "_id": "45ec121f7061735a",
+  "name": "Tratto Leggendario",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Scelto un Tratto, nei Rischi che lo usano tira un dado in meno che conta come un 10 automatico (esplode se i suoi 10 esplodono).</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 4,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!45ec121f7061735a"
+}

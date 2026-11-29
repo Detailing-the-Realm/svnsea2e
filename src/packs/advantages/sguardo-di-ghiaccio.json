@@ -1,0 +1,20 @@
+{
+  "_id": "48d711c73d3f9eef",
+  "name": "Sguardo di Ghiaccio",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe intimidisce un personaggio per farlo desistere, ottenere un accesso o farlo allontanare. Costa 1 per gli Eiseniani.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": 1,
+      "reducedFor": [
+        "eisen"
+      ]
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!48d711c73d3f9eef"
+}

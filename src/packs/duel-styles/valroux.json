@@ -1,0 +1,12 @@
+{
+  "_id": "e1f7df87671f575d",
+  "name": "Valroux",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Stile montaigne con spada da scherma e daga mancina per parare, che punta a demoralizzare e schernire l'avversario.</p>",
+    "bonus": "<p><strong>Croce Valroux</strong>: con spada nella destra e daga nella sinistra, una volta per Round e subito dopo aver subito Ferite, previene Ferite pari al Grado di Mischia e indica una Manovra per l'avversario: ogni altra Manovra gli costa 1 Incremento in più.</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!e1f7df87671f575d"
+}

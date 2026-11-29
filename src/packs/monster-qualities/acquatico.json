@@ -1,0 +1,12 @@
+{
+  "_id": "a90fc6470ea34212",
+  "name": "Acquatico",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>In acqua il Mostro Malvagio tira 5 Dadi Bonus in ogni Rischio; una Squadra infligge Ferite doppie.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "aquatic"
+  },
+  "effects": [],
+  "_key": "!items!a90fc6470ea34212"
+}

@@ -1,0 +1,21 @@
+{
+  "_id": "ab151fd206553155",
+  "name": "Guardie",
+  "type": "brute",
+  "system": {
+    "traits": {
+      "strength": {
+        "value": 5,
+        "min": 1,
+        "max": 20
+      }
+    },
+    "ability": {
+      "name": "Proteggere",
+      "description": "<p>Con 1 Punto Pericolo deviano su di sé un attacco diretto a un Malvagio, riducendone le Ferite di 1.</p>"
+    }
+  },
+  "items": [],
+  "effects": [],
+  "_key": "!actors!ab151fd206553155"
+}

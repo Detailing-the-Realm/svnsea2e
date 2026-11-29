@@ -1,0 +1,18 @@
+{
+  "_id": "93a831dfa6ede10d",
+  "name": "Senso dell'Orientamento",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con almeno un punto di riferimento non si perde mai, anche se non sa necessariamente dove si trovi.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 1,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!93a831dfa6ede10d"
+}

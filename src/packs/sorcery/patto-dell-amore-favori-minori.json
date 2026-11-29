@@ -1,0 +1,15 @@
+{
+  "_id": "8ae0274b80314609",
+  "name": "Patto dell'Amore: Favori Minori",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Esempi: capire il legame fra due persone, esasperare o placare le emozioni di qualcuno, conoscerne paura o desiderio più grande, scoprire se mente, spingerlo agli istinti più bassi. Si invoca con 1 Punto Eroe (più 1 Incremento in una Sequenza d'Azione); il dievas chiede in cambio un piccolo gesto.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sanderis",
+    "sorccat": "favor",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!8ae0274b80314609"
+}

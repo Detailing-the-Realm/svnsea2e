@@ -1,0 +1,18 @@
+{
+  "_id": "c7c0a8789ea82bd4",
+  "name": "Orologio Biologico",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Conosce sempre l'ora e sa stimare alba e tramonto al minuto.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 1,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!c7c0a8789ea82bd4"
+}

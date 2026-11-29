@@ -1,0 +1,15 @@
+{
+  "_id": "872f62a2ae75552c",
+  "name": "Società degli Esploratori",
+  "type": "secretsociety",
+  "system": {
+    "description": "<p>Società archeologica fondata nel 1598 per studiare e catalogare le rovine Syrneth e Numanari invece di saccheggiarle; la Chiesa la considera eretica.</p>",
+    "concern": "<p>Le rovine Syrneth e Numanari e ogni reliquia, testo o artefatto legato a esse.</p>",
+    "earnfavor": "<ul><li>Consegnare una reliquia o un artefatto da studiare: 4 Favore.</li><li>Scoprire e segnalare una rovina Syrneth o Numanari: 5 Favore.</li><li>Regole comuni: Informazione utile 2, aiutare un Agente 4, Segreto 6.</li></ul>",
+    "callupon": "Accesso a un reliquiario, simile a Oggetto Distintivo (3), accesso a uno scavo della Società (2); Informazione (1), Agente Forza 6 (3), Segreto (5)",
+    "favor": 0,
+    "infosource": "Manuale Base, cap. 8"
+  },
+  "effects": [],
+  "_key": "!items!872f62a2ae75552c"
+}

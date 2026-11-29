@@ -1,0 +1,15 @@
+{
+  "_id": "029d8b42339e407b",
+  "name": "Benedizione (Maggiore)",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe e 1 o più Staffilate concede tanti Dadi Bonus quante le Staffilate, ripartibili fra più Rischi nella Scena. Richiede di aver Letto il bersaglio; in Sequenza d'Azione costa anche 1 Incremento.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sorte",
+    "sorccat": "tesse",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!029d8b42339e407b"
+}

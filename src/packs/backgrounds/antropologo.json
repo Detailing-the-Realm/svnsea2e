@@ -1,0 +1,24 @@
+{
+  "_id": "12b58642e1aeb571",
+  "name": "Antropologo",
+  "type": "background",
+  "system": {
+    "description": "<p>Come l'archeologo, ma studia i popoli invece delle loro rovine.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando risolve i problemi di un gruppo di stranieri.</p>",
+    "skills": [
+      "empathy",
+      "scholarship",
+      "notice",
+      "athletics",
+      "convince"
+    ],
+    "advantages": [
+      "Linguista",
+      "Università"
+    ],
+    "nation": "castille"
+  },
+  "effects": [],
+  "_key": "!items!12b58642e1aeb571"
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "9b7a12ba056485ba",
+  "name": "Sunngifu la Generosa",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>La sua generosità verso un vecchio mendicante, in realtà il Mago, procurò al Re un grande alleato. Tratto Maggiore: Acume. Tratto Minore: da verificare sul manuale.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!9b7a12ba056485ba"
+}

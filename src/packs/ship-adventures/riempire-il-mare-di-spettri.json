@@ -1,0 +1,11 @@
+{
+  "_id": "866ea6b303c2b593",
+  "name": "Riempire il Mare di Spettri",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: sconfiggere 5 Navi in combattimento. Premio: la prima bordata di cannoni in ogni Round infligge 1 Colpo in più.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!866ea6b303c2b593"
+}

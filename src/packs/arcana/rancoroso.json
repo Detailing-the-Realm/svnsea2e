@@ -1,0 +1,11 @@
+{
+  "_id": "6ca01513bce82edb",
+  "name": "Rancoroso",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando i vecchi rancori lo cacciano nei guai.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!6ca01513bce82edb"
+}

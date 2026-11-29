@@ -1,0 +1,15 @@
+{
+  "_id": "a5ae67f1fe5814e5",
+  "name": "Pietà Materna",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Elimina maledizioni, malattie ed effetti debilitanti dovuti ai non-morti. Uccide chi ha mangiato il Porridge da Funerale, impedendone il ritorno. Unguento Minore: dura fino a fine Round salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!a5ae67f1fe5814e5"
+}

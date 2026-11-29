@@ -1,0 +1,11 @@
+{
+  "_id": "79177ec887ee9a6c",
+  "name": "Ingoiata dal Triangolo",
+  "type": "shipbackground",
+  "system": {
+    "description": "<p>La Nave è tornata dal Triangolo dopo essere stata data per dispersa. Spendendo 1 Incremento o Punto Eroe davanti a magie, artefatti o creature insolite, gli Eroi fanno al GM una domanda sì/no a cui deve rispondere con sincerità.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!79177ec887ee9a6c"
+}

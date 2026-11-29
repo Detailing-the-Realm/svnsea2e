@@ -1,0 +1,23 @@
+{
+  "_id": "77894f0f9c2a2562",
+  "name": "Pirata",
+  "type": "background",
+  "system": {
+    "description": "<p>Solca i mari prendendo ciò che vuole e offrendo libertà a chi lo segue.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando paga di persona per garantire la libertà di qualcun altro.</p>",
+    "skills": [
+      "aim",
+      "sailing",
+      "notice",
+      "intimidate",
+      "theft"
+    ],
+    "advantages": [
+      "Mira Letale",
+      "Volontà Indomabile"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!77894f0f9c2a2562"
+}

@@ -1,0 +1,18 @@
+{
+  "_id": "872477f9c70ce243",
+  "name": "Amicizie Altolocate",
+  "type": "advantage",
+  "system": {
+    "description": "<p>A un evento mondano, con 1 Punto Eroe rivela che un suo amico intimo è tra i presenti.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!872477f9c70ce243"
+}

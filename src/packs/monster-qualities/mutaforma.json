@@ -1,0 +1,12 @@
+{
+  "_id": "984f1377966261cf",
+  "name": "Mutaforma",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Con 1 Punto Pericolo assume una forma indistinguibile dall'originale, tranne un dettaglio rivelatore scelto dal GM.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "shapeshifter"
+  },
+  "effects": [],
+  "_key": "!items!984f1377966261cf"
+}

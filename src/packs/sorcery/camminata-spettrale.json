@@ -1,0 +1,15 @@
+{
+  "_id": "a056bfc1bd8f8c56",
+  "name": "Camminata Spettrale",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Chi lo assume sviene e il suo spirito invisibile vaga libero, attraversando i muri. Una Ferita Drammatica allo spirito lo rimanda nel corpo con una seconda Ferita Drammatica; se non rientra entro alba o tramonto, muore. Unguento Maggiore: dura fino a fine Scena salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "major",
+    "sorcdur": "scene"
+  },
+  "effects": [],
+  "_key": "!items!a056bfc1bd8f8c56"
+}

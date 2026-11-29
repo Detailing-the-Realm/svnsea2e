@@ -1,0 +1,15 @@
+{
+  "_id": "8d8b441278ed0747",
+  "name": "Flagello Rovinoso",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Veleno da lanciare contro un non-morto: se infligge almeno 1 Ferita, il GM non può attivare le sue Qualità Mostruose fino a fine Round. Unguento Minore: dura fino a fine Round salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!8d8b441278ed0747"
+}

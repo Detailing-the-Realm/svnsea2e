@@ -1,0 +1,180 @@
+// Validates every compendium source (src/packs/<pack>/*.json) against the real TypeDataModel schemas
+// before `npm run build:packs` compiles them into LevelDB.
+const fs = require('fs');
+const path = require('path');
+
+const SRC = path.join(__dirname, 'packs');
+const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../public/system.json'), 'utf8'));
+
+// The models build their schema at import time from foundry.data.fields: stub the fields so each one
+// records its kind and options, then import the real models.
+const KINDS = { SchemaField: 'schema', ArrayField: 'array', NumberField: 'number', BooleanField: 'boolean' };
+const fieldClass = (name) =>
+  class {
+    constructor(a, b) {
+      this.kind = KINDS[name] ?? (/String|HTML|FilePath/.test(name) ? 'string' : 'any');
+      const nested = this.kind === 'schema' || this.kind === 'array';
+      this.inner = nested ? a : undefined;
+      this.options = (nested ? b : a) ?? {};
+    }
+  };
+global.foundry = {
+  abstract: { TypeDataModel: class {} },
+  data: { fields: new Proxy({}, { get: (_, name) => fieldClass(name) }) },
+};
+const { SVNSEA2E } = require('./config');
+
+const MODELS = {
+  Item: {
+    advantage: require('./item/models/advantageModel').AdvantageModel,
+    artifact: require('./item/models/artifactModel').ArtifactModel,
+    background: require('./item/models/backgroundModel').BackgroundModel,
+    duelstyle: require('./item/models/duelStyleModel').DuelStyleModel,
+    hubris: require('./item/models/hubrisModel').HubrisModel,
+    monsterquality: require('./item/models/monsterQualityModel').MonsterQualityModel,
+    scheme: require('./item/models/schemeModel').SchemeModel,
+    secretsociety: require('./item/models/secretSocietyModel').SecretSocietyModel,
+    shipadventure: require('./item/models/shipAdventureModel').ShipAdventureModel,
+    shipbackground: require('./item/models/shipBackgroundModel').ShipBackgroundModel,
+    sorcery: require('./item/models/sorceryModel').SorceryModel,
+    story: require('./item/models/storyModel').StoryModel,
+    virtue: require('./item/models/virtueModel').VirtueModel,
+  },
+  Actor: {
+    brute: require('./actor/models/bruteModel').BruteModel,
+  },
+};
+const COLLECTION = { Item: 'items', Actor: 'actors' };
+const TOP_LEVEL = new Set([
+  '_id', '_key', 'name', 'type', 'img', 'system', 'effects', 'flags', 'folder', 'sort', 'ownership', '_stats',
+  'items', 'prototypeToken',
+]);
+
+/** Collect schema violations of `value` against `field` into `errors`. */
+function check(field, value, at, errors) {
+  if (value === undefined) {
+    if (field.options.required && field.options.initial === undefined) errors.push(`${at}: required`);
+    return;
+  }
+  if (value === null) {
+    if (field.kind !== 'number' || field.options.required) errors.push(`${at}: null not allowed`);
+    return;
+  }
+  const { options: o } = field;
+  switch (field.kind) {
+    case 'schema':
+      if (typeof value !== 'object' || Array.isArray(value)) return errors.push(`${at}: expected object`);
+      for (const k of Object.keys(value)) if (!field.inner[k]) errors.push(`${at}.${k}: not in schema`);
+      for (const [k, f] of Object.entries(field.inner)) check(f, value[k], `${at}.${k}`, errors);
+      return;
+    case 'array':
+      if (!Array.isArray(value)) return errors.push(`${at}: expected array`);
+      value.forEach((v, i) => check(field.inner, v, `${at}[${i}]`, errors));
+      return;
+    case 'number':
+      if (typeof value !== 'number' || Number.isNaN(value)) return errors.push(`${at}: expected number`);
+      if (o.integer && !Number.isInteger(value)) errors.push(`${at}: expected integer`);
+      if (o.min !== undefined && value < o.min) errors.push(`${at}: below ${o.min}`);
+      if (o.max !== undefined && value > o.max) errors.push(`${at}: above ${o.max}`);
+      return;
+    case 'boolean':
+      if (typeof value !== 'boolean') errors.push(`${at}: expected boolean`);
+      return;
+    case 'string':
+      if (typeof value !== 'string') return errors.push(`${at}: expected string`);
+      if (o.choices && !o.choices.includes(value)) errors.push(`${at}: "${value}" not in choices`);
+  }
+}
+
+const sources = (manifest.packs ?? []).map((pack) => {
+  const dir = path.join(SRC, path.basename(pack.path));
+  const docs = fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((file) => ({
+      file: `${path.basename(dir)}/${file}`,
+      doc: JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')),
+    }))
+    : [];
+  return { pack, dir, docs };
+});
+const all = sources.flatMap(({ pack, docs }) => docs.map((d) => ({ ...d, pack })));
+const byType = (type) => all.filter(({ doc }) => doc.type === type).map(({ doc }) => doc);
+
+describe('compendium manifest', () => {
+  test('declares at least one pack', () => expect(sources.length).toBeGreaterThan(0));
+
+  test.each(sources.map((s) => [s.pack.name, s]))('%s has a source folder with documents', (_, { pack, dir, docs }) => {
+    expect(pack.system).toBe(manifest.id);
+    expect(pack.path).toBe(`packs/${pack.name}`);
+    expect(Object.keys(COLLECTION)).toContain(pack.type);
+    expect(fs.existsSync(dir)).toBe(true);
+    expect(docs.length).toBeGreaterThan(0);
+  });
+
+  test('every source folder is declared in system.json', () => {
+    const declared = new Set(sources.map((s) => path.basename(s.dir)));
+    const folders = fs.readdirSync(SRC, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+    expect(folders.filter((f) => !declared.has(f))).toEqual([]);
+  });
+});
+
+describe('compendium documents', () => {
+  test('ids are unique across all packs', () => {
+    const seen = new Map();
+    const dupes = all.filter(({ doc, file }) => seen.has(doc._id) || !seen.set(doc._id, file));
+    expect(dupes.map((d) => `${d.file} duplicates ${seen.get(d.doc._id)}`)).toEqual([]);
+  });
+
+  test('names are unique per type', () => {
+    const seen = new Set();
+    const dupes = all.filter(({ doc }) => {
+      const k = `${doc.type}:${doc.name.toLowerCase()}`;
+      return seen.has(k) || !seen.add(k);
+    });
+    expect(dupes.map((d) => d.file)).toEqual([]);
+  });
+
+  test.each(all.map((d) => [d.file, d]))('%s is valid', (_, { doc, pack }) => {
+    const errors = [];
+    if (!/^[A-Za-z0-9]{16}$/.test(doc._id)) errors.push(`_id "${doc._id}" is not 16 alphanumerics`);
+    if (doc._key !== `!${COLLECTION[pack.type]}!${doc._id}`) errors.push(`_key "${doc._key}" does not match _id`);
+    if (typeof doc.name !== 'string' || !doc.name.trim()) errors.push('name missing');
+    for (const k of Object.keys(doc)) if (!TOP_LEVEL.has(k)) errors.push(`${k}: unknown top-level key`);
+    if (!(doc.type in manifest.documentTypes[pack.type])) errors.push(`type "${doc.type}" not in documentTypes`);
+    const model = MODELS[pack.type][doc.type];
+    if (!model) errors.push(`type "${doc.type}" has no model in this test`);
+    else check({ kind: 'schema', inner: model.defineSchema(), options: {} }, doc.system ?? {}, 'system', errors);
+    expect(errors).toEqual([]);
+  });
+});
+
+describe('cross references', () => {
+  const advantageNames = new Set(byType('advantage').map((a) => a.name.toLowerCase()));
+  const enumCheck = (docs, field, table) =>
+    docs.filter((d) => d.system[field] && !(d.system[field] in table)).map((d) => `${d.name}: ${d.system[field]}`);
+
+  test('background advantages name an existing advantage', () => {
+    const missing = byType('background').flatMap((b) =>
+      (b.system.advantages ?? []).filter((n) => !advantageNames.has(n.toLowerCase())).map((n) => `${b.name}: ${n}`));
+    expect(missing).toEqual([]);
+  });
+
+  test('background skills and nations are config keys', () => {
+    const bad = byType('background').flatMap((b) =>
+      (b.system.skills ?? []).filter((s) => !(s in SVNSEA2E.skills)).map((s) => `${b.name}: ${s}`));
+    expect(bad).toEqual([]);
+    expect(enumCheck(byType('background'), 'nation', SVNSEA2E.nations)).toEqual([]);
+  });
+
+  test('advantage reducedFor are nation keys', () => {
+    const bad = byType('advantage').flatMap((a) =>
+      (a.system.cost?.reducedFor ?? []).filter((n) => !(n in SVNSEA2E.nations)).map((n) => `${a.name}: ${n}`));
+    expect(bad).toEqual([]);
+  });
+
+  test('sorcery type/category/subcategory are config keys', () => {
+    const docs = byType('sorcery');
+    expect(enumCheck(docs, 'sorctype', SVNSEA2E.sorceryTypes)).toEqual([]);
+    expect(enumCheck(docs, 'sorccat', SVNSEA2E.sorceryCats)).toEqual([]);
+    expect(enumCheck(docs, 'sorcsubcat', SVNSEA2E.sorcerySubcats)).toEqual([]);
+  });
+});

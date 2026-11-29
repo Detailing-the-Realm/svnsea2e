@@ -1,0 +1,11 @@
+{
+  "_id": "90f14338034e19d7",
+  "name": "Implacabile",
+  "type": "hubris",
+  "system": {
+    "description": "<p>Ottiene un Punto Eroe quando finisce nei guai perché non lascia perdere qualcuno o non si ritira finché è in vantaggio.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!90f14338034e19d7"
+}

@@ -1,0 +1,11 @@
+{
+  "_id": "0ea550d27fed1bb4",
+  "name": "Amichevole",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>La Strada.</em> Al primo incontro con un personaggio, persino un Malvagio, questi lo tratta con cordialità per una Scena.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!0ea550d27fed1bb4"
+}

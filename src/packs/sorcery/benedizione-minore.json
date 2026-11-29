@@ -1,0 +1,15 @@
+{
+  "_id": "a3085f5cb85327ce",
+  "name": "Benedizione (Minore)",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Con un bacio e 1 o più Staffilate concede tanti Dadi Bonus quante le Staffilate, da usare tutti in un unico Rischio entro la Scena. Richiede di aver Letto il bersaglio; in Sequenza d'Azione costa anche 1 Incremento.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sorte",
+    "sorccat": "tesse",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!a3085f5cb85327ce"
+}

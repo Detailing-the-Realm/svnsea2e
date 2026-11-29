@@ -1,0 +1,11 @@
+{
+  "_id": "1e2307dad95d6fe8",
+  "name": "Mi Scusi, Principessa",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: trasportare un membro di una famiglia reale di Théah tra due porti. Premio: 1 Dado Bonus nei Rischi sociali che coinvolgono la nobiltà.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!1e2307dad95d6fe8"
+}

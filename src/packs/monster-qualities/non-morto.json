@@ -1,0 +1,12 @@
+{
+  "_id": "c763bb8a43fbe9ec",
+  "name": "Non Morto",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Solo per Squadre: con 1 Punto Pericolo a fine Round la Squadra torna a piena Forza.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "undead"
+  },
+  "effects": [],
+  "_key": "!items!c763bb8a43fbe9ec"
+}

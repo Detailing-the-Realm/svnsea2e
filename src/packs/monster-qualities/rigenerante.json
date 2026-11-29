@@ -1,0 +1,12 @@
+{
+  "_id": "b492711ab87ddc1f",
+  "name": "Rigenerante",
+  "type": "monsterquality",
+  "system": {
+    "description": "<p>Solo per Malvagi Mostruosi: con 1 Punto Pericolo cancella le Ferite della sezione attuale, con 2 una Ferita Drammatica.</p>",
+    "infosource": "Manuale Base, cap. 4",
+    "key": "regenerating"
+  },
+  "effects": [],
+  "_key": "!items!b492711ab87ddc1f"
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "74b6ff66170a548c",
+  "name": "Godric il Pio",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>L'unico a mettere in guardia contro il patto con i Sidhe; protegge dai patti oscuri. Tratto Maggiore: Panache. Tratto Minore: Risolutezza.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!74b6ff66170a548c"
+}

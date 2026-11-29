@@ -1,0 +1,21 @@
+{
+  "_id": "e01719c2380953a5",
+  "name": "Pirati",
+  "type": "brute",
+  "system": {
+    "traits": {
+      "strength": {
+        "value": 5,
+        "min": 1,
+        "max": 20
+      }
+    },
+    "ability": {
+      "name": "Rapimento",
+      "description": "<p>Con 1 Punto Pericolo portano via dalla Scena un personaggio non Eroe; la Forza della Squadra cala di 1.</p>"
+    }
+  },
+  "items": [],
+  "effects": [],
+  "_key": "!actors!e01719c2380953a5"
+}

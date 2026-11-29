@@ -1,0 +1,11 @@
+{
+  "_id": "28a68f60c523dc16",
+  "name": "Oltre l'Orizzonte",
+  "type": "shipbackground",
+  "system": {
+    "description": "<p>La Nave ha visitato i porti più remoti del mondo. Spendendo 1 Incremento o Punto Eroe mentre raccontano usi e genti di terre lontane, gli Eroi vengono creduti senza riserve.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!28a68f60c523dc16"
+}

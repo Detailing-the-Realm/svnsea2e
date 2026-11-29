@@ -1,0 +1,15 @@
+{
+  "_id": "e9ac6d14d481be63",
+  "name": "Leofric il Beneamato",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Difese da solo le porte durante la guerra tra Corti Seelie e Unseelie. Tratto Maggiore: Risolutezza. Tratto Minore: Acume.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!e9ac6d14d481be63"
+}

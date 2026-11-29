@@ -1,0 +1,15 @@
+{
+  "_id": "095a6ce6ab6f18fb",
+  "name": "Fondersi alla Nave",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Panache. Al timone, Eroe e nave diventano una cosa sola: Dadi Bonus pari al Grado a bordo, ma Ferite Drammatiche e Colpi Critici si trasmettono a vicenda. Costa 1 Punto Eroe; una volta per Episodio.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!095a6ce6ab6f18fb"
+}

@@ -1,0 +1,18 @@
+{
+  "_id": "4bb41dae7d5f2450",
+  "name": "Sposato al Mare",
+  "type": "advantage",
+  "system": {
+    "description": "<p>L'Eroe possiede una Nave; se il gruppo ne ha già una, questa ottiene un Background aggiuntivo (vedi cap. 7).</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!4bb41dae7d5f2450"
+}

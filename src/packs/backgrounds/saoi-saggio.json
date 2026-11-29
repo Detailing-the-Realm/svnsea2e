@@ -1,0 +1,25 @@
+{
+  "_id": "3529d0604126a886",
+  "name": "Saoi (Saggio)",
+  "type": "background",
+  "system": {
+    "description": "<p>Ha ottenuto il massimo riconoscimento dall'Aosdána, l'associazione di artisti Inish sostenuta dallo stato.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando si espone al pericolo per proteggere gli artisti di Théah.</p>",
+    "skills": [
+      "perform",
+      "weaponry",
+      "athletics",
+      "convince",
+      "empathy"
+    ],
+    "advantages": [
+      "Bevitore Emerito",
+      "Gioco di Squadra",
+      "Sorriso Disarmante"
+    ],
+    "nation": "inismore"
+  },
+  "effects": [],
+  "_key": "!items!3529d0604126a886"
+}

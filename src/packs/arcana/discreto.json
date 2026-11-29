@@ -1,0 +1,11 @@
+{
+  "_id": "ebe2b6b2e7ccdbdb",
+  "name": "Discreto",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>La Notte Senza Luna.</em> Agendo nell'ombra o tramite un intermediario, nel prossimo Rischio ogni dado vale un Incremento senza tirarlo.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!ebe2b6b2e7ccdbdb"
+}

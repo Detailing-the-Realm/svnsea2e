@@ -1,0 +1,11 @@
+{
+  "_id": "67fc212d6b418922",
+  "name": "Quanto a Lungo Puoi Trattenere il Fiato?",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: immergersi in un relitto, una scogliera o una grotta sommersa per recuperare qualcosa di valore. Premio: gli Eroi ottengono 1 Dado Bonus nei Rischi per nuotare, muoversi sott'acqua o trattenere il fiato.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!67fc212d6b418922"
+}

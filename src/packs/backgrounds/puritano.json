@@ -1,0 +1,24 @@
+{
+  "_id": "1c52eabaf5adf0bb",
+  "name": "Puritano",
+  "type": "background",
+  "system": {
+    "description": "<p>Obiezionista riformato che vuole ripulire la Chiesa di Avalon dalle usanze vaticine.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando smaschera corruzione, ipocrisia o inefficienza della Chiesa del Vaticinio.</p>",
+    "skills": [
+      "empathy",
+      "intimidate",
+      "scholarship",
+      "ride",
+      "convince"
+    ],
+    "advantages": [
+      "Approccio Dinamico",
+      "Fama"
+    ],
+    "nation": "avalon"
+  },
+  "effects": [],
+  "_key": "!items!1c52eabaf5adf0bb"
+}

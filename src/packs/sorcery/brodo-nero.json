@@ -1,0 +1,15 @@
+{
+  "_id": "db92694364d02bb4",
+  "name": "Brodo Nero",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Conferisce a chi lo beve una Qualità Mostruosa scelta in preparazione, fino a fine Scena. Berlo o farlo bere causa Corruzione. Unguento Minore: dura fino a fine Round salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!db92694364d02bb4"
+}

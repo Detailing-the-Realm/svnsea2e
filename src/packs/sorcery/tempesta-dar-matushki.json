@@ -1,0 +1,15 @@
+{
+  "_id": "d324ccad60178bb4",
+  "name": "Tempesta (Dar Matushki)",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Placa o intensifica le condizioni meteorologiche in atto. Attivarlo costa 1 Punto Eroe.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "gift",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!d324ccad60178bb4"
+}

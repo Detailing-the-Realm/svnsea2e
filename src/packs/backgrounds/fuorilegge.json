@@ -1,0 +1,23 @@
+{
+  "_id": "a3c0c49604d89a26",
+  "name": "Fuorilegge",
+  "type": "background",
+  "system": {
+    "description": "<p>Infrange le leggi ingiuste in nome di un bene più grande.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando viola la legge per un fine nobile.</p>",
+    "skills": [
+      "theft",
+      "intimidate",
+      "hide",
+      "athletics",
+      "empathy"
+    ],
+    "advantages": [
+      "Cameratismo",
+      "Scafato"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!a3c0c49604d89a26"
+}

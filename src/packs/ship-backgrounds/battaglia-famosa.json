@@ -1,0 +1,11 @@
+{
+  "_id": "86f285ec25606be7",
+  "name": "Battaglia Famosa",
+  "type": "shipbackground",
+  "system": {
+    "description": "<p>La Nave è sopravvissuta a uno scontro leggendario: regge 5 Colpi Critici invece di 4 prima di diventare Danneggiata.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!86f285ec25606be7"
+}

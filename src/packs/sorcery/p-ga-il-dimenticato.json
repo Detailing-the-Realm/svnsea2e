@@ -1,0 +1,15 @@
+{
+  "_id": "6258f0ffcd187114",
+  "name": "Pæga il Dimenticato",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Di lui resta solo il nome inciso alla tavola del Re: traditore o spia leale, nessuno lo sa. Tratto Maggiore: Grazia. Tratto Minore: da verificare sul manuale.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!6258f0ffcd187114"
+}

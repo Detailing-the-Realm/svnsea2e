@@ -1,0 +1,15 @@
+{
+  "_id": "82af765463de35da",
+  "name": "Los Vagabundos",
+  "type": "secretsociety",
+  "system": {
+    "description": "<p>Rete castilliana di vigilanti mascherati che protegge i sovrani giusti e abbatte quelli corrotti; dietro la leggenda di El Vagabundo ci sono cinque Maschere.</p>",
+    "concern": "<p>Le ingiustizie, chiunque ne sia vittima, e il comportamento dei potenti verso i sudditi.</p>",
+    "earnfavor": "<ul><li>Salvare un nobile Eroico: 8 Favore.</li><li>Sconfiggere un nobile Malvagio: 8 Favore.</li><li>Regole comuni: Informazione utile 2, aiutare un Agente 4, Segreto 6.</li></ul>",
+    "callupon": "Indossare la Maschera: +1 a tutti i Tratti e le Abilità ma niente Virtù né Punti Eroe da Hubris o Peculiarità (10), Agente con Forza +2 (3); Informazione (1), Agente Forza 6 (3), Segreto (5)",
+    "favor": 0,
+    "infosource": "Manuale Base, cap. 8"
+  },
+  "effects": [],
+  "_key": "!items!82af765463de35da"
+}

@@ -1,0 +1,24 @@
+{
+  "_id": "f9559f00f14697cf",
+  "name": "Alquimista",
+  "type": "background",
+  "system": {
+    "description": "<p>Dopo lunghe ricerche ha svelato i segreti della creazione alchemica.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando migliora la vita di qualcuno con l'alchimia.</p>",
+    "skills": [
+      "scholarship",
+      "theft",
+      "notice",
+      "tempt",
+      "empathy"
+    ],
+    "advantages": [
+      "Alchimista",
+      "Stomaco di Ferro"
+    ],
+    "nation": "castille"
+  },
+  "effects": [],
+  "_key": "!items!f9559f00f14697cf"
+}

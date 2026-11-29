@@ -1,0 +1,23 @@
+{
+  "_id": "d038f86dafbf4422",
+  "name": "Pugile",
+  "type": "background",
+  "system": {
+    "description": "<p>Affronta ogni scontro a mani nude.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando lascia le armi e combatte a pugni, qualunque arma abbia l'avversario.</p>",
+    "skills": [
+      "empathy",
+      "perform",
+      "brawl",
+      "athletics",
+      "convince"
+    ],
+    "advantages": [
+      "Pugilatore",
+      "Sguardo di Ghiaccio"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!d038f86dafbf4422"
+}

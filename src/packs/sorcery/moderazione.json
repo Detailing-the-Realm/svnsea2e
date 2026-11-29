@@ -1,0 +1,15 @@
+{
+  "_id": "d7e5891b1d49c7cc",
+  "name": "Moderazione",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Limite: agire sempre con misura, senza eccessi. Penitenza: rinunciare per un mese alla propria attività preferita.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "restriction",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!d7e5891b1d49c7cc"
+}

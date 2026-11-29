@@ -1,0 +1,11 @@
+{
+  "_id": "c880cdc5203460d2",
+  "name": "Appassionato",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>Gli Amanti.</em> Annulla le Ferite appena inflitte a un altro Eroe; in cambio chi la attiva subisce una Ferita Drammatica.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!c880cdc5203460d2"
+}

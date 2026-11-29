@@ -1,0 +1,15 @@
+{
+  "_id": "90ed7015e63c7419",
+  "name": "Battere il Malvagio",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Vigore. Riduce la Forza di un Malvagio di un valore pari al Grado fino a fine Episodio. Costa 1 Punto Eroe; una volta per Episodio.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!90ed7015e63c7419"
+}

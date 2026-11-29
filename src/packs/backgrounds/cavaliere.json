@@ -1,0 +1,23 @@
+{
+  "_id": "6dc871bf03191206",
+  "name": "Cavaliere",
+  "type": "background",
+  "system": {
+    "description": "<p>Combattente a cavallo della cavalleria della sua Nazione.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando mette a frutto la sua esperienza di cavallerizzo in una situazione fuori dal comune.</p>",
+    "skills": [
+      "intimidate",
+      "weaponry",
+      "notice",
+      "warfare",
+      "ride"
+    ],
+    "advantages": [
+      "Mano Pesante",
+      "Volontà Indomabile"
+    ]
+  },
+  "effects": [],
+  "_key": "!items!6dc871bf03191206"
+}

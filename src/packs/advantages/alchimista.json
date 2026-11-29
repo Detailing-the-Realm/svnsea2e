@@ -1,0 +1,18 @@
+{
+  "_id": "77d018a926f30537",
+  "name": "Alchimista",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Solo Castilliani. Con 1 Punto Eroe prepara una pozione dall'effetto immediato (esplosione fumogena che crea un'Opportunità, +1 Grado in un Tratto per un Round, olio scivoloso…); berla o usarla costa un Incremento.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 4,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!77d018a926f30537"
+}

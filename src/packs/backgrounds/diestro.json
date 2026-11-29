@@ -1,0 +1,24 @@
+{
+  "_id": "bbf9452bb10bf371",
+  "name": "Diestro",
+  "type": "background",
+  "system": {
+    "description": "<p>Ha dedicato la vita a studiare la spada in ogni suo aspetto.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando sconfigge un duellante addestrato.</p>",
+    "skills": [
+      "intimidate",
+      "scholarship",
+      "weaponry",
+      "athletics",
+      "empathy"
+    ],
+    "advantages": [
+      "Schermidore",
+      "Sorriso Disarmante"
+    ],
+    "nation": "castille"
+  },
+  "effects": [],
+  "_key": "!items!bbf9452bb10bf371"
+}

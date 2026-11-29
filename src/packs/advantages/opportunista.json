@@ -1,0 +1,18 @@
+{
+  "_id": "d454bf1624fb2d96",
+  "name": "Opportunista",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Quando un altro personaggio crea un'Opportunità, con 1 Punto Eroe può sfruttarla per primo.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!d454bf1624fb2d96"
+}

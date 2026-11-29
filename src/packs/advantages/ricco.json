@@ -1,0 +1,18 @@
+{
+  "_id": "a4a607f83bf31299",
+  "name": "Ricco",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Inizia ogni sessione con Ricchezza 3.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!a4a607f83bf31299"
+}

@@ -1,0 +1,11 @@
+{
+  "_id": "fdd0bd9b0422a6ba",
+  "name": "Maestoso",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>L'Imperatore.</em> Il GM dà un Punto Eroe a ciascun altro Eroe presente nella Scena.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!fdd0bd9b0422a6ba"
+}

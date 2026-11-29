@@ -1,0 +1,11 @@
+{
+  "_id": "767cc2bfe365a834",
+  "name": "O l'Oro o la Vita!",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: la Nave, Danneggiata, si arrende ai pirati e viene depredata. Premio: la prima volta per sessione che un Eroe tenta un Rischio contro un pirata, tutto il gruppo guadagna 1 Punto Eroe.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!767cc2bfe365a834"
+}

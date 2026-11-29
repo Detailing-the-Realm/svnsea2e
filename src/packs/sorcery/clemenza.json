@@ -1,0 +1,15 @@
+{
+  "_id": "673945af566da7b8",
+  "name": "Clemenza",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Limite: mostrare sempre pietà ai nemici e non serbare rancore. Penitenza: riparare il torto fatto, come chiede chi lo ha subito.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "restriction",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!673945af566da7b8"
+}

@@ -1,0 +1,18 @@
+{
+  "_id": "c6514b8dbbd0cce1",
+  "name": "Contatto",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Ha un contatto in un ambiente scelto che fornisce informazioni comuni o piccoli aiuti; per richieste rischiose serve 1 Punto Eroe o un compenso.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!c6514b8dbbd0cce1"
+}

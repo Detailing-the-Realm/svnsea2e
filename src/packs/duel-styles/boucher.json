@@ -1,0 +1,12 @@
+{
+  "_id": "334bb4d196656200",
+  "name": "Boucher",
+  "type": "duelstyle",
+  "system": {
+    "description": "<p>Stile di strada montaigne, poco nobile ma rapidissimo: un coltello lungo per mano e una raffica di colpi una volta superata la guardia avversaria.</p>",
+    "bonus": "<p><strong>Passo Boucher</strong>: con un coltello o una daga (e l'altra mano libera o con un secondo coltello), una volta per Round esegue due Manovre di fila pagando gli Incrementi di entrambe; resta vietato ripetere la stessa Manovra consecutivamente.</p>",
+    "infosource": "Manuale Base, cap. 6"
+  },
+  "effects": [],
+  "_key": "!items!334bb4d196656200"
+}

@@ -1,0 +1,20 @@
+{
+  "_id": "2b2043463e6812fb",
+  "name": "Mastro Artigiano",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Sceglie una categoria di manufatti: impiegando più tempo ne migliora la qualità e, con materiali eccezionali, può creare un Oggetto Distintivo. Costa 2 per i Vesten.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": 2,
+      "reducedFor": [
+        "vesten"
+      ]
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!2b2043463e6812fb"
+}

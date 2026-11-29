@@ -1,0 +1,11 @@
+{
+  "_id": "7b9215c24a52ca93",
+  "name": "Illuminato",
+  "type": "virtue",
+  "system": {
+    "description": "<p><em>Il Profeta.</em> Per tutta la Scena l'Eroe capisce sempre quando qualcuno mente.</p>",
+    "infosource": "Manuale Base, cap. 3"
+  },
+  "effects": [],
+  "_key": "!items!7b9215c24a52ca93"
+}

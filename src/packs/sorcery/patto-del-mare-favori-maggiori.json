@@ -1,0 +1,15 @@
+{
+  "_id": "1286dcc94ec20c9a",
+  "name": "Patto del Mare: Favori Maggiori",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Esempi: un'onda che spazza via una città costiera, un Mostro degli abissi che trascina a fondo una nave. Un Favore Maggiore ha sempre un prezzo pesante scelto dal dievas e infligge sempre 1 Punto di Corruzione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sanderis",
+    "sorccat": "favor",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!1286dcc94ec20c9a"
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "c08f71ac4b3be2d0",
+  "name": "Dudda il Rotondo",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Gigante gioviale che amava feste e banchetti più delle battaglie. Tratto Maggiore: Vigore. Tratto Minore: Risolutezza.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!c08f71ac4b3be2d0"
+}

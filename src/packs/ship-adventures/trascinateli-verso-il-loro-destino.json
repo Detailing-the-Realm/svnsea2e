@@ -1,0 +1,11 @@
+{
+  "_id": "b5f02a0172cb09a2",
+  "name": "Trascinateli verso il Loro Destino!",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: portare a termine un abbordaggio. Premio: in mare, la prima volta in un Round che una Ciurma infligge Ferite, ne infligge 1 in più.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!b5f02a0172cb09a2"
+}

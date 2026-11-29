@@ -1,0 +1,15 @@
+{
+  "_id": "a14de0df91480e8a",
+  "name": "Fratellanza della Costa",
+  "type": "secretsociety",
+  "system": {
+    "description": "<p>Confederazione di navi pirata libere ma legate da una carta di dieci articoli: voto per tutti, niente gioco d'azzardo a bordo, nessun male a chi si arrende.</p>",
+    "concern": "<p>Il bottino: la politica conta solo quando muove grandi quantità di Guilder da depredare.</p>",
+    "earnfavor": "<ul><li>Informazioni che portano una nave della Fratellanza a una preda: +1 Favore (3 in tutto) e Ricchezza 1 dal bottino.</li><li>Aiutare un Agente a catturare una preda: oltre al Favore, due parti di bottino (Ricchezza 2 o più).</li><li>Regole comuni: Informazione utile 2, aiutare un Agente 4, Segreto 6.</li></ul>",
+    "callupon": "Contrabbando oltre un blocco o una zona sorvegliata (4), blocco navale di circa una settimana (7); Informazione (1), Agente Forza 6 (3), Segreto (5)",
+    "favor": 0,
+    "infosource": "Manuale Base, cap. 8"
+  },
+  "effects": [],
+  "_key": "!items!a14de0df91480e8a"
+}

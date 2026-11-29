@@ -1,0 +1,15 @@
+{
+  "_id": "f99eb286e2ccb82f",
+  "name": "Frideswide il Pacifico",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Rinunciò a versare sangue e divenne l'unico a poter chiamare i Cavalieri alla guerra. Tratto Maggiore: Acume. Tratto Minore: Risolutezza.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "knight",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!f99eb286e2ccb82f"
+}

@@ -1,0 +1,24 @@
+{
+  "_id": "af90d193ddf7828f",
+  "name": "Sjørøver (Pirata)",
+  "type": "background",
+  "system": {
+    "description": "<p>Continua l'antica tradizione vestenmennavenjar di razzie per mare.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "quirk": "<p>Ottiene un Punto Eroe quando affronta un pericolo per guadagnarsi un posto alla tavola del Padre di Tutti.</p>",
+    "skills": [
+      "sailing",
+      "notice",
+      "brawl",
+      "intimidate",
+      "weaponry"
+    ],
+    "advantages": [
+      "Sguardo di Ghiaccio",
+      "Ti Porto con Me"
+    ],
+    "nation": "vesten"
+  },
+  "effects": [],
+  "_key": "!items!af90d193ddf7828f"
+}

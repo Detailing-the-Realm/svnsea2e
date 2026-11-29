@@ -1,0 +1,18 @@
+{
+  "_id": "646fb2874ef6bbfb",
+  "name": "Approccio Dinamico",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe cambia Approccio durante una Sequenza d'Azione o Drammatica.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!646fb2874ef6bbfb"
+}

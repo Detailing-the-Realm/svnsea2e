@@ -1,0 +1,18 @@
+{
+  "_id": "d38c4cd54a5e17c7",
+  "name": "Riflessi Rapidi",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Scelta un'Abilità, quando la usa calcola l'iniziativa come se avesse un Incremento in più. Acquistabile più volte per Abilità diverse.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": false,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!d38c4cd54a5e17c7"
+}

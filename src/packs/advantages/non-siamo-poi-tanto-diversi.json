@@ -1,0 +1,20 @@
+{
+  "_id": "75a554380b8917f7",
+  "name": "Non Siamo Poi Tanto Diversi",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe convince un Malvagio di essere un alleato fidato, finché non rifiuta un Atto Malvagio o compie un Gesto Eroico; una volta per Malvagio. Costa 3 per i Vodacce.</p>",
+    "infosource": "Manuale Base, cap. 3",
+    "cost": {
+      "normal": 5,
+      "reducecost": 3,
+      "reducedFor": [
+        "vodacce"
+      ]
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!75a554380b8917f7"
+}

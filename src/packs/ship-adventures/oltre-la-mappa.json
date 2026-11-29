@@ -1,0 +1,11 @@
+{
+  "_id": "7bb63269524dc521",
+  "name": "Oltre la Mappa",
+  "type": "shipadventure",
+  "system": {
+    "description": "<p>Obiettivo: attraccare in una città fuori da Théah. Premio: 1 Dado Bonus nei Rischi sociali con PNG la cui lingua madre non si parla a Théah.</p>",
+    "infosource": "Manuale Base, cap. 7"
+  },
+  "effects": [],
+  "_key": "!items!7bb63269524dc521"
+}

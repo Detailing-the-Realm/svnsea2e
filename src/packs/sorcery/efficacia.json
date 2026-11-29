@@ -1,0 +1,15 @@
+{
+  "_id": "be9becc8a222d6c7",
+  "name": "Efficacia",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Limite: non cambiare mai la propria condotta per paura. Penitenza: affrontare la propria paura più grande.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "darm",
+    "sorccat": "restriction",
+    "sorcsubcat": "",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!be9becc8a222d6c7"
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "f630402c87818150",
+  "name": "Primo",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Grazia. All'inizio di una Sequenza d'Azione, prima del tiro, ottiene Incrementi pari al Grado. Costa 1 Punto Eroe; una volta per Episodio.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!f630402c87818150"
+}

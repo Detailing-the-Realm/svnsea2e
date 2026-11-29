@@ -1,0 +1,15 @@
+{
+  "_id": "62c7ce0927b796a2",
+  "name": "Arcani (Maggiore)",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe e 1 Staffilata sostituisce per la Scena la Virtù o la Hubris di un altro personaggio con una carta del Mazzo della Sorte; una volta per sessione. Richiede di aver Letto il bersaglio; in Sequenza d'Azione costa anche 1 Incremento.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sorte",
+    "sorccat": "tesse",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!62c7ce0927b796a2"
+}

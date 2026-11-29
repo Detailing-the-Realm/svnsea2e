@@ -1,0 +1,15 @@
+{
+  "_id": "45d71eb38a8d063d",
+  "name": "Leggenda",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Incanto di Fortuna. Aggiunge il Grado al Tratto Maggiore per il resto della Scena. Costa 1 Punto Eroe; una volta per Episodio.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "knight",
+    "sorccat": "glamour",
+    "sorcsubcat": "major",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!45d71eb38a8d063d"
+}

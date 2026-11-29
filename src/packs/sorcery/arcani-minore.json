@@ -1,0 +1,15 @@
+{
+  "_id": "25c82b60ab01022e",
+  "name": "Arcani (Minore)",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Con 1 Punto Eroe e 1 Staffilata attiva la Virtù o la Hubris del bersaglio (la Hubris dà il doppio del beneficio), fuori dal limite di una volta per sessione. Richiede di aver Letto il bersaglio; in Sequenza d'Azione costa anche 1 Incremento.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "sorte",
+    "sorccat": "tesse",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!25c82b60ab01022e"
+}

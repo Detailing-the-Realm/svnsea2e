@@ -1,0 +1,15 @@
+{
+  "_id": "ee94afe95afe964c",
+  "name": "Veleno del Redivivo",
+  "type": "sorcery",
+  "system": {
+    "description": "<p>Applicato a un'arma rinfoderata, al primo sfoderamento le fa infliggere il doppio delle Ferite ai non-morti per un Round. Inutile sul dracheneisen. Unguento Minore: dura fino a fine Round salvo diversa indicazione.</p>",
+    "infosource": "Manuale Base, cap. 5",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "minor",
+    "sorcdur": ""
+  },
+  "effects": [],
+  "_key": "!items!ee94afe95afe964c"
+}
