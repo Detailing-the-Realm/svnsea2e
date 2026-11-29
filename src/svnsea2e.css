@@ -5,7 +5,3 @@
 
 // in dev, foundry loads svnsea2e.css, this file, which is a no-op
 // in dev, svnsea2e.ts imports svnsea2e.scss directly
-/* Effects tab: disabled effects are dimmed */
-.svnsea2e .tab.effects .item.disabled {
-  opacity: 0.5;
-}

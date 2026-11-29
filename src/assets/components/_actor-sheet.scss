@@ -263,6 +263,11 @@
   font-weight: 700;
 }
 
+// Effects tab: disabled effects are dimmed.
+.tab.effects .item.disabled {
+  opacity: 0.5;
+}
+
 // Ship: Damaged warning and Crews list under the Hits track.
 .ship-damaged {
   color: var(--ss-danger);
