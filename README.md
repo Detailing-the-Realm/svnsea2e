@@ -90,6 +90,18 @@ Stories are a type best created in the player character sheet and not added to t
 ### Danger Points
 ![danger points](https://user-images.githubusercontent.com/1393032/97649281-53665d00-1a2d-11eb-8b9c-c629d51a025d.png)
 
+### Carte della Sorte (Fate Cards)
+
+The Sorte is the magic of fate practised by the witches of Vodacce. The system ships the 78-card deck (22 Arcani and 4 suits of 14 minor cards) as a native Cards compendium, the **Carte della Sorte** pack.
+
+* **Sidebar:** open the Cards tab and click **Reading of Fate**. Pick a spread of 1, 3 or 5 positions, draw, flip the cards and publish the reading to chat. The spread sizes are a house rule: the rulebook does not fix them.
+* **Draw to chat:** the same app draws one card into your hand and posts it to chat as an interactive card.
+* **Chat cards:** the card author and the GM can reveal, discard or pass the card; the GM can reshuffle the discards into the deck. Anyone can use **Interpret** to show the meaning on their own screen.
+* **Who can do what:** actions on the shared deck, the discard pile and other players' hands run on the GM's client. Players need the GM to be connected for them to work.
+* **Meanings:** an Arcano has a Virtue (upright) and a Hubris (reversed). The trait names are stored in `src/card/sorte-meanings.json`. Where the source text was unclear, the entry is `null`, and the card shows no meaning until it is filled in.
+
+The card images are WebP (quality 90) in `public/assets/cards/sorte/`. The originals are JPEGs extracted from the rulebook PDF. See *Rebuilding the Fate deck* below.
+
 ## Contributing
 
 This project uses the Vite build tool and Yarn. If you want to get started contributing you can follow these steps:
@@ -100,6 +112,16 @@ This project uses the Vite build tool and Yarn. If you want to get started contr
 4. Run `yarn link-package` to link the compiled `dist` folder to your Foundry installation.
 5. Run `yarn serve` to start the Dev Server up.
 6. Now you should be able to go to `http://localhost:30001` which proxies the Foundry port 30000 to do reloading while you edit.
+
+### Rebuilding the Fate deck
+
+The deck is generated from the rulebook PDF in three steps. Each step needs the output of the one before it.
+
+1. `python tools/extract-sorte-cards.py "<PDF>" "<back image>"` extracts the 78 JPEGs and the card back, and writes `src/card/sorte-manifest.json`. It refuses to run unless the PDF has 22 Arcani and 4 x 14 minor cards. Requires PyMuPDF.
+2. `python tools/convert-sorte-webp.py` converts the images to WebP and points the manifest at them. Requires Pillow.
+3. `node tools/build-sorte-deck.mjs` writes the compendium `src/packs/sorte-deck/sorte-deck.json` and syncs the `SORTE.*` keys in `public/lang/en.json` and `it.json`. Then run `npm test` to check the deck and the locale keys.
+
+`npm run build` then compiles every compendium, Sorte included.
 
 ### Releases
 

@@ -1,0 +1,148 @@
+# Sistema 7th Sea Seconda Edizione (non ufficiale)
+
+English: [README.md](README.md)
+
+## Gioco di ruolo
+
+[7th Sea](https://www.chaosium.com/7th-sea/) è un gioco di ruolo da tavolo di spada e intrigo, esplorazione e avventura, ambientato nel continente di Théah: una terra di magia e mistero ispirata alla nostra Europa.
+
+I giocatori interpretano eroi coinvolti in cospirazioni globali e trame sinistre, esplorano antiche rovine di una razza scomparsa e proteggono i veri re e le vere regine di Théah dai malvagi assassini. È un mondo di lame affilate e di lingue ancora più taglienti, dove una risposta tagliente può essere mortale quanto la punta di una spada.
+
+## Utilizzo
+
+Poiché 7th Sea Seconda Edizione non ha un SRD né altro oltre alla guida rapida, il sistema non include compendi. I GM devono creare tutti i vantaggi, i background e gli altri oggetti che vogliono usare nella creazione dei personaggi.
+
+### Tiri
+
+Quando si effettua un tiro di abilità idoneo, si sceglie un dado da ritirare o si mantiene il tiro originale.
+Il sistema propone poi dei gruppi che massimizzano i rialzi. Si possono modificare i gruppi prima di confermare:
+separa i dadi con `+` e i gruppi con virgole (ad esempio `9 + 1, 8 + 2`).
+I dadi esclusi dai gruppi restano inutilizzati. Chiudere la finestra di scelta dopo il tiro pubblica il tiro con i gruppi proposti; i Punti Eroe si spendono nel momento del tiro. Per i tiri coperti, i giocatori scelgono se ritirare il primo dado prima di tirare, e i gruppi vengono scelti automaticamente.
+Chiudere quella scelta prima del tiro annulla il tiro senza spendere Punti Eroe.
+
+### Creazione degli oggetti
+
+Gli oggetti semplificano la creazione di personaggi, cattivi e navi, perché ogni scheda supporta il trascinamento degli oggetti. Alcuni oggetti dipendono l'uno dall'altro e altri sono più complessi da creare. Di seguito è descritto ciascun oggetto.
+
+Ogni oggetto ha un'immagine, modificabile, un nome, una fonte di riferimento e una descrizione.
+
+#### Vantaggi
+
+![scheda descrizione dei vantaggi](https://user-images.githubusercontent.com/1393032/97647625-1ac48480-1a29-11eb-9ee3-01993bf3ee72.png)
+![scheda dettagli del vantaggio](https://user-images.githubusercontent.com/1393032/97647671-3d569d80-1a29-11eb-9b35-5e214177619a.png)
+La maggior parte delle informazioni su un vantaggio è nella descrizione. La scheda Attributi indica il costo del vantaggio, quando ha un costo ridotto e se è un talento o innato. Le informazioni si trovano nei manuali di 7th Sea.
+
+#### Background
+
+![scheda dettagli del background](https://user-images.githubusercontent.com/1393032/97647872-b0f8aa80-1a29-11eb-9c3a-e258934582a7.png)
+I background sono più complessi perché hanno abilità e vantaggi associati. Le schede Descrizione e Peculiarità contengono campi di testo in cui inserire il testo dei manuali. La scheda Dettagli è dove il GM seleziona le abilità e i vantaggi che l'eroe ottiene con il background. Il GM clicca sull'icona di modifica a destra per aprire l'elenco di abilità o vantaggi.
+
+![selettore dei vantaggi del background](https://user-images.githubusercontent.com/1393032/97647999-0765e900-1a2a-11eb-8b2f-084999403cda.png)
+
+L'elenco dei vantaggi si basa sui vantaggi creati nella directory degli oggetti o nei compendi. Consiglio di creare tutti i vantaggi del proprio manuale prima dei background. Quando si associano vantaggi ai background, il sistema usa il nome del vantaggio per trovarne l'id: viene memorizzato l'id del vantaggio globale. Possono sorgere problemi se un vantaggio selezionato nell'elenco viene poi eliminato dalla directory o dal compendio. Se un vantaggio viene eliminato e ricreato, il background va modificato prima di essere assegnato al personaggio. Un background già assegnato non può essere eliminato.
+
+Quando un background viene trascinato su un personaggio (giocatore, eroe o cattivo), tutti i vantaggi associati vengono cercati e copiati sul personaggio. Tutte le abilità selezionate con il background aumentano di 1. Se il background viene rimosso, il sistema tenta di rimuovere i vantaggi associati e di diminuire di 1 le abilità collegate.
+
+#### Stili di duello
+
+![descrizione degli stili di duello](https://user-images.githubusercontent.com/1393032/97648346-e0f47d80-1a2a-11eb-8bc2-e3c4504135f8.png)
+
+Lo stile di duello usa due campi per descriverlo.
+
+#### Qualità mostruose
+
+![qualità mostruose](https://user-images.githubusercontent.com/1393032/97648414-0ed9c200-1a2b-11eb-88b0-fa35b402e18b.png)
+Le qualità mostruose sono una descrizione di base che serve a creare un mostro più in fretta.
+
+#### Società segreta
+
+![società segreta](https://user-images.githubusercontent.com/1393032/97648469-3761bc00-1a2b-11eb-97d9-b74d06094440.png)
+La società segreta ha schede per la descrizione di ogni suo aspetto. Nell'intestazione c'è anche un campo Favore, che i giocatori usano per tenere traccia del favore che hanno presso la società.
+
+#### Avventure e background delle navi
+
+Sono entrambe descrizioni semplici del beneficio che l'oggetto dà alla nave, pensate per aggiungerle più facilmente alle navi.
+
+#### Stregoneria
+
+![scheda della stregoneria](https://user-images.githubusercontent.com/1393032/97648590-8b6ca080-1a2b-11eb-8c13-d765882544df.png)
+
+La stregoneria è un oggetto difficile da gestire, perché ogni incantesimo è diverso. Ho concentrato la stregoneria sugli effetti maggiori e minori che può produrre, in base a ciò che il personaggio sceglie. Le stregonerie hanno i seguenti attributi:
+
+* Tipo: il nome generale della stregoneria, che raggruppa gli effetti maggiori o minori.
+* Categoria: il gruppo di effetti usato nella descrizione della stregoneria nei manuali.
+* Sottocategoria: il termine secondario usato per descrivere l'effetto nei manuali.
+* Durata: quanto dura l'effetto, se è specificata.
+
+#### Storie
+
+![scheda della storia](https://user-images.githubusercontent.com/1393032/97648968-7e03e600-1a2c-11eb-985f-1203d9fd6ac1.png)
+
+Le storie si creano meglio nella scheda del personaggio giocatore, non nella directory degli oggetti. Ogni storia è personale per il personaggio e di solito non è generica. Ogni storia ha uno stato, così i giocatori possono creare storie prima di iniziarle e conservarle dopo averle concluse.
+
+### Creazione del personaggio giocatore
+
+![Esempio di scheda del personaggio](https://user-images.githubusercontent.com/1393032/97647289-3ed39600-1a28-11eb-8d1b-cd56bba8b168.png)
+
+### Creazione del bruto
+
+![scheda del bruto](https://user-images.githubusercontent.com/1393032/97649087-d33ff780-1a2c-11eb-8475-3b1a5cdc53c0.png)
+
+### Creazione del cattivo
+
+![scheda del cattivo](https://user-images.githubusercontent.com/1393032/97649247-3a5dac00-1a2d-11eb-9979-5fa8fabec7d7.png)
+
+### Creazione del mostro
+
+![scheda del mostro](https://user-images.githubusercontent.com/1393032/97649150-f8346a80-1a2c-11eb-8945-73e0da7f8eef.png)
+
+### Creazione della nave
+
+![scheda della nave](https://user-images.githubusercontent.com/1393032/97649212-231ebe80-1a2d-11eb-927f-e304dcce6b9b.png)
+
+### Punti Pericolo
+
+![punti pericolo](https://user-images.githubusercontent.com/1393032/97649281-53665d00-1a2d-11eb-8b9c-c629d51a025d.png)
+
+### Carte della Sorte
+
+La Sorte è la magia del Fato praticata dalle Streghe di Vodacce. Il sistema include il mazzo di 78 carte (22 Arcani e 4 semi da 14 carte minori) come compendio Cards nativo, il pacchetto **Carte della Sorte**.
+
+* **Barra laterale:** apri la scheda Carte e clicca **Lettura della Sorte**. Scegli uno schema da 1, 3 o 5 posizioni, pesca, gira le carte e pubblica la lettura in chat. Il numero di posizioni è una house rule: il manuale non lo fissa.
+* **Pesca in chat:** la stessa app pesca una carta nella tua mano e la pubblica in chat come carta interattiva.
+* **Carte in chat:** l'autore della carta e il GM possono rivelarla, scartarla o passarla; il GM può rimescolare gli scarti nel mazzo. Chiunque può usare **Interpreta** per mostrare il significato sul proprio schermo.
+* **Chi può fare cosa:** le azioni sul mazzo condiviso, sulla pila degli scarti e sulle mani degli altri giocatori passano dal client del GM. Perché funzionino, il GM deve essere collegato.
+* **Significati:** un Arcano ha una Virtù (dritta) e una Hubris (rovesciata). I nomi dei tratti sono in `src/card/sorte-meanings.json`. Dove il testo di riferimento non era chiaro, la voce è `null` e la carta non mostra significato finché non viene completata.
+
+Le immagini delle carte sono in WebP (qualità 90) in `public/assets/cards/sorte/`. Gli originali sono JPEG estratti dal PDF del manuale. Vedi *Ricostruire il mazzo della Sorte* più sotto.
+
+## Contribuire
+
+Il progetto usa lo strumento di build Vite e Yarn. Per iniziare a contribuire segui questi passaggi:
+
+1. Esegui `yarn install` per installare le dipendenze.
+2. Esegui `yarn build` per compilare il progetto: il sistema viene raccolto nella cartella `dist`.
+3. Copia `foundryconfig.json.example` in `foundryconfig.json` e modifica `dataPath` con il tuo percorso, ad esempio su Windows: `C:\\Users\\Io\\AppData\\Local\\FoundryVTT`.
+4. Esegui `yarn link-package` per collegare la cartella `dist` alla tua installazione di Foundry.
+5. Esegui `yarn serve` per avviare il server di sviluppo.
+6. Ora puoi aprire `http://localhost:30001`, che inoltra la porta 30000 di Foundry e ricarica la pagina mentre modifichi.
+
+### Ricostruire il mazzo della Sorte
+
+Il mazzo viene generato dal PDF del manuale in tre passaggi. Ogni passaggio usa l'output del precedente.
+
+1. `python tools/extract-sorte-cards.py "<PDF>" "<immagine del dorso>"` estrae le 78 JPEG e il dorso, e scrive `src/card/sorte-manifest.json`. Si ferma se il PDF non ha 22 Arcani e 4 x 14 carte minori. Richiede PyMuPDF.
+2. `python tools/convert-sorte-webp.py` converte le immagini in WebP e aggiorna il manifest di conseguenza. Richiede Pillow.
+3. `node tools/build-sorte-deck.mjs` scrive il compendio `src/packs/sorte-deck/sorte-deck.json` e sincronizza le chiavi `SORTE.*` in `public/lang/en.json` e `it.json`. Poi esegui `npm test` per verificare il mazzo e le chiavi di lingua.
+
+`npm run build` compila poi tutti i compendi, compreso quello della Sorte.
+
+### Release
+
+Pubblicare una release su GitHub avvia il workflow di release, che esegue i test, compila la versione taggata e carica `system.json` e `system.zip`. Per ripetere un'esecuzione mancata o fallita, usa **Actions → Release Creation → Run workflow** e inserisci il tag della release esistente. La ripetizione sostituisce quei due asset senza cambiare le note di rilascio.
+
+## Crediti
+
+Sviluppato a partire dalla [guida al sistema FoundryVTT](https://gitlab.com/asacolips-projects/foundry-mods/foundryvtt-system-tutorial). Con codice e idee dal sistema DnD5E, anch'esso di Atropos.
+
+Questo sistema FoundryVTT usa marchi e/o copyright di proprietà di Chaosium Inc / Moon Design Publications LLC, usati secondo la Fan Material Policy di Chaosium Inc. Ci è espressamente vietato far pagare l'uso o l'accesso a questi contenuti. Questo sistema FoundryVTT non è pubblicato, approvato né specificamente autorizzato da Chaosium Inc. Per maggiori informazioni sui prodotti di Chaosium Inc, visita [www.chaosium.com](www.chaosium.com).
