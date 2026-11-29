@@ -51,10 +51,7 @@ describe('hero rolls', () => {
           ...woundEffects(wounds), // derived by the data model
         },
       };
-      sheet._onHeroRoll({
-        preventDefault() {},
-        currentTarget: { dataset: { label: 'aim' } },
-      });
+      sheet._onHeroRoll({ preventDefault() {} }, { dataset: { label: 'aim' } });
       const dialog = await dialogReady;
       const form = { trait: { selectedIndex: 0, 0: { text: 'Wits' } } };
       dialog.buttons[0].callback({}, { form });
@@ -90,5 +87,43 @@ describe('effects tab', () => {
       { id: 'e1', parentId: 'a1', name: 'Bless', img: 'x.svg', disabled: false, source: null },
       { id: 'e2', parentId: 'i1', name: 'Tough', img: 'y.svg', disabled: true, source: 'Duro da Uccidere' },
     ]);
+  });
+});
+
+describe('sheet actions', () => {
+  let ActorSheetSS2e;
+  beforeAll(() => {
+    global.foundry = {
+      applications: {
+        api: { HandlebarsApplicationMixin: (cls) => cls, DialogV2: {} },
+        sheets: { ActorSheetV2: class {} },
+        handlebars: {},
+      },
+    };
+    ActorSheetSS2e = require('./base.js').default;
+    global.game = { i18n: { localize: (key) => key } };
+  });
+
+  const sheetWith = (isEditable) => {
+    const sheet = Object.create(ActorSheetSS2e.prototype);
+    const actor = { createEmbeddedDocuments: jest.fn() };
+    Object.defineProperty(sheet, 'actor', { value: actor });
+    Object.defineProperty(sheet, 'isEditable', { value: isEditable });
+    return sheet;
+  };
+  const createButton = { dataset: { type: 'story', action: 'itemCreate', foo: 'bar' } };
+
+  it('creates the item without the type and action attributes', () => {
+    const sheet = sheetWith(true);
+    ActorSheetSS2e.DEFAULT_OPTIONS.actions.itemCreate.call(sheet, { preventDefault() {} }, createButton);
+    expect(sheet.actor.createEmbeddedDocuments).toHaveBeenCalledWith('Item', [
+      expect.objectContaining({ type: 'story', system: { foo: 'bar' } }),
+    ]);
+  });
+
+  it('ignores clicks on a read-only sheet', () => {
+    const sheet = sheetWith(false);
+    ActorSheetSS2e.DEFAULT_OPTIONS.actions.itemCreate.call(sheet, { preventDefault() {} }, createButton);
+    expect(sheet.actor.createEmbeddedDocuments).not.toHaveBeenCalled();
   });
 });

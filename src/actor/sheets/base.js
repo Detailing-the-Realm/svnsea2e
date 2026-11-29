@@ -9,6 +9,15 @@ import { roll } from '../../roll/roll.js';
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
+ * Action that calls the named sheet method only on an editable sheet,
+ * as the old render-time listeners did. Lookup by name keeps subclass overrides.
+ */
+export const editable = (method) =>
+  function (event, target) {
+    if (this.isEditable) return this[method](event, target);
+  };
+
+/**
  * Extend the basic ActorSheet class to do all the 7th Sea things!
  * This sheet is an Abstract layer which is not used.
  * Subclasses set `static PARTS` (one `sheet` part) and `static INITIAL_TAB`.
@@ -28,6 +37,17 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       effectDelete: ActorSheetSS2e.#onEffectDelete,
       itemStep: ActorSheetSS2e.#onItemStep,
       sorceryUse: ActorSheetSS2e.#onSorceryUse,
+      languageSelector: editable('_onLanguageSelector'),
+      initiativeStep: editable('_onInitiativeStep'),
+      itemCreate: editable('_onItemCreate'),
+      itemEdit: editable('_onItemEdit'),
+      itemDelete: editable('_onItemDelete'),
+      itemSummary: editable('_onItemSummary'),
+      heroRoll: editable('_onHeroRoll'),
+      villainRoll: editable('_onVillainRoll'),
+      fillCircle: editable('_processCircle'),
+      wound: editable('_processWounds'),
+      bruteWound: editable('_processBruteWounds'),
     },
   };
 
@@ -240,43 +260,10 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
         callback: (event, tabs, active) => (this._activeTab = active),
       }).bind(this.element);
     }
-
-    // Everything below here is only needed if the sheet is editable
-    if (!this.isEditable) return;
-
-    this._on('.language-selector', this._onLanguageSelector.bind(this));
-    this._on('.add-1-initiative', this._onAddInitiative.bind(this));
-    this._on('.minus-1-initiative', this._onMinusInitiative.bind(this));
-    this._on('.item-create', this._onItemCreate.bind(this));
-    this._on('.item-edit', this._onItemEdit.bind(this));
-    this._on('.item-delete', this._onItemDelete.bind(this));
-    this._on('.item h4.item-name', this._onItemSummary.bind(this));
-
-    // Rollable abilities.
-    if (this.actor.type === ActorType.PLAYER || this.actor.type === ActorType.HERO) {
-      this._on('.rollable', this._onHeroRoll.bind(this));
-    } else if (this.actor.type === ActorType.VILLAIN || this.actor.type === ActorType.MONSTER) {
-      this._on('.rollable', this._onVillainRoll.bind(this));
-    }
-
-    this._on('.fillable.fa-circle', this._processCircle.bind(this));
-    this._on(
-      '.fillable.fa-heart',
-      this.actor.type === ActorType.BRUTE
-        ? this._processBruteWounds.bind(this)
-        : this._processWounds.bind(this),
-    );
   }
 
-  _onAddInitiative(event) {
-    event.preventDefault();
-    const initiative = (this.actor.system.initiative || 0) + 1;
-    updateInitiative(this.actor.id, initiative);
-  }
-
-  _onMinusInitiative(event) {
-    event.preventDefault();
-    const initiative = Math.max((this.actor.system.initiative || 0) - 1, 0);
+  _onInitiativeStep(event, target) {
+    const initiative = Math.max((this.actor.system.initiative || 0) + Number(target.dataset.step), 0);
     updateInitiative(this.actor.id, initiative);
   }
 
@@ -308,10 +295,10 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * @param {Object} event      event sent
    * @private
    */
-  async _processCircle(event) {
+  async _processCircle(event, target) {
     const actor = this.document;
     const actorData = actor.system;
-    const dataSet = event.target.dataset;
+    const dataSet = target.dataset;
 
     let updateObj = {};
     let dataSetValue = parseInt(dataSet.value);
@@ -353,12 +340,12 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * @param {Object} event      event sent
    * @private
    */
-  _processBruteWounds(event) {
+  _processBruteWounds(event, target) {
     const actor = this.document;
     const actorData = actor.system;
     let updateObj = {};
-    updateObj['system.wounds.value'] = event.target.dataset.value;
-    if (actorData.wounds.value == 1 && event.target.dataset.value == 1)
+    updateObj['system.wounds.value'] = target.dataset.value;
+    if (actorData.wounds.value == 1 && target.dataset.value == 1)
       updateObj['system.wounds.value'] = 0;
 
     actor.update(updateObj);
@@ -371,10 +358,10 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * @param {Object} event      event sent
    * @private
    */
-  _processWounds(event) {
+  _processWounds(event, target) {
     const actor = this.document;
     const actorData = actor.system;
-    const edata = event.target.dataset;
+    const edata = target.dataset;
     let updateObj = {};
     let wounds = actorData.wounds.value;
     let dwounds = actorData.dwounds.value;
@@ -410,9 +397,9 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * @param {Event} event   The click event which originated the selection
    * @private
    */
-  _onLanguageSelector(event) {
+  _onLanguageSelector(event, target) {
     event.preventDefault();
-    const a = event.currentTarget;
+    const a = target;
     const options = {
       title: game.i18n.localize('SVNSEA2E.Languages'),
       choices: CONFIG.SVNSEA2E[a.dataset.options],
@@ -428,9 +415,9 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * @returns {Promise<Item5e[]>}  The newly created item.
    * @private
    */
-  _onItemCreate(event) {
+  _onItemCreate(event, target) {
     event.preventDefault();
-    const header = event.currentTarget;
+    const header = target;
     // Get the type of item to create.
     const type = header.dataset.type;
     // Prepare the item object.
@@ -440,8 +427,9 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       type: type,
       system: { ...header.dataset },
     };
-    // Remove the type from the dataset since it's in the itemData.type prop.
+    // type is itemData.type and action is the sheet action, neither is item data.
     delete itemData.system.type;
+    delete itemData.system.action;
 
     // Finally, create the item!
     return this.actor.createEmbeddedDocuments('Item', [itemData]);
@@ -455,9 +443,9 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * @returns {ItemSheet5e}  The rendered item sheet.
    * @private
    */
-  _onItemEdit(event) {
+  _onItemEdit(event, target) {
     event.preventDefault();
-    const li = event.currentTarget.closest('.item');
+    const li = target.closest('.item');
     const item = this.actor.items.get(li.dataset.itemId);
     return item.sheet.render(true);
   }
@@ -469,9 +457,9 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * @param {Event} event   The originating click event
    * @private
    */
-  async _onItemDelete(event) {
+  async _onItemDelete(event, target) {
     event.preventDefault();
-    const li = event.currentTarget.closest('.item');
+    const li = target.closest('.item');
     const item = this.actor.items.get(li.dataset.itemId);
 
     if (item) {
@@ -488,9 +476,9 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * Handle rolling of an item from the Actor sheet, obtaining the Item instance and dispatching to it's roll method
    * @private
    */
-  async _onItemSummary(event) {
+  async _onItemSummary(event, target) {
     event.preventDefault();
-    const li = event.currentTarget.closest('.item');
+    const li = target.closest('.item');
     const item = this.actor.items.get(li.dataset.itemId);
 
     // Toggle summary
@@ -678,9 +666,9 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * @param {Event} event   The originating click event
    * @private
    */
-  async _onHeroRoll(event) {
+  async _onHeroRoll(event, target) {
     event.preventDefault();
-    const element = event.currentTarget;
+    const element = target;
     const dataset = element.dataset;
     const actor = this.actor;
     const data = this.actor.system;
@@ -743,9 +731,9 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * @param {Event} event   The originating click event
    * @private
    */
-  async _onVillainRoll(event) {
+  async _onVillainRoll(event, target) {
     event.preventDefault();
-    const element = event.currentTarget;
+    const element = target;
     const dataset = element.dataset;
     const actor = this.actor;
     const data = this.actor.system;

@@ -3,7 +3,7 @@
     <li class="flexrow item-header advantage">
         <h3 class="item-name flexrow">{{localize 'SVNSEA2E.Advantage'}}</h3>
         <div class="item-controls">
-            <a class="item-control item-create" title="{{localize 'SVNSEA2E.AddAdvantage'}}" data-type="advantage" {{#each section.dataset as |v k|}}data-{{k}}="{{v}}"{{/each}}>
+            <a class="item-control item-create" data-action="itemCreate" title="{{localize 'SVNSEA2E.AddAdvantage'}}" data-type="advantage" {{#each section.dataset as |v k|}}data-{{k}}="{{v}}"{{/each}}>
                 <i class="fas fa-plus"></i> {{localize "SVNSEA2E.Add"}}
             </a>
         </div>
@@ -11,17 +11,17 @@
     {{#each advantages as |item id|}}
       <li class="item flexrow advantage" data-item-id="{{item._id}}">
         <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
-        <h4 class="item-name">{{item.name}}{{#if item.system.knack}}<span title="{{localize 'SVNSEA2E.Knack'}}"><i class="fas fa-award"></i></span>{{/if}}{{#if item.system.innate}}<span title="{{localize 'SVNSEA2E.Innate'}}"><i class="fas fa-male"></i></span>{{/if}}</h4>
+        <h4 class="item-name" data-action="itemSummary">{{item.name}}{{#if item.system.knack}}<span title="{{localize 'SVNSEA2E.Knack'}}"><i class="fas fa-award"></i></span>{{/if}}{{#if item.system.innate}}<span title="{{localize 'SVNSEA2E.Innate'}}"><i class="fas fa-male"></i></span>{{/if}}</h4>
         <div class="item-controls">
-          <a class="item-control item-edit" title="{{item.editlabel}}"><i class="fas fa-edit"></i></a>
-          <a class="item-control item-delete" title="{{item.deletelabel}}"><i class="fas fa-trash"></i></a>
+          <a class="item-control item-edit" data-action="itemEdit" title="{{item.editlabel}}"><i class="fas fa-edit"></i></a>
+          <a class="item-control item-delete" data-action="itemDelete" title="{{item.deletelabel}}"><i class="fas fa-trash"></i></a>
         </div>
       </li>
     {{/each}}
     <li class="flexrow item-header duelingstyle">
         <h3 class="item-name flexrow">{{localize "SVNSEA2E.DuelingStyles"}}</h3>
         <div class="item-controls">
-            <a class="item-control item-create" title="{{localize 'SVNSEA2E.AddDuelStyle'}}" data-type="duelstyle" {{#each section.dataset as |v k|}}data-{{k}}="{{v}}"{{/each}}>
+            <a class="item-control item-create" data-action="itemCreate" title="{{localize 'SVNSEA2E.AddDuelStyle'}}" data-type="duelstyle" {{#each section.dataset as |v k|}}data-{{k}}="{{v}}"{{/each}}>
                 <i class="fas fa-plus"></i> {{localize "SVNSEA2E.Add"}}
             </a>
         </div>
@@ -29,17 +29,17 @@
     {{#each duelstyles as |item id|}}
       <li class="item flexrow duelingstyle" data-item-id="{{item._id}}">
         <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
-        <h4 class="item-name">{{item.name}}</h4>
+        <h4 class="item-name" data-action="itemSummary">{{item.name}}</h4>
         <div class="item-controls">
-          <a class="item-control item-edit" title="{{item.editlabel}}"><i class="fas fa-edit"></i></a>
-          <a class="item-control item-delete" title="{{item.deletelabel}}"><i class="fas fa-trash"></i></a>
+          <a class="item-control item-edit" data-action="itemEdit" title="{{item.editlabel}}"><i class="fas fa-edit"></i></a>
+          <a class="item-control item-delete" data-action="itemDelete" title="{{item.deletelabel}}"><i class="fas fa-trash"></i></a>
         </div>
       </li>
       {{/each}}
       <li class="flexrow item-header background">
           <h3 class="item-name flexrow">{{localize "SVNSEA2E.Backgrounds"}}</h3>
           <div class="item-controls">
-              <a class="item-control item-create" title="{{localize 'SVNSEA2E.AddBackground'}}" data-type="background" {{#each section.dataset as |v k|}}data-{{k}}="{{v}}"{{/each}}>
+              <a class="item-control item-create" data-action="itemCreate" title="{{localize 'SVNSEA2E.AddBackground'}}" data-type="background" {{#each section.dataset as |v k|}}data-{{k}}="{{v}}"{{/each}}>
                   <i class="fas fa-plus"></i> {{localize "SVNSEA2E.Add"}}
               </a>
           </div>
@@ -47,17 +47,17 @@
       {{#each backgrounds as |item id|}}
         <li class="item flexrow background" data-item-id="{{item._id}}">
           <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
-          <h4 class="item-name">{{item.name}}</h4>
+          <h4 class="item-name" data-action="itemSummary">{{item.name}}</h4>
           <div class="item-controls">
-            <a class="item-control item-edit" title="{{item.editlabel}}"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete" title="{{item.deletelabel}}"><i class="fas fa-trash"></i></a>
+            <a class="item-control item-edit" data-action="itemEdit" title="{{item.editlabel}}"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" data-action="itemDelete" title="{{item.deletelabel}}"><i class="fas fa-trash"></i></a>
           </div>
         </li>
       {{/each}}
       <li class="flexrow item-header secretsociety">
           <h3 class="item-name">{{localize "SVNSEA2E.SecretSociety"}}</h3>
           <div class="item-controls">
-              <a class="item-control item-create" title="{{localize 'SVNSEA2E.AddSecretSociety'}}" data-type="secretsociety" {{#each section.dataset as |v k|}}data-{{k}}="{{v}}"{{/each}}>
+              <a class="item-control item-create" data-action="itemCreate" title="{{localize 'SVNSEA2E.AddSecretSociety'}}" data-type="secretsociety" {{#each section.dataset as |v k|}}data-{{k}}="{{v}}"{{/each}}>
                   <i class="fas fa-plus"></i> {{localize "SVNSEA2E.Add"}}
               </a>
           </div>
@@ -65,13 +65,13 @@
       {{#each secretsocieties as |item id|}}
         <li class="item flexrow secretsociety" data-item-id="{{item._id}}">
           <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
-          <h4 class="item-name">{{item.name}}</h4><span class="flavor tag"><strong >{{localize 'SVNSEA2E.Favor'}}</strong>:
+          <h4 class="item-name" data-action="itemSummary">{{item.name}}</h4><span class="flavor tag"><strong >{{localize 'SVNSEA2E.Favor'}}</strong>:
             <a class="item-step" data-action="itemStep" data-step="-1" aria-label="{{localize 'SVNSEA2E.Decrease'}}"><i class="fas fa-minus"></i></a>
             {{item.system.favor}}
             <a class="item-step" data-action="itemStep" data-step="1" aria-label="{{localize 'SVNSEA2E.Increase'}}"><i class="fas fa-plus"></i></a></span>
           <div class="item-controls">
-            <a class="item-control item-edit" title="{{item.editlabel}}"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete" title="{{item.deletelabel}}"><i class="fas fa-trash"></i></a>
+            <a class="item-control item-edit" data-action="itemEdit" title="{{item.editlabel}}"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" data-action="itemDelete" title="{{item.deletelabel}}"><i class="fas fa-trash"></i></a>
           </div>
         </li>
       {{/each}}

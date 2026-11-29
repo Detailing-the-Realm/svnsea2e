@@ -16,6 +16,14 @@ export class ItemSheetSS2e extends HandlebarsApplicationMixin(
     position: { width: 600, height: 700 },
     window: { resizable: true },
     form: { submitOnChange: true },
+    actions: {
+      skillSelector(event, target) {
+        if (this.isEditable) this._onSkillSelector(event, target);
+      },
+      advantageSelector() {
+        if (this.isEditable) this._onAdvantageSelector();
+      },
+    },
   };
 
   static INITIAL_TAB = null;
@@ -107,11 +115,6 @@ export class ItemSheetSS2e extends HandlebarsApplicationMixin(
         callback: (event, tabs, active) => (this._activeTab = active),
       }).bind(this.element);
     }
-    if (!this.isEditable) return;
-    for (const el of this.element.querySelectorAll('.skill-selector'))
-      el.addEventListener('click', this._onSkillSelector.bind(this));
-    for (const el of this.element.querySelectorAll('.advantage-selector'))
-      el.addEventListener('click', this._onAdvantageSelector.bind(this));
   }
 
   /* -------------------------------------------- */
@@ -133,12 +136,10 @@ export class ItemSheetSS2e extends HandlebarsApplicationMixin(
    * @param {Event} event   The click event which originated the selection
    * @private
    */
-  _onSkillSelector(event) {
-    event.preventDefault();
-    const a = event.currentTarget;
+  _onSkillSelector(event, target) {
     const options = {
       title: game.i18n.localize('SVNSEA2E.Skills'),
-      choices: CONFIG.SVNSEA2E[a.dataset.options],
+      choices: CONFIG.SVNSEA2E[target.dataset.options],
     };
     new SkillSelector(this.item, options).render(true);
   }
@@ -150,8 +151,7 @@ export class ItemSheetSS2e extends HandlebarsApplicationMixin(
    * @param {Event} event   The click event which originated the selection
    * @private
    */
-  async _onAdvantageSelector(event) {
-    event.preventDefault();
+  async _onAdvantageSelector() {
     const options = {
       title: game.i18n.localize('SVNSEA2E.Advantages'),
       choices: await this._getAllAdvantages(),

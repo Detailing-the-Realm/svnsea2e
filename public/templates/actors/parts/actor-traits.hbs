@@ -10,9 +10,9 @@
         <span class="trait-values">
         {{#for 1 trait.max 1}}
           {{#iff trait.value '>=' @index}}
-            <i data-name="system.traits.{{trait.name}}.value" data-value="{{@index}}" data-type="trait" data-key="{{trait.name}}" class="fillable fas fa-circle"></i>
+            <i data-name="system.traits.{{trait.name}}.value" data-value="{{@index}}" data-type="trait" data-key="{{trait.name}}" data-action="fillCircle" class="fillable fas fa-circle"></i>
           {{else}}
-            <i data-name="system.traits.{{trait.name}}.value" data-value="{{@index}}" data-type="trait" data-key="{{trait.name}}" class="fillable far fa-circle"></i>
+            <i data-name="system.traits.{{trait.name}}.value" data-value="{{@index}}" data-type="trait" data-key="{{trait.name}}" data-action="fillCircle" class="fillable far fa-circle"></i>
           {{/iff}}
         {{/for}}
         </span>
@@ -24,15 +24,15 @@
     <div class="skills skills-list">
       {{#each skills as |skill key|}}
         <div class="skill skill-card">
-          <span class="skill-name rollable" data-roll="{{skill.value}}" data-label="{{skill.name}}">
+          <span class="skill-name rollable" data-action="heroRoll" data-roll="{{skill.value}}" data-label="{{skill.name}}">
             {{skill.label}}
           </span>
           <span class="skill-values">
           {{#for 1 skill.max 1}}
             {{#iff skill.value '>=' @index}}
-              <i data-name="system.skills.{{skill.name}}.value" data-value="{{@index}}" data-type="skill" data-key="{{skill.name}}" class="fillable fas fa-circle"></i>
+              <i data-name="system.skills.{{skill.name}}.value" data-value="{{@index}}" data-type="skill" data-key="{{skill.name}}" data-action="fillCircle" class="fillable fas fa-circle"></i>
             {{else}}
-              <i data-name="system.skills.{{skill.name}}.value" data-value="{{@index}}" data-type="skill" data-key="{{skill.name}}" class="fillable far fa-circle"></i>
+              <i data-name="system.skills.{{skill.name}}.value" data-value="{{@index}}" data-type="skill" data-key="{{skill.name}}" data-action="fillCircle" class="fillable far fa-circle"></i>
             {{/iff}}
           {{/for}}
           </span>
@@ -53,7 +53,7 @@
           <li class="tag {{v}}">{{k}}</li>
         {{/each}}
       </ul>
-      <a class="language-selector" data-options="languages"><i class="fas fa-edit"></i></a>
+      <a class="language-selector" data-action="languageSelector" data-options="languages"><i class="fas fa-edit"></i></a>
     </div>
   {{/if}}
 </div>

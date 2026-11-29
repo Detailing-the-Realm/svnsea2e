@@ -5,9 +5,9 @@
       <span class="corruption-track">
       {{#for 1 10 1}}
         {{#iff corruptionpts '>=' @index}}
-          <i data-name="system.corruptionpts" data-value="{{@index}}" data-type="corrupt" data-key="corruptionpts" class="fillable fas fa-circle"></i>
+          <i data-name="system.corruptionpts" data-value="{{@index}}" data-type="corrupt" data-key="corruptionpts" data-action="fillCircle" class="fillable fas fa-circle"></i>
         {{else}}
-          <i data-name="system.corruptionpts" data-value="{{@index}}" data-type="corrupt" data-key="corruptionpts" class="fillable far fa-circle"></i>
+          <i data-name="system.corruptionpts" data-value="{{@index}}" data-type="corrupt" data-key="corruptionpts" data-action="fillCircle" class="fillable far fa-circle"></i>
         {{/iff}}
       {{/for}}
       </span>
@@ -15,23 +15,23 @@
     <div class="status-panel hero-points">
       <label for="system.heropts"><i class="fas fa-sun"></i> {{localize "SVNSEA2E.HeroPoints"}}</label>
       <div class="resource-control twodigit herospts">
-        <button type="button" class="resource-step" data-resource="system.heropts" data-step="-1" aria-label="{{localize "SVNSEA2E.HeroPoints"}} -1">-</button>
+        <button type="button" class="resource-step" data-action="resourceStep" data-resource="system.heropts" data-step="-1" aria-label="{{localize "SVNSEA2E.HeroPoints"}} -1">-</button>
         <input type="number" name="system.heropts" value="{{heropts}}" min="0" data-dtype="Number" id="system.heropts"/>
-        <button type="button" class="resource-step" data-resource="system.heropts" data-step="1" aria-label="{{localize "SVNSEA2E.HeroPoints"}} +1">+</button>
+        <button type="button" class="resource-step" data-action="resourceStep" data-resource="system.heropts" data-step="1" aria-label="{{localize "SVNSEA2E.HeroPoints"}} +1">+</button>
       </div>
     </div>
     <div class="status-panel wealth-points">
       <label for="system.wealth"><i class="fas fa-coins"></i> {{localize "SVNSEA2E.WealthPts"}}</label>
       <div class="resource-control twodigit wealth">
-        <button type="button" class="resource-step" data-resource="system.wealth" data-step="-1" aria-label="{{localize "SVNSEA2E.WealthPts"}} -1">-</button>
+        <button type="button" class="resource-step" data-action="resourceStep" data-resource="system.wealth" data-step="-1" aria-label="{{localize "SVNSEA2E.WealthPts"}} -1">-</button>
         <input type="number" name="system.wealth" value="{{wealth}}" min="0" data-dtype="Number" id="system.wealth" />
-        <button type="button" class="resource-step" data-resource="system.wealth" data-step="1" aria-label="{{localize "SVNSEA2E.WealthPts"}} +1">+</button>
+        <button type="button" class="resource-step" data-action="resourceStep" data-resource="system.wealth" data-step="1" aria-label="{{localize "SVNSEA2E.WealthPts"}} +1">+</button>
       </div>
     </div>
     <div class="status-panel raise-tracking">
       <label for="system.initiative"><i class="fas fa-bolt"></i> {{ localize "SVNSEA2E.Initiative" }}</label>
       <span class="initiative-control twodigit">
-        <button type="button" class="minus-1-initiative">-1</button>
+        <button type="button" class="minus-1-initiative" data-action="initiativeStep" data-step="-1">-1</button>
         <input
           type="text"
           name="system.initiative"
@@ -39,7 +39,7 @@
           id="system.initiative"
           disabled
         />
-        <button type="button" class="add-1-initiative">+1</button>
+        <button type="button" class="add-1-initiative" data-action="initiativeStep" data-step="1">+1</button>
       </span>
     </div>
   </div>
@@ -50,9 +50,9 @@
       {{#for 1 wounds.max 1 steps=dwounds.max}}
         {{#iff @remain '!=' 0}}
           {{#iff wounds.value '>=' @index}}
-            <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" class="fillable fas fa-heart fa-lg"></i>
+            <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" data-action="wound" class="fillable fas fa-heart fa-lg"></i>
           {{else}}
-            <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" class="fillable far fa-heart fa-lg"></i>
+            <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" data-action="wound" class="fillable far fa-heart fa-lg"></i>
           {{/iff}}
         {{/iff}}
       {{/for}}
@@ -64,9 +64,9 @@
       {{#for 1 wounds.max 1 steps=dwounds.max}}
         {{#iff @remain '==' 0}}
           {{#iff dwounds.value '>=' @mod}}
-            <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" class="fillable fas fa-heart fa-lg"></i>
+            <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" data-action="wound" class="fillable fas fa-heart fa-lg"></i>
           {{else}}
-            <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" class="fillable far fa-heart fa-lg"></i>
+            <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" data-action="wound" class="fillable far fa-heart fa-lg"></i>
           {{/iff}}
         {{/iff}}
       {{/for}}
@@ -79,16 +79,16 @@
   {{#for 1 wounds.max 1 steps=dwounds.max}}
     {{#iff @remain '!=' 0}}
       {{#iff wounds.value '>=' @index}}
-        <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" class="fillable fas fa-heart fa-lg"></i>
+        <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" data-action="wound" class="fillable fas fa-heart fa-lg"></i>
       {{else}}
-        <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" class="fillable far fa-heart fa-lg"></i>
+        <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" data-action="wound" class="fillable far fa-heart fa-lg"></i>
       {{/iff}}
     {{else}}
       {{#if isNotBrute}}
         {{#iff dwounds.value '>=' @mod}}
-          <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" class="fillable fas fa-heart red fa-lg"></i>
+          <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" data-action="wound" class="fillable fas fa-heart red fa-lg"></i>
         {{else}}
-          <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" class="fillable far fa-heart red fa-lg"></i>
+          <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" data-action="wound" class="fillable far fa-heart red fa-lg"></i>
         {{/iff}}
       {{/if}}
     {{/iff}}

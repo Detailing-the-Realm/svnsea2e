@@ -1,4 +1,4 @@
-import ActorSheetSS2e from './base.js';
+import ActorSheetSS2e, { editable } from './base.js';
 import { getItems, skillsToSheetData } from '../../helpers.js';
 import CharacterCreatorApp, { isBlankHero } from '../../apps/character-creator/creator-app.js';
 
@@ -13,6 +13,7 @@ export class ActorSheetSS2ePlayerCharacter extends ActorSheetSS2e {
       openCreator() {
         new CharacterCreatorApp({ actor: this.document }).render({ force: true });
       },
+      resourceStep: editable('_onResourceStep'),
     },
   };
 
@@ -32,17 +33,8 @@ export class ActorSheetSS2ePlayerCharacter extends ActorSheetSS2e {
 
   static INITIAL_TAB = 'traits';
 
-  /** @override */
-  async _onRender(context, options) {
-    await super._onRender(context, options);
-    if (!this.isEditable) return;
-    this._on('.resource-step', this._onResourceStep.bind(this));
-  }
-
-  async _onResourceStep(event) {
-    event.preventDefault();
+  async _onResourceStep(event, button) {
     // Disabled while the update is in flight, so fast double clicks can't read a stale value.
-    const button = event.currentTarget;
     button.disabled = true;
     const { resource, step } = button.dataset;
     const currentValue = Number(foundry.utils.getProperty(this.actor, resource)) || 0;

@@ -1,4 +1,4 @@
-import ActorSheetSS2e from './base.js';
+import ActorSheetSS2e, { editable } from './base.js';
 import { getItems } from '../../helpers.js';
 
 /**
@@ -11,6 +11,7 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
     actions: {
       crewAdd: ActorSheetSS2eShip.#onCrewAdd,
       crewDelete: ActorSheetSS2eShip.#onCrewDelete,
+      crewRemove: editable('_onRemoveFromCrew'),
     },
   };
 
@@ -271,7 +272,6 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
     await super._onRender(context, options);
     if (!this.isEditable) return;
 
-    this._on('.roster .item-delete', this._onRemoveFromCrew.bind(this));
     this._on('.roster li.item', this._onDragCrewStart.bind(this), 'dragstart');
     this._on('.roster .items-list', this._onCrewDragOver.bind(this), 'dragover');
     this._on('.roster li.item-header', this._onCrewDragEnter, 'dragenter');
@@ -358,10 +358,8 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
    *
    * @param {Event} event The originating click event
    */
-  async _onRemoveFromCrew(event) {
-    event.preventDefault();
-
-    const actorId = event.currentTarget.closest('.item').dataset.actorId;
+  async _onRemoveFromCrew(event, target) {
+    const actorId = target.closest('.item').dataset.actorId;
     const actor = game.actors.get(actorId);
 
     await actor.removeFromCrew();
