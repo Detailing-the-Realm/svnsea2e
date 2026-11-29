@@ -3,7 +3,7 @@
 
   <div class="sorte-draw__body">
     {{!-- The face is rendered only once revealed, so a face-down card never puts its image in the page. --}}
-    <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}{{#unless revealed}} is-flipped{{/unless}}" data-is-major="{{#if isMajor}}true{{else}}false{{/if}}" data-suit="{{suit}}">
+    <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}{{#unless revealed}} is-flipped{{/unless}}" data-suit="{{suit}}">
       <span class="card-inner">
         {{#if revealed}}
           <img class="card-front" src="{{face}}" alt="{{name}}">
@@ -19,7 +19,7 @@
         <h4 class="sorte-draw__name">{{name}}</h4>
         <p class="sorte-draw__orientation">{{orientation}}</p>
         {{#if isMajor}}
-          <span class="sorte-badge sorte-badge--{{badge}}">{{meaningLabel}}</span>
+          <span class="sorte-badge sorte-badge--{{#if reversed}}hubris{{else}}virtue{{/if}}">{{meaningLabel}}</span>
         {{/if}}
         {{#if meaning}}
           <p class="sorte-draw__meaning">{{meaning}}</p>

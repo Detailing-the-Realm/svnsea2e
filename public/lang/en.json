@@ -557,6 +557,7 @@
   "SORTE.Reading.HouseRule": "Layouts are configurable: the rulebook does not fix them.",
   "SORTE.Sidebar.Open": "Reading of Fate",
   "SORTE.Permission.Denied": "Only the GM or the hand owner can do this.",
+  "SORTE.Deck.Empty": "The deck is empty: the GM must reshuffle the discards.",
   "SORTE.Pile.Discard": "Discards of Fate",
   "SORTE.Pass.Title": "Pass the card to",
   "SORTE.Reading.Empty": "The deck has fewer cards than this layout needs.",

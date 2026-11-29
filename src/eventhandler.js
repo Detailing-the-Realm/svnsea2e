@@ -20,6 +20,12 @@ export function hideBuyDice(message, html) {
     html.querySelector('.gm-buy-dice')?.remove();
 }
 
+/** Hide "Add to initiative tracker" from users who do not own the actor: they cannot update it. */
+export function hideTrackerAdd(message, html) {
+  const button = html.querySelector('.initiative-tracker-add');
+  if (button && !game.actors.get(button.dataset.actor)?.isOwner) button.remove();
+}
+
 /** Message ids whose dice are being bought right now (blocks a fast second click). */
 const buying = new Set();
 
@@ -50,7 +56,7 @@ function _onAddToInitiativeTracker(event, target) {
   event.preventDefault();
 
   const dataset = target.dataset;
-
+  if (!game.actors.get(dataset.actor)?.isOwner) return;
   updateInitiative(dataset.actor, dataset.raise);
 }
 

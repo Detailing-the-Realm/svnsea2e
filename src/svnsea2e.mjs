@@ -51,9 +51,9 @@ import { ItemSheetSS2eShipBackground } from './item/sheets/shipbackground.js';
 import { ItemSheetSS2eSorcery } from './item/sheets/sorcery.js';
 import { ItemSheetSS2eStory } from './item/sheets/story.js';
 
-import { chatEventHandler, hideBuyDice } from './eventhandler.js';
+import { chatEventHandler, hideBuyDice, hideTrackerAdd } from './eventhandler.js';
 import { SorteCardModel } from './card/card-sorte-model.js';
-import { animateSorteReveal, hideSorteActions, registerSorteQuery, sorteChatHandler } from './card/sorte-chat.js';
+import { animateSorteReveal, hideSorteActions, postSorteDraw, registerSorteQuery, sorteChatHandler } from './card/sorte-chat.js';
 import { SorteReadingApp } from './card/sorte-reading-app.js';
 import { compareInitiative } from './actor/rules.js';
 import { resetRaisesForRound, spendRaise } from './combat.js';
@@ -77,6 +77,7 @@ Hooks.once('init', async function () {
     },
     config: SVNSEA2E,
     migrations: migrations,
+    sorte: { postSorteDraw },
     toolbox: new Toolbox(),
     combatHud: new CombatHud(),
   };
@@ -371,26 +372,19 @@ Hooks.once('setup', function () {
 /* -------------------------------------------- */
 
 /**
- * Set the default image for an item type instead of the mystery man
+ * The type's icon instead of Foundry's placeholder (item bag, mystery man). A chosen image, from a
+ * compendium, a duplicate or a drop, is kept.
  **/
-Hooks.on('preCreateItem', function (document, options, userId) {
-  document.updateSource({
-    img: 'systems/svnsea2e/icons/' + document.type + '.jpg',
-  });
-});
-
-/* -------------------------------------------- */
-
-/**
- * Set the default image for an actor type instead of the mystery man
- **/
-Hooks.on('preCreateActor', function (document, entity, options, userId) {
-  document.updateSource({
-    img: 'systems/svnsea2e/icons/' + document.type + '.jpg',
-  });
-});
+const setDefaultImg = (document) => {
+  const img = document._source.img;
+  if (!img || img === document.constructor.DEFAULT_ICON)
+    document.updateSource({ img: `systems/svnsea2e/icons/${document.type}.jpg` });
+};
+Hooks.on('preCreateItem', setDefaultImg);
+Hooks.on('preCreateActor', setDefaultImg);
 
 Hooks.on('renderChatMessageHTML', hideBuyDice);
+Hooks.on('renderChatMessageHTML', hideTrackerAdd);
 Hooks.on('renderChatMessageHTML', hideSorteActions);
 Hooks.on('renderChatMessageHTML', animateSorteReveal);
 Hooks.on('renderChatMessageHTML', hideWoundsControls);
@@ -402,6 +396,7 @@ Hooks.on('renderCardsDirectory', (app) => {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'sorte-sidebar-open';
+  button.style.margin = '0.25rem 0'; // inline: the Cards sidebar is outside every .svnsea2e root
   button.textContent = game.i18n.localize('SORTE.Sidebar.Open');
   button.addEventListener('click', () => new SorteReadingApp().render({ force: true }));
   header.prepend(button);

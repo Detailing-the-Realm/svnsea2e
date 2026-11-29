@@ -87,8 +87,10 @@
   @import 'components/toolbox';
 }
 
-// Top level, not nested: the Sorte chat cards and app carry their own class names.
-@import 'components/sorte';
+// The Sorte chat cards and app carry .svnsea2e on their root; _sorte.scss uses & for the root itself.
+.svnsea2e {
+  @import 'components/sorte';
+}
 
 @media (prefers-reduced-motion: reduce) {
   .svnsea2e *,

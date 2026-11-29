@@ -11,7 +11,7 @@
     {{#each cards}}
       <figure class="sorte-reading__slot">
         <button type="button" data-action="flip" data-index="{{index}}">
-          <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}{{#unless revealed}} is-flipped{{/unless}}" data-is-major="{{#if isMajor}}true{{else}}false{{/if}}" data-suit="{{suit}}">
+          <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}{{#unless revealed}} is-flipped{{/unless}}" data-suit="{{suit}}">
             <span class="card-inner">
               {{#if revealed}}
                 <img class="card-front" src="{{face}}" alt="{{name}}">

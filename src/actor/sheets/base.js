@@ -518,6 +518,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       );
     }
 
+    const data = item.toObject();
     if (item.type === 'background') {
       if (!backgroundAllowedFor(item.system.nation, this.actor.system.nation)) {
         return ui.notifications.error(
@@ -533,22 +534,26 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
         );
       }
 
-      // Process background drops.
-      await this._processBackgroundDrop(item);
+      // Process background drops, and remember which skills really went up for a later removal.
+      const raised = await this._processBackgroundDrop(item);
+      foundry.utils.setProperty(data, 'flags.svnsea2e.raisedSkills', raised);
     }
-    // Create the owned item
-    return await this.actor.createEmbeddedDocuments('Item', [item.toObject()]);
+    return this.actor.createEmbeddedDocuments('Item', [data]);
   }
 
-  async _updateBackgroundSkills(item, adj) {
-    const actorData = this.actor.system;
-    const updateData = item.system.skills.reduce((updateData, skill) => {
-      const skillAdjustment = actorData.skills[skill].value + adj;
-      const skillValue = Math.max(Math.min(skillAdjustment, 5), 0);
-      return { ...updateData, [`system.skills.${skill}.value`]: skillValue };
-    }, {});
-
-    await this.actor.update(updateData);
+  /** Adds `adj` to each skill, kept in 0..5. Returns the skills that really changed. */
+  async _updateBackgroundSkills(skills, adj) {
+    const updateData = {};
+    const changed = [];
+    for (const skill of skills) {
+      const value = this.actor.system.skills[skill].value;
+      const next = stepCounter(value, adj, 5);
+      if (next === value) continue;
+      updateData[`system.skills.${skill}.value`] = next;
+      changed.push(skill);
+    }
+    if (changed.length) await this.actor.update(updateData);
+    return changed;
   }
 
   /* -------------------------------------------- */
@@ -560,18 +565,16 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    */
   async _processBackgroundDrop(item) {
     const backgroundData = item.system;
+    // Index only (names): the matching document is loaded below, one per advantage.
+    const packAdvantages = await getAllPackAdvantages();
+    const sameName = (a, b) => a.toLowerCase() === b.toLowerCase();
 
     // Go through all the advantages on the background and find the matching
-    // Advantage Item and add it to the actor.
+    // Advantage Item (world first, then compendiums) and add it to the actor.
     for (const bAdvantage of backgroundData.advantages) {
-      const gameAdvantage = game.items.find(
-        (gItem) => gItem.name === bAdvantage,
-      );
-      const packAdvantages = await getAllPackAdvantages();
-      const packAdvantage = packAdvantages.find(
-        (pa) => pa.name.toLowerCase() === bAdvantage.toLowerCase(),
-      );
-      const assignedAdvantage = gameAdvantage || packAdvantage || null;
+      const gameAdvantage = game.items.find((i) => i.type === 'advantage' && sameName(i.name, bAdvantage));
+      const packEntry = gameAdvantage ? null : packAdvantages.find((pa) => sameName(pa.name, bAdvantage));
+      const assignedAdvantage = gameAdvantage ?? (packEntry ? await fromUuid(packEntry.uuid) : null);
 
       // If no source advantage was found, send the user an alert.
       if (!assignedAdvantage) {
@@ -604,7 +607,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       ]);
     }
     // Apply the skills.
-    await this._updateBackgroundSkills(item, 1);
+    return this._updateBackgroundSkills(backgroundData.skills, 1);
   }
 
   /* -------------------------------------------- */
@@ -615,7 +618,8 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * @param itemData data for the item that is being deleted
    */
   async _processBackgroundDelete(item) {
-    await this._updateBackgroundSkills(item, -1);
+    // Take back only what the drop added; backgrounds dropped before this flag existed fall back to all skills.
+    await this._updateBackgroundSkills(item.getFlag('svnsea2e', 'raisedSkills') ?? item.system.skills, -1);
 
     const advantageIds = (await this._getAdvantages())
       .filter((adv) => item.system.advantages.includes(adv.name))

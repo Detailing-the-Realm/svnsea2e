@@ -87,7 +87,8 @@ export function woundsChatHandler() {
 
 /** Call once: the GM's client answers the players' requests. */
 export function registerWoundsQuery() {
-  CONFIG.queries[QUERY] = (data) => resolveWounds(data);
+  // Foundry passes the real sender: never trust a userId inside the query data.
+  CONFIG.queries[QUERY] = (data, { user }) => resolveWounds({ ...data, userId: user.id });
 }
 
 async function request(data) {
@@ -104,16 +105,17 @@ async function request(data) {
 /** Message ids being resolved right now: a second click (or player) can't apply the Wounds twice. */
 const resolving = new Set();
 
-/** Runs on the GM's client. */
-async function resolveWounds({ messageId, prevent, userId }) {
+/** Runs on the GM's client. Exported for tests. */
+export async function resolveWounds({ messageId, prevent, userId }) {
   const requester = game.users.get(userId);
   const message = game.messages.get(messageId);
   const state = message && stateOf(message);
   if (!requester || !state || state.result || resolving.has(messageId)) throw new Error('nothing to resolve');
-  const target = await fromUuid(state.target);
-  if (!target?.testUserPermission(requester, 'OWNER')) throw new Error('not allowed');
+  // Lock before the first await: a second request arriving during it must see the lock.
   resolving.add(messageId);
   try {
+    const target = await fromUuid(state.target);
+    if (!target?.testUserPermission(requester, 'OWNER')) throw new Error('not allowed');
     const raises = target.type === ActorType.BRUTE ? 0 : raisesOf(target);
     const result = takeWounds({ ...state, prevent: Number(prevent) || 0, raises });
     if (result.spent) updateInitiative(target.id, raises - result.spent);

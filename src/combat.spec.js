@@ -7,7 +7,7 @@ describe('updateInitiative', () => {
     const actorUpdate = jest.fn();
     global.game = {
       combats: [{ active: true, combatants: [orphan, mine] }],
-      actors: [{ id: 'a1', update: actorUpdate }],
+      actors: new Map([['a1', { id: 'a1', update: actorUpdate }]]),
     };
 
     updateInitiative('a1', '3');

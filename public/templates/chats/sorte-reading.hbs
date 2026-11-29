@@ -3,7 +3,7 @@
   <ol class="sorte-reading-chat__cards">
     {{#each cards}}
       <li class="sorte-reading-chat__card">
-        <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}" data-is-major="{{#if isMajor}}true{{else}}false{{/if}}" data-suit="{{suit}}">
+        <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}" data-suit="{{suit}}">
           <span class="card-inner"><img class="card-front" src="{{img}}" alt="{{name}}"></span>
         </span>
         <span class="sorte-reading-chat__name">{{name}}</span>

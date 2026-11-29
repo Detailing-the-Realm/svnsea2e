@@ -127,3 +127,13 @@ describe('sheet actions', () => {
     expect(sheet.actor.createEmbeddedDocuments).not.toHaveBeenCalled();
   });
 });
+
+describe('background skills', () => {
+  it('a skill already at 5 is not raised, so removing the background later does not lower it', async () => {
+    const ActorSheetSS2e = require('./base.js').default;
+    const actor = { system: { skills: { aim: { value: 5 }, notice: { value: 2 } } }, update: jest.fn() };
+    const raised = await ActorSheetSS2e.prototype._updateBackgroundSkills.call({ actor }, ['aim', 'notice'], 1);
+    expect(raised).toEqual(['notice']);
+    expect(actor.update).toHaveBeenCalledWith({ 'system.skills.notice.value': 3 });
+  });
+});

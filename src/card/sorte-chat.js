@@ -31,7 +31,6 @@ export function renderSorteDraw(state) {
     meaningLabel: game.i18n.localize(state.reversed ? 'SORTE.Card.Hubris' : 'SORTE.Card.Virtue'),
     meaning: hasMeaning ? game.i18n.localize(meaningKey) : '',
     isMajor: state.arcana === 'major',
-    badge: state.reversed ? 'hubris' : 'virtue',
   });
 }
 
@@ -62,7 +61,7 @@ export function playSorteReveal(card) {
     requestAnimationFrame(() => card.classList.remove('is-flipped'));
   };
   requestAnimationFrame(unflip);
-  if (card.dataset.isMajor !== 'true') return;
+  if (!card.classList.contains('is-major-arcana')) return;
   card.classList.add('is-glowing');
   // A timer, not animationend: with reduced motion no animation runs and the class would stay.
   // Keep it longer than the 1.2s majorArcanaGlow in _sorte.scss.
@@ -128,7 +127,8 @@ export function sorteChatHandler() {
 
 /** Registers the query that the GM's client answers for player requests. Call once in `init`. */
 export function registerSorteQuery() {
-  CONFIG.queries[QUERY] = (data) => runSorteOperation(data);
+  // Foundry passes the real sender: never trust a userId inside the query data.
+  CONFIG.queries[QUERY] = (data, { user }) => runSorteOperation({ ...data, userId: user.id });
 }
 
 /** Draws one card from the deck into the requester's hand and posts it to chat. */
@@ -162,12 +162,14 @@ async function request(data) {
     return await game.users.activeGM.query(QUERY, payload, { timeout: 15000 });
   } catch (err) {
     console.error('SVNSEA2E | Sorte operation failed', err);
-    ui.notifications.warn(game.i18n.localize('SORTE.Permission.Denied'));
+    // Errors meant for the user carry a translation key; anything else reads as a permission problem.
+    const key = game.i18n.has(err?.message) ? err.message : 'SORTE.Permission.Denied';
+    ui.notifications.warn(game.i18n.localize(key));
   }
 }
 
-/** The operation, executed by the GM. Checks the requester before acting on the shared documents. */
-async function runSorteOperation({ action, messageId, targetUserId, userId }) {
+/** The operation, executed by the GM. Checks the requester before acting on the shared documents. Exported for tests. */
+export async function runSorteOperation({ action, messageId, targetUserId, userId }) {
   const requester = game.users.get(userId);
   if (!requester) throw new Error('unknown requester');
 
@@ -175,6 +177,7 @@ async function runSorteOperation({ action, messageId, targetUserId, userId }) {
     const deck = await getSorteDeck();
     const hand = await getHand(requester, requester.name);
     if (!deck || !hand) throw new Error('deck or hand missing');
+    if (!deck.availableCards.length) throw new Error('SORTE.Deck.Empty');
     const [card] = await drawSorteCards(deck, hand, 1);
     return postSorteDraw({ card, deck, hand, author: requester });
   }

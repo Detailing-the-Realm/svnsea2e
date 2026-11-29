@@ -27,6 +27,7 @@ export const migrateWorld = async function () {
     { permanent: true },
   );
 
+  let failures = 0;
   for (const a of game.actors) {
     try {
       const updateData = migrateActorData(a);
@@ -36,6 +37,7 @@ export const migrateWorld = async function () {
       }
       await addMissingEffects(a.items);
     } catch (err) {
+      failures++;
       console.error(err);
     }
   }
@@ -49,6 +51,7 @@ export const migrateWorld = async function () {
       }
       await addMissingEffects([i]);
     } catch (err) {
+      failures++;
       console.error(err);
     }
   }
@@ -59,7 +62,16 @@ export const migrateWorld = async function () {
       ['Actor', 'Item'].includes(p.metadata.type),
   );
   for (const p of packs) {
-    await migrateCompendium(p);
+    failures += await migrateCompendium(p);
+  }
+
+  // Keep the old version when something failed, so the next start retries the migration.
+  if (failures) {
+    ui.notifications.error(
+      `7th Sea 2E: ${failures} document(s) failed to migrate, see console. The migration will run again on the next start.`,
+      { permanent: true },
+    );
+    return;
   }
 
   await game.settings.set(
@@ -76,15 +88,16 @@ export const migrateWorld = async function () {
 /**
  * Apply migration rules to all Documents within a single Compendium pack
  * @param {CompendiumCollection} pack
- * @return {Promise}
+ * @return {Promise<number>}  how many documents failed
  */
 export const migrateCompendium = async function (pack) {
   const type = pack.metadata.type;
-  if (!['Actor', 'Item'].includes(type)) return;
+  if (!['Actor', 'Item'].includes(type)) return 0;
 
   const wasLocked = pack.locked;
   if (wasLocked) await pack.configure({ locked: false });
 
+  let failures = 0;
   for (const doc of await pack.getDocuments()) {
     try {
       const updateData =
@@ -95,11 +108,13 @@ export const migrateCompendium = async function (pack) {
       }
       await addMissingEffects(type === 'Item' ? [doc] : doc.items);
     } catch (err) {
+      failures++;
       console.error(err);
     }
   }
 
   if (wasLocked) await pack.configure({ locked: true });
+  return failures;
 };
 
 /**

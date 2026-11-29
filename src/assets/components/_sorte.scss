@@ -1,4 +1,5 @@
-// Carte della Sorte: chat cards, reading of Fate and the sidebar button. Card art is 898x1488 (about 3/5).
+// Carte della Sorte: chat cards and reading of Fate. Card art is 898x1488 (about 3/5).
+// Import only inside `.svnsea2e { }`: the top-level `&` rules style the root element itself.
 $sorte-card-w: 120px;
 
 // ---- The card: gold frame, 3D flip between back and face ----------------------------------------------
@@ -130,7 +131,7 @@ $sorte-card-w: 120px;
 .sorte-reading__slot button:hover .sorte-card,
 .sorte-reading__slot button:focus-visible .sorte-card,
 .sorte-reading-chat__card:hover .sorte-card,
-.sorte-draw.is-revealed .sorte-card:hover {
+&.sorte-draw.is-revealed .sorte-card:hover {
   z-index: 1;
   transform: translateY(-6px) scale(1.03);
   box-shadow: var(--ss-shadow-2);
@@ -156,11 +157,30 @@ $sorte-card-w: 120px;
 }
 
 // ---- Chat card of a draw ----------------------------------------------------------------------------
-.sorte-draw {
+// The root element is .svnsea2e.sorte-draw itself (&); its __parts are descendants.
+&.sorte-draw {
   display: flex;
   flex-direction: column;
   gap: var(--ss-space-2);
 
+  // Revealed: compact thumbnail beside the name, type and meaning.
+  &.is-revealed .sorte-card {
+    flex: 0 0 96px;
+    width: 96px;
+    margin: 0;
+  }
+
+  &.is-open .sorte-draw__meaning {
+    display: block;
+  }
+
+  &:hover .sorte-draw__actions,
+  &:focus-within .sorte-draw__actions {
+    opacity: 1;
+  }
+}
+
+.sorte-draw {
   &__title {
     font-family: var(--ss-font-display);
     text-align: center;
@@ -172,13 +192,6 @@ $sorte-card-w: 120px;
     justify-content: center;
     align-items: flex-start;
     gap: var(--ss-space-3);
-  }
-
-  // Revealed: compact thumbnail beside the name, type and meaning.
-  &.is-revealed .sorte-card {
-    flex: 0 0 96px;
-    width: 96px;
-    margin: 0;
   }
 
   &__info {
@@ -213,10 +226,6 @@ $sorte-card-w: 120px;
     font-size: var(--ss-fs-sm);
   }
 
-  &.is-open &__meaning {
-    display: block;
-  }
-
   &__status {
     margin: 0;
     text-align: center;
@@ -233,20 +242,17 @@ $sorte-card-w: 120px;
     opacity: 0.7;
     transition: opacity 0.2s ease;
   }
-
-  &:hover &__actions,
-  &:focus-within &__actions {
-    opacity: 1;
-  }
 }
 
 // ---- Reading published to chat -------------------------------------------------------------------------
-.sorte-reading-chat {
+&.sorte-reading-chat {
   display: flex;
   flex-direction: column;
   gap: var(--ss-space-1);
   text-align: center;
+}
 
+.sorte-reading-chat {
   &__title {
     font-family: var(--ss-font-display);
     color: var(--ss-heading);
@@ -356,9 +362,12 @@ $sorte-card-w: 120px;
 .sorte-draw__card img,
 .sorte-reading-chat__card > img {
   display: block;
-  width: $sorte-card-w;
   height: auto;
   margin: 0 auto;
+}
+
+.sorte-draw__card img {
+  width: $sorte-card-w;
 }
 
 .sorte-reading-chat__card > img {
@@ -368,10 +377,6 @@ $sorte-card-w: 120px;
 .sorte-draw__card.is-reversed img,
 .sorte-reading-chat__card.is-reversed > img {
   transform: rotate(180deg);
-}
-
-.sorte-sidebar-open {
-  margin: 0.25rem 0;
 }
 
 // Reduced motion: no 3D turn, glow or lift; the reveal is a plain fade between back and face.
