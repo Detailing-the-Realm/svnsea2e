@@ -1,7 +1,7 @@
 import ActorSheetSS2e from './base.js';
 import { getItems } from '../../helpers.js';
 /**
- * Extend the basic ActorSheet with some very simple modifications
+ * Extend the base ActorSheetSS2e with some very simple modifications
  * @ext'../../dice.js't}
  */
 export class ActorSheetSS2eMonster extends ActorSheetSS2e {

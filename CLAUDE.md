@@ -29,18 +29,18 @@ Usa solo i design token `--ss-*` (`src/assets/utils/_tokens.scss`): pergamena `#
 Il sistema richiede Foundry v14 (ApplicationV2, `CONFIG.queries`, DialogV2).
 
 
-### Scenario E2E Obbligatorio: Battaglie Navali (`causodes-shipcombat-core` + 7th Sea 2e)
-- **File Target:** `tests/e2e/naval-combat.spec.js`
+### Scenario E2E Obbligatorio: Battaglie Navali (regole native 7th Sea 2e)
+- **File Target:** `tests/e2e/naval-combat.e2e.js` (Playwright usa `*.e2e.js`: il suffisso `*.spec.js` è di Jest).
 - **Setup Ambiente di Test (Isolato e Pulito):**
   - Creare via API Foundry (`page.evaluate`) una Scena temporanea di test (es. `Test Naval Battle Scene`), due attori Nave (`Actor` di tipo `ship`, es. *Galeone Castigliano* e *Brigantino della Fratellanza*) con relativi Token posizionati sulla scena, e almeno un Personaggio assegnato come Capitano/Cannoniere.
   - Al termine del test (`test.afterAll` / `finally`), eliminare tutti gli attori, token, combattimenti e la scena temporanea per non sporcare il mondo Foundry locale.
 - **Asserzioni Critiche da Verificare:**
-  1. **Avvio Combattimento Navale:** Inizializzazione dell'interfaccia/HUD di `causodes-shipcombat-core` senza errori in console (`console.error` / `pageerror`).
+  1. **Avvio Combattimento Navale:** Apertura dell'HUD navale del sistema (`CombatHud`) senza errori né warning di deprecazione in console (`console.error` / `pageerror` / `deprecated`).
   2. **Ordine di Iniziativa a Incrementi (Raises):** Esecuzione del tiro di iniziativa/approccio per entrambe le navi e verifica che il `CombatTracker` ordini i turni in base agli **Incrementi (10+)** ottenuti e NON tramite d20.
-  3. **Manovra / Bordata & Calcolo Danni:** Esecuzione di un'azione navale (es. bordata di cannoni o speronamento), verifica del rendering della Chat Card navale con gli Incrementi spesi e verifica dell'aggiornamento corretto dei valori di **Scafo / Ferite della Nave / Equipaggio** sull'attore bersaglio.
-  4. **Visual Regression:** Cattura screenshot della scena con le due navi, l'HUD navale di `causodes-shipcombat-core` restilizzata e la Chat Card della bordata in `tests/screenshots/naval-combat-*.png`.
+  3. **Manovra / Bordata & Calcolo Danni:** Azione di una Ciurma (es. bordata di cannoni), verifica del rendering della Chat Card con gli Incrementi spesi e dell'aggiornamento di **Colpi / Colpi Critici / Forza della Ciurma** sull'attore bersaglio.
+  4. **Visual Regression:** Cattura screenshot della scena con le due navi, l'HUD navale del sistema e la Chat Card della bordata in `tests/screenshots/naval-combat-*.png`.
 
-  ## Standard Tecnici Obbligatori: Compatibilità Foundry VTT v14
+## Standard Tecnici Obbligatori: Compatibilità Foundry VTT v14
 
 ### 1. Architettura UI & ApplicationV2 (Eliminazione API Deprecate v11/v12)
 - **ApplicationV2:** Tutte le nuove finestre, schede (`ActorSheetV2`, `ItemSheetV2`), finestre delle carte (`CardsConfig` / `CardHand` custom) e dialoghi devono estendere `foundry.applications.api.ApplicationV2` combinata con `foundry.applications.api.HandlebarsApplicationMixin`.

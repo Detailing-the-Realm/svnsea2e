@@ -3,10 +3,10 @@
   "name": "svnsea2e",
   "title": "7th Sea Second Edition (Unofficial)",
   "description": "The 7th Sea Second Edition (Unofficial) system for FoundryVTT!",
-  "version": "5.6.0",
+  "version": "5.7.0",
   "compatibility": {
     "minimum": "14",
-    "verified": "14.370"
+    "verified": "14"
   },
   "templateVersion": 3,
   "authors": [
@@ -128,14 +128,15 @@
     { "name": "ship-backgrounds", "label": "Background della Nave", "path": "packs/ship-backgrounds", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "ship-adventures", "label": "Avventure della Nave", "path": "packs/ship-adventures", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "monster-qualities", "label": "Qualità Mostruose", "path": "packs/monster-qualities", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
-    { "name": "brutes", "label": "Squadre di Sgherri", "path": "packs/brutes", "type": "Actor", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } }
+    { "name": "brutes", "label": "Squadre di Sgherri", "path": "packs/brutes", "type": "Actor", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
+    { "name": "combat-guide", "label": "Guida al Combattimento & Battaglie Navali", "path": "packs/combat-guide", "type": "JournalEntry", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
   ],
   "packFolders": [
     {
       "name": "7th Sea 2e",
       "sorting": "m",
       "color": "#1d3557",
-      "packs": ["advantages", "backgrounds", "arcana", "sorcery", "duel-styles", "secret-societies", "ship-backgrounds", "ship-adventures", "monster-qualities", "brutes"]
+      "packs": ["advantages", "backgrounds", "arcana", "sorcery", "duel-styles", "secret-societies", "ship-backgrounds", "ship-adventures", "monster-qualities", "brutes", "combat-guide"]
     }
   ],
   "gridDistance": 5,

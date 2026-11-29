@@ -48,10 +48,10 @@ const MODELS = {
     sorte: require('./card/card-sorte-model').SorteCardModel,
   },
 };
-const COLLECTION = { Item: 'items', Actor: 'actors', Cards: 'cards' };
+const COLLECTION = { Item: 'items', Actor: 'actors', Cards: 'cards', JournalEntry: 'journal' };
 const TOP_LEVEL = new Set([
   '_id', '_key', 'name', 'type', 'img', 'system', 'effects', 'flags', 'folder', 'sort', 'ownership', '_stats',
-  'items', 'prototypeToken', 'cards', 'description',
+  'items', 'prototypeToken', 'cards', 'description', 'pages',
 ]);
 
 /** Collect schema violations of `value` against `field` into `errors`. */
@@ -150,6 +150,14 @@ describe('compendium documents', () => {
         if (!model || !(card.type in manifest.documentTypes.Card)) errors.push(`card "${card.name}" type "${card.type}" not declared`);
         else check({ kind: 'schema', inner: model.defineSchema(), options: {} }, card.system ?? {}, `card ${card.name}.system`, errors);
       }
+    } else if (pack.type === 'JournalEntry') {
+      // v14 JournalEntryPage: HTML text pages, each keyed under its entry
+      for (const page of doc.pages ?? []) {
+        if (page._key !== `!journal.pages!${doc._id}.${page._id}`) errors.push(`page "${page.name}" _key mismatch`);
+        if (page.type !== 'text' || page.text?.format !== 1 || !page.text?.content)
+          errors.push(`page "${page.name}" is not an HTML text page`);
+      }
+      if (!doc.pages?.length) errors.push('no pages');
     } else {
       if (!(doc.type in manifest.documentTypes[pack.type])) errors.push(`type "${doc.type}" not in documentTypes`);
       const model = MODELS[pack.type][doc.type];

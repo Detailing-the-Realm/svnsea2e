@@ -1,0 +1,69 @@
+{
+  "_id": "f3e71d821a602759",
+  "name": "Battaglie Navali",
+  "pages": [
+    {
+      "_id": "fc645449539f2179",
+      "name": "Una normale Sequenza d'Azione",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Una battaglia navale si gioca come qualunque <strong>Sequenza d'Azione</strong>: Approcci, Tratto + Abilità, Incrementi e iniziativa per numero di Incrementi. Non ci sono un'iniziativa navale separata, d20 o punti azione.</p><p>Gli Approcci tipici sono sparare con i cannoni (Vigore o Acume), andare alle vele (Grazia), riparare in sentina (Risolutezza), aiutare il medico (Acume) e guidare l'abbordaggio (Panache). I ruoli a bordo sono narrativi: ogni Eroe tira con i propri Tratti e Abilità.</p>"
+      },
+      "sort": 100000,
+      "_key": "!journal.pages!f3e71d821a602759.fc645449539f2179"
+    },
+    {
+      "_id": "7ec198750afd8fd4",
+      "name": "Colpi e Colpi Critici",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Per la Nave i Colpi e i Colpi Critici sono l'equivalente di Ferite e Ferite Drammatiche.</p><ul><li><strong>5 Colpi</strong> = 1 Colpo Critico (6 per una Nave di origine Castille).</li><li><strong>4 Colpi Critici</strong> (5 con il Background <em>Battaglia Famosa</em>) = Nave <strong>Danneggiata</strong>.</li><li>Una Nave Danneggiata non può sparare né evitare il fuoco nemico.</li><li>Il Colpo successivo la <strong>affonda</strong>.</li></ul><p>Gli Incrementi possono prevenire i Colpi come prevengono le Ferite. Mirare al timone, all'albero o sparare a mitraglia sono Conseguenze <em>narrative</em>, non tracce di danno separate.</p>"
+      },
+      "sort": 200000,
+      "_key": "!journal.pages!f3e71d821a602759.7ec198750afd8fd4"
+    },
+    {
+      "_id": "76fadff7477ab5c7",
+      "name": "Equipaggio e Ciurme",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>L'Equipaggio vale <strong>10</strong> (+5 per una Nave di origine Eisen) e si divide fino a due Ciurme (tre per Eisen), che si comportano come Squadre di Sgherri.</p><ul><li>Una Ciurma agisce una sola volta, <strong>alla fine del Round</strong>.</li><li>Tira dadi pari alla propria Forza e spende tutti gli Incrementi su un unico bersaglio: 1 Incremento = 1 Colpo alla Nave nemica, oppure 1 Ferita.</li><li>Ogni Ferita subita le toglie 1 di Forza.</li><li>Dopo almeno 24 ore in porto si può rimpiazzare l'Equipaggio perso.</li></ul>"
+      },
+      "sort": 300000,
+      "_key": "!journal.pages!f3e71d821a602759.76fadff7477ab5c7"
+    },
+    {
+      "_id": "46d9e8686ab61a41",
+      "name": "Cosa il manuale non prevede",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Il manuale non prevede:</p><ul><li>statistiche per classe o taglia della Nave: sono solo estetiche;</li><li>danni separati a vele, sartiame o scafo;</li><li>speronamento, tabelle dei danni critici, movimento e vento.</li></ul><p>Origini, Background e Avventure della Nave danno bonus situazionali a giudizio del GM.</p>"
+      },
+      "sort": 400000,
+      "_key": "!journal.pages!f3e71d821a602759.46d9e8686ab61a41"
+    }
+  ],
+  "sort": 200000,
+  "flags": {},
+  "_key": "!journal!f3e71d821a602759"
+}
