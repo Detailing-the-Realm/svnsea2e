@@ -2,7 +2,7 @@
   <h4>{{localize "SVNSEA2E.WoundCard.Dealt" n=wounds target=targetName}}</h4>
   {{#if dramatic}}<p>{{localize "SVNSEA2E.WoundCard.Dramatic"}}</p>{{/if}}
   {{#if result}}
-    <p><strong>{{localize "SVNSEA2E.WoundCard.Result" target=targetName p=result.spent w=result.wounds}}</strong></p>
+    <p><strong>{{#if result.spent}}{{localize "SVNSEA2E.WoundCard.Result" target=targetName p=result.spent w=result.wounds}}{{else}}{{localize "SVNSEA2E.WoundCard.Took" target=targetName w=result.wounds}}{{/if}}</strong></p>
   {{else}}
     <div class="wounds-take flexrow">
       {{#if canPrevent}}

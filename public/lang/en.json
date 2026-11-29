@@ -424,6 +424,7 @@
   "SVNSEA2E.WoundCard.Prevent": "Raises to prevent",
   "SVNSEA2E.WoundCard.Take": "Take the Wounds",
   "SVNSEA2E.WoundCard.Result": "{target} prevents {p} and takes {w} Wounds",
+  "SVNSEA2E.WoundCard.Took": "{target} takes {w} Wounds",
   "SVNSEA2E.WoundCard.Failed": "Could not apply the Wounds: a GM must be connected",
   "SVNSEA2E.ReducedCostFor": "Reduced cost for",
   "SVNSEA2E.Creator.Title": "Hero Creation",
