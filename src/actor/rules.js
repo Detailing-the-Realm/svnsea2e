@@ -67,3 +67,8 @@ export function shipDerived(criticals, criticalsMax, crews = []) {
     crewTotal: crews.reduce((sum, c) => sum + (c.strength ?? 0), 0),
   };
 }
+
+/** Hero Points left after paying `cost`, or null when the Hero can't afford it. */
+export function spendHeroPoints(heroPoints, cost) {
+  return heroPoints >= cost ? heroPoints - cost : null;
+}

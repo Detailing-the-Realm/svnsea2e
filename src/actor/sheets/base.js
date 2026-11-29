@@ -2,7 +2,7 @@ import LanguageSelector from '../../apps/language-selector.js';
 import { updateInitiative } from '../../combat.js';
 import { ActorType } from '../../enums.js';
 import { getAllPackAdvantages } from '../../helpers.js';
-import { stepCounter } from '../rules.js';
+import { spendHeroPoints, stepCounter } from '../rules.js';
 import { backgroundAllowedFor } from '../../apps/character-creator/rules.js';
 import { roll } from '../../roll/roll.js';
 
@@ -27,6 +27,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       effectToggle: ActorSheetSS2e.#onEffectToggle,
       effectDelete: ActorSheetSS2e.#onEffectDelete,
       itemStep: ActorSheetSS2e.#onItemStep,
+      sorceryUse: ActorSheetSS2e.#onSorceryUse,
     },
   };
 
@@ -81,6 +82,27 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       return item.update(update);
     }
     return item.update({ 'system.favor': stepCounter(item.system.favor, step) });
+  }
+
+  /** "Use" on a sorcery row: pay its Hero Point cost and announce it in chat. */
+  static async #onSorceryUse(event, target) {
+    const item = this.actor.items.get(target.closest('[data-item-id]').dataset.itemId);
+    if (!item) return;
+    const left = spendHeroPoints(this.actor.system.heropts ?? 0, item.system.heroPointCost);
+    if (left === null) {
+      ui.notifications.warn('SVNSEA2E.NotEnoughHeroPoints', { localize: true });
+      return;
+    }
+    await this.actor.update({ 'system.heropts': left });
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+      flavor: item.name,
+      content: `<p>${game.i18n.localize('SVNSEA2E.SorceryUsed', {
+        name: Handlebars.escapeExpression(this.actor.name),
+        item: Handlebars.escapeExpression(item.name),
+        cost: item.system.heroPointCost,
+      })}</p>`,
+    });
   }
 
   /** First tab shown; null for sheets without tabs. */

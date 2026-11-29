@@ -8,6 +8,7 @@ import {
   woundEffects,
   stepCounter,
   shipDerived,
+  spendHeroPoints,
 } from './rules';
 
 describe('villainDerived', () => {
@@ -135,5 +136,16 @@ describe('shipDerived', () => {
 
   it('sums crew strength', () => {
     expect(shipDerived(0, 4, [{ strength: 7 }, { strength: 3 }]).crewTotal).toBe(10);
+  });
+});
+
+describe('spendHeroPoints', () => {
+  test.each([
+    [2, 1, 1],
+    [1, 1, 0],
+    [0, 1, null],
+    [0, 0, 0],
+  ])('%i points, cost %i -> %p', (points, cost, expected) => {
+    expect(spendHeroPoints(points, cost)).toBe(expected);
   });
 });

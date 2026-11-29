@@ -80,6 +80,7 @@ export class ItemSheetSS2e extends HandlebarsApplicationMixin(
       sheetData.sorceryDuration = itemData.sorcdur;
       sheetData.sorceryCategory = itemData.sorccat;
       sheetData.sorcerySubCategory = itemData.sorcsubcat;
+      sheetData.heroPointCost = itemData.heroPointCost;
     } else if (item.type === 'story') {
       sheetData.storyStatus = itemData.status;
       sheetData.reward = itemData.reward;
