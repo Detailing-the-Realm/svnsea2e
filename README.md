@@ -75,6 +75,8 @@ Stories are a type best created in the player character sheet and not added to t
 ### Player Character Creation
 ![Example character sheet](https://user-images.githubusercontent.com/1393032/97647289-3ed39600-1a28-11eb-8d1b-cd56bba8b168.png)
 
+The guided creator chooses a nation before allocating Traits, so its bonus is visible immediately. Changing nations recalculates the bonus and removes incompatible Backgrounds and swaps; other choices that exceed their limits remain visible for correction. National Backgrounds are offered alongside the general Backgrounds.
+
 ### Brute Creation
 ![brute sheet](https://user-images.githubusercontent.com/1393032/97649087-d33ff780-1a2c-11eb-8475-3b1a5cdc53c0.png)
 

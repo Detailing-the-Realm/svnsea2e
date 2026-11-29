@@ -84,6 +84,8 @@ Le storie si creano meglio nella scheda del personaggio giocatore, non nella dir
 
 ![Esempio di scheda del personaggio](https://user-images.githubusercontent.com/1393032/97647289-3ed39600-1a28-11eb-8d1b-cd56bba8b168.png)
 
+La creazione guidata sceglie la Nazione prima di assegnare i Tratti, mostrando subito il bonus nazionale. Cambiare Nazione ricalcola il bonus e rimuove i Background e le sostituzioni incompatibili; le altre scelte che superano i limiti restano visibili per essere corrette. I Background nazionali sono proposti insieme ai Background generici.
+
 ### Creazione del bruto
 
 ![scheda del bruto](https://user-images.githubusercontent.com/1393032/97649087-d33ff780-1a2c-11eb-8475-3b1a5cdc53c0.png)

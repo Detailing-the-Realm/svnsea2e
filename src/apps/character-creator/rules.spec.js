@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import {
   newDraft,
   traitTotals,
@@ -64,6 +66,13 @@ const fullDraft = () => ({
 });
 
 describe('traits', () => {
+  test('nation comes before traits and validation follows the step order', () => {
+    expect(STEPS.slice(0, 4)).toEqual(['concept', 'nation', 'traits', 'backgrounds']);
+    const errors = validate(newDraft(), catalog);
+    expect(errors[STEPS.indexOf('nation')]).toContain('SVNSEA2E.Creator.ErrNation');
+    expect(errors[STEPS.indexOf('traits')]).toContain('SVNSEA2E.Creator.ErrTraitPoints');
+  });
+
   test('start at 2, add points and the nation bonus on an allowed trait', () => {
     const d = { ...newDraft(), traitPoints: { brawn: 2 }, nation: 'eisen', nationTrait: 'brawn' };
     expect(traitTotals(d)).toEqual({ brawn: 5, finesse: 2, resolve: 2, wits: 2, panache: 2 });
@@ -79,17 +88,32 @@ describe('traits', () => {
     expect(nationTraitsFor('aksum')).toHaveLength(5);
   });
 
-  test('step 1 requires exactly 2 points', () => {
+  test('traits require exactly 2 points', () => {
     const d = { ...newDraft(), traitPoints: { brawn: 1 } };
-    expect(validate(d, catalog)[1]).toContain('SVNSEA2E.Creator.ErrTraitPoints');
+    expect(validate(d, catalog)[STEPS.indexOf('traits')]).toContain('SVNSEA2E.Creator.ErrTraitPoints');
     d.traitPoints.wits = 1;
-    expect(validate(d, catalog)[1]).toEqual([]);
+    expect(validate(d, catalog)[STEPS.indexOf('traits')]).toEqual([]);
     d.traitPoints.wits = 2;
-    expect(validate(d, catalog)[1]).toContain('SVNSEA2E.Creator.ErrTraitPoints');
+    expect(validate(d, catalog)[STEPS.indexOf('traits')]).toContain('SVNSEA2E.Creator.ErrTraitPoints');
   });
 });
 
 describe('backgrounds', () => {
+  test('Sarmatia offers four national and 32 base backgrounds from the packs', () => {
+    const dir = path.join(__dirname, '../../packs/backgrounds');
+    const backgrounds = fs.readdirSync(dir)
+      .filter((file) => file.endsWith('.json'))
+      .map((file) => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')));
+    const allowed = backgrounds.filter((b) => backgroundAllowedFor(b.system.nation, 'sarmatia'));
+    expect(allowed).toHaveLength(36);
+    expect(allowed.filter((b) => b.system.nation === 'sarmatia').map((b) => b.name).sort())
+      .toEqual(['Poseł (Inviato)', 'Tremtis (Esule)', 'Ussaro Alato', 'Žynys (Veggente)'].sort());
+    expect(allowed.filter((b) => !b.system.nation || b.system.nation === 'none')).toHaveLength(32);
+    expect(new Set(allowed.map((b) => b.name.toLowerCase())).size).toBe(allowed.length);
+    expect(allowed.find((b) => b.name === 'Žynys (Veggente)').system.advantages)
+      .toEqual(['Linguista', 'Stregoneria', 'Stregoneria']);
+  });
+
   test('nation gate, Glamour Isles included', () => {
     expect(backgroundAllowedFor('none', 'castille')).toBe(true);
     expect(backgroundAllowedFor('', 'castille')).toBe(true);
@@ -225,10 +249,41 @@ describe('reconcile', () => {
     expect(r.advantages).toEqual(d.advantages);
   });
 
+  test('changing nation recalculates the bonus and flags dependent choices without losing points', () => {
+    const original = fullDraft();
+    const changed = reconcile({ ...original, step: STEPS.indexOf('nation'), nation: 'eisen' }, catalog);
+    expect(changed.nationTrait).toBe('');
+    expect(traitTotals(changed).wits).toBe(2);
+    expect(changed.traitPoints).toEqual(original.traitPoints);
+    expect(validate(changed, catalog)[STEPS.indexOf('final')]).toContain('SVNSEA2E.Creator.ErrLanguages');
+    const selected = reconcile({ ...changed, nationTrait: 'brawn' }, catalog);
+    expect(traitTotals(selected).brawn).toBe(4);
+    expect(validate(selected, catalog)[STEPS.indexOf('advantages')]).toContain('SVNSEA2E.Creator.ErrAdvantagePoints');
+  });
+
+  test('changing nation removes a swap whose cost no longer matches', () => {
+    const reducedCatalog = {
+      ...catalog,
+      advantage: catalog.advantage.map((a) => a.uuid === 'adv.sealegs'
+        ? adv('adv.sealegs', 'Sea Legs', 2, { reducecost: 1, reducedFor: ['eisen'] })
+        : a),
+    };
+    const changed = reconcile({ ...fullDraft(), nation: 'eisen', nationTrait: 'brawn' }, reducedCatalog);
+    expect(changed.swaps).toEqual({});
+    expect(validate(changed, reducedCatalog)[STEPS.indexOf('backgrounds')]).toContain('SVNSEA2E.Creator.ErrSwap');
+  });
+
   test('changing backgrounds drops orphan swaps and advantages now given for free', () => {
     const d = { ...fullDraft(), advantages: ['adv.sealegs', 'adv.linguist'] };
     const r = reconcile({ ...d, backgrounds: ['bg.sailor', 'bg.witch'], nation: 'vodacce', nationTrait: 'finesse' }, catalog);
     expect(r.swaps).toEqual({});
+    expect(r.advantages).toEqual(['adv.linguist']);
+  });
+
+  test('a valid swap given for free is not also kept as a bought advantage', () => {
+    const d = { ...fullDraft(), advantages: ['adv.direction', 'adv.linguist'] };
+    const r = reconcile(d, catalog);
+    expect(r.swaps).toEqual({ 'sea legs': 'adv.direction' });
     expect(r.advantages).toEqual(['adv.linguist']);
   });
 

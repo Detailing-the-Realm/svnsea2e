@@ -10,8 +10,8 @@ import { GLAMOR_NATIONS } from '../../helpers.js';
 
 export const STEPS = [
   'concept',
-  'traits',
   'nation',
+  'traits',
   'backgrounds',
   'skills',
   'advantages',
@@ -164,6 +164,11 @@ export function skillTotals(draft, catalog) {
 const boughtAdvantages = (draft, catalog) =>
   draft.advantages.map((uuid) => byUuid(catalog.advantage, uuid)).filter(Boolean);
 
+const validSwap = (duplicate, draft, catalog, bgNames) => {
+  const swap = byUuid(catalog.advantage, duplicate.swap);
+  return swap && !bgNames.has(key(swap.name)) && advantageCost(swap, draft.nation) === duplicate.cost;
+};
+
 export const spent = (draft, catalog) => ({
   traits: sum(Object.values(draft.traitPoints)),
   skills: sum(Object.values(draft.skillPoints)),
@@ -176,15 +181,15 @@ export function validate(draft, catalog) {
   const used = spent(draft, catalog);
   const traits = traitTotals(draft);
 
+  if (!draft.nation || draft.nation === 'none' || !nationTraitsFor(draft.nation).includes(draft.nationTrait))
+    errors[1].push('SVNSEA2E.Creator.ErrNation');
+
   if (
     used.traits !== TRAIT_POINTS ||
     Object.values(draft.traitPoints).some((p) => p < 0) ||
     Object.values(traits).some((v) => v > TRAIT_MAX)
   )
-    errors[1].push('SVNSEA2E.Creator.ErrTraitPoints');
-
-  if (!draft.nation || draft.nation === 'none' || !nationTraitsFor(draft.nation).includes(draft.nationTrait))
-    errors[2].push('SVNSEA2E.Creator.ErrNation');
+    errors[2].push('SVNSEA2E.Creator.ErrTraitPoints');
 
   const bgs = chosenBackgrounds(draft, catalog);
   if (bgs.length !== 2 || bgs[0].uuid === bgs[1].uuid)
@@ -193,10 +198,7 @@ export function validate(draft, catalog) {
     errors[3].push('SVNSEA2E.Creator.ErrBackgroundNation');
   const given = backgroundAdvantages(draft, catalog);
   const bgNames = new Set(bgs.flatMap((bg) => (bg.system.advantages ?? []).map(key)));
-  const badSwap = given.duplicates.some((d) => {
-    const swap = byUuid(catalog.advantage, d.swap);
-    return !swap || bgNames.has(key(swap.name)) || advantageCost(swap, draft.nation) !== d.cost;
-  });
+  const badSwap = given.duplicates.some((d) => !validSwap(d, draft, catalog, bgNames));
   if (badSwap) errors[3].push('SVNSEA2E.Creator.ErrSwap');
 
   if (used.skills !== SKILL_POINTS || Object.values(draft.skillPoints).some((p) => p < 0))
@@ -222,7 +224,7 @@ export function validate(draft, catalog) {
 }
 
 /**
- * Drop the choices a change made illegal (nation bonus, foreign backgrounds, orphan swaps,
+ * Drop the choices a change made illegal (nation bonus, foreign backgrounds, invalid swaps,
  * advantages now given for free). Budget overruns are left for validate() to flag, so no
  * work silently disappears. Returns a new draft.
  */
@@ -233,9 +235,12 @@ export function reconcile(draft, catalog) {
     const bg = byUuid(catalog.background, uuid);
     return bg && backgroundAllowedFor(bg.system.nation, next.nation);
   });
-  const { free, duplicates } = backgroundAdvantages({ ...next, swaps: {} }, catalog);
-  const dupKeys = new Set(duplicates.map((d) => d.key));
-  next.swaps = Object.fromEntries(Object.entries(next.swaps).filter(([k]) => dupKeys.has(k)));
+  const { duplicates } = backgroundAdvantages(next, catalog);
+  const bgNames = new Set(chosenBackgrounds(next, catalog).flatMap((bg) => (bg.system.advantages ?? []).map(key)));
+  next.swaps = Object.fromEntries(
+    duplicates.filter((d) => validSwap(d, next, catalog, bgNames)).map((d) => [d.key, d.swap]),
+  );
+  const { free } = backgroundAdvantages(next, catalog);
   const freeKeys = new Set(free.map((a) => key(a.name)));
   next.advantages = next.advantages.filter((uuid) => {
     const a = byUuid(catalog.advantage, uuid);
