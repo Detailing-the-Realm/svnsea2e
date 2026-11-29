@@ -21,7 +21,6 @@ export class SvnSea2EActor extends Actor {
     if (this.type === ActorType.VILLAIN || this.type === ActorType.MONSTER)
       this._prepareVillainData(actorData);
     if (this.type === ActorType.BRUTE) this._prepareBruteData(actorData);
-    if (this.type === ActorType.SHIP) this._prepareShipData(actorData);
   }
 
   /**
@@ -66,11 +65,6 @@ export class SvnSea2EActor extends Actor {
     strength.value = Math.clamp(strength.value, strength.min, strength.max);
     // wounds.max is derived in BruteModel
   }
-
-  /**
-   * Prepare Ship type specific data
-   */
-  _prepareShipData(actorData) {}
 
   /**
    * Remove a member from the crew

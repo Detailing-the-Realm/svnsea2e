@@ -98,8 +98,10 @@ export async function postSorteDraw({ card, deck, hand, author }) {
   });
 }
 
-/** The author of the draw and the GM can act on the card. */
-const canActOn = (message, user) => user.isGM || message.author?.id === user.id;
+/** The GM and the owner of the hand holding the card can act on it: a passed card follows its new hand. */
+const canActOn = (message, user) =>
+  user.isGM ||
+  Boolean(game.cards.get(message.getFlag('svnsea2e', 'sorteDraw')?.hand)?.testUserPermission(user, 'OWNER'));
 
 /** Hides the buttons that this user cannot use on this card. Runs on every render of the message. */
 export function hideSorteActions(message, html) {
@@ -169,6 +171,7 @@ async function onSorteAction(event, button) {
 /** Runs on the requester's client. The GM runs the operation itself; a player asks the active GM. */
 async function request(data) {
   const payload = { ...data, userId: game.user.id };
+  if (!game.user.isGM && !game.users.activeGM) return ui.notifications.warn('SORTE.Permission.NoGM', { localize: true });
   try {
     if (game.user.isGM) return await queued(payload);
     return await game.users.activeGM.query(QUERY, payload, { timeout: 15000 });

@@ -400,11 +400,12 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
     const systemData = foundry.utils.expandObject(system);
 
     // A new hero is a single database operation: actor and items succeed or fail together.
+    // Embedded ids are kept by default there; keepId below keeps the free advantages' ids the backgrounds record.
     if (!this.actor)
       return Actor.create({ name, type: 'playercharacter', system: systemData, items: itemData });
 
     if (!isBlankHero(this.actor)) throw new Error(loc('SVNSEA2E.Creator.ErrNotBlank'));
-    const created = await this.actor.createEmbeddedDocuments('Item', itemData);
+    const created = await this.actor.createEmbeddedDocuments('Item', itemData, { keepId: true });
     try {
       await this.actor.update({ name, system: systemData });
     } catch (err) {

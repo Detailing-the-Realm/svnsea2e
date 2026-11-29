@@ -1,4 +1,4 @@
-import { migrateActorData, migrateItemData, missingHardToKillEffect, needsMigration } from './migration';
+import { migrateActorData, missingHardToKillEffect, needsMigration } from './migration';
 
 describe('needsMigration', () => {
   test.each([
@@ -36,12 +36,6 @@ describe('migrateActorData', () => {
     for (const key of Object.keys(migrateActorData(actor))) {
       expect(key.startsWith('system.')).toBe(true);
     }
-  });
-});
-
-describe('migrateItemData', () => {
-  test('returns no update for current items', () => {
-    expect(migrateItemData({ type: 'story', system: {} })).toEqual({});
   });
 });
 

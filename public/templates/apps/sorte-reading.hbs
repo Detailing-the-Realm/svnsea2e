@@ -7,10 +7,30 @@
     {{/each}}
   </nav>
 
-  <div class="sorte-reading__spread">
-    {{#each cards}}
-      <figure class="sorte-reading__slot">
-        <button type="button" data-action="flip" data-index="{{index}}">
+  <div class="sorte-reading__body">
+    <ol class="sorte-reading__spread">
+      {{#each cards}}
+        <li class="sorte-reading__slot{{#if active}} is-active{{/if}}">
+          <button type="button" data-action="select" data-index="{{index}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">
+            <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}{{#unless revealed}} is-flipped{{/unless}}" data-suit="{{suit}}">
+              <span class="card-inner">
+                {{#if revealed}}
+                  <img class="card-front" src="{{face}}" alt="{{name}}">
+                  <img class="card-back" src="{{back}}" alt="">
+                {{else}}
+                  <img class="card-back" src="{{back}}" alt="{{localize "SORTE.Draw.Hidden"}}">
+                {{/if}}
+              </span>
+            </span>
+            <span class="sorte-reading__label">{{#if revealed}}{{name}}{{else}}{{localize "SORTE.Draw.Hidden"}}{{/if}}</span>
+          </button>
+        </li>
+      {{/each}}
+    </ol>
+
+    <div class="sorte-reading__preview">
+      {{#with selected}}
+        <button type="button" class="sorte-reading__preview-card" data-action="flip" data-index="{{index}}">
           <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}{{#unless revealed}} is-flipped{{/unless}}" data-suit="{{suit}}">
             <span class="card-inner">
               {{#if revealed}}
@@ -23,10 +43,16 @@
           </span>
         </button>
         {{#if revealed}}
-          <figcaption>{{name}} · {{orientation}}</figcaption>
+          <div class="sorte-reading__detail">
+            <h3 class="sorte-draw__name">{{name}}</h3>
+            <span class="sorte-draw__orientation">{{orientation}}</span>
+            {{#if meaning}}
+              <p><span class="sorte-badge sorte-badge--{{#if reversed}}hubris{{else}}virtue{{/if}}">{{meaningLabel}}</span> {{meaning}}</p>
+            {{/if}}
+          </div>
         {{/if}}
-      </figure>
-    {{/each}}
+      {{/with}}
+    </div>
   </div>
 
   <footer class="sorte-reading__actions">

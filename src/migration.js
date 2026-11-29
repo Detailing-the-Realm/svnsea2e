@@ -44,11 +44,6 @@ export const migrateWorld = async function () {
 
   for (const i of game.items) {
     try {
-      const updateData = migrateItemData(i);
-      if (!foundry.utils.isEmpty(updateData)) {
-        console.log(`Migrating Item ${i.name}`);
-        await i.update(updateData);
-      }
       await addMissingEffects([i]);
     } catch (err) {
       failures++;
@@ -100,9 +95,8 @@ export const migrateCompendium = async function (pack) {
   let failures = 0;
   for (const doc of await pack.getDocuments()) {
     try {
-      const updateData =
-        type === 'Item' ? migrateItemData(doc) : migrateActorData(doc);
-      if (!foundry.utils.isEmpty(updateData)) {
+      const updateData = type === 'Actor' && migrateActorData(doc);
+      if (updateData && !foundry.utils.isEmpty(updateData)) {
         await doc.update(updateData);
         console.log(`Migrated ${type} ${doc.name} in ${pack.collection}`);
       }
@@ -169,13 +163,3 @@ async function addMissingEffects(items) {
     if (effect) await item.createEmbeddedDocuments('ActiveEffect', [effect]);
   }
 }
-
-/**
- * Migrate a single Item to the latest data model.
- * @param {Item} item
- * @return {Object} updateData (keys under `system.`)
- */
-// eslint-disable-next-line no-unused-vars
-export const migrateItemData = function (item) {
-  return {};
-};

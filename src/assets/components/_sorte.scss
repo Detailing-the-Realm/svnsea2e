@@ -128,8 +128,8 @@ $sorte-card-w: 120px;
 }
 
 // Lift on hover where cards sit side by side; the gap keeps neighbours uncovered.
-.sorte-reading__slot button:hover .sorte-card,
-.sorte-reading__slot button:focus-visible .sorte-card,
+.sorte-reading__preview-card:hover .sorte-card,
+.sorte-reading__preview-card:focus-visible .sorte-card,
 .sorte-reading-chat__card:hover .sorte-card,
 &.sorte-draw.is-revealed .sorte-card:hover {
   z-index: 1;
@@ -287,10 +287,128 @@ $sorte-card-w: 120px;
 }
 
 // ---- Reading of Fate app -------------------------------------------------------------------------------
+// Split view: thumbnails (40%) beside the selected card (60%); only the body scrolls, the footer stays put.
+&.sorte-reading-app .window-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 600px;
+  min-height: 420px;
+}
+
 .sorte-reading {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-height: 0;
   gap: var(--ss-space-2);
+
+  &__note,
+  &__layouts {
+    flex-shrink: 0;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: var(--ss-space-3);
+    flex: 1;
+    min-height: 0;
+  }
+
+  &__spread {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ss-space-1);
+    margin: 0;
+    padding: var(--ss-space-1);
+    list-style: none;
+    overflow-y: auto;
+  }
+
+  &__slot {
+    margin: 0;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: var(--ss-space-2);
+      width: 100%;
+      height: auto;
+      padding: var(--ss-space-1);
+      border: 1px solid transparent;
+      border-radius: var(--ss-radius-sm);
+      background: none;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sorte-card {
+      flex: 0 0 72px;
+      width: 72px;
+      margin: 0;
+    }
+
+    &.is-active button {
+      border-color: var(--ss-gold);
+      background: var(--ss-card-panel);
+    }
+  }
+
+  &__label {
+    font-size: var(--ss-fs-sm);
+  }
+
+  &__preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ss-space-2);
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--ss-space-2);
+  }
+
+  // The card takes the height left by the text, never more than its art.
+  &__preview-card {
+    flex: 1 1 auto;
+    min-height: 160px;
+    height: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    .sorte-card {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      max-height: 448px;
+    }
+  }
+
+  &__detail {
+    flex-shrink: 0;
+    width: 100%;
+    padding: var(--ss-space-2);
+    border-radius: var(--ss-radius-sm);
+    background: var(--ss-card-panel);
+    color: var(--ss-text);
+
+    p {
+      margin: var(--ss-space-1) 0 0;
+      font-size: var(--ss-fs-sm);
+    }
+  }
+
+  // Controls own their row, above any card lift or glow.
+  &__actions {
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--ss-space-1);
+  }
 
   &__note {
     font-size: var(--ss-fs-sm);
@@ -308,50 +426,6 @@ $sorte-card-w: 120px;
     }
   }
 
-  &__spread {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--ss-space-4);
-    padding: var(--ss-space-3) 0;
-
-    // Two rows (5 positions): narrow the row so both fit on screen, still 3 cards per row.
-    &:has(> :nth-child(4)) {
-      max-width: calc(3 * 22vh + 2 * var(--ss-space-4));
-      margin-inline: auto;
-    }
-  }
-
-  // Each slot is a third of the row: three cards fill the window, five sit as 3 + 2.
-  &__slot {
-    margin: 0;
-    text-align: center;
-    width: calc((100% - 2 * var(--ss-space-4)) / 3);
-
-    .sorte-card {
-      width: 100%;
-    }
-
-    button {
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: none;
-      background: none;
-      cursor: pointer;
-    }
-
-    figcaption {
-      margin-top: var(--ss-space-2);
-      font-size: var(--ss-fs-sm);
-    }
-  }
-
-  &__actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--ss-space-1);
-  }
 }
 
 // Messages posted before the 3D card keep their old markup in the stored HTML: keep them sized and turned.
