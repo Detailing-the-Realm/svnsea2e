@@ -62,6 +62,7 @@ describe('woundEffects', () => {
       villainBonus: 3,
     });
     expect(woundEffects(5, { hardToKill: true }).helpless).toBe(true);
+    expect(woundEffects(3, { hardToKill: true }).villainBonus).toBe(2);
   });
 });
 

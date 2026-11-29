@@ -19,11 +19,11 @@ export function terrifyingFear(strength) {
   return 1 + Math.floor(strength / 5);
 }
 
-/** Dramatic wound effects on a Hero (Duro da Uccidere shifts Helpless to 5 and the villain bonus to +3). */
+/** Dramatic wound effects on a Hero (Duro da Uccidere: at the 4th FD villains get +3 instead of Helpless, Helpless at 5th). */
 export function woundEffects(dramaticWounds, { hardToKill = false } = {}) {
   return {
     bonusDice: dramaticWounds >= 1 ? 1 : 0,
-    villainBonus: dramaticWounds >= 2 ? (hardToKill ? 3 : 2) : 0,
+    villainBonus: dramaticWounds < 2 ? 0 : (hardToKill && dramaticWounds >= 4 ? 3 : 2),
     explodes: dramaticWounds >= 3,
     helpless: dramaticWounds >= (hardToKill ? 5 : 4),
   };

@@ -236,7 +236,8 @@ Hooks.once('init', async function () {
     var accum = '';
 
     const count = parseInt(from) + parseInt(to);
-    const nWoundByStep = Math.ceil((count - 1) / 4); // TODO: remove magic number, 4 is in reality dwounds.max (for wounds display)
+    // wound tracks pass steps=dwounds.max (5 with Duro da Uccidere) so every step-th box is a Dramatic Wound
+    const nWoundByStep = Math.ceil((count - 1) / (block.hash?.steps || 4));
 
     for (var i = from; i < count; i += incr) {
       block.data.index = i;

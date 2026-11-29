@@ -1,4 +1,4 @@
-import { migrateActorData, migrateItemData, needsMigration } from './migration';
+import { migrateActorData, migrateItemData, missingHardToKillEffect, needsMigration } from './migration';
 
 describe('needsMigration', () => {
   test.each([
@@ -42,5 +42,29 @@ describe('migrateActorData', () => {
 describe('migrateItemData', () => {
   test('returns no update for current items', () => {
     expect(migrateItemData({ type: 'story', system: {} })).toEqual({});
+  });
+});
+
+describe('missingHardToKillEffect', () => {
+  const adv = (over) => ({ type: 'advantage', name: 'Duro da Uccidere', effects: [], ...over });
+
+  test('adds the effect to an old Hard to Kill advantage', () => {
+    const effect = missingHardToKillEffect(adv());
+    expect(effect.transfer).toBe(true);
+    expect(effect.system.changes.map((c) => c.key)).toEqual(
+      ['system.hardToKill', 'system.dwounds.max', 'system.wounds.max']);
+  });
+
+  test('matches a renamed copy by compendium source and the English name', () => {
+    expect(missingHardToKillEffect(adv({ name: 'Tough', _stats: {
+      compendiumSource: 'Compendium.svnsea2e.advantages.Item.96f3394083446c79' } }))).not.toBeNull();
+    expect(missingHardToKillEffect(adv({ name: ' Hard to Kill ' }))).not.toBeNull();
+  });
+
+  test('skips items that already have it or are something else', () => {
+    const done = { system: { changes: [{ key: 'system.hardToKill' }] } };
+    expect(missingHardToKillEffect(adv({ effects: [done] }))).toBeNull();
+    expect(missingHardToKillEffect(adv({ name: 'Mischia' }))).toBeNull();
+    expect(missingHardToKillEffect(adv({ type: 'background' }))).toBeNull();
   });
 });

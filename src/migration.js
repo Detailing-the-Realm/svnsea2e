@@ -34,6 +34,7 @@ export const migrateWorld = async function () {
         console.log(`Migrating Actor ${a.name}`);
         await a.update(updateData);
       }
+      await addMissingEffects(a.items);
     } catch (err) {
       console.error(err);
     }
@@ -46,6 +47,7 @@ export const migrateWorld = async function () {
         console.log(`Migrating Item ${i.name}`);
         await i.update(updateData);
       }
+      await addMissingEffects([i]);
     } catch (err) {
       console.error(err);
     }
@@ -91,6 +93,7 @@ export const migrateCompendium = async function (pack) {
         await doc.update(updateData);
         console.log(`Migrated ${type} ${doc.name} in ${pack.collection}`);
       }
+      await addMissingEffects(type === 'Item' ? [doc] : doc.items);
     } catch (err) {
       console.error(err);
     }
@@ -120,6 +123,38 @@ export const migrateActorData = function (actor) {
 
   return updateData;
 };
+
+/** Changes of the "Duro da Uccidere" effect; packs.spec keeps the compendium copy in sync. */
+export const HARD_TO_KILL_CHANGES = [
+  { key: 'system.hardToKill', type: 'override', value: true, phase: 'initial' },
+  { key: 'system.dwounds.max', type: 'add', value: 1, phase: 'initial' },
+  { key: 'system.wounds.max', type: 'add', value: 5, phase: 'initial' },
+];
+const HARD_TO_KILL_PACK_ID = '96f3394083446c79';
+const HARD_TO_KILL_NAMES = ['duro da uccidere', 'hard to kill'];
+
+/**
+ * Effect data for a Hard to Kill advantage created before 5.1.0 (no Active Effect yet), else null.
+ * @param {Item} item
+ */
+export function missingHardToKillEffect(item) {
+  if (item.type !== 'advantage') return null;
+  const fromPack = item._stats?.compendiumSource?.endsWith(HARD_TO_KILL_PACK_ID);
+  if (!fromPack && !HARD_TO_KILL_NAMES.includes(item.name?.trim().toLowerCase())) return null;
+  const has = [...item.effects].some((e) => e.system?.changes?.some((c) => c.key === 'system.hardToKill'));
+  if (has) return null;
+  return {
+    name: item.name, img: 'icons/svg/regen.svg', type: 'base', transfer: true, disabled: false,
+    system: { changes: HARD_TO_KILL_CHANGES.map((c) => ({ ...c })) },
+  };
+}
+
+async function addMissingEffects(items) {
+  for (const item of items) {
+    const effect = missingHardToKillEffect(item);
+    if (effect) await item.createEmbeddedDocuments('ActiveEffect', [effect]);
+  }
+}
 
 /**
  * Migrate a single Item to the latest data model.

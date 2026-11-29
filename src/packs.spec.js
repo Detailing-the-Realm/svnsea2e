@@ -178,3 +178,11 @@ describe('cross references', () => {
     expect(enumCheck(docs, 'sorcsubcat', SVNSEA2E.sorcerySubcats)).toEqual([]);
   });
 });
+
+test('Duro da Uccidere carries the effect the world migration adds', () => {
+  const { HARD_TO_KILL_CHANGES } = require('./migration');
+  const adv = JSON.parse(fs.readFileSync(path.join(SRC, 'advantages/duro-da-uccidere.json'), 'utf8'));
+  expect(adv.effects).toHaveLength(1);
+  expect(adv.effects[0]).toMatchObject({ transfer: true, _key: `!items.effects!${adv._id}.${adv.effects[0]._id}` });
+  expect(adv.effects[0].system.changes).toEqual(HARD_TO_KILL_CHANGES);
+});

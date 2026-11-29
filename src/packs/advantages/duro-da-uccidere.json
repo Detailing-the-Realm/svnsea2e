@@ -13,6 +13,38 @@
     "knack": false,
     "innate": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "hTk0duroUccider0",
+      "name": "Duro da Uccidere",
+      "img": "icons/svg/regen.svg",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.hardToKill",
+            "type": "override",
+            "value": true,
+            "phase": "initial"
+          },
+          {
+            "key": "system.dwounds.max",
+            "type": "add",
+            "value": 1,
+            "phase": "initial"
+          },
+          {
+            "key": "system.wounds.max",
+            "type": "add",
+            "value": 5,
+            "phase": "initial"
+          }
+        ]
+      },
+      "_key": "!items.effects!96f3394083446c79.hTk0duroUccider0"
+    }
+  ],
   "_key": "!items!96f3394083446c79"
 }

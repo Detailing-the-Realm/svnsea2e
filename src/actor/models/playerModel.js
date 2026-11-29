@@ -1,28 +1,20 @@
-import { template_schema_base, template_schema_details, template_schema_features } from "./shared";
-import { woundEffects } from "../rules";
+import { HeroModel, heroSchema } from "./heroModel";
 
 const {
   NumberField,
   StringField
 } = foundry.data.fields;
 
-const playerSchema = {
-  ...template_schema_base(),
-  ...template_schema_details(),
-  ...template_schema_features(),
-  wealth: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
-  heropts: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
-  vile: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
-  corruptionpts: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
-  redemption: new StringField(),
-}
-
-export class PlayerModel extends foundry.abstract.TypeDataModel {
+/** A player's Hero: the Hero rules plus the resources only players track. */
+export class PlayerModel extends HeroModel {
   static defineSchema() {
-    return playerSchema;
-  }
-
-  prepareDerivedData() {
-    Object.assign(this, woundEffects(this.dwounds.value));
+    return {
+      ...heroSchema(),
+      wealth: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+      heropts: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+      vile: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+      corruptionpts: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
+      redemption: new StringField(),
+    };
   }
 }
