@@ -67,6 +67,35 @@
     min-width: 0;
   }
 
+  // Guided build suggestion (PC): aged-parchment button with a gold edge, solid gold on hover.
+  .suggest-build {
+    width: auto;
+    margin-top: var(--ss-space-2);
+    padding: var(--ss-space-1) var(--ss-space-3);
+    color: var(--ss-heading);
+    background: var(--ss-surface);
+    border: 1px solid var(--ss-gold-dk);
+    border-radius: var(--ss-radius-sm);
+    box-shadow: var(--ss-shadow-1);
+    font-family: var(--ss-font-display);
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      box-shadow 0.15s ease;
+
+    &:hover {
+      color: var(--ss-night);
+      background: var(--ss-gold);
+      border-color: var(--ss-gold-dk);
+      box-shadow: 0 0 0 0.125rem var(--ss-focus);
+    }
+
+    &:focus-visible {
+      outline: 0.1875rem solid var(--ss-focus);
+      outline-offset: 0.125rem;
+    }
+  }
+
   h1.charname {
     height: auto;
     margin: 0 0 var(--ss-space-2);
@@ -253,29 +282,20 @@
 
 // ---- Wounds & Death Spiral ------------------------------------------------
 
-// PC: two separate tracks (minor / dramatic).
+// Hero: normal and dramatic hearts in track order.
 .wound-tracks {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--ss-space-2);
   margin: var(--ss-space-3) 0 0;
   padding: var(--ss-space-3);
   background: var(--ss-surface);
   border: 1px solid var(--ss-line);
   border-radius: var(--ss-radius-sm);
-  // Sections share the parent's columns (subgrid) so both heart rows start at the same x.
-  grid-template-columns: auto 1fr;
-  column-gap: var(--ss-space-3);
-
-  .wound-section {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    align-items: center;
-    row-gap: var(--ss-space-1);
-  }
-
   .wound-track {
     display: flex;
+    flex: 1;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--ss-space-1);
@@ -292,13 +312,9 @@
     text-transform: uppercase;
   }
 
-  .dramatic-wounds {
-    padding-top: var(--ss-space-2);
-    border-top: 1px dashed var(--ss-line-strong);
-
-    .wound-label {
-      color: var(--ss-danger);
-    }
+  .clear-normal-wounds {
+    flex: 0 0 auto;
+    width: auto;
   }
 }
 

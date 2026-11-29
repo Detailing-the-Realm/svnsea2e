@@ -47,6 +47,23 @@ describe('taking Wounds on the GM client', () => {
     expect(target.update).toHaveBeenCalledTimes(1);
     expect(target.update).toHaveBeenCalledWith({ 'system.wounds.value': 3 });
   });
+
+  it('applies the fifth wound as a dramatic heart, without adding a normal wound', async () => {
+    target.system.wounds = { value: 4, max: 20 };
+    target.system.dwounds = { value: 0, max: 4 };
+    message.getFlag = () => ({ target: 'Actor.a1', wounds: 1, dramatic: 0, result: null });
+    await resolveWounds({ messageId: 'm1', prevent: 0, userId: 'owner' });
+    expect(target.update).toHaveBeenCalledWith({ 'system.wounds.value': 4, 'system.dwounds.value': 1 });
+  });
+
+  it('reopens the card when the save fails, so a retry is the only way the Wounds land', async () => {
+    target.update.mockRejectedValueOnce(new Error('offline'));
+    await expect(resolveWounds({ messageId: 'm1', prevent: 0, userId: 'owner' })).rejects.toThrow('offline');
+    // The card was marked taken before the save, and reopened after it failed
+    const marks = message.update.mock.calls.map(([data]) => data['flags.svnsea2e.wounds'].result);
+    expect(marks[0]).not.toBeNull();
+    expect(marks.at(-1)).toBeNull();
+  });
 });
 
 describe('taking Hits on a ship', () => {

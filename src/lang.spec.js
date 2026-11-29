@@ -15,3 +15,10 @@ test.each([['en', en], ['it', it]])('%s labels every document type', (_, lang) =
   for (const [doc, types] of Object.entries(manifest.documentTypes))
     for (const type of Object.keys(types)) expect(lang[`TYPES.${doc}.${type}`]).toBeTruthy();
 });
+
+// Foundry expands dotted keys into a tree: a key that is also the parent of another one loses its translation.
+test.each([['en', en], ['it', it]])('%s has no key that is the parent of another', (_, lang) => {
+  const keys = new Set(Object.keys(lang));
+  const parents = [...keys].filter((k) => [...keys].some((other) => other.startsWith(`${k}.`)));
+  expect(parents).toEqual([]);
+});

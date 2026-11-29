@@ -97,12 +97,48 @@ test('character sheet: 5 traits, death spiral, rollables; light and dark theme',
   await sheet.locator('a.item[data-tab="traits"]').click();
   await expect(sheet.locator('.trait-card')).toHaveCount(5);
   await expect(sheet.locator('.wound-tracks')).toBeVisible();
-  await expect(sheet.locator('.minor-wounds')).toBeVisible();
-  await expect(sheet.locator('.dramatic-wounds')).toBeVisible();
+  await expect(sheet.locator('.minor-wounds')).toHaveCount(16);
+  await expect(sheet.locator('.dramatic-wounds')).toHaveCount(4);
   const rollables = sheet.locator('.rollable');
   expect(await rollables.count()).toBeGreaterThan(0);
   await expect(rollables.first()).toBeVisible();
   await expect(rollables.first()).toBeEnabled();
+
+  const woundState = () => page.evaluate((id) => {
+    const { wounds, dwounds } = game.actors.get(id).system;
+    return [wounds.value, dwounds.value];
+  }, created.actor);
+  for (let i = 0; i < 5; i++) {
+    await sheet.locator('.wound-track [data-action="wound"]').nth(i).click();
+    await expect.poll(woundState).toEqual([Math.min(i + 1, 4), i === 4 ? 1 : 0]);
+  }
+  await expect(sheet.locator('.wound-remaining')).toHaveText('12 / 16');
+  await sheet.locator('.dramatic-wounds [data-action="wound"]').first().click();
+  await expect.poll(woundState).toEqual([4, 0]);
+  await sheet.locator('.dramatic-wounds [data-action="wound"]').first().click();
+  await expect.poll(woundState).toEqual([4, 1]);
+  await sheet.locator('[data-action="clearNormalWounds"]').click();
+  await expect.poll(woundState).toEqual([0, 1]);
+  await expect(sheet.locator('.wound-remaining')).toHaveText('16 / 16');
+  await sheet.locator('.dramatic-wounds [data-action="wound"]').first().click();
+  await expect.poll(woundState).toEqual([0, 0]);
+
+  for (let i = 0; i < 5; i++) {
+    await page.evaluate(async (id) => {
+      await game.actors.get(id).modifyTokenAttribute('wounds', 1, true, true);
+    }, created.actor);
+    await expect.poll(woundState).toEqual([Math.min(i + 1, 4), i === 4 ? 1 : 0]);
+  }
+  await page.evaluate(async (id) => {
+    const actor = game.actors.get(id);
+    await actor.update({ 'system.wounds.value': 16, 'system.dwounds.value': 3 });
+    await actor.modifyTokenAttribute('wounds', 1, true, true);
+  }, created.actor);
+  await expect.poll(woundState).toEqual([16, 4]);
+  await page.evaluate(async (id) => {
+    await game.actors.get(id).update({ 'system.wounds.value': 0, 'system.dwounds.value': 0 });
+  }, created.actor);
+  await expect.poll(woundState).toEqual([0, 0]);
 
   for (const scheme of ['light', 'dark']) {
     await page.evaluate(async (s) => {
@@ -139,6 +175,78 @@ test('skill roll renders a chat card', async () => {
   await card.scrollIntoViewIfNeeded();
   await cleanScreen();
   await card.screenshot({ path: `${SHOTS}/chat-roll-card.png` });
+});
+
+test('Suggest Values: DialogV2 preview, regenerate, apply updates Traits and Skills', async () => {
+  const errorsBefore = errors.length;
+  const id = await page.evaluate(async (name) => {
+    const actor = await Actor.create({ name, type: 'playercharacter', system: { nation: 'montaigne' } });
+    await actor.sheet.render({ force: true });
+    return actor.id;
+  }, `${TEMP} Suggest`);
+  const sheet = page.locator(`[id$="${id}"].sheet`).first();
+  await expect(sheet).toBeVisible();
+  const button = sheet.locator('[data-action="suggest-build"]');
+  await expect(button).toBeVisible();
+  await button.click();
+
+  // No Background on the sheet: the quick archetype picker comes first.
+  const dialog = page.locator('.application.dialog.suggest-dialog');
+  await expect(dialog).toBeVisible();
+  await dialog.locator('input[name="archetype"][value="duelist"]').check();
+  await dialog.locator('button[data-action="next"]').click();
+
+  // The picker closes while the preview opens: wait until only the preview is left.
+  await expect(dialog).toHaveCount(1);
+  await expect(dialog.locator('.suggest-preview')).toBeVisible();
+  await expect(dialog.locator('[data-table="traits"] tbody tr')).toHaveCount(5);
+  await expect(dialog.locator('button[data-action="apply"]')).toBeVisible();
+
+  // "Rigenera Variante" reopens the preview; the sheet is untouched until "Applica".
+  await dialog.locator('button[data-action="regenerate"]').click();
+  await expect(dialog).toHaveCount(1);
+  await expect(dialog.locator('.suggest-preview')).toBeVisible();
+  expect(await page.evaluate((i) => game.actors.get(i).system.traits.finesse.value, id)).toBe(2);
+  await cleanScreen();
+  await dialog.screenshot({ path: `${SHOTS}/suggest-build-preview.png` });
+
+  await dialog.locator('button[data-action="apply"]').click();
+  await expect(dialog).toHaveCount(0);
+
+  const state = await page.evaluate(
+    (i) => {
+      const actor = game.actors.get(i);
+      const values = (o) => Object.values(o).map((v) => v.value);
+      return {
+        traits: Object.fromEntries(Object.entries(actor.system.traits).map(([k, v]) => [k, v.value])),
+        skills: Object.fromEntries(Object.entries(actor.system.skills).map(([k, v]) => [k, v.value])),
+        traitSum: values(actor.system.traits).reduce((a, b) => a + b, 0),
+        skillSum: values(actor.system.skills).reduce((a, b) => a + b, 0),
+        backgroundRanks: actor.items
+          .filter((it) => it.type === 'background')
+          .reduce((n, it) => n + it.system.skills.length, 0),
+        backgrounds: actor.items.filter((it) => it.type === 'background').length,
+      };
+    },
+    id,
+  );
+  expect(state.traitSum, 'base 2 x5 + nation bonus + 2 free points').toBe(13);
+  expect(Math.max(...Object.values(state.traits))).toBeLessThanOrEqual(4);
+  expect(Math.max(...Object.values(state.skills))).toBeLessThanOrEqual(3);
+  expect(state.skillSum, '10 skill points + Background ranks').toBe(10 + state.backgroundRanks);
+  expect(Object.values(state.skills).filter((v) => v === 3).length).toBeGreaterThanOrEqual(2);
+
+  // The sheet shows what was written.
+  await sheet.locator('a.item[data-tab="traits"]').click();
+  for (const [trait, value] of Object.entries(state.traits))
+    await expect(sheet.locator(`.trait-card i.fas[data-name="system.traits.${trait}.value"]`)).toHaveCount(value);
+  const top = Object.entries(state.skills).find(([, v]) => v === 3)[0];
+  await expect(sheet.locator(`.skill-card i.fas[data-name="system.skills.${top}.value"]`)).toHaveCount(3);
+  await cleanScreen();
+  await sheet.screenshot({ path: `${SHOTS}/suggest-build-applied.png` });
+
+  await page.evaluate((i) => game.actors.get(i)?.sheet.close(), id);
+  expect(errors.slice(errorsBefore), errors.slice(errorsBefore).join('\n')).toEqual([]);
 });
 
 test('Sorte: 3D flip, Major Arcana glow, minor without glow, sound without errors', async () => {

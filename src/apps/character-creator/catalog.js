@@ -10,19 +10,29 @@ const INDEX_FIELDS = [
   'system.nation',
   'system.cost',
   'system.innate',
+  'flags.svnsea2e.arcana',
 ];
 
-const entry = ({ uuid, name, type, system }) => ({ uuid, name, type, system: system ?? {} });
+const entry = ({ uuid, name, type, system, flags }) => ({
+  uuid, name, type, system: system ?? {}, ...(flags?.svnsea2e?.arcana && { flags }),
+});
 
 export async function buildCatalog() {
   const catalog = Object.fromEntries(CATALOG_TYPES.map((t) => [t, []]));
-  const seen = new Set();
+  const seen = new Map();
   const add = (doc) => {
     if (!CATALOG_TYPES.includes(doc.type)) return;
     const k = `${doc.type}:${doc.name.trim().toLowerCase()}`;
-    if (seen.has(k)) return; // world items win over packs, earlier packs over later ones
-    seen.add(k);
-    catalog[doc.type].push(entry(doc));
+    if (seen.has(k)) {
+      // The selected world item can stand in for the identically named flagged pack item.
+      const previous = seen.get(k);
+      if (!previous.flags?.svnsea2e?.arcana && doc.flags?.svnsea2e?.arcana)
+        previous.flags = doc.flags;
+      return;
+    }
+    const item = entry(doc);
+    seen.set(k, item); // world items win over packs, earlier packs over later ones
+    catalog[doc.type].push(item);
   };
 
   for (const item of game.items) add(item);

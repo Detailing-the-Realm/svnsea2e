@@ -4,8 +4,9 @@
 // which checks the requester owns the target, like the Sorte cards.
 // At sea (cap. 7) the target can be a ship: Wounds become Hits on her, or Wounds on one of her Crews.
 import { actorFromRef, updateInitiative } from './combat.js';
+import { askGm, registerGmQuery } from './gm-query.js';
 import { ActorType } from './enums.js';
-import { crewWoundsUpdate, shipHitsUpdate, takeWounds, woundsUpdate } from './actor/rules.js';
+import { crewWoundsUpdate, heroWoundsUpdate, shipHitsUpdate, takeWounds, woundsUpdate } from './actor/rules.js';
 import { findBestPartition } from './roll/partition.js';
 
 const TEMPLATE = 'systems/svnsea2e/templates/chats/wounds-card.hbs';
@@ -143,15 +144,13 @@ export function woundsChatHandler() {
 
 /** Call once: the GM's client answers the players' requests. */
 export function registerWoundsQuery() {
-  // Foundry passes the real sender: never trust a userId inside the query data.
-  CONFIG.queries[QUERY] = (data, { user }) => resolveWounds({ ...data, userId: user.id });
+  registerGmQuery(QUERY, resolveWounds);
 }
 
 async function request(data) {
   const payload = { ...data, userId: game.user.id };
   try {
-    if (game.user.isGM) return await resolveWounds(payload);
-    return await game.users.activeGM.query(QUERY, payload, { timeout: 15000 });
+    return await askGm(QUERY, payload, resolveWounds);
   } catch (err) {
     console.error('SVNSEA2E | Taking Wounds failed', err);
     ui.notifications.warn('SVNSEA2E.WoundCard.Failed', { localize: true });
@@ -193,16 +192,26 @@ export async function resolveWounds({ messageId, prevent, apply = 'hull', userId
     const preventer = preventerOf(target, requester);
     const raises = preventer ? raisesOf(preventer) : 0;
     const result = takeWounds({ ...state, prevent: Number(prevent) || 0, raises });
-    if (result.spent) updateInitiative(preventer, raises - result.spent);
+    let update;
     if (isShip(target)) {
-      const { update, crew } = shipUpdate(target, String(apply), result.wounds);
-      result.crew = crew;
-      await target.update(update);
+      const shipChange = shipUpdate(target, String(apply), result.wounds);
+      result.crew = shipChange.crew;
+      update = shipChange.update;
     } else {
-      await target.update(woundsUpdate(target.system, result.wounds, result.dramatic));
+      update = [ActorType.PLAYER, ActorType.HERO].includes(target.type) && target.system.dwounds
+        ? heroWoundsUpdate(target.system, result.wounds, result.dramatic)
+        : woundsUpdate(target.system, result.wounds, result.dramatic);
     }
+    // Mark the card first. If the target's save fails, the card is reopened, so a retry cannot apply the Wounds twice.
     const next = { ...state, result };
-    return message.update({ content: await renderWoundsCard(next), 'flags.svnsea2e.wounds': next });
+    await message.update({ content: await renderWoundsCard(next), 'flags.svnsea2e.wounds': next });
+    try {
+      await target.update(update);
+    } catch (err) {
+      await message.update({ content: await renderWoundsCard(state), 'flags.svnsea2e.wounds': state });
+      throw err;
+    }
+    if (result.spent) updateInitiative(preventer, raises - result.spent);
   } finally {
     resolving.delete(messageId);
   }

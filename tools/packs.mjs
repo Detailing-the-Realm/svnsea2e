@@ -3,7 +3,6 @@
 //   node tools/packs.mjs extract  → dist/packs → src/packs (close Foundry first: it locks the LevelDB)
 import fs from 'node:fs';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { compilePack, extractPack } from '@foundryvtt/foundryvtt-cli';
 
@@ -17,10 +16,6 @@ export const slugify = (name) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-
-/** Stable 16-char id, so regenerating a document never duplicates it. */
-export const packId = (type, name) =>
-  createHash('sha1').update(`${type}:${slugify(name)}`).digest('hex').slice(0, 16);
 
 const packNames = (dir) =>
   fs.existsSync(dir)

@@ -1,4 +1,5 @@
 import { ActorType } from './enums';
+import { legacyHeroWounds } from './actor/rules';
 
 /**
  * True when the world was last migrated by an older system version (or never).
@@ -28,6 +29,28 @@ export const migrateWorld = async function () {
   );
 
   let failures = 0;
+  // Migrate synthetic actors before their base actors, so legacy token overrides
+  // cannot inherit the new track version before they have been converted.
+  for (const scene of game.scenes) {
+    for (const token of scene.tokens) {
+      if (token.actorLink || !token.actor) continue;
+      try {
+        const updateData = migrateActorData(token.actor);
+        if (!foundry.utils.isEmpty(updateData)) await token.actor.update(updateData);
+      } catch (err) {
+        failures++;
+        console.error(`Failed to migrate token ${token.name} in scene ${scene.name}`, err);
+      }
+    }
+  }
+  if (failures) {
+    ui.notifications.error(
+      `7th Sea 2E: ${failures} token(s) failed to migrate, see console. The migration will run again on the next start.`,
+      { permanent: true },
+    );
+    return;
+  }
+
   for (const a of game.actors) {
     try {
       const updateData = migrateActorData(a);
@@ -93,33 +116,50 @@ export const migrateCompendium = async function (pack) {
   if (wasLocked) await pack.configure({ locked: false });
 
   let failures = 0;
-  for (const doc of await pack.getDocuments()) {
+  try {
+    let docs;
     try {
-      const updateData = type === 'Actor' && migrateActorData(doc);
-      if (updateData && !foundry.utils.isEmpty(updateData)) {
-        await doc.update(updateData);
-        console.log(`Migrated ${type} ${doc.name} in ${pack.collection}`);
-      }
-      await addMissingEffects(type === 'Item' ? [doc] : doc.items);
+      docs = await pack.getDocuments();
     } catch (err) {
-      failures++;
+      // Counted as a failure, so the migration runs again on the next start
       console.error(err);
+      return 1;
     }
+    for (const doc of docs) {
+      try {
+        const updateData = type === 'Actor' && migrateActorData(doc);
+        if (updateData && !foundry.utils.isEmpty(updateData)) {
+          await doc.update(updateData);
+          console.log(`Migrated ${type} ${doc.name} in ${pack.collection}`);
+        }
+        await addMissingEffects(type === 'Item' ? [doc] : doc.items);
+      } catch (err) {
+        failures++;
+        console.error(err);
+      }
+    }
+  } finally {
+    // Relock even when reading or writing the pack failed
+    if (wasLocked) await pack.configure({ locked: true });
   }
-
-  if (wasLocked) await pack.configure({ locked: true });
   return failures;
 };
 
 /**
  * Migrate a single Actor to the latest data model.
  * Only rules still relevant to V14 worlds are kept; values the GM can set
- * during play (danger points, wound max, trait ranges) are never touched.
+ * during play (danger points, wound max, trait ranges) are preserved.
  * @param {Actor} actor
  * @return {Object} updateData (keys under `system.`)
  */
 export const migrateActorData = function (actor) {
   const updateData = {};
+
+  if ([ActorType.PLAYER, ActorType.HERO].includes(actor.type) &&
+      actor.system.wounds && actor.system.dwounds && !actor.system.woundTrackVersion) {
+    updateData['system.wounds.value'] = legacyHeroWounds(actor.system);
+    updateData['system.woundTrackVersion'] = 1;
+  }
 
   if (
     [ActorType.PLAYER, ActorType.HERO, ActorType.VILLAIN].includes(

@@ -39,9 +39,20 @@ describe('buildCatalog', () => {
   test('asks the index only for the fields the rules read, and skips non-Item packs', async () => {
     await buildCatalog();
     expect(game.packs[0].getIndex).toHaveBeenCalledWith({
-      fields: expect.arrayContaining(['system.skills', 'system.advantages', 'system.nation', 'system.cost']),
+      fields: expect.arrayContaining(['system.skills', 'system.advantages', 'system.nation', 'system.cost', 'flags.svnsea2e.arcana']),
     });
     expect(game.packs[1].getIndex).not.toHaveBeenCalled();
+  });
+
+  test('retains the arcana association when an unflagged world item wins by name', async () => {
+    game.items.push({ uuid: 'Item.world', name: 'Curious', type: 'hubris' });
+    game.packs[0].getIndex.mockResolvedValue([
+      { uuid: 'C.pack', name: 'Curious', type: 'hubris', flags: { svnsea2e: { arcana: 'major-00-the-fool' } } },
+    ]);
+    const catalog = await buildCatalog();
+    expect(catalog.hubris).toEqual([expect.objectContaining({
+      uuid: 'Item.world', flags: { svnsea2e: { arcana: 'major-00-the-fool' } },
+    })]);
   });
 
   test('a broken pack does not break the catalog', async () => {

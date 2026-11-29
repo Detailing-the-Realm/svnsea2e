@@ -105,7 +105,6 @@ export async function roll({
   }
 
   if (spendsHeroPoints) {
-    if (!_hasHeroPoints(form, actor)) return false;
     const heroDice = parseInt(form.useForMe?.value || 0);
     if (heroDice > 0) {
       await actor.update({ 'system.heropts': actor.system.heropts - heroDice });

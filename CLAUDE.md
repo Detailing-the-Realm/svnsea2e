@@ -55,3 +55,18 @@ Il sistema richiede Foundry v14 (ApplicationV2, `CONFIG.queries`, DialogV2).
 ### 3. Compendium Packs & JournalEntry v14
 - **Manifest (`module.json` / `system.json`):** Dichiara `"compatibility": { "minimum": "14", "verified": "14" }`.
 - **JournalEntry & Pagine v14:** Per i compendi di documentazione (`type: "JournalEntry"`), struttura i dati secondo lo schema `JournalEntryPage` v14 (`type: "text"`, `text.format: 1`, `text.content`) con supporti nativi per il pacchettamento LevelDB (`@foundryvtt/foundryvtt-cli` / `fvtt package pack`) o popolazione sicura tramite `JournalEntry.create` / `pack.importDocument`.
+
+## Specifiche Funzionali & UX: Suggeritore Creazione Personaggio (7th Sea 2e — Foundry v14)
+
+### 1. Posizionamento & Interfaccia (ApplicationV2)
+- **Trigger UI:** Aggiungi un pulsante tematico nell'header o nella barra di creazione della Scheda Personaggio (es. `[data-action="suggest-build"]` con icona FontAwesome `fa-compass` o `fa-wand-magic-sparkles` e label *"Suggerisci Valori"*).
+- **Architettura Foundry v14:** Implementa l'azione tramite `DEFAULT_OPTIONS.actions` di `ApplicationV2` / `ActorSheetV2` (usando `foundry.applications.api.DialogV2` per l'eventuale finestra di anteprima/conferma, mai `Dialog` v1 o jQuery).
+
+### 2. Logica Regolistica di Suggerimento (7th Sea 2nd Edition)
+- **Consapevolezza del Contesto (Context-Aware):**
+  - Se il giocatore ha già selezionato una **Nazione** (es. Castiglia, Montaigne, Vodacce, Avalon, Eisen, Ussura, Vesten, Sarmatia) e/o uno o due **Background**, il suggeritore deve **rispettarli** e calcolare i punti residui secondo le regole ufficiali di creazione:
+    - **5 Tratti (Vigore, Grazia, Risolutezza, Acume, Panache):** Partenza a `2` in tutti i Tratti, `+1` dal bonus della Nazione scelta, più **2 punti liberi** distribuiti in modo coerente con l'archetipo/Background selezionato (o bilanciati se non ancora scelti, max `4` alla creazione).
+    - **Abilità (Skills):** Assegnazione dei gradi derivati dai Background scelti più **10 punti Abilità** distribuiti sugli ambiti chiave dell'archetipo (portando almeno 2-3 abilità core a grado `3` per sbloccare il bonus d'esplosione dei dadi).
+    - **Vantaggi (Advantages):** Suggerimento di Vantaggi coerenti con l'archetipo (es. *Accademia di Scherma* per un Duellante, *Stregoneria* se ha il background adeguato, *Senso del Pericolo*, ecc.) entro il budget di **5 punti Vantaggio** (tenendo conto dei Vantaggi già inclusi nei Background).
+- **Anteprima non Distruttiva (`DialogV2`):**
+  - Prima di sovrascrivere i dati dell'Attore, mostra una finestra compatta `DialogV2` con il riepilogo dei valori suggeriti (con possibilità di scegliere un archetipo rapido se non ci sono Background: *Duellante / Spadaccino*, *Cortigiano / Diplomatico*, *Esploratore / Marinaio*, *Studioso / Investigatore*) e i pulsanti **"Applica alla Scheda"** o **"Rigenera Variante"**.

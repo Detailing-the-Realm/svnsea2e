@@ -25,6 +25,8 @@ import {
 } from './rules.js';
 import { buildCatalog } from './catalog.js';
 import { storyRewardContext } from './story-rules.js';
+import { drawDistinct } from '../../card/sorte-deck-logic.js';
+import sorteManifest from '../../card/sorte-manifest.json';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const T = 'systems/svnsea2e/templates/apps/creator';
@@ -32,6 +34,7 @@ const loc = (key, data) => game.i18n.localize(key, data);
 const questionIds = Array.from({ length: QUESTIONS }, (_, i) => `q${i + 1}`);
 // Catalog types a hero cannot be finished without, and the step that needs them. Secret societies are optional.
 const REQUIRED_CONTENT = { background: 'backgrounds', advantage: 'advantages', virtue: 'arcana', hubris: 'arcana' };
+const HERO_ARCANA = sorteManifest.cards.filter((card) => card.arcana === 'major' && card.sort < 20);
 
 /** A player character with no items yet can be built (or rebuilt) by the creator. */
 export const isBlankHero = (actor) =>
@@ -55,6 +58,7 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
       inc: CharacterCreatorApp.#onStep,
       dec: CharacterCreatorApp.#onStep,
       toggle: CharacterCreatorApp.#onToggle,
+      drawArcana: CharacterCreatorApp.#onDrawArcana,
       finalize: CharacterCreatorApp.#onFinalize,
     },
   };
@@ -74,6 +78,8 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
   #catalog;
 
   #busy = false;
+
+  #arcanaDraws = {};
 
   constructor({ actor = null, ...options } = {}) {
     super(options);
@@ -256,6 +262,7 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
         return {
           virtues: Object.fromEntries(catalog.virtue.map((v) => [v.uuid, v.name])),
           hubrises: Object.fromEntries(catalog.hubris.map((h) => [h.uuid, h.name])),
+          arcanaDraws: this.#arcanaDraws,
         };
       case 'story':
         return storyRewardContext(draft.story, traits, skills, catalog, draft.nation, ownedAdvantageNames(draft, catalog));
@@ -314,6 +321,7 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
   static #onChange(event, form, formData) {
     const data = foundry.utils.expandObject(formData.object);
     const isText = event.target?.matches?.('input[type="text"], textarea');
+    if (['virtue', 'hubris'].includes(event.target?.name)) delete this.#arcanaDraws[event.target.name];
     // Text fields re-render around the step only, so the field being typed in keeps focus.
     return this.#commit(
       (draft) => {
@@ -326,6 +334,27 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
       },
       isText ? ['header', 'summary', 'footer'] : null,
     );
+  }
+
+  static #onDrawArcana(event, target) {
+    const { field } = target.dataset;
+    if (!['virtue', 'hubris'].includes(field)) return;
+    const entries = HERO_ARCANA.map((card) => ({
+      card,
+      item: this.#catalog[field].find((item) => item.flags?.svnsea2e?.arcana === card.id),
+    }));
+    if (entries.some(({ item }) => !item)) {
+      ui.notifications.warn('SVNSEA2E.Creator.ErrArcanaDraw', { localize: true });
+      return;
+    }
+    const [{ card, item }] = drawDistinct(entries, 1);
+    this.#arcanaDraws[field] = game.i18n.format('SVNSEA2E.Creator.ArcanaDrawResult', {
+      card: loc(`SORTE.Card.${card.id}`),
+      orientation: loc(field === 'virtue' ? 'SORTE.Card.Upright' : 'SORTE.Card.Reversed'),
+      type: loc(field === 'virtue' ? 'SVNSEA2E.Virtue' : 'SVNSEA2E.Hubris'),
+      name: item.name,
+    });
+    return this.#commit((draft) => { draft[field] = item.uuid; });
   }
 
   static #onNext() {

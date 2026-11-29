@@ -5,7 +5,7 @@ import { orientation } from './sorte-deck-logic.js';
 
 export const SORTE_PACK = 'svnsea2e.sorte-deck';
 
-const flagOf = (doc, key) => doc.getFlag('svnsea2e', key);
+export const flagOf = (doc, key) => doc.getFlag('svnsea2e', key);
 
 /** The world deck: the GM's copy of the compendium deck, created on first use. */
 export async function getSorteDeck() {

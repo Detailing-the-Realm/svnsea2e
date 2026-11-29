@@ -31,7 +31,52 @@ export function woundEffects(dramaticWounds, { hardToKill = false } = {}) {
 
 /** Dramatic wounds reached on the track: a Hero's star every 5 boxes, a Villain's every Strength+1 wounds. */
 export function dramaticFromWounds(wounds, woundsMax, dwoundsMax) {
+  if (woundsMax <= 0 || dwoundsMax <= 0) return 0;
   return Math.trunc(wounds / Math.ceil(woundsMax / dwoundsMax));
+}
+
+export function legacyHeroWounds(system) {
+  const { wounds, dwounds } = system;
+  return wounds.value - dramaticFromWounds(wounds.value, system.woundTrackSize ?? wounds.max, dwounds.max);
+}
+
+export function normalHeroWounds(system) {
+  return system.woundTrackVersion === 0 ? legacyHeroWounds(system) : system.wounds.value;
+}
+
+/** Hero tracks store the normal hearts separately from the dramatic hearts. */
+export function heroWoundTrack(system) {
+  const { wounds, dwounds } = system;
+  const total = system.woundTrackSize ?? wounds.max;
+  const perStep = Math.ceil(total / dwounds.max);
+  const normal = normalHeroWounds(system);
+  return Array.from({ length: total }, (_, index) => {
+    const position = index + 1;
+    const dramatic = position % perStep === 0;
+    const value = dramatic ? position / perStep : position - Math.floor(position / perStep);
+    return {
+      dramatic,
+      value,
+      filled: dramatic ? dwounds.value >= value : normal >= value,
+    };
+  });
+}
+
+export function heroWoundsUpdate(system, wounds, dramatic = 0) {
+  let normal = normalHeroWounds(system);
+  let dw = system.dwounds.value;
+  let remaining = wounds;
+  for (const slot of heroWoundTrack(system)) {
+    if (remaining <= 0) break;
+    if (slot.filled) continue;
+    if (slot.dramatic) dw++;
+    else normal++;
+    remaining--;
+  }
+  return {
+    'system.wounds.value': normal,
+    'system.dwounds.value': Math.min(dw + dramatic, system.dwounds.max),
+  };
 }
 
 /** Dice in a Risk pool: help dice are worth 3, each rank of Fear removes one (cap. 4). */

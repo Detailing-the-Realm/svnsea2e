@@ -12,11 +12,13 @@ export const actorFromRef = (ref) => (ref?.includes('.') ? fromUuidSync(ref) : g
 
 /** Sets the Raises of an actor: on its combatants in every active combat and on the actor itself. */
 export function updateInitiative(actor, raise) {
-  if (!actor) return;
+  if (!actor) return Promise.resolve();
   const initiative = parseFloat(raise);
+  const saves = [];
   for (const combat of game.combats.filter((c) => c.active))
-    for (const combatant of combat.combatants.filter(isCombatantOf(actor))) combatant.update({ initiative });
-  actor.update({ system: { initiative } });
+    for (const combatant of combat.combatants.filter(isCombatantOf(actor))) saves.push(combatant.update({ initiative }));
+  saves.push(actor.update({ system: { initiative } }));
+  return Promise.all(saves);
 }
 
 /**
@@ -32,12 +34,19 @@ export function setRaisesFromRoll(actor, raises) {
  * The owner spends one raise of this combatant only; ownership is re-checked here, not only in the UI.
  * The actor side goes to the combatant's own actor (the token's for an unlinked token), as updateInitiative.
  */
-export function spendRaise(c) {
+export async function spendRaise(c) {
   const next = c?.isOwner ? raiseAfterSpend(c.initiative) : null;
-  if (next === null) return;
-  c.update({ initiative: next });
-  c.actor?.update({ system: { initiative: next } });
+  // A second click while the first spend is saving would read the same Raise and spend nothing new
+  if (next === null || spending.has(c.id)) return;
+  spending.add(c.id);
+  try {
+    await Promise.all([c.update({ initiative: next }), c.actor?.update({ system: { initiative: next } })]);
+  } finally {
+    spending.delete(c.id);
+  }
 }
+
+const spending = new Set();
 
 /** A new Round starts with no raises: one GM (the active one) zeroes every combatant and its actor. */
 export function resetRaisesForRound(combat) {

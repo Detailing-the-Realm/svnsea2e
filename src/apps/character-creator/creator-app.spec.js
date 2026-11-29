@@ -4,8 +4,10 @@ import fs from 'fs';
 import path from 'path';
 import { buildCatalog } from './catalog.js';
 import { SVNSEA2E } from '../../config.js';
+import { buildPayload } from './rules.js';
+import manifest from '../../card/sorte-manifest.json';
 
-test('navigating back to change nation refreshes traits and background choices', async () => {
+test('navigation refreshes choices and Arcana draws update the draft', async () => {
   const catalog = {
     background: [
       { uuid: 'bg.ussura', name: 'Ussura', system: { nation: 'ussura', skills: ['aim'], advantages: [] } },
@@ -41,6 +43,80 @@ test('navigating back to change nation refreshes traits and background choices',
   const increment = (key) => actions.inc.call(app, {}, {
     dataset: { field: 'traitPoints', key, action: 'inc' },
   });
+
+  const testDraw = async () => {
+    const dir = path.join(__dirname, '../../packs/arcana');
+    const items = fs.readdirSync(dir).filter((file) => file.endsWith('.json'))
+      .map((file) => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')))
+      .map((item) => ({ ...item, uuid: `pack.${item._id}` }));
+    const catalog = {
+      background: [], advantage: [], secretsociety: [],
+      virtue: items.filter((item) => item.type === 'virtue'),
+      hubris: items.filter((item) => item.type === 'hubris'),
+    };
+    buildCatalog.mockResolvedValue(catalog);
+    global.CONFIG = { SVNSEA2E };
+    global.game = { i18n: {
+      localize: (key) => key,
+      format: (key, data) => `${key}: ${data.card} (${data.orientation}) ${data.type}: ${data.name}`,
+    } };
+    global.ui = { notifications: { warn: jest.fn() } };
+    global.foundry = {
+      applications: { api: {
+        ApplicationV2: class {
+          render() {}
+          async _prepareContext() { return {}; }
+          async _preparePartContext() { return {}; }
+        },
+        HandlebarsApplicationMixin: (base) => base,
+      } },
+      utils: { expandObject: (data) => data },
+    };
+    const CharacterCreatorApp = require('./creator-app.js').default;
+    const app = new CharacterCreatorApp();
+    const { actions, form } = CharacterCreatorApp.DEFAULT_OPTIONS;
+    const context = () => app._prepareContext({});
+    const ctx = await context();
+    ctx.draft.step = 6;
+    const cards = manifest.cards.filter((card) => card.arcana === 'major' && card.sort < 20);
+    expect(cards).toHaveLength(20);
+    const random = jest.spyOn(Math, 'random');
+    try {
+      for (const field of ['virtue', 'hubris']) {
+        for (const [index, card] of cards.entries()) {
+          random.mockReturnValue((index + 0.5) / cards.length);
+          actions.drawArcana.call(app, {}, { dataset: { field } });
+          const current = await context();
+          const expected = catalog[field].find((item) => item.flags.svnsea2e.arcana === card.id);
+          expect(expected).toBeDefined();
+          expect(current.draft[field]).toBe(expected.uuid);
+          const step = await app._preparePartContext('step', current, {});
+          expect(step.arcanaDraws[field]).toContain(`SORTE.Card.${card.id}`);
+          expect(step.arcanaDraws[field]).toContain(field === 'virtue' ? 'SORTE.Card.Upright' : 'SORTE.Card.Reversed');
+          expect(step.arcanaDraws[field]).toContain(expected.name);
+        }
+      }
+      let current = await context();
+      expect(current.draft.virtue).toBe(catalog.virtue.find((item) => item.flags.svnsea2e.arcana === cards[19].id).uuid);
+      expect(buildPayload(current.draft, catalog).items.map((item) => item.uuid))
+        .toEqual(expect.arrayContaining([current.draft.virtue, current.draft.hubris]));
+      const previousHubris = current.draft.hubris;
+      form.handler.call(app, { target: { name: 'virtue' } }, null, { object: { virtue: catalog.virtue[0].uuid } });
+      current = await context();
+      const step = await app._preparePartContext('step', current, {});
+      expect(current.draft.virtue).toBe(catalog.virtue[0].uuid);
+      expect(current.draft.hubris).toBe(previousHubris);
+      expect(step.arcanaDraws.virtue).toBeUndefined();
+      expect(step.arcanaDraws.hubris).toBeDefined();
+
+      catalog.virtue.splice(0, 1);
+      actions.drawArcana.call(app, {}, { dataset: { field: 'virtue' } });
+      expect(ui.notifications.warn).toHaveBeenCalledWith('SVNSEA2E.Creator.ErrArcanaDraw', { localize: true });
+      expect((await context()).draft.virtue).toBe(current.draft.virtue);
+    } finally {
+      random.mockRestore();
+    }
+  };
 
   await context();
   actions.next.call(app);
@@ -86,4 +162,5 @@ test('navigating back to change nation refreshes traits and background choices',
     'Poseł (Inviato)', 'Tremtis (Esule)', 'Ussaro Alato', 'Žynys (Veggente)', 'Archeologo',
   ]));
   expect(choices.map((b) => b.name)).not.toContain('Mousquetaire');
+  await testDraw();
 });

@@ -74,3 +74,63 @@
     gap: var(--ss-space-2);
   }
 }
+
+// Build suggester preview: Now -> Suggested tables, side by side.
+.suggest-preview {
+  display: grid;
+  gap: var(--ss-space-2);
+
+  h3 {
+    margin: 0 0 var(--ss-space-1);
+    color: var(--ss-heading);
+    font-family: var(--ss-font-display);
+  }
+
+  .suggest-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ss-space-3);
+  }
+
+  .suggest-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 0.125rem var(--ss-space-1);
+      border-bottom: 1px solid var(--ss-line);
+      text-align: center;
+
+      &:first-child {
+        text-align: left;
+      }
+    }
+
+    .suggested {
+      color: var(--ss-heading);
+      font-weight: 700;
+    }
+  }
+
+  .suggest-items h3:not(:first-child) {
+    margin-top: var(--ss-space-2);
+  }
+
+  .hint {
+    font-style: italic;
+  }
+}
+
+.suggest-archetypes {
+  display: grid;
+  gap: var(--ss-space-1);
+  border: 1px solid var(--ss-line-strong);
+  border-radius: var(--ss-radius-sm);
+
+  .suggest-archetype {
+    display: flex;
+    align-items: center;
+    gap: var(--ss-space-2);
+  }
+}

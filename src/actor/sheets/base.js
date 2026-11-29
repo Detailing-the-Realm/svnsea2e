@@ -2,7 +2,7 @@ import LanguageSelector from '../../apps/language-selector.js';
 import { updateInitiative } from '../../combat.js';
 import { ActorType } from '../../enums.js';
 import { getAllPackAdvantages } from '../../helpers.js';
-import { spendHeroPoints, stepCounter } from '../rules.js';
+import { heroWoundTrack, normalHeroWounds, spendHeroPoints, stepCounter } from '../rules.js';
 import { backgroundAllowedFor } from '../../apps/character-creator/rules.js';
 import { roll } from '../../roll/roll.js';
 import { drawArcana } from '../../card/arcana-draw.js';
@@ -52,6 +52,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       villainRoll: editable('_onVillainRoll'),
       fillCircle: editable('_processCircle'),
       wound: editable('_processWounds'),
+      clearNormalWounds: editable('_clearNormalWounds'),
       bruteWound: editable('_processBruteWounds'),
     },
   };
@@ -146,6 +147,9 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     const context = await super._prepareContext(options);
     const actor = this.document;
     const actorData = actor.system;
+    const isHeroWoundTrack = [ActorType.PLAYER, ActorType.HERO].includes(actor.type);
+    const woundSlots = isHeroWoundTrack ? heroWoundTrack(actorData) : [];
+    const normalSlots = woundSlots.filter((slot) => !slot.dramatic);
     const items = actor.items.contents.sort((a, b) => a.sort - b.sort);
     const data = { document: actor, items };
 
@@ -159,6 +163,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       isCorrupt: actorData.corruptionpts > 0,
       isPlayerCharacter: actor.type === ActorType.PLAYER,
       isHero: actor.type === ActorType.HERO,
+      isHeroWoundTrack,
       isVillain: actor.type === ActorType.VILLAIN,
       isMonster: actor.type === ActorType.MONSTER,
       isNotBrute: actor.type !== ActorType.BRUTE,
@@ -179,6 +184,9 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       corruptionpts: actorData.corruptionpts,
       wounds: actorData.wounds,
       dwounds: actorData.dwounds,
+      woundSlots,
+      normalWoundsMax: normalSlots.length,
+      normalWoundsRemaining: normalSlots.filter((slot) => !slot.filled).length,
       traits: this._prepareTraits(actor),
       selectedlangs: this._prepareLanguages(actor),
 
@@ -410,11 +418,23 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     const actorData = actor.system;
     const edata = target.dataset;
     let updateObj = {};
-    let wounds = actorData.wounds.value;
+    let wounds = [ActorType.PLAYER, ActorType.HERO].includes(actor.type)
+      ? normalHeroWounds(actorData) : actorData.wounds.value;
     let dwounds = actorData.dwounds.value;
 
     const eValue = +edata.value;
-    const nWoundByStep = Math.ceil(actorData.wounds.max / actorData.dwounds.max);
+    const nWoundByStep = Math.ceil((actorData.woundTrackSize ?? actorData.wounds.max) / actorData.dwounds.max);
+
+    if ([ActorType.PLAYER, ActorType.HERO].includes(actor.type)) {
+      if (edata.type === 'dwounds') {
+        return actor.update({ 'system.dwounds.value': eValue === dwounds ? eValue - 1 : eValue });
+      }
+      const normal = eValue === wounds ? eValue - 1 : eValue;
+      const reached = Math.floor((normal - 1) / (nWoundByStep - 1));
+      const update = { 'system.wounds.value': normal };
+      if (reached > dwounds) update['system.dwounds.value'] = reached;
+      return actor.update(update);
+    }
 
     if (edata.type === 'wounds') {
       // dramatic wounds follow in SvnSea2EActor._preUpdate
@@ -435,6 +455,10 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     if (edata.type !== 'wounds') updateObj['system.dwounds.value'] = dwounds;
 
     actor.update(updateObj);
+  }
+
+  _clearNormalWounds() {
+    return this.document.update({ 'system.wounds.value': 0 });
   }
 
   /* -------------------------------------------- */
@@ -695,18 +719,23 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     // Only the advantages this drop created: one the hero owned already stays, and so does one that
     // another background on the hero still gives. Backgrounds dropped before this flag fall back to names.
     const added = item.getFlag('svnsea2e', 'addedAdvantages');
-    const stillGiven = new Set(
-      this.actor.items
-        .filter((bg) => bg.type === 'background' && bg.id !== item.id)
-        .flatMap((bg) => bg.system.advantages),
-    );
-    const advantageIds = (
+    const remainingBackgrounds = this.actor.items.filter((bg) => bg.type === 'background' && bg.id !== item.id);
+    const stillGiven = new Set(remainingBackgrounds.flatMap((bg) => bg.system.advantages));
+    const recorded = (
       added
         ? added.map((id) => this.actor.items.get(id)).filter(Boolean)
         : this.actor.items.filter((adv) => adv.type === 'advantage' && item.system.advantages.includes(adv.name))
-    )
+    );
+    const restored = this.actor.items.filter(
+      (adv) => item.id && adv.type === 'advantage' && adv.getFlag?.('svnsea2e', 'grantedByBackground') === item.id,
+    );
+    for (const adv of restored) {
+      const next = remainingBackgrounds.find((bg) => bg.system.advantages.includes(adv.name));
+      if (next) await adv.update({ 'flags.svnsea2e.grantedByBackground': next.id });
+    }
+    const advantageIds = [...new Set([...recorded, ...restored]
       .filter((adv) => !stillGiven.has(adv.name))
-      .map((adv) => adv.id);
+      .map((adv) => adv.id))];
     if (advantageIds.length)
       await this.actor.deleteEmbeddedDocuments('Item', advantageIds);
   }

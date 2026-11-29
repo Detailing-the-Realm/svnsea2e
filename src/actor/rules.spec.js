@@ -17,6 +17,8 @@ import {
   maneuverResult,
   takeWounds,
   woundsUpdate,
+  heroWoundsUpdate,
+  heroWoundTrack,
   isRepeatedManeuver,
   raiseAfterSpend,
 } from './rules';
@@ -296,6 +298,62 @@ describe('woundsUpdate', () => {
 
   test('adds the Wounds and the Dramatic Wounds the track reaches', () => {
     expect(woundsUpdate(hero(3, 0), 2, 0)).toEqual({ 'system.wounds.value': 5, 'system.dwounds.value': 1 });
+  });
+
+  describe('heroWoundsUpdate', () => {
+    const hero = (w, dw, max = 20, dmax = 4) => ({
+      wounds: { value: w, max }, dwounds: { value: dw, max: dmax },
+    });
+
+    test('the fifth wound occupies only the dramatic slot', () => {
+      let system = hero(0, 0);
+      for (let i = 1; i <= 5; i++) {
+        const update = heroWoundsUpdate(system, 1, 0);
+        system = hero(update['system.wounds.value'], update['system.dwounds.value']);
+        expect(system.wounds.value).toBe(Math.min(i, 4));
+        expect(system.dwounds.value).toBe(i === 5 ? 1 : 0);
+      }
+      const slots = heroWoundTrack(system);
+      expect(slots).toHaveLength(20);
+      expect(slots.slice(0, 6).map(({ dramatic, filled }) => [dramatic, filled])).toEqual([
+        [false, true], [false, true], [false, true], [false, true], [true, true], [false, false],
+      ]);
+    });
+
+    test('fills available normal slots after scene healing without losing dramatic wounds', () => {
+      expect(heroWoundsUpdate(hero(0, 1), 9, 0)).toEqual({
+        'system.wounds.value': 8, 'system.dwounds.value': 2,
+      });
+    });
+
+    test('interprets an unmigrated legacy track before applying damage', () => {
+      const system = {
+        ...hero(5, 1), wounds: { value: 5, max: 16 }, woundTrackSize: 20, woundTrackVersion: 0,
+      };
+      expect(heroWoundsUpdate(system, 1)).toEqual({
+        'system.wounds.value': 5, 'system.dwounds.value': 1,
+      });
+    });
+
+    test('uses the full track size rather than the derived normal wound maximum', () => {
+      const system = { ...hero(4, 0), wounds: { value: 4, max: 16 }, woundTrackSize: 20 };
+      expect(heroWoundTrack(system)).toHaveLength(20);
+      expect(heroWoundsUpdate(system, 1)).toEqual({
+        'system.wounds.value': 4, 'system.dwounds.value': 1,
+      });
+    });
+
+    test('counts firearm dramatic wounds separately and caps the track', () => {
+      expect(heroWoundsUpdate(hero(3, 0), 2, 1)).toEqual({
+        'system.wounds.value': 4, 'system.dwounds.value': 2,
+      });
+      expect(heroWoundsUpdate(hero(15, 4), 10, 1)).toEqual({
+        'system.wounds.value': 16, 'system.dwounds.value': 4,
+      });
+      expect(heroWoundsUpdate(hero(19, 4, 25, 5), 2, 0)).toEqual({
+        'system.wounds.value': 20, 'system.dwounds.value': 5,
+      });
+    });
   });
 
   test('a firearm adds one Dramatic Wound on top, capped at the track', () => {

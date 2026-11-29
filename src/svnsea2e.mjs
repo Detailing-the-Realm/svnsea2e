@@ -13,7 +13,7 @@ import { MonsterModel } from './actor/models/monsterModel';
 import { PlayerModel } from './actor/models/playerModel';
 import { ShipModel } from './actor/models/shipModel';
 import { VillainModel } from './actor/models/villainModel';
-import { woundBox } from './helpers.js';
+import { cleanRichText, woundBox } from './helpers.js';
 
 import { AdvantageModel } from './item/models/advantageModel';
 import { ArtifactModel } from './item/models/artifactModel';
@@ -221,6 +221,9 @@ Hooks.once('init', async function () {
     types: [ItemTypes.HUBRIS],
     makeDefault: true,
   });
+
+  // Stored rich text printed with {{{ }}} goes through the cleaner, so a shared item cannot run a script
+  Handlebars.registerHelper('richText', (html) => cleanRichText(html));
 
   // If you need to add Handlebars helpers, here are a few useful examples:
   Handlebars.registerHelper('concat', function () {

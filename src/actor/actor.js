@@ -1,5 +1,7 @@
 import { ActorType } from "../enums";
-import { dramaticFromWounds } from "./rules";
+import { dramaticFromWounds, heroWoundsUpdate, legacyHeroWounds, normalHeroWounds } from "./rules";
+
+const isHero = (type) => [ActorType.PLAYER, ActorType.HERO].includes(type);
 
 /**
  * Extend the base Actor entity by definin`g` a custom roll data structure which is ideal for the Simple system.
@@ -23,16 +25,41 @@ export class SvnSea2EActor extends Actor {
     if (this.type === ActorType.BRUTE) this._prepareBruteData(actorData);
   }
 
+  async modifyTokenAttribute(attribute, value, isDelta = false, isBar = true) {
+    if (isHero(this.type) && attribute === "wounds" && isBar) {
+      const current = normalHeroWounds(this.system);
+      const damage = isDelta ? value : value - current;
+      if (damage > 0) {
+        const updates = heroWoundsUpdate(this.system, damage);
+        const data = { attribute, value, isDelta, isBar };
+        if (Hooks.call("modifyTokenAttribute", data, updates, this) === false) return this;
+        return this.update(updates);
+      }
+    }
+    return super.modifyTokenAttribute(attribute, value, isDelta, isBar);
+  }
+
   /**
-   * Filling a star on the wound track inflicts a Dramatic Wound, whoever
-   * changes the wounds (sheet, token bar, macro). An explicit Dramatic Wound
-   * change wins, so the sheet can still clear a star.
+   * Apply Hero damage from direct wound updates and migrate legacy tracks.
+   * Explicit dramatic-wound or migration updates are already authoritative.
    * @override
    */
   async _preUpdate(changed, options, user) {
     const wounds = foundry.utils.getProperty(changed, "system.wounds.value");
     const explicitDw = foundry.utils.getProperty(changed, "system.dwounds.value");
-    if (wounds !== undefined && explicitDw === undefined && this.system.dwounds) {
+    if (isHero(this.type)) {
+      const version = foundry.utils.getProperty(changed, "system.woundTrackVersion");
+      const previous = normalHeroWounds(this.system);
+      if (wounds !== undefined && explicitDw === undefined && version === undefined && wounds > previous) {
+        const update = heroWoundsUpdate(this.system, wounds - previous);
+        for (const [path, value] of Object.entries(update)) foundry.utils.setProperty(changed, path, value);
+      }
+      if (!this.system.woundTrackVersion) {
+        if (wounds === undefined)
+          foundry.utils.setProperty(changed, "system.wounds.value", legacyHeroWounds(this.system));
+        foundry.utils.setProperty(changed, "system.woundTrackVersion", 1);
+      }
+    } else if (wounds !== undefined && explicitDw === undefined && this.system.dwounds) {
       const { wounds: w, dwounds } = this.system;
       const dw = Math.min(dramaticFromWounds(wounds, w.max, dwounds.max), dwounds.max);
       if (dw > dwounds.value) foundry.utils.setProperty(changed, "system.dwounds.value", dw);
@@ -109,7 +136,8 @@ export class SvnSea2EActor extends Actor {
    * Establish the wound values based on the min and max for the actor type
    */
   _prepareWounds(actorData) {
-    const { wounds } = actorData;
-    wounds.value = Math.clamp(wounds.value, wounds.min, wounds.max);
+    const { wounds, woundTrackVersion, woundTrackSize } = actorData;
+    const max = woundTrackVersion ? wounds.max : woundTrackSize;
+    wounds.value = Math.clamp(wounds.value, wounds.min, max);
   }
 }

@@ -104,6 +104,70 @@ describe('sheet actions', () => {
     global.game = { i18n: { localize: (key) => key } };
   });
 
+  describe('player wound actions', () => {
+    let Sheet;
+    let sheet;
+    let actor;
+
+    beforeAll(() => {
+      global.foundry = {
+        applications: {
+          api: { HandlebarsApplicationMixin: (cls) => cls },
+          sheets: { ActorSheetV2: class {} },
+        },
+      };
+      Sheet = require('./base.js').default;
+    });
+
+    beforeEach(() => {
+      actor = {
+        type: 'playercharacter',
+        system: { wounds: { value: 0, max: 20 }, dwounds: { value: 0, max: 4 } },
+        update: jest.fn(async (changes) => {
+          if ('system.wounds.value' in changes) actor.system.wounds.value = changes['system.wounds.value'];
+          if ('system.dwounds.value' in changes) actor.system.dwounds.value = changes['system.dwounds.value'];
+        }),
+      };
+      sheet = Object.create(Sheet.prototype);
+      Object.defineProperty(sheet, 'document', { value: actor });
+      Object.defineProperty(sheet, 'isEditable', { value: true, configurable: true });
+    });
+
+    test('selects and deselects the fifth heart without changing normal wounds', async () => {
+      for (let i = 1; i <= 4; i++) {
+        await Sheet.DEFAULT_OPTIONS.actions.wound.call(sheet, {}, { dataset: { type: 'wounds', value: String(i) } });
+        expect(actor.system.wounds.value).toBe(i);
+        expect(actor.system.dwounds.value).toBe(0);
+      }
+      const fifth = { dataset: { type: 'dwounds', value: '1' } };
+      actor.update.mockClear();
+      await Sheet.DEFAULT_OPTIONS.actions.wound.call(sheet, {}, fifth);
+      expect(actor.update).toHaveBeenLastCalledWith({ 'system.dwounds.value': 1 });
+      expect(actor.system).toMatchObject({ wounds: { value: 4 }, dwounds: { value: 1 } });
+      await Sheet.DEFAULT_OPTIONS.actions.wound.call(sheet, {}, fifth);
+      expect(actor.system).toMatchObject({ wounds: { value: 4 }, dwounds: { value: 0 } });
+    });
+
+    test('selecting a later normal slot fills preceding dramatic slots without counting them as normal', async () => {
+      await Sheet.DEFAULT_OPTIONS.actions.wound.call(sheet, {}, { dataset: { type: 'wounds', value: '5' } });
+      expect(actor.system).toMatchObject({ wounds: { value: 5 }, dwounds: { value: 1 } });
+      await Sheet.DEFAULT_OPTIONS.actions.wound.call(sheet, {}, { dataset: { type: 'wounds', value: '5' } });
+      expect(actor.system).toMatchObject({ wounds: { value: 4 }, dwounds: { value: 1 } });
+    });
+
+    test('clears only normal wounds and respects sheet editability', async () => {
+      actor.system.wounds.value = 7;
+      actor.system.dwounds.value = 2;
+      await Sheet.DEFAULT_OPTIONS.actions.clearNormalWounds.call(sheet, {}, {});
+      expect(actor.update).toHaveBeenCalledWith({ 'system.wounds.value': 0 });
+      expect(actor.system.dwounds.value).toBe(2);
+      Object.defineProperty(sheet, 'isEditable', { value: false });
+      actor.update.mockClear();
+      await Sheet.DEFAULT_OPTIONS.actions.clearNormalWounds.call(sheet, {}, {});
+      expect(actor.update).not.toHaveBeenCalled();
+    });
+  });
+
   const sheetWith = (isEditable) => {
     const sheet = Object.create(ActorSheetSS2e.prototype);
     const actor = { createEmbeddedDocuments: jest.fn() };
@@ -194,6 +258,39 @@ describe('background advantages', () => {
     };
     first.getFlag = (scope, key) => ({ raisedSkills: [], addedAdvantages: ['new'] })[key];
     await ActorSheetSS2e.prototype._processBackgroundDelete.call({ actor, _updateBackgroundSkills: async () => [] }, first);
+    expect(actor.deleteEmbeddedDocuments).not.toHaveBeenCalled();
+  });
+
+  it('removes a restored advantage linked to an already owned Background', async () => {
+    const ActorSheetSS2e = require('./base.js').default;
+    const background = {
+      id: 'bg', type: 'background', system: { skills: [], advantages: ['Stregoneria'] },
+      getFlag: (scope, key) => ({ raisedSkills: [], addedAdvantages: ['old'] })[key],
+    };
+    const actor = {
+      items: itemsOf([
+        background,
+        { id: 'old', type: 'advantage', name: 'Stregoneria' },
+        { id: 'new', type: 'advantage', name: 'Stregoneria', getFlag: () => 'bg' },
+        { id: 'own', type: 'advantage', name: 'Altro', getFlag: () => 'other' },
+      ]),
+      deleteEmbeddedDocuments: jest.fn(),
+    };
+    await ActorSheetSS2e.prototype._processBackgroundDelete.call({ actor, _updateBackgroundSkills: async () => [] }, background);
+    expect(actor.deleteEmbeddedDocuments).toHaveBeenCalledWith('Item', ['old', 'new']);
+  });
+
+  it('transfers a restored advantage to another Background that still grants it', async () => {
+    const ActorSheetSS2e = require('./base.js').default;
+    const first = {
+      id: 'bg1', type: 'background', system: { skills: [], advantages: ['Stregoneria'] },
+      getFlag: (scope, key) => ({ raisedSkills: [], addedAdvantages: [] })[key],
+    };
+    const second = { id: 'bg2', type: 'background', system: { skills: [], advantages: ['Stregoneria'] } };
+    const restored = { id: 'new', type: 'advantage', name: 'Stregoneria', getFlag: () => 'bg1', update: jest.fn() };
+    const actor = { items: itemsOf([first, second, restored]), deleteEmbeddedDocuments: jest.fn() };
+    await ActorSheetSS2e.prototype._processBackgroundDelete.call({ actor, _updateBackgroundSkills: async () => [] }, first);
+    expect(restored.update).toHaveBeenCalledWith({ 'flags.svnsea2e.grantedByBackground': 'bg2' });
     expect(actor.deleteEmbeddedDocuments).not.toHaveBeenCalled();
   });
 });

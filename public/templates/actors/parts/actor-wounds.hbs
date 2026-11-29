@@ -43,35 +43,23 @@
       </span>
     </div>
   </div>
-  <div class="wounds wound-tracks" role="group" aria-label="{{localize "SVNSEA2E.Wounds"}}">
-  <div class="wound-section minor-wounds">
-    <span class="wound-label"><i class="fas fa-heart"></i> {{localize "SVNSEA2E.Minor"}} {{localize "SVNSEA2E.Wounds"}}</span>
-    <span class="wound-track">
-      {{#for 1 wounds.max 1 steps=dwounds.max}}
-        {{#iff @remain '!=' 0}}
-          {{#iff wounds.value '>=' @index}}
-            <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" data-action="wound" class="fillable fas fa-heart fa-lg"></i>
-          {{else}}
-            <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" data-action="wound" class="fillable far fa-heart fa-lg"></i>
-          {{/iff}}
-        {{/iff}}
-      {{/for}}
-    </span>
+{{/if}}
+{{#if isHeroWoundTrack}}
+<div class="wounds wound-tracks" role="group" aria-label="{{localize "SVNSEA2E.Wounds"}}">
+  <span class="wound-label">{{localize "SVNSEA2E.Wounds"}}</span>
+  <div class="wound-track">
+    {{#each woundSlots}}
+      {{#if dramatic}}
+        <span class="dramatic-wounds"><i data-name="system.dwounds.value" data-value="{{value}}" data-type="dwounds" data-action="wound" title="{{localize 'SVNSEA2E.DramaWounds'}}" class="fillable {{#if filled}}fas{{else}}far{{/if}} fa-heart fa-lg"></i></span>
+      {{else}}
+        <span class="minor-wounds"><i data-name="system.wounds.value" data-value="{{value}}" data-type="wounds" data-action="wound" title="{{localize 'SVNSEA2E.Minor'}} {{localize 'SVNSEA2E.Wounds'}}" class="fillable {{#if filled}}fas{{else}}far{{/if}} fa-heart fa-lg"></i></span>
+      {{/if}}
+    {{/each}}
   </div>
-  <div class="wound-section dramatic-wounds">
-    <span class="wound-label"><i class="fas fa-heart-pulse"></i> {{localize "SVNSEA2E.DramaWounds"}}</span>
-    <span class="wound-track">
-      {{#for 1 wounds.max 1 steps=dwounds.max}}
-        {{#iff @remain '==' 0}}
-          {{#iff dwounds.value '>=' @mod}}
-            <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" data-action="wound" class="fillable fas fa-heart fa-lg"></i>
-          {{else}}
-            <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" data-action="wound" class="fillable far fa-heart fa-lg"></i>
-          {{/iff}}
-        {{/iff}}
-      {{/for}}
-    </span>
-  </div>
+  <span class="wound-remaining" title="{{localize 'SVNSEA2E.NormalWoundsRemaining'}}" aria-label="{{localize 'SVNSEA2E.NormalWoundsRemaining'}}">{{normalWoundsRemaining}} / {{normalWoundsMax}}</span>
+  {{#if editable}}
+    <button type="button" class="clear-normal-wounds" data-action="clearNormalWounds" title="{{localize 'SVNSEA2E.ClearNormalWounds'}}" aria-label="{{localize 'SVNSEA2E.ClearNormalWounds'}}"><i class="fas fa-rotate-left"></i></button>
+  {{/if}}
 </div>
 {{else}}
 <div class="flex-group-left wounds">

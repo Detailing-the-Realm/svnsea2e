@@ -8,7 +8,7 @@ const { PlayerModel } = require('./playerModel');
 
 /** Run the base -> effects -> derived order Foundry uses. */
 function prepare(Model, dw, effects = {}) {
-  const m = Object.assign(new Model(), { dwounds: { value: dw } });
+  const m = Object.assign(new Model(), { wounds: { value: 4, max: 20 }, dwounds: { value: dw, max: 4 } });
   m.prepareBaseData();
   Object.assign(m, effects);
   m.prepareDerivedData();
@@ -16,6 +16,24 @@ function prepare(Model, dw, effects = {}) {
 }
 
 describe.each([HeroModel, PlayerModel])('%p wound effects', (Model) => {
+  test('the normal wound maximum excludes dramatic slots', () => {
+    const model = prepare(Model, 1);
+    expect(model.wounds.max).toBe(16);
+    expect(model.woundTrackSize).toBe(20);
+  });
+
+  test('Hard to Kill expands the full track and its normal capacity', () => {
+    const model = Object.assign(new Model(), {
+      wounds: { value: 0, max: 25 }, dwounds: { value: 4, max: 5 },
+    });
+    model.prepareBaseData();
+    model.hardToKill = true;
+    model.prepareDerivedData();
+    expect(model.wounds.max).toBe(20);
+    expect(model.woundTrackSize).toBe(25);
+    expect(model.helpless).toBe(false);
+  });
+
   test('without Duro da Uccidere 4 FD is Helpless', () => {
     expect(prepare(Model, 4)).toMatchObject({ hardToKill: false, helpless: true, villainBonus: 2 });
   });

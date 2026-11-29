@@ -3,6 +3,20 @@ import { getItems } from '../../helpers.js';
 import { crewAttack } from '../../wounds-chat.js';
 import { shipOriginKey, shipOriginLabels } from '../rules.js';
 
+/** Ships whose crew list is being saved: a click in that time would copy the old list and drop the new change. */
+const savingCrews = new Set();
+
+/** Saves the crew list changed by `change(crews)` in one update. A second change during the save is ignored. */
+async function changeCrews(actor, change) {
+  if (savingCrews.has(actor.id)) return;
+  savingCrews.add(actor.id);
+  try {
+    return await actor.update({ 'system.crews': change(actor.system.toObject().crews) });
+  } finally {
+    savingCrews.delete(actor.id);
+  }
+}
+
 /** Crew roles in roster order, with their label keys. */
 const CREW_ROLES = [
   ['captain', 'SVNSEA2E.Captain'],
@@ -42,14 +56,11 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
   }
 
   static #onCrewAdd() {
-    const crews = this.actor.system.toObject().crews;
-    return this.actor.update({ 'system.crews': [...crews, { name: '', strength: 0 }] });
+    return changeCrews(this.actor, (crews) => [...crews, { name: '', strength: 0 }]);
   }
 
   static #onCrewDelete(event, target) {
-    const crews = this.actor.system.toObject().crews;
-    crews.splice(Number(target.dataset.index), 1);
-    return this.actor.update({ 'system.crews': crews });
+    return changeCrews(this.actor, (crews) => crews.filter((_, i) => i !== Number(target.dataset.index)));
   }
 
   static PARTS = { sheet: { template: 'systems/svnsea2e/templates/actors/ship.hbs' } };

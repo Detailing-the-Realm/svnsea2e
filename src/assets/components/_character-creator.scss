@@ -57,6 +57,21 @@
   margin-bottom: 0.5rem;
 }
 
+.creator-arcana-choice {
+  display: flex;
+  gap: 0.5rem;
+
+  select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  button {
+    flex: 0 0 auto;
+    width: auto;
+  }
+}
+
 .creator-remaining {
   font-weight: bold;
 }

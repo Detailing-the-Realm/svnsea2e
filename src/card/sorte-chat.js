@@ -2,9 +2,11 @@
 // Pass to and Reshuffle. Operations on the shared deck, the discard pile and other hands run on the GM's
 // client: a player's click becomes a query to the active GM, which checks who asked before it acts.
 import { isFreshReveal, serializeSorteDraw, sorteMeaningKeys } from './sorte-deck-logic.js';
+import { askGm, registerGmQuery } from '../gm-query.js';
 import {
   discardSorteCard,
   drawSorteCards,
+  flagOf,
   getDiscardPile,
   getHand,
   getSorteDeck,
@@ -15,7 +17,6 @@ import {
 const TEMPLATE = 'systems/svnsea2e/templates/chats/sorte-draw.hbs';
 const ASSETS = 'systems/svnsea2e/assets/cards/sorte';
 const QUERY = 'svnsea2e.sorte';
-const flagOf = (doc, key) => doc.getFlag('svnsea2e', key);
 
 /** Renders the chat card from its state (the state lives in the message flags, shared by everyone). */
 export function renderSorteDraw(state) {
@@ -129,8 +130,7 @@ export function sorteChatHandler() {
 
 /** Registers the query that the GM's client answers for player requests. Call once in `init`. */
 export function registerSorteQuery() {
-  // Foundry passes the real sender: never trust a userId inside the query data.
-  CONFIG.queries[QUERY] = (data, { user }) => queued({ ...data, userId: user.id });
+  registerGmQuery(QUERY, queued);
 }
 
 let queue = Promise.resolve();
@@ -173,8 +173,7 @@ async function request(data) {
   const payload = { ...data, userId: game.user.id };
   if (!game.user.isGM && !game.users.activeGM) return ui.notifications.warn('SORTE.Permission.NoGM', { localize: true });
   try {
-    if (game.user.isGM) return await queued(payload);
-    return await game.users.activeGM.query(QUERY, payload, { timeout: 15000 });
+    return await askGm(QUERY, payload, queued);
   } catch (err) {
     console.error('SVNSEA2E | Sorte operation failed', err);
     // Errors meant for the user carry a translation key; anything else reads as a permission problem.

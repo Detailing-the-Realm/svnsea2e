@@ -81,7 +81,15 @@ Editing a Story's notes does not change its selected reward: if a sheet change m
 
 The guided creator chooses a nation before allocating Traits, so its bonus is visible immediately. Changing nations recalculates the bonus and removes incompatible Backgrounds and swaps; other choices that exceed their limits remain visible for correction. National Backgrounds are offered alongside the general Backgrounds.
 
+On the Arcana step, draw an upright card for a Virtue or a reversed card for a Hubris, independently, or choose either manually. The draw uses the 20 hero Arcana associations in the catalog without changing the shared Sorte deck; missing associations are reported.
+
+The sheet's build suggestion keeps existing Backgrounds and Advantages. It requires at most two Backgrounds and counts owned copies beyond those granted for free against the Advantage budget.
+
 The Sarmatia Backgrounds include four options from *Nazioni di Théah, volume 2*. Their descriptions record the fixed Hide specialization and Senat patron where applicable; the associated Advantages use the existing general items.
+
+Hero sheets show normal and Dramatic Wounds in track order: each fifth heart is a Dramatic Wound, not an additional normal wound. At the end of a scene, use the reset button beside the track to clear normal wounds while keeping Dramatic Wounds. Existing Hero tracks are converted on migration; `system.wounds.value` and the derived `system.wounds.max` count normal wounds, while the stored maximum and derived `system.woundTrackSize` represent the total track length.
+
+Increasing `system.wounds.value` alone applies the increase as incoming wounds, including any Dramatic Wounds reached. To set the normal and Dramatic Wound counts directly from a macro, update both `system.wounds.value` and `system.dwounds.value` together.
 
 ### Brute Creation
 ![brute sheet](https://user-images.githubusercontent.com/1393032/97649087-d33ff780-1a2c-11eb-8475-3b1a5cdc53c0.png)

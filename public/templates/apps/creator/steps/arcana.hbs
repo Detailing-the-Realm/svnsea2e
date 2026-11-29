@@ -1,9 +1,19 @@
 <section class="creator-step">
   <p class="hint">{{localize "SVNSEA2E.Creator.Hint.arcana"}}</p>
-  <label class="creator-field">{{localize "SVNSEA2E.Virtue"}}
-    <select name="virtue">{{selectOptions virtues selected=draft.virtue blank=""}}</select>
-  </label>
-  <label class="creator-field">{{localize "SVNSEA2E.Hubris"}}
-    <select name="hubris">{{selectOptions hubrises selected=draft.hubris blank=""}}</select>
-  </label>
+  <div class="creator-field">
+    <span>{{localize "SVNSEA2E.Virtue"}}</span>
+    <div class="creator-arcana-choice">
+      <select aria-label="{{localize "SVNSEA2E.Virtue"}}" name="virtue">{{selectOptions virtues selected=draft.virtue blank=""}}</select>
+      <button type="button" data-action="drawArcana" data-field="virtue">{{localize "SVNSEA2E.Creator.DrawUpright"}}</button>
+    </div>
+    <div class="hint" role="status">{{arcanaDraws.virtue}}</div>
+  </div>
+  <div class="creator-field">
+    <span>{{localize "SVNSEA2E.Hubris"}}</span>
+    <div class="creator-arcana-choice">
+      <select aria-label="{{localize "SVNSEA2E.Hubris"}}" name="hubris">{{selectOptions hubrises selected=draft.hubris blank=""}}</select>
+      <button type="button" data-action="drawArcana" data-field="hubris">{{localize "SVNSEA2E.Creator.DrawReversed"}}</button>
+    </div>
+    <div class="hint" role="status">{{arcanaDraws.hubris}}</div>
+  </div>
 </section>

@@ -90,7 +90,15 @@ La ricompensa scelta non cambia modificando le note della Storia: se la scheda c
 
 La creazione guidata sceglie la Nazione prima di assegnare i Tratti, mostrando subito il bonus nazionale. Cambiare Nazione ricalcola il bonus e rimuove i Background e le sostituzioni incompatibili; le altre scelte che superano i limiti restano visibili per essere corrette. I Background nazionali sono proposti insieme ai Background generici.
 
+Nel passo Arcani puoi pescare una carta dritta per la Virtù e una rovesciata per la Hubris, indipendentemente, oppure scegliere entrambe a mano. La pesca usa le associazioni dei 20 Arcani dell'Eroe nel catalogo senza modificare il Mazzo di Sorte condiviso; le associazioni mancanti vengono segnalate.
+
+Il suggerimento di build sulla scheda conserva Background e Vantaggi già posseduti. Richiede al massimo due Background e conteggia nel budget dei Vantaggi le copie possedute oltre a quelle gratuite.
+
 I Background Sarmatia includono quattro opzioni da *Nazioni di Théah, volume 2*. Le loro descrizioni riportano la specializzazione Nascondersi e il mecenate Senat dove previsti; i Vantaggi associati usano gli oggetti generici esistenti.
+
+Le schede degli Eroi mostrano le ferite normali e drammatiche nell'ordine della traccia: ogni quinto cuore è una ferita drammatica, non una ferita normale aggiuntiva. A fine scena il pulsante accanto alla traccia cancella solo le ferite normali. Le tracce esistenti vengono convertite dalla migrazione: `system.wounds.value` e il massimo derivato `system.wounds.max` contano le ferite normali, mentre il massimo salvato e il dato derivato `system.woundTrackSize` indicano la lunghezza totale della traccia.
+
+Un aumento del solo `system.wounds.value` viene trattato come ferite subite, comprese le eventuali ferite drammatiche raggiunte. Per impostare direttamente entrambi i conteggi da una macro, aggiornare insieme `system.wounds.value` e `system.dwounds.value`.
 
 ### Creazione del bruto
 

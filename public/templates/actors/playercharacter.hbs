@@ -5,6 +5,11 @@
     <img class="profile-img" src="{{img}}" data-action="editImage" data-edit="img" title="{{name}}" height="100" width="100" />
     <div class="header-fields">
       {{> "systems/svnsea2e/templates/actors/parts/actor-name.hbs"}}
+      {{#if editable}}
+      <button type="button" class="suggest-build" data-action="suggest-build">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "SVNSEA2E.Suggest.Button"}}
+      </button>
+      {{/if}}
     </div>
   </header>
 

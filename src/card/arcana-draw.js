@@ -42,9 +42,10 @@ export async function drawArcana(actor) {
   }
 
   // Load both first: a missing document must not leave the hero without its old Arcana.
+  // Create before delete: if the create fails, the hero keeps the old Arcana.
   const data = await Promise.all([itemData(picked.virtue), itemData(picked.hubris)]);
-  if (old.length) await actor.deleteEmbeddedDocuments('Item', old.map((i) => i.id));
   await actor.createEmbeddedDocuments('Item', data);
+  if (old.length) await actor.deleteEmbeddedDocuments('Item', old.map((i) => i.id));
 
   // Posted face down and then revealed, so animateSorteReveal plays the flip, glow and sound everywhere.
   const state = {

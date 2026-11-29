@@ -8,10 +8,16 @@ export function chatEventHandler() {
     const target = event.target.closest('.initiative-tracker-add');
     if (target) _onAddToInitiativeTracker(event, target);
     const buy = event.target.closest('.gm-buy-dice');
-    if (buy) _onBuyDice(event, buy);
+    if (buy) _onBuyDice(event, buy).catch(saveFailed);
     const maneuver = event.target.closest('.duel-maneuver');
-    if (maneuver) _onManeuver(event, maneuver);
+    if (maneuver) _onManeuver(event, maneuver).catch(saveFailed);
   });
+}
+
+/** A save that fails in a click handler would otherwise vanish as an unhandled promise rejection. */
+function saveFailed(err) {
+  console.error('SVNSEA2E | Saving from a chat card failed', err);
+  ui.notifications.error('7th Sea 2E: the change could not be saved, see console.');
 }
 
 /** Hide "GM buys the dice" from players and once the dice are bought. */
@@ -40,12 +46,22 @@ async function _onBuyDice(event, target) {
   const danger = game.actors.find((a) => a.type === ActorType.DANGERPOINTS);
   if (!hero) return;
   buying.add(message.id);
+  const heroBefore = hero.system.heropts;
+  let heroPaid = false;
   try {
-    // Pay first, mark the card last: if a save fails, the button stays and the GM can retry.
-    await hero.update({ 'system.heropts': Math.min(hero.system.heropts + dice, 4) });
-    if (danger) await danger.update({ 'system.points': danger.system.points + dice });
-    else ui.notifications.warn(game.i18n.localize('SVNSEA2E.NoDangerPointsActor'));
+    // Mark the card first. If a save fails, the card is reopened and the Hero's Points are given back,
+    // so the retry pays exactly once.
     await message.setFlag('svnsea2e', 'diceBought', true);
+    try {
+      await hero.update({ 'system.heropts': Math.min(heroBefore + dice, 4) });
+      heroPaid = true;
+      if (danger) await danger.update({ 'system.points': danger.system.points + dice });
+      else ui.notifications.warn(game.i18n.localize('SVNSEA2E.NoDangerPointsActor'));
+    } catch (err) {
+      if (heroPaid) await hero.update({ 'system.heropts': heroBefore });
+      await message.unsetFlag('svnsea2e', 'diceBought');
+      throw err;
+    }
   } finally {
     buying.delete(message.id);
   }
@@ -61,11 +77,22 @@ function _onAddToInitiativeTracker(event, target) {
 }
 
 /** A Maneuver button: spend the Raises, track it against repeats this Round, post the effect. */
+/** Actors whose Maneuver is being posted right now: a fast second click must see the Raises already spent. */
+const maneuvering = new Set();
+
 async function _onManeuver(event, target) {
   event.preventDefault();
   const actor = actorFromRef(target.dataset.actor);
-  if (!actor?.isOwner) return;
-  const key = target.dataset.maneuver;
+  if (!actor?.isOwner || maneuvering.has(actor.id)) return;
+  maneuvering.add(actor.id);
+  try {
+    await performManeuver(actor, target.dataset.maneuver);
+  } finally {
+    maneuvering.delete(actor.id);
+  }
+}
+
+async function performManeuver(actor, key) {
   const raises = actor.system.initiative ?? 0;
   const weaponry = actor.system.skills?.weaponry?.value ?? actor.system.skillEquivalent ?? 0;
   const result = maneuverResult(key, weaponry, raises);
@@ -76,7 +103,7 @@ async function _onManeuver(event, target) {
   if (isRepeatedManeuver(actor.getFlag('svnsea2e', 'lastManeuver'), key, round))
     return ui.notifications.warn('SVNSEA2E.ManeuverRepeated', { localize: true });
 
-  updateInitiative(actor, raises - result.cost);
+  await updateInitiative(actor, raises - result.cost);
   await actor.setFlag('svnsea2e', 'lastManeuver', { key, round });
   const name = game.i18n.localize(CONFIG.SVNSEA2E.maneuvers[key]);
   const parts = [];

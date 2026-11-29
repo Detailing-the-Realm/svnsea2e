@@ -87,7 +87,7 @@
         <strong>{{item.name}}</strong> · {{item.system.actsDone}} / {{item.system.acts}}
         · {{item.system.rewardLabel}} {{#if item.system.completedAt}}· <time datetime="{{item.system.completedAt}}">{{item.system.completedAt}}</time>{{/if}}
         {{#if item.system.rewardRedeemed}}· {{localize "SVNSEA2E.PersonalStory.Redeemed"}}{{/if}}
-        {{#if item.system.reward}}<div>{{{item.system.reward}}}</div>{{/if}}
+        {{#if item.system.reward}}<div>{{{richText item.system.reward}}}</div>{{/if}}
         <a data-action="itemSummary" title="{{localize 'SVNSEA2E.Description'}}"><i class="fas fa-book-open"></i></a>
         {{#if ../editable}}
         <button type="button" data-action="itemEdit">{{localize "SVNSEA2E.PersonalStory.Edit"}}</button>

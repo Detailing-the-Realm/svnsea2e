@@ -1,6 +1,7 @@
 import ActorSheetSS2e, { editable } from './base.js';
 import { getItems, skillsToSheetData } from '../../helpers.js';
 import CharacterCreatorApp, { isBlankHero } from '../../apps/character-creator/creator-app.js';
+import { suggestBuild } from '../../apps/character-creator/suggest-dialog.js';
 import { personalStories, isActiveStory } from '../story.js';
 import { buildCatalog } from '../../apps/character-creator/catalog.js';
 import { storyReward } from '../../apps/character-creator/rules.js';
@@ -18,6 +19,7 @@ export class ActorSheetSS2ePlayerCharacter extends ActorSheetSS2e {
         new CharacterCreatorApp({ actor: this.document }).render({ force: true });
       },
       resourceStep: editable('_onResourceStep'),
+      'suggest-build': editable('_onSuggestBuild'),
       storyCreate: editable('_onStoryCreate'),
       storyTick: editable('_onStoryTick'),
       storyComplete: editable('_onStoryComplete'),
@@ -42,6 +44,10 @@ export class ActorSheetSS2ePlayerCharacter extends ActorSheetSS2e {
   static PARTS = { sheet: { template: 'systems/svnsea2e/templates/actors/playercharacter.hbs' } };
 
   static INITIAL_TAB = 'traits';
+
+  async _onSuggestBuild() {
+    await suggestBuild(this.actor);
+  }
 
   async _onStoryCreate(event, button) {
     button.disabled = true;

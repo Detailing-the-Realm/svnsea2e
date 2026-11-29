@@ -1,4 +1,17 @@
-import { woundBox } from './helpers';
+import { cleanRichText, woundBox } from './helpers';
+
+describe('cleanRichText without a browser DOM (escapes everything)', () => {
+  it('turns markup into plain text, so no tag or handler survives', () => {
+    const out = cleanRichText('<img src=x onerror="alert(1)"><script>alert(2)</script>');
+    expect(out).not.toMatch(/<\w/);
+    expect(out).toContain('&lt;script&gt;');
+  });
+
+  it('leaves plain text readable and handles empty input', () => {
+    expect(cleanRichText('Isabella & "Bella"')).toBe('Isabella &amp; &quot;Bella&quot;');
+    expect(cleanRichText(undefined)).toBe('');
+  });
+});
 
 /** Box numbers that become Dramatic Wound stars, as the wound track template renders them. */
 const stars = (total, steps) =>

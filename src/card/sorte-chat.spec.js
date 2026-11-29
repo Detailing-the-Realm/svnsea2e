@@ -6,6 +6,7 @@ jest.mock('./sorte-deck.js', () => ({
   getSorteDeck: jest.fn(async () => ({ id: 'd1', availableCards: [] })),
   reshuffleSorteDeck: jest.fn(),
   discardPileName: () => 'Discards',
+  flagOf: (doc, key) => doc.getFlag('svnsea2e', key),
 }));
 import { registerSorteQuery } from './sorte-chat.js';
 import { drawSorteCards, reshuffleSorteDeck } from './sorte-deck.js';

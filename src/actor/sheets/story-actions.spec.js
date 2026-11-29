@@ -1,4 +1,5 @@
 jest.mock('../../apps/character-creator/catalog.js', () => ({ buildCatalog: jest.fn() }));
+jest.mock('../../apps/character-creator/suggest-dialog.js', () => ({ suggestBuild: jest.fn() }));
 
 describe('personal story actions', () => {
   let sheet;

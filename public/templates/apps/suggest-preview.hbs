@@ -1,0 +1,51 @@
+<div class="suggest-preview">
+  <p class="suggest-summary">
+    <strong>{{archetype}}</strong>{{#if nation}} · {{nation}}{{/if}}{{#if bonusTrait}} · +1 {{bonusTrait}}{{/if}}
+  </p>
+
+  {{#if blockingErrors.length}}
+  <div role="alert">
+    <strong>{{localize "SVNSEA2E.Creator.ErrIncomplete"}}</strong>
+    <ul>{{#each blockingErrors}}<li>{{this}}</li>{{/each}}</ul>
+  </div>
+  {{/if}}
+
+  <div class="suggest-columns">
+    <section>
+      <h3>{{localize "SVNSEA2E.Traits"}}</h3>
+      <table class="suggest-table" data-table="traits">
+        <thead><tr><th></th><th>{{localize "SVNSEA2E.Suggest.Now"}}</th><th>{{localize "SVNSEA2E.Suggest.Suggested"}}</th></tr></thead>
+        <tbody>
+          {{#each traits}}
+          <tr><td>{{label}}</td><td>{{current}}</td><td class="suggested">{{next}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h3>{{localize "SVNSEA2E.Skills"}}</h3>
+      <table class="suggest-table" data-table="skills">
+        <thead><tr><th></th><th>{{localize "SVNSEA2E.Suggest.Now"}}</th><th>{{localize "SVNSEA2E.Suggest.Suggested"}}</th></tr></thead>
+        <tbody>
+          {{#each skills}}
+          <tr><td>{{label}}</td><td>{{current}}</td><td class="suggested">{{next}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="suggest-items">
+    <h3>{{localize "SVNSEA2E.Backgrounds"}}</h3>
+    {{#if noBackgrounds}}
+    <p class="hint">{{localize "SVNSEA2E.Suggest.WarnNoContent"}}</p>
+    {{else}}
+    <p>{{#each backgrounds}}{{name}}{{#if owned}} ✓{{/if}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    {{/if}}
+    <h3>{{localize "SVNSEA2E.Advantages"}} ({{budget.used}}/{{budget.max}})</h3>
+    {{#if free.length}}<p>{{localize "SVNSEA2E.Suggest.FromBackgrounds"}}: {{#each free}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+    {{#if bought.length}}<p>{{localize "SVNSEA2E.Suggest.Bought"}}: {{#each bought}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+  </section>
+
+  <p class="hint">{{localize "SVNSEA2E.Suggest.KeepsItems"}}</p>
+</div>
