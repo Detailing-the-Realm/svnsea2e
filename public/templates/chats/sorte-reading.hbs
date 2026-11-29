@@ -1,0 +1,12 @@
+<div class="svnsea2e sorte-reading-chat">
+  <header class="sorte-reading-chat__title">{{title}}</header>
+  <ol class="sorte-reading-chat__cards">
+    {{#each cards}}
+      <li class="sorte-reading-chat__card{{#if reversed}} is-reversed{{/if}}">
+        <img src="{{img}}" alt="{{name}}">
+        <span class="sorte-reading-chat__name">{{name}}</span>
+        <em class="sorte-reading-chat__orientation">{{orientation}}</em>
+      </li>
+    {{/each}}
+  </ol>
+</div>

@@ -1,0 +1,2351 @@
+{
+  "_id": "ec237f03ac4084de",
+  "_key": "!cards!ec237f03ac4084de",
+  "name": "Carte della Sorte",
+  "type": "deck",
+  "description": "<p>Mazzo della Sorte di Vodacce, 78 carte (22 Arcani e 56 minori).</p>",
+  "img": "systems/svnsea2e/assets/cards/sorte/back.webp",
+  "cards": [
+    {
+      "_id": "faf75960e65cb8ca",
+      "_key": "!cards.cards!ec237f03ac4084de.faf75960e65cb8ca",
+      "name": "The Fool",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-00-the-fool.webp",
+      "faces": [
+        {
+          "name": "The Fool",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-00-the-fool.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 0,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-00-the-fool"
+        }
+      }
+    },
+    {
+      "_id": "7fabe19962eb9ded",
+      "_key": "!cards.cards!ec237f03ac4084de.7fabe19962eb9ded",
+      "name": "The Lovers",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-01-the-lovers.webp",
+      "faces": [
+        {
+          "name": "The Lovers",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-01-the-lovers.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 10,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-01-the-lovers"
+        }
+      }
+    },
+    {
+      "_id": "755f5cdeb58f46c6",
+      "_key": "!cards.cards!ec237f03ac4084de.755f5cdeb58f46c6",
+      "name": "The Magician",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-02-the-magician.webp",
+      "faces": [
+        {
+          "name": "The Magician",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-02-the-magician.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 20,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-02-the-magician"
+        }
+      }
+    },
+    {
+      "_id": "e52cd242e5fd463f",
+      "_key": "!cards.cards!ec237f03ac4084de.e52cd242e5fd463f",
+      "name": "The Road",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-03-the-road.webp",
+      "faces": [
+        {
+          "name": "The Road",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-03-the-road.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 30,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-03-the-road"
+        }
+      }
+    },
+    {
+      "_id": "85afbcbcfd948d78",
+      "_key": "!cards.cards!ec237f03ac4084de.85afbcbcfd948d78",
+      "name": "The Wheel",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-04-the-wheel.webp",
+      "faces": [
+        {
+          "name": "The Wheel",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-04-the-wheel.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 40,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-04-the-wheel"
+        }
+      }
+    },
+    {
+      "_id": "9b328d4a9a1ca58b",
+      "_key": "!cards.cards!ec237f03ac4084de.9b328d4a9a1ca58b",
+      "name": "The Devil",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-05-the-devil.webp",
+      "faces": [
+        {
+          "name": "The Devil",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-05-the-devil.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 50,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-05-the-devil"
+        }
+      }
+    },
+    {
+      "_id": "ee84441011ff786a",
+      "_key": "!cards.cards!ec237f03ac4084de.ee84441011ff786a",
+      "name": "The Tower",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-06-the-tower.webp",
+      "faces": [
+        {
+          "name": "The Tower",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-06-the-tower.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 60,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-06-the-tower"
+        }
+      }
+    },
+    {
+      "_id": "4b6dd49e8fcd5dd1",
+      "_key": "!cards.cards!ec237f03ac4084de.4b6dd49e8fcd5dd1",
+      "name": "The Beggar",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-07-the-beggar.webp",
+      "faces": [
+        {
+          "name": "The Beggar",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-07-the-beggar.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 70,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-07-the-beggar"
+        }
+      }
+    },
+    {
+      "_id": "7aa4b69bd97375df",
+      "_key": "!cards.cards!ec237f03ac4084de.7aa4b69bd97375df",
+      "name": "The Witch",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-08-the-witch.webp",
+      "faces": [
+        {
+          "name": "The Witch",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-08-the-witch.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 80,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-08-the-witch"
+        }
+      }
+    },
+    {
+      "_id": "c98262aa85ba3840",
+      "_key": "!cards.cards!ec237f03ac4084de.c98262aa85ba3840",
+      "name": "The War",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-09-the-war.webp",
+      "faces": [
+        {
+          "name": "The War",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-09-the-war.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 90,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-09-the-war"
+        }
+      }
+    },
+    {
+      "_id": "70904ebe86417f00",
+      "_key": "!cards.cards!ec237f03ac4084de.70904ebe86417f00",
+      "name": "The Hanged Man",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-10-the-hanged-man.webp",
+      "faces": [
+        {
+          "name": "The Hanged Man",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-10-the-hanged-man.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 100,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-10-the-hanged-man"
+        }
+      }
+    },
+    {
+      "_id": "0979c15b1f122953",
+      "_key": "!cards.cards!ec237f03ac4084de.0979c15b1f122953",
+      "name": "Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-11-coins.webp",
+      "faces": [
+        {
+          "name": "Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-11-coins.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 110,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-11-coins"
+        }
+      }
+    },
+    {
+      "_id": "ac70ef146b6855e7",
+      "_key": "!cards.cards!ec237f03ac4084de.ac70ef146b6855e7",
+      "name": "The Thrones",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-12-the-thrones.webp",
+      "faces": [
+        {
+          "name": "The Thrones",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-12-the-thrones.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 120,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-12-the-thrones"
+        }
+      }
+    },
+    {
+      "_id": "ad45440ab2b7e619",
+      "_key": "!cards.cards!ec237f03ac4084de.ad45440ab2b7e619",
+      "name": "The Moonless Night",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-13-the-moonless-night.webp",
+      "faces": [
+        {
+          "name": "The Moonless Night",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-13-the-moonless-night.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 130,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-13-the-moonless-night"
+        }
+      }
+    },
+    {
+      "_id": "0325757b37c0344a",
+      "_key": "!cards.cards!ec237f03ac4084de.0325757b37c0344a",
+      "name": "The Sun",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-14-the-sun.webp",
+      "faces": [
+        {
+          "name": "The Sun",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-14-the-sun.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 140,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-14-the-sun"
+        }
+      }
+    },
+    {
+      "_id": "25d0a1e0e307f96d",
+      "_key": "!cards.cards!ec237f03ac4084de.25d0a1e0e307f96d",
+      "name": "The Prophet",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-15-the-prophet.webp",
+      "faces": [
+        {
+          "name": "The Prophet",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-15-the-prophet.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 150,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-15-the-prophet"
+        }
+      }
+    },
+    {
+      "_id": "dda1d644f1886480",
+      "_key": "!cards.cards!ec237f03ac4084de.dda1d644f1886480",
+      "name": "Reunion",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-16-reunion.webp",
+      "faces": [
+        {
+          "name": "Reunion",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-16-reunion.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 160,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-16-reunion"
+        }
+      }
+    },
+    {
+      "_id": "104e2474e419bc6b",
+      "_key": "!cards.cards!ec237f03ac4084de.104e2474e419bc6b",
+      "name": "The Hero",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-17-the-hero.webp",
+      "faces": [
+        {
+          "name": "The Hero",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-17-the-hero.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 170,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-17-the-hero"
+        }
+      }
+    },
+    {
+      "_id": "102609104d0b2591",
+      "_key": "!cards.cards!ec237f03ac4084de.102609104d0b2591",
+      "name": "The Glyph",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-18-the-glyph.webp",
+      "faces": [
+        {
+          "name": "The Glyph",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-18-the-glyph.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 180,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-18-the-glyph"
+        }
+      }
+    },
+    {
+      "_id": "effd0f746a047534",
+      "_key": "!cards.cards!ec237f03ac4084de.effd0f746a047534",
+      "name": "The Emperor",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-19-the-emperor.webp",
+      "faces": [
+        {
+          "name": "The Emperor",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-19-the-emperor.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 190,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-19-the-emperor"
+        }
+      }
+    },
+    {
+      "_id": "60d064a075504882",
+      "_key": "!cards.cards!ec237f03ac4084de.60d064a075504882",
+      "name": "The Duel",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-20-the-duel.webp",
+      "faces": [
+        {
+          "name": "The Duel",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-20-the-duel.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 200,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-20-the-duel"
+        }
+      }
+    },
+    {
+      "_id": "8075f44dbb2ed387",
+      "_key": "!cards.cards!ec237f03ac4084de.8075f44dbb2ed387",
+      "name": "The Betrayal",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/major-21-the-betrayal.webp",
+      "faces": [
+        {
+          "name": "The Betrayal",
+          "img": "systems/svnsea2e/assets/cards/sorte/major-21-the-betrayal.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 210,
+      "system": {
+        "arcana": "major",
+        "suit": "",
+        "rank": "",
+        "rankIndex": 0
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "major-21-the-betrayal"
+        }
+      }
+    },
+    {
+      "_id": "b6e5e6aa9adb6873",
+      "_key": "!cards.cards!ec237f03ac4084de.b6e5e6aa9adb6873",
+      "name": "Ace of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-01-ace.webp",
+      "faces": [
+        {
+          "name": "Ace of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-01-ace.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 220,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "ace",
+        "rankIndex": 1
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-01-ace"
+        }
+      }
+    },
+    {
+      "_id": "804bd83d60c4afc5",
+      "_key": "!cards.cards!ec237f03ac4084de.804bd83d60c4afc5",
+      "name": "Two of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-02-two.webp",
+      "faces": [
+        {
+          "name": "Two of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-02-two.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 230,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "two",
+        "rankIndex": 2
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-02-two"
+        }
+      }
+    },
+    {
+      "_id": "69cf61c8f6e88c93",
+      "_key": "!cards.cards!ec237f03ac4084de.69cf61c8f6e88c93",
+      "name": "Three of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-03-three.webp",
+      "faces": [
+        {
+          "name": "Three of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-03-three.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 240,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "three",
+        "rankIndex": 3
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-03-three"
+        }
+      }
+    },
+    {
+      "_id": "5a7991507fd0a9a5",
+      "_key": "!cards.cards!ec237f03ac4084de.5a7991507fd0a9a5",
+      "name": "Four of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-04-four.webp",
+      "faces": [
+        {
+          "name": "Four of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-04-four.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 250,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "four",
+        "rankIndex": 4
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-04-four"
+        }
+      }
+    },
+    {
+      "_id": "be9a7087ad55b609",
+      "_key": "!cards.cards!ec237f03ac4084de.be9a7087ad55b609",
+      "name": "Five of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-05-five.webp",
+      "faces": [
+        {
+          "name": "Five of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-05-five.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 260,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "five",
+        "rankIndex": 5
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-05-five"
+        }
+      }
+    },
+    {
+      "_id": "561072d05c88b0c1",
+      "_key": "!cards.cards!ec237f03ac4084de.561072d05c88b0c1",
+      "name": "Six of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-06-six.webp",
+      "faces": [
+        {
+          "name": "Six of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-06-six.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 270,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "six",
+        "rankIndex": 6
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-06-six"
+        }
+      }
+    },
+    {
+      "_id": "3339cab04c65be3e",
+      "_key": "!cards.cards!ec237f03ac4084de.3339cab04c65be3e",
+      "name": "Seven of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-07-seven.webp",
+      "faces": [
+        {
+          "name": "Seven of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-07-seven.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 280,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "seven",
+        "rankIndex": 7
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-07-seven"
+        }
+      }
+    },
+    {
+      "_id": "c00be1958499d419",
+      "_key": "!cards.cards!ec237f03ac4084de.c00be1958499d419",
+      "name": "Eight of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-08-eight.webp",
+      "faces": [
+        {
+          "name": "Eight of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-08-eight.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 290,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "eight",
+        "rankIndex": 8
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-08-eight"
+        }
+      }
+    },
+    {
+      "_id": "d2a7c8cbcb692874",
+      "_key": "!cards.cards!ec237f03ac4084de.d2a7c8cbcb692874",
+      "name": "Nine of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-09-nine.webp",
+      "faces": [
+        {
+          "name": "Nine of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-09-nine.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 300,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "nine",
+        "rankIndex": 9
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-09-nine"
+        }
+      }
+    },
+    {
+      "_id": "3e10c980fef0853f",
+      "_key": "!cards.cards!ec237f03ac4084de.3e10c980fef0853f",
+      "name": "Ten of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-10-ten.webp",
+      "faces": [
+        {
+          "name": "Ten of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-10-ten.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 310,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "ten",
+        "rankIndex": 10
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-10-ten"
+        }
+      }
+    },
+    {
+      "_id": "b24705d19f544544",
+      "_key": "!cards.cards!ec237f03ac4084de.b24705d19f544544",
+      "name": "Dame of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-11-dame.webp",
+      "faces": [
+        {
+          "name": "Dame of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-11-dame.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 320,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "dame",
+        "rankIndex": 11
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-11-dame"
+        }
+      }
+    },
+    {
+      "_id": "d4588e101009ce90",
+      "_key": "!cards.cards!ec237f03ac4084de.d4588e101009ce90",
+      "name": "Knight of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-12-knight.webp",
+      "faces": [
+        {
+          "name": "Knight of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-12-knight.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 330,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "knight",
+        "rankIndex": 12
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-12-knight"
+        }
+      }
+    },
+    {
+      "_id": "2986656e89f94b2d",
+      "_key": "!cards.cards!ec237f03ac4084de.2986656e89f94b2d",
+      "name": "Queen of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-13-queen.webp",
+      "faces": [
+        {
+          "name": "Queen of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-13-queen.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 340,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "queen",
+        "rankIndex": 13
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-13-queen"
+        }
+      }
+    },
+    {
+      "_id": "b9fc86c55e678f4e",
+      "_key": "!cards.cards!ec237f03ac4084de.b9fc86c55e678f4e",
+      "name": "King of Coins",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/coins-14-king.webp",
+      "faces": [
+        {
+          "name": "King of Coins",
+          "img": "systems/svnsea2e/assets/cards/sorte/coins-14-king.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 350,
+      "system": {
+        "arcana": "minor",
+        "suit": "coins",
+        "rank": "king",
+        "rankIndex": 14
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "coins-14-king"
+        }
+      }
+    },
+    {
+      "_id": "8ed3674ac7b867d1",
+      "_key": "!cards.cards!ec237f03ac4084de.8ed3674ac7b867d1",
+      "name": "Ace of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-01-ace.webp",
+      "faces": [
+        {
+          "name": "Ace of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-01-ace.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 360,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "ace",
+        "rankIndex": 1
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-01-ace"
+        }
+      }
+    },
+    {
+      "_id": "e42f151a6e143e20",
+      "_key": "!cards.cards!ec237f03ac4084de.e42f151a6e143e20",
+      "name": "Two of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-02-two.webp",
+      "faces": [
+        {
+          "name": "Two of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-02-two.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 370,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "two",
+        "rankIndex": 2
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-02-two"
+        }
+      }
+    },
+    {
+      "_id": "f05611eba875c2ff",
+      "_key": "!cards.cards!ec237f03ac4084de.f05611eba875c2ff",
+      "name": "Three of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-03-three.webp",
+      "faces": [
+        {
+          "name": "Three of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-03-three.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 380,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "three",
+        "rankIndex": 3
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-03-three"
+        }
+      }
+    },
+    {
+      "_id": "7ab1db6e4375fe98",
+      "_key": "!cards.cards!ec237f03ac4084de.7ab1db6e4375fe98",
+      "name": "Four of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-04-four.webp",
+      "faces": [
+        {
+          "name": "Four of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-04-four.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 390,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "four",
+        "rankIndex": 4
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-04-four"
+        }
+      }
+    },
+    {
+      "_id": "2bfe592149bdfc15",
+      "_key": "!cards.cards!ec237f03ac4084de.2bfe592149bdfc15",
+      "name": "Five of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-05-five.webp",
+      "faces": [
+        {
+          "name": "Five of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-05-five.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 400,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "five",
+        "rankIndex": 5
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-05-five"
+        }
+      }
+    },
+    {
+      "_id": "b0af8385a88c54cd",
+      "_key": "!cards.cards!ec237f03ac4084de.b0af8385a88c54cd",
+      "name": "Six of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-06-six.webp",
+      "faces": [
+        {
+          "name": "Six of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-06-six.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 410,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "six",
+        "rankIndex": 6
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-06-six"
+        }
+      }
+    },
+    {
+      "_id": "6663b8ac65466d5f",
+      "_key": "!cards.cards!ec237f03ac4084de.6663b8ac65466d5f",
+      "name": "Seven of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-07-seven.webp",
+      "faces": [
+        {
+          "name": "Seven of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-07-seven.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 420,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "seven",
+        "rankIndex": 7
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-07-seven"
+        }
+      }
+    },
+    {
+      "_id": "19a9e55bad66a816",
+      "_key": "!cards.cards!ec237f03ac4084de.19a9e55bad66a816",
+      "name": "Eight of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-08-eight.webp",
+      "faces": [
+        {
+          "name": "Eight of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-08-eight.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 430,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "eight",
+        "rankIndex": 8
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-08-eight"
+        }
+      }
+    },
+    {
+      "_id": "7e2097db929170d5",
+      "_key": "!cards.cards!ec237f03ac4084de.7e2097db929170d5",
+      "name": "Nine of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-09-nine.webp",
+      "faces": [
+        {
+          "name": "Nine of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-09-nine.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 440,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "nine",
+        "rankIndex": 9
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-09-nine"
+        }
+      }
+    },
+    {
+      "_id": "a3eb193df487c175",
+      "_key": "!cards.cards!ec237f03ac4084de.a3eb193df487c175",
+      "name": "Ten of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-10-ten.webp",
+      "faces": [
+        {
+          "name": "Ten of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-10-ten.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 450,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "ten",
+        "rankIndex": 10
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-10-ten"
+        }
+      }
+    },
+    {
+      "_id": "cb4b328a1840d679",
+      "_key": "!cards.cards!ec237f03ac4084de.cb4b328a1840d679",
+      "name": "Dame of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-11-dame.webp",
+      "faces": [
+        {
+          "name": "Dame of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-11-dame.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 460,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "dame",
+        "rankIndex": 11
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-11-dame"
+        }
+      }
+    },
+    {
+      "_id": "1ff6216231d213af",
+      "_key": "!cards.cards!ec237f03ac4084de.1ff6216231d213af",
+      "name": "Knight of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-12-knight.webp",
+      "faces": [
+        {
+          "name": "Knight of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-12-knight.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 470,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "knight",
+        "rankIndex": 12
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-12-knight"
+        }
+      }
+    },
+    {
+      "_id": "72bb93d7ca7674b7",
+      "_key": "!cards.cards!ec237f03ac4084de.72bb93d7ca7674b7",
+      "name": "Queen of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-13-queen.webp",
+      "faces": [
+        {
+          "name": "Queen of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-13-queen.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 480,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "queen",
+        "rankIndex": 13
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-13-queen"
+        }
+      }
+    },
+    {
+      "_id": "5b2d206cf2282a4b",
+      "_key": "!cards.cards!ec237f03ac4084de.5b2d206cf2282a4b",
+      "name": "King of Cups",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/cups-14-king.webp",
+      "faces": [
+        {
+          "name": "King of Cups",
+          "img": "systems/svnsea2e/assets/cards/sorte/cups-14-king.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 490,
+      "system": {
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "king",
+        "rankIndex": 14
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "cups-14-king"
+        }
+      }
+    },
+    {
+      "_id": "dd83443a06321744",
+      "_key": "!cards.cards!ec237f03ac4084de.dd83443a06321744",
+      "name": "Ace of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-01-ace.webp",
+      "faces": [
+        {
+          "name": "Ace of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-01-ace.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 500,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "ace",
+        "rankIndex": 1
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-01-ace"
+        }
+      }
+    },
+    {
+      "_id": "5c8b28310962d2a2",
+      "_key": "!cards.cards!ec237f03ac4084de.5c8b28310962d2a2",
+      "name": "Two of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-02-two.webp",
+      "faces": [
+        {
+          "name": "Two of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-02-two.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 510,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "two",
+        "rankIndex": 2
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-02-two"
+        }
+      }
+    },
+    {
+      "_id": "3a2e680944b46001",
+      "_key": "!cards.cards!ec237f03ac4084de.3a2e680944b46001",
+      "name": "Three of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-03-three.webp",
+      "faces": [
+        {
+          "name": "Three of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-03-three.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 520,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "three",
+        "rankIndex": 3
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-03-three"
+        }
+      }
+    },
+    {
+      "_id": "47761a1addeaf4ca",
+      "_key": "!cards.cards!ec237f03ac4084de.47761a1addeaf4ca",
+      "name": "Four of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-04-four.webp",
+      "faces": [
+        {
+          "name": "Four of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-04-four.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 530,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "four",
+        "rankIndex": 4
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-04-four"
+        }
+      }
+    },
+    {
+      "_id": "5a27430adc25f886",
+      "_key": "!cards.cards!ec237f03ac4084de.5a27430adc25f886",
+      "name": "Five of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-05-five.webp",
+      "faces": [
+        {
+          "name": "Five of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-05-five.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 540,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "five",
+        "rankIndex": 5
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-05-five"
+        }
+      }
+    },
+    {
+      "_id": "6e7b5c352200bc63",
+      "_key": "!cards.cards!ec237f03ac4084de.6e7b5c352200bc63",
+      "name": "Six of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-06-six.webp",
+      "faces": [
+        {
+          "name": "Six of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-06-six.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 550,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "six",
+        "rankIndex": 6
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-06-six"
+        }
+      }
+    },
+    {
+      "_id": "50766501d2ca4185",
+      "_key": "!cards.cards!ec237f03ac4084de.50766501d2ca4185",
+      "name": "Seven of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-07-seven.webp",
+      "faces": [
+        {
+          "name": "Seven of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-07-seven.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 560,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "seven",
+        "rankIndex": 7
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-07-seven"
+        }
+      }
+    },
+    {
+      "_id": "bd879b54aaa41094",
+      "_key": "!cards.cards!ec237f03ac4084de.bd879b54aaa41094",
+      "name": "Eight of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-08-eight.webp",
+      "faces": [
+        {
+          "name": "Eight of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-08-eight.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 570,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "eight",
+        "rankIndex": 8
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-08-eight"
+        }
+      }
+    },
+    {
+      "_id": "7db0a2f3a35ea8d7",
+      "_key": "!cards.cards!ec237f03ac4084de.7db0a2f3a35ea8d7",
+      "name": "Nine of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-09-nine.webp",
+      "faces": [
+        {
+          "name": "Nine of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-09-nine.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 580,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "nine",
+        "rankIndex": 9
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-09-nine"
+        }
+      }
+    },
+    {
+      "_id": "3b86755f53f274e6",
+      "_key": "!cards.cards!ec237f03ac4084de.3b86755f53f274e6",
+      "name": "Ten of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-10-ten.webp",
+      "faces": [
+        {
+          "name": "Ten of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-10-ten.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 590,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "ten",
+        "rankIndex": 10
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-10-ten"
+        }
+      }
+    },
+    {
+      "_id": "1193da56965eba94",
+      "_key": "!cards.cards!ec237f03ac4084de.1193da56965eba94",
+      "name": "Dame of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-11-dame.webp",
+      "faces": [
+        {
+          "name": "Dame of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-11-dame.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 600,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "dame",
+        "rankIndex": 11
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-11-dame"
+        }
+      }
+    },
+    {
+      "_id": "c988f3261c34d23c",
+      "_key": "!cards.cards!ec237f03ac4084de.c988f3261c34d23c",
+      "name": "Knight of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-12-knight.webp",
+      "faces": [
+        {
+          "name": "Knight of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-12-knight.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 610,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "knight",
+        "rankIndex": 12
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-12-knight"
+        }
+      }
+    },
+    {
+      "_id": "29db7f2256468232",
+      "_key": "!cards.cards!ec237f03ac4084de.29db7f2256468232",
+      "name": "Queen of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-13-queen.webp",
+      "faces": [
+        {
+          "name": "Queen of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-13-queen.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 620,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "queen",
+        "rankIndex": 13
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-13-queen"
+        }
+      }
+    },
+    {
+      "_id": "ea8550786f149421",
+      "_key": "!cards.cards!ec237f03ac4084de.ea8550786f149421",
+      "name": "King of Swords",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/swords-14-king.webp",
+      "faces": [
+        {
+          "name": "King of Swords",
+          "img": "systems/svnsea2e/assets/cards/sorte/swords-14-king.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 630,
+      "system": {
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "king",
+        "rankIndex": 14
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "swords-14-king"
+        }
+      }
+    },
+    {
+      "_id": "1a0943562e69e97b",
+      "_key": "!cards.cards!ec237f03ac4084de.1a0943562e69e97b",
+      "name": "Ace of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-01-ace.webp",
+      "faces": [
+        {
+          "name": "Ace of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-01-ace.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 640,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "ace",
+        "rankIndex": 1
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-01-ace"
+        }
+      }
+    },
+    {
+      "_id": "379d23ffd114e751",
+      "_key": "!cards.cards!ec237f03ac4084de.379d23ffd114e751",
+      "name": "Two of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-02-two.webp",
+      "faces": [
+        {
+          "name": "Two of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-02-two.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 650,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "two",
+        "rankIndex": 2
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-02-two"
+        }
+      }
+    },
+    {
+      "_id": "60fa830d86da2a5c",
+      "_key": "!cards.cards!ec237f03ac4084de.60fa830d86da2a5c",
+      "name": "Three of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-03-three.webp",
+      "faces": [
+        {
+          "name": "Three of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-03-three.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 660,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "three",
+        "rankIndex": 3
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-03-three"
+        }
+      }
+    },
+    {
+      "_id": "685a04415e65daae",
+      "_key": "!cards.cards!ec237f03ac4084de.685a04415e65daae",
+      "name": "Four of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-04-four.webp",
+      "faces": [
+        {
+          "name": "Four of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-04-four.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 670,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "four",
+        "rankIndex": 4
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-04-four"
+        }
+      }
+    },
+    {
+      "_id": "e1d00ed83159fab8",
+      "_key": "!cards.cards!ec237f03ac4084de.e1d00ed83159fab8",
+      "name": "Five of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-05-five.webp",
+      "faces": [
+        {
+          "name": "Five of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-05-five.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 680,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "five",
+        "rankIndex": 5
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-05-five"
+        }
+      }
+    },
+    {
+      "_id": "eba65041680298f6",
+      "_key": "!cards.cards!ec237f03ac4084de.eba65041680298f6",
+      "name": "Six of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-06-six.webp",
+      "faces": [
+        {
+          "name": "Six of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-06-six.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 690,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "six",
+        "rankIndex": 6
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-06-six"
+        }
+      }
+    },
+    {
+      "_id": "d79d897a3ef2d64e",
+      "_key": "!cards.cards!ec237f03ac4084de.d79d897a3ef2d64e",
+      "name": "Seven of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-07-seven.webp",
+      "faces": [
+        {
+          "name": "Seven of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-07-seven.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 700,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "seven",
+        "rankIndex": 7
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-07-seven"
+        }
+      }
+    },
+    {
+      "_id": "27c380a5a28917c4",
+      "_key": "!cards.cards!ec237f03ac4084de.27c380a5a28917c4",
+      "name": "Eight of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-08-eight.webp",
+      "faces": [
+        {
+          "name": "Eight of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-08-eight.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 710,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "eight",
+        "rankIndex": 8
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-08-eight"
+        }
+      }
+    },
+    {
+      "_id": "6dcb86c4509f9439",
+      "_key": "!cards.cards!ec237f03ac4084de.6dcb86c4509f9439",
+      "name": "Nine of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-09-nine.webp",
+      "faces": [
+        {
+          "name": "Nine of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-09-nine.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 720,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "nine",
+        "rankIndex": 9
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-09-nine"
+        }
+      }
+    },
+    {
+      "_id": "04e44f3ba75c31ca",
+      "_key": "!cards.cards!ec237f03ac4084de.04e44f3ba75c31ca",
+      "name": "Ten of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-10-ten.webp",
+      "faces": [
+        {
+          "name": "Ten of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-10-ten.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 730,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "ten",
+        "rankIndex": 10
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-10-ten"
+        }
+      }
+    },
+    {
+      "_id": "3c3718b13c9b8540",
+      "_key": "!cards.cards!ec237f03ac4084de.3c3718b13c9b8540",
+      "name": "Dame of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-11-dame.webp",
+      "faces": [
+        {
+          "name": "Dame of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-11-dame.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 740,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "dame",
+        "rankIndex": 11
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-11-dame"
+        }
+      }
+    },
+    {
+      "_id": "b26614a77399f229",
+      "_key": "!cards.cards!ec237f03ac4084de.b26614a77399f229",
+      "name": "Knight of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-12-knight.webp",
+      "faces": [
+        {
+          "name": "Knight of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-12-knight.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 750,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "knight",
+        "rankIndex": 12
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-12-knight"
+        }
+      }
+    },
+    {
+      "_id": "8316d3c24d07f434",
+      "_key": "!cards.cards!ec237f03ac4084de.8316d3c24d07f434",
+      "name": "Queen of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-13-queen.webp",
+      "faces": [
+        {
+          "name": "Queen of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-13-queen.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 760,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "queen",
+        "rankIndex": 13
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-13-queen"
+        }
+      }
+    },
+    {
+      "_id": "2bf52b118752f67b",
+      "_key": "!cards.cards!ec237f03ac4084de.2bf52b118752f67b",
+      "name": "King of Wands",
+      "type": "sorte",
+      "img": "systems/svnsea2e/assets/cards/sorte/wands-14-king.webp",
+      "faces": [
+        {
+          "name": "King of Wands",
+          "img": "systems/svnsea2e/assets/cards/sorte/wands-14-king.webp"
+        }
+      ],
+      "back": {
+        "name": "Dorso",
+        "img": "systems/svnsea2e/assets/cards/sorte/back.webp"
+      },
+      "face": null,
+      "sort": 770,
+      "system": {
+        "arcana": "minor",
+        "suit": "wands",
+        "rank": "king",
+        "rankIndex": 14
+      },
+      "flags": {
+        "svnsea2e": {
+          "sorteId": "wands-14-king"
+        }
+      }
+    }
+  ],
+  "flags": {}
+}

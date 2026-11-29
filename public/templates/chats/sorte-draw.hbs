@@ -1,0 +1,32 @@
+<div class="svnsea2e sorte-draw{{#if revealed}} is-revealed{{/if}}" data-sorte-id="{{sorteId}}">
+  <header class="sorte-draw__title">{{localize "SORTE.Draw.Title"}}</header>
+
+  <figure class="sorte-draw__card{{#if reversed}} is-reversed{{/if}}">
+    {{#if revealed}}
+      <img class="sorte-draw__face" src="{{face}}" alt="{{name}}">
+    {{else}}
+      <img class="sorte-draw__back" src="{{back}}" alt="{{localize "SORTE.Draw.Hidden"}}">
+    {{/if}}
+  </figure>
+
+  {{#if revealed}}
+    <h4 class="sorte-draw__name">{{name}}</h4>
+    <p class="sorte-draw__orientation">{{orientation}}</p>
+  {{/if}}
+
+  {{#if meaning}}
+    <p class="sorte-draw__meaning"><strong>{{meaningLabel}}:</strong> {{meaning}}</p>
+  {{/if}}
+
+  {{#if discarded}}
+    <p class="sorte-draw__status">{{localize "SORTE.Action.Discard"}}</p>
+  {{/if}}
+
+  <footer class="sorte-draw__actions">
+    <button type="button" data-sorte-action="reveal">{{localize "SORTE.Action.Reveal"}}</button>
+    <button type="button" data-sorte-action="interpret">{{localize "SORTE.Action.Interpret"}}</button>
+    <button type="button" data-sorte-action="discard">{{localize "SORTE.Action.Discard"}}</button>
+    <button type="button" data-sorte-action="pass">{{localize "SORTE.Action.PassTo"}}</button>
+    <button type="button" data-sorte-action="reshuffle">{{localize "SORTE.Action.Reshuffle"}}</button>
+  </footer>
+</div>

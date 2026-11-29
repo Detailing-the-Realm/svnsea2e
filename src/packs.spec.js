@@ -43,11 +43,15 @@ const MODELS = {
   Actor: {
     brute: require('./actor/models/bruteModel').BruteModel,
   },
+  // Cards packs hold core Cards documents (deck, pile, hand); their cards carry the system subtypes.
+  Card: {
+    sorte: require('./card/card-sorte-model').SorteCardModel,
+  },
 };
-const COLLECTION = { Item: 'items', Actor: 'actors' };
+const COLLECTION = { Item: 'items', Actor: 'actors', Cards: 'cards' };
 const TOP_LEVEL = new Set([
   '_id', '_key', 'name', 'type', 'img', 'system', 'effects', 'flags', 'folder', 'sort', 'ownership', '_stats',
-  'items', 'prototypeToken',
+  'items', 'prototypeToken', 'cards', 'description',
 ]);
 
 /** Collect schema violations of `value` against `field` into `errors`. */
@@ -139,10 +143,19 @@ describe('compendium documents', () => {
     if (doc._key !== `!${COLLECTION[pack.type]}!${doc._id}`) errors.push(`_key "${doc._key}" does not match _id`);
     if (typeof doc.name !== 'string' || !doc.name.trim()) errors.push('name missing');
     for (const k of Object.keys(doc)) if (!TOP_LEVEL.has(k)) errors.push(`${k}: unknown top-level key`);
-    if (!(doc.type in manifest.documentTypes[pack.type])) errors.push(`type "${doc.type}" not in documentTypes`);
-    const model = MODELS[pack.type][doc.type];
-    if (!model) errors.push(`type "${doc.type}" has no model in this test`);
-    else check({ kind: 'schema', inner: model.defineSchema(), options: {} }, doc.system ?? {}, 'system', errors);
+    if (pack.type === 'Cards') {
+      // A Cards document (deck, pile or hand) is core: each embedded card is checked against its subtype.
+      for (const card of doc.cards ?? []) {
+        const model = MODELS.Card[card.type];
+        if (!model || !(card.type in manifest.documentTypes.Card)) errors.push(`card "${card.name}" type "${card.type}" not declared`);
+        else check({ kind: 'schema', inner: model.defineSchema(), options: {} }, card.system ?? {}, `card ${card.name}.system`, errors);
+      }
+    } else {
+      if (!(doc.type in manifest.documentTypes[pack.type])) errors.push(`type "${doc.type}" not in documentTypes`);
+      const model = MODELS[pack.type][doc.type];
+      if (!model) errors.push(`type "${doc.type}" has no model in this test`);
+      else check({ kind: 'schema', inner: model.defineSchema(), options: {} }, doc.system ?? {}, 'system', errors);
+    }
     expect(errors).toEqual([]);
   });
 });

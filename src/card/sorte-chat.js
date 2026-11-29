@@ -1,0 +1,194 @@
+// Interactive chat cards for the Carte della Sorte: a drawn card with Reveal, Interpret, Discard,
+// Pass to and Reshuffle. Operations on the shared deck, the discard pile and other hands run on the GM's
+// client: a player's click becomes a query to the active GM, which checks who asked before it acts.
+import { serializeSorteDraw, sorteMeaningKeys } from './sorte-deck-logic.js';
+import {
+  discardSorteCard,
+  drawSorteCards,
+  getDiscardPile,
+  getHand,
+  getSorteDeck,
+  reshuffleSorteDeck,
+  discardPileName,
+} from './sorte-deck.js';
+
+const TEMPLATE = 'systems/svnsea2e/templates/chats/sorte-draw.hbs';
+const ASSETS = 'systems/svnsea2e/assets/cards/sorte';
+const QUERY = 'svnsea2e.sorte';
+const flagOf = (doc, key) => doc.getFlag('svnsea2e', key);
+
+/** Renders the chat card from its state (the state lives in the message flags, shared by everyone). */
+export function renderSorteDraw(state) {
+  const keys = sorteMeaningKeys({ id: state.sorteId, arcana: state.arcana });
+  const meaningKey = keys && (state.reversed ? keys.hubris : keys.virtue);
+  const hasMeaning = Boolean(meaningKey && game.i18n.has(meaningKey));
+  return foundry.applications.handlebars.renderTemplate(TEMPLATE, {
+    ...state,
+    name: game.i18n.localize(`SORTE.Card.${state.sorteId}`),
+    face: `${ASSETS}/${state.sorteId}.webp`,
+    back: `${ASSETS}/back.webp`,
+    orientation: game.i18n.localize(state.reversed ? 'SORTE.Card.Reversed' : 'SORTE.Card.Upright'),
+    meaningLabel: game.i18n.localize(state.reversed ? 'SORTE.Card.Hubris' : 'SORTE.Card.Virtue'),
+    meaning: hasMeaning ? game.i18n.localize(meaningKey) : '',
+  });
+}
+
+/** Posts a drawn card (a Card in `hand`, drawn from `deck`) as an interactive chat message by `author`. */
+export async function postSorteDraw({ card, deck, hand, author }) {
+  const state = {
+    sorteId: flagOf(card, 'sorteId'),
+    arcana: card.system.arcana,
+    ...serializeSorteDraw({ deckId: deck.id, cardId: card.id, reversed: flagOf(card, 'reversed') }),
+    hand: hand.id,
+    revealed: false,
+    discarded: false,
+  };
+  return ChatMessage.create({
+    author: author.id,
+    content: await renderSorteDraw(state),
+    style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+    speaker: ChatMessage.getSpeaker({ user: author }),
+    flags: { svnsea2e: { sorteDraw: state } },
+  });
+}
+
+/** The author of the draw and the GM can act on the card. */
+const canActOn = (message, user) => user.isGM || message.author?.id === user.id;
+
+/** Hides the buttons that this user cannot use on this card. Runs on every render of the message. */
+export function hideSorteActions(message, html) {
+  const state = message.getFlag('svnsea2e', 'sorteDraw');
+  if (!state) return;
+  html.querySelectorAll('[data-sorte-action]').forEach((button) => {
+    const action = button.dataset.sorteAction;
+    const hide =
+      (action !== 'interpret' && !canActOn(message, game.user)) ||
+      (action === 'reveal' && state.revealed) ||
+      ((action === 'reshuffle' || action === 'pass') && !game.user.isGM) ||
+      ((action === 'discard' || action === 'pass') && state.discarded);
+    if (hide) button.remove();
+  });
+}
+
+/** Delegated click handler for the buttons of Sorte chat cards. */
+export function sorteChatHandler() {
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-sorte-action]');
+    if (button) onSorteAction(event, button);
+  });
+}
+
+/** Registers the query that the GM's client answers for player requests. Call once in `init`. */
+export function registerSorteQuery() {
+  CONFIG.queries[QUERY] = (data) => runSorteOperation(data);
+}
+
+/** Draws one card from the deck into the requester's hand and posts it to chat. */
+export function drawSorteToChat() {
+  return request({ action: 'draw' });
+}
+
+async function onSorteAction(event, button) {
+  event.preventDefault();
+  const action = button.dataset.sorteAction;
+
+  // Interpret only opens the meaning on this screen, so anyone can use it.
+  if (action === 'interpret') {
+    button.closest('.sorte-draw')?.classList.toggle('is-open');
+    return;
+  }
+  const messageId = button.closest('[data-message-id]')?.dataset.messageId;
+  if (action === 'pass') {
+    const targetUserId = await pickPlayer();
+    if (!targetUserId) return;
+    return request({ action, messageId, targetUserId });
+  }
+  return request({ action, messageId });
+}
+
+/** Runs on the requester's client. The GM runs the operation itself; a player asks the active GM. */
+async function request(data) {
+  const payload = { ...data, userId: game.user.id };
+  try {
+    if (game.user.isGM) return await runSorteOperation(payload);
+    return await game.users.activeGM.query(QUERY, payload, { timeout: 15000 });
+  } catch (err) {
+    console.error('SVNSEA2E | Sorte operation failed', err);
+    ui.notifications.warn(game.i18n.localize('SORTE.Permission.Denied'));
+  }
+}
+
+/** The operation, executed by the GM. Checks the requester before acting on the shared documents. */
+async function runSorteOperation({ action, messageId, targetUserId, userId }) {
+  const requester = game.users.get(userId);
+  if (!requester) throw new Error('unknown requester');
+
+  if (action === 'draw') {
+    const deck = await getSorteDeck();
+    const hand = await getHand(requester, requester.name);
+    if (!deck || !hand) throw new Error('deck or hand missing');
+    const [card] = await drawSorteCards(deck, hand, 1);
+    return postSorteDraw({ card, deck, hand, author: requester });
+  }
+
+  const message = game.messages.get(messageId);
+  if (!message) throw new Error('message not found');
+  if (!canActOn(message, requester)) throw new Error('not allowed');
+  const state = message.getFlag('svnsea2e', 'sorteDraw');
+
+  if (action === 'reveal') return update(message, { ...state, revealed: true });
+  if (action === 'discard') return discard(message, state);
+  if (action === 'pass') {
+    if (!requester.isGM) throw new Error('only the GM passes cards');
+    return pass(message, state, targetUserId);
+  }
+  if (action === 'reshuffle') {
+    if (!requester.isGM) throw new Error('only the GM reshuffles');
+    const deck = await getSorteDeck();
+    const pile = await getDiscardPile(discardPileName());
+    if (deck && pile) await reshuffleSorteDeck(deck, pile);
+    return;
+  }
+  throw new Error(`unknown action ${action}`);
+}
+
+/** Writes the new state to the message and re-renders its content for everyone. */
+async function update(message, state) {
+  const content = await renderSorteDraw(state);
+  return message.update({ content, 'flags.svnsea2e.sorteDraw': state });
+}
+
+async function discard(message, state) {
+  const hand = game.cards.get(state.hand);
+  const card = hand?.cards.get(state.card);
+  if (!card) throw new Error('card not in hand');
+  const pile = await getDiscardPile(discardPileName());
+  await discardSorteCard(hand, pile, card);
+  return update(message, { ...state, discarded: true });
+}
+
+async function pass(message, state, targetUserId) {
+  const hand = game.cards.get(state.hand);
+  const card = hand?.cards.get(state.card);
+  const user = game.users.get(targetUserId);
+  if (!card || !user) throw new Error('card or target missing');
+  const target = await getHand(user, user.name);
+  await hand.pass(target, [card.id]);
+  // Foundry gives the moved card a new id: find it again by its sorteId flag.
+  const moved = target.cards.filter((c) => flagOf(c, 'sorteId') === state.sorteId).at(-1);
+  return update(message, { ...state, hand: target.id, card: moved?.id ?? null });
+}
+
+/** A small dialog to choose the player who receives the card (shown on the requester's screen). */
+async function pickPlayer() {
+  const options = game.users
+    .filter((u) => !u.isGM)
+    .map((u) => `<option value="${u.id}">${u.name}</option>`)
+    .join('');
+  if (!options) return null;
+  return foundry.applications.api.DialogV2.prompt({
+    window: { title: game.i18n.localize('SORTE.Pass.Title') },
+    content: `<select name="user">${options}</select>`,
+    ok: { label: game.i18n.localize('SORTE.Action.PassTo'), callback: (event, button) => button.form.elements.user.value },
+  });
+}
