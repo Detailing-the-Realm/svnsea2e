@@ -1,10 +1,21 @@
 <div class="svnsea2e-wounds">
-  <h4>{{localize "SVNSEA2E.WoundCard.Dealt" n=wounds target=targetName}}</h4>
+  {{#if crew}}<p class="wounds-crew">{{localize "SVNSEA2E.WoundCard.CrewRoll" crew=crew}}: {{#each dice}}<span class="wounds-die">{{this}}</span> {{/each}}</p>{{/if}}
+  <h4>{{#if ship}}{{localize "SVNSEA2E.WoundCard.DealtShip" n=wounds target=targetName}}{{else}}{{localize "SVNSEA2E.WoundCard.Dealt" n=wounds target=targetName}}{{/if}}</h4>
   {{#if dramatic}}<p>{{localize "SVNSEA2E.WoundCard.Dramatic"}}</p>{{/if}}
   {{#if result}}
     <p><strong>{{#if result.spent}}{{localize "SVNSEA2E.WoundCard.Result" target=targetName p=result.spent w=result.wounds}}{{else}}{{localize "SVNSEA2E.WoundCard.Took" target=targetName w=result.wounds}}{{/if}}</strong></p>
+    {{#if hitCrew}}<p>{{localize "SVNSEA2E.WoundCard.CrewHit" crew=hitCrew}}</p>{{/if}}
+    {{#if sunk}}<p class="ship-sunk" role="status">{{localize "SVNSEA2E.ShipSunk"}}</p>{{/if}}
   {{else}}
     <div class="wounds-take flexrow">
+      {{#if ship}}
+        <label>{{localize "SVNSEA2E.WoundCard.ApplyTo"}}
+          <select name="apply">
+            <option value="hull">{{localize "SVNSEA2E.WoundCard.Hull"}}</option>
+            {{#each crews}}<option value="{{index}}">{{name}}</option>{{/each}}
+          </select>
+        </label>
+      {{/if}}
       {{#if canPrevent}}
         <label>{{localize "SVNSEA2E.WoundCard.Prevent"}}
           <input type="number" name="prevent" min="0" max="{{wounds}}" value="0">

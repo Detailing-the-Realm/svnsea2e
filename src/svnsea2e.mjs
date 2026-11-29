@@ -347,6 +347,7 @@ Hooks.once('setup', function () {
     'nations',
     'traits',
     'shipRoles',
+    'shipOrigins',
     'skills',
     'sorceryTypes',
     'sorceryCats',

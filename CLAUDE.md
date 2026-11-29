@@ -1,0 +1,41 @@
+## Battaglie Navali (Manuale Base, cap. 07 Navigazione)
+
+Le regole navali sono implementate **nativamente** nel sistema. Non si integra `causodes-shipcombat-core`, che è un motore di combattimento spaziale (d100, scudi, power cores) con licenza GPL-3.0. Il manuale vince su qualsiasi altra fonte: non aggiungere meccaniche che il cap. 07 non ha.
+
+### Cosa dice il manuale
+- **Una battaglia navale è una normale Sequenza d'Azione:** Approcci, Tratto + Abilità, Incrementi (10+), iniziativa per numero di Incrementi. Non esiste un'iniziativa navale separata, né d20 o punti azione.
+- **Traccia della nave:**
+  - 5 Colpi = 1 Colpo Critico (6 per un'Origine Castille);
+  - 4 Colpi Critici (5 con il Background Battaglia Famosa) = **Danneggiata**;
+  - il Colpo successivo **affonda** la nave;
+  - una nave Danneggiata non spara e non previene i Colpi.
+- **Ciurme:** l'Equipaggio è 10 (+5 per Eisen), diviso in Ciurme che agiscono come Squadre di Bruti a fine Round. Una Ciurma tira dadi pari alla Forza e spende tutti gli Incrementi su un bersaglio: 1 Incremento = 1 Colpo o 1 Ferita. Ogni Ferita subita toglie 1 di Forza.
+- **Cosa il manuale non ha:**
+  - Classi/taglie con statistiche: sono solo estetiche.
+  - Danni separati a vele, sartiame o scafo: timone, albero e mitraglia sono Conseguenze **narrative**.
+  - Speronamento, tabelle dei danni critici, movimento, vento.
+- **Ruoli a bordo** (Capitano, Nostromo, Cannoniere…): sono solo narrativi. Gli Eroi tirano con i propri Tratti e Abilità.
+- **Origini, Background e Avventure:** sono bonus situazionali che decide il GM (dadi bonus, Ricchezza, Carico). Sono automatizzati solo la traccia (Castille, Battaglia Famosa) e il +1 delle Avventure di combattimento, come opzione nel dialogo della Ciurma.
+
+### Dove sta il codice
+- **Regole pure** in `src/actor/rules.js`: `shipTrack`, `shipDerived`, `shipHitsUpdate`, `crewWoundsUpdate`.
+- **Modello** in `src/actor/models/shipModel.js`: `wounds` = Colpi, `dwounds` = Colpi Critici, più `crews` e `sunk`.
+- **Azione della Ciurma e Colpi sulla nave** in `src/wounds-chat.js` (`crewAttack`, `resolveWounds`). La card delle Ferite viene risolta sul client del GM. Per una nave gli Incrementi di prevenzione li spende il PG del richiedente.
+
+### UI
+Usa solo i design token `--ss-*` (`src/assets/utils/_tokens.scss`): pergamena `#F4EFE6`, oceano `#1B365D`, oro `#C5A059`, cremisi `#8B2635`. `npm run check:design` deve passare.
+
+### Compatibilità
+Il sistema richiede Foundry v14 (ApplicationV2, `CONFIG.queries`, DialogV2).
+
+
+### Scenario E2E Obbligatorio: Battaglie Navali (`causodes-shipcombat-core` + 7th Sea 2e)
+- **File Target:** `tests/e2e/naval-combat.spec.js`
+- **Setup Ambiente di Test (Isolato e Pulito):**
+  - Creare via API Foundry (`page.evaluate`) una Scena temporanea di test (es. `Test Naval Battle Scene`), due attori Nave (`Actor` di tipo `ship`, es. *Galeone Castigliano* e *Brigantino della Fratellanza*) con relativi Token posizionati sulla scena, e almeno un Personaggio assegnato come Capitano/Cannoniere.
+  - Al termine del test (`test.afterAll` / `finally`), eliminare tutti gli attori, token, combattimenti e la scena temporanea per non sporcare il mondo Foundry locale.
+- **Asserzioni Critiche da Verificare:**
+  1. **Avvio Combattimento Navale:** Inizializzazione dell'interfaccia/HUD di `causodes-shipcombat-core` senza errori in console (`console.error` / `pageerror`).
+  2. **Ordine di Iniziativa a Incrementi (Raises):** Esecuzione del tiro di iniziativa/approccio per entrambe le navi e verifica che il `CombatTracker` ordini i turni in base agli **Incrementi (10+)** ottenuti e NON tramite d20.
+  3. **Manovra / Bordata & Calcolo Danni:** Esecuzione di un'azione navale (es. bordata di cannoni o speronamento), verifica del rendering della Chat Card navale con gli Incrementi spesi e verifica dell'aggiornamento corretto dei valori di **Scafo / Ferite della Nave / Equipaggio** sull'attore bersaglio.
+  4. **Visual Regression:** Cattura screenshot della scena con le due navi, l'HUD navale di `causodes-shipcombat-core` restilizzata e la Chat Card della bordata in `tests/screenshots/naval-combat-*.png`.

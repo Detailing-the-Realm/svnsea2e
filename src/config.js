@@ -251,6 +251,19 @@ SVNSEA2E.crewStatuses = {
   mutinous: 'SVNSEA2E.Mutinous',
 };
 
+// Ship Origins (cap. 7); each has a rule hint under SVNSEA2E.ShipOriginHint.<key>
+SVNSEA2E.shipOrigins = {
+  avalon: 'SVNSEA2E.NationAvalon',
+  castille: 'SVNSEA2E.NationCastille',
+  eisen: 'SVNSEA2E.NationEisen',
+  montaigne: 'SVNSEA2E.NationMontaigne',
+  sarmatia: 'SVNSEA2E.NationSarmatia',
+  ussura: 'SVNSEA2E.NationUssura',
+  vesten: 'SVNSEA2E.NationVesten',
+  vodacce: 'SVNSEA2E.NationVodacce',
+  exotic: 'SVNSEA2E.ShipOriginExotic',
+};
+
 SVNSEA2E.artifactTypes = {
   deathtoken: 'SVNSEA2E.DeathToken',
   syrneth: 'SVNSEA2E.Syrneth',

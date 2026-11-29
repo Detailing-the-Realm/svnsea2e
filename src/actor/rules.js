@@ -68,6 +68,26 @@ export function shipDerived(criticals, criticalsMax, crews = []) {
   };
 }
 
+/** Ship Hits track (cap. 7): 5 Hits per Critical Hit (6 for a Castillian ship), 4 Critical Hits (5 with Battaglia Famosa). */
+export function shipTrack({ castille = false, famousBattle = false } = {}) {
+  const hitsPerCritical = castille ? 6 : 5;
+  const criticalsMax = famousBattle ? 5 : 4;
+  return { hitsPerCritical, criticalsMax, hitsMax: hitsPerCritical * criticalsMax };
+}
+
+/** Actor update for `hits` more Hits on a ship: any Hit once she is Damaged (or past the track) sinks her (cap. 7). */
+export function shipHitsUpdate(system, hits) {
+  const update = woundsUpdate(system, hits, 0);
+  if (hits > 0 && (system.damaged || system.wounds.value + hits > system.wounds.max)) update['system.sunk'] = true;
+  return update;
+}
+
+/** Actor update for `wounds` Wounds on one Crew: each Wound is a point of Strength lost, as for a Brute squad. */
+export function crewWoundsUpdate(crews, index, wounds) {
+  const next = crews.map((c, i) => (i === index ? { ...c, strength: Math.max((c.strength ?? 0) - wounds, 0) } : c));
+  return { 'system.crews': next };
+}
+
 /** Hero Points left after paying `cost`, or null when the Hero can't afford it. */
 export function spendHeroPoints(heroPoints, cost) {
   return heroPoints >= cost ? heroPoints - cost : null;

@@ -279,8 +279,9 @@
   opacity: 0.5;
 }
 
-// Ship: Damaged warning and Crews list under the Hits track.
-.ship-damaged {
+// Ship: Damaged / Sunk warning and Crews list under the Hits track.
+.ship-damaged,
+.ship-sunk {
   color: var(--ss-danger);
   font-weight: 700;
   margin: var(--ss-space-1) 0;
@@ -305,6 +306,21 @@
   input.twodigit {
     width: 3em;
     flex: 0 0 auto;
+  }
+
+  // A Crew's end-of-Round action: ocean button with a gold edge, as the sheet headers
+  .crew-act {
+    flex: 0 0 auto;
+    width: auto;
+    color: var(--ss-on-header);
+    background: var(--ss-header-bg);
+    border: 1px solid var(--ss-accent);
+    border-radius: var(--ss-radius-sm);
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   }
 }
 

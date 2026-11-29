@@ -1,5 +1,6 @@
 import ActorSheetSS2e, { editable } from './base.js';
 import { getItems } from '../../helpers.js';
+import { crewAttack } from '../../wounds-chat.js';
 
 /** Crew roles in roster order, with their label keys. */
 const CREW_ROLES = [
@@ -31,8 +32,13 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
       crewAdd: ActorSheetSS2eShip.#onCrewAdd,
       crewDelete: ActorSheetSS2eShip.#onCrewDelete,
       crewRemove: editable('_onRemoveFromCrew'),
+      crewAct: ActorSheetSS2eShip.#onCrewAct,
     },
   };
+
+  static #onCrewAct(event, target) {
+    return crewAttack(this.actor, Number(target.dataset.index));
+  }
 
   static #onCrewAdd() {
     const crews = this.actor.system.toObject().crews;
@@ -68,6 +74,14 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
     sheetData.crewMax = actorData.crewMax;
     sheetData.crewTotal = actorData.crewTotal;
     sheetData.damaged = actorData.damaged;
+    sheetData.sunk = actorData.sunk;
+    sheetData.canFire = !actorData.damaged && !actorData.sunk;
+    sheetData.actorId = this.actor.id;
+    const origins = CONFIG.SVNSEA2E.shipOrigins;
+    sheetData.shipOrigins = Object.values(origins);
+    const origin = actorData.origin?.trim().toLowerCase();
+    const key = Object.keys(origins).find((k) => k === origin || origins[k].toLowerCase() === origin);
+    sheetData.originHint = key ? game.i18n.localize(`SVNSEA2E.ShipOriginHint.${key}`) : '';
   }
 
   /**

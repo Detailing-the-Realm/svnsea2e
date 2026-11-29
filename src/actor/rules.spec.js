@@ -8,6 +8,9 @@ import {
   woundEffects,
   stepCounter,
   shipDerived,
+  shipTrack,
+  shipHitsUpdate,
+  crewWoundsUpdate,
   spendHeroPoints,
   maneuverResult,
   takeWounds,
@@ -141,6 +144,59 @@ describe('shipDerived', () => {
 
   it('sums crew strength', () => {
     expect(shipDerived(0, 4, [{ strength: 7 }, { strength: 3 }]).crewTotal).toBe(10);
+  });
+});
+
+describe('shipTrack', () => {
+  test.each([
+    [{}, 5, 4, 20],
+    [{ castille: true }, 6, 4, 24],
+    [{ famousBattle: true }, 5, 5, 25],
+    [{ castille: true, famousBattle: true }, 6, 5, 30],
+  ])('%p -> %i Hits per Critical, %i Criticals, %i Hits', (opts, perCritical, criticals, hits) => {
+    expect(shipTrack(opts)).toEqual({ hitsPerCritical: perCritical, criticalsMax: criticals, hitsMax: hits });
+  });
+
+  it('keeps one Critical Hit every hitsPerCritical Hits on the track', () => {
+    const { hitsMax, criticalsMax } = shipTrack({ castille: true });
+    expect(dramaticFromWounds(6, hitsMax, criticalsMax)).toBe(1);
+    expect(dramaticFromWounds(5, hitsMax, criticalsMax)).toBe(0);
+  });
+});
+
+describe('shipHitsUpdate', () => {
+  const ship = (value, damaged = false) => ({
+    wounds: { value, max: 20 },
+    dwounds: { value: damaged ? 4 : Math.trunc(value / 5), max: 4 },
+    damaged,
+  });
+
+  it('adds Hits and the Critical Hits they reach', () => {
+    expect(shipHitsUpdate(ship(3), 3)).toEqual({ 'system.wounds.value': 6, 'system.dwounds.value': 1 });
+  });
+
+  it('sinks a Damaged ship on the next Hit', () => {
+    expect(shipHitsUpdate(ship(20, true), 1)['system.sunk']).toBe(true);
+  });
+
+  it('sinks a ship when the Hits go past the track', () => {
+    expect(shipHitsUpdate(ship(18), 3)['system.sunk']).toBe(true);
+  });
+
+  it('does not sink on zero Hits or a Hit that only fills the track', () => {
+    expect(shipHitsUpdate(ship(20, true), 0)['system.sunk']).toBeUndefined();
+    expect(shipHitsUpdate(ship(19), 1)['system.sunk']).toBeUndefined();
+  });
+});
+
+describe('crewWoundsUpdate', () => {
+  const crews = [{ name: 'A', strength: 5 }, { name: 'B', strength: 2 }];
+
+  it('lowers only that Crew, never below 0', () => {
+    expect(crewWoundsUpdate(crews, 1, 3)).toEqual({
+      'system.crews': [{ name: 'A', strength: 5 }, { name: 'B', strength: 0 }],
+    });
+    expect(crews[1].strength).toBe(2);
   });
 });
 

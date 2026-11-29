@@ -2,29 +2,52 @@
 // its Strength left) on one targeted token; the target's owner prevents some with Raises and takes the rest.
 // The card and the target belong to other users, so taking the Wounds runs on the active GM's client,
 // which checks the requester owns the target, like the Sorte cards.
+// At sea (cap. 7) the target can be a ship: Wounds become Hits on her, or Wounds on one of her Crews.
 import { actorFromRef, updateInitiative } from './combat.js';
 import { ActorType } from './enums.js';
-import { takeWounds, woundsUpdate } from './actor/rules.js';
+import { crewWoundsUpdate, shipHitsUpdate, takeWounds, woundsUpdate } from './actor/rules.js';
+import { findBestPartition } from './roll/partition.js';
 
 const TEMPLATE = 'systems/svnsea2e/templates/chats/wounds-card.hbs';
 const QUERY = 'svnsea2e.wounds';
 const stateOf = (message) => message.getFlag('svnsea2e', 'wounds');
 // Raises live on the combatant's own actor (the token's for an unlinked token), where updateInitiative writes.
 const raisesOf = (actor) => actor.system.initiative ?? 0;
+const isShip = (actor) => actor?.type === ActorType.SHIP;
 
 function renderWoundsCard(state) {
   const target = fromUuidSync(state.target);
+  const ship = isShip(target);
+  // A Damaged ship can't avoid enemy fire, so nobody prevents Hits on her
+  const preventable = ship ? !target.system.damaged : target?.type !== ActorType.BRUTE;
   return foundry.applications.handlebars.renderTemplate(TEMPLATE, {
     ...state,
     targetName: target?.name ?? '?',
-    canPrevent: target?.type !== ActorType.BRUTE && state.wounds > 0,
+    canPrevent: preventable && state.wounds > 0,
+    ship,
+    crews: ship ? target.system.crews.map((c, i) => ({ index: i, name: crewName(c, i) })) : [],
+    hitCrew: ship && Number.isInteger(state.result?.crew) ? crewName(target.system.crews[state.result.crew], state.result.crew) : null,
+    sunk: ship && target.system.sunk,
+  });
+}
+
+const crewName = (crew, index) => crew?.name || `${game.i18n.localize('SVNSEA2E.Crew')} ${index + 1}`;
+
+const pickTarget = () => (game.user.targets.size === 1 ? game.user.targets.first().actor : null);
+
+async function postWoundsCard(actor, target, wounds, dramatic, extra = {}) {
+  const state = { target: target.uuid, wounds, dramatic, result: null, ...extra };
+  return ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: await renderWoundsCard(state),
+    flags: { svnsea2e: { wounds: state } },
   });
 }
 
 /** The owner of `actor` inflicts Wounds on the one token they target. */
 export async function inflictWounds(actor) {
   if (!actor?.isOwner) return;
-  const target = game.user.targets.size === 1 ? game.user.targets.first().actor : null;
+  const target = pickTarget();
   if (!target?.system.wounds)
     return ui.notifications.warn('SVNSEA2E.WoundCard.PickTarget', { localize: true });
 
@@ -33,35 +56,63 @@ export async function inflictWounds(actor) {
   if (actor.type !== ActorType.BRUTE) {
     const raises = raisesOf(actor);
     if (raises < 1) return ui.notifications.warn('SVNSEA2E.NotEnoughRaises', { localize: true });
-    const choice = await askRaises(raises);
+    const choice = await askRaises(raises, !isShip(target));
     if (!choice) return;
     wounds = Math.min(Math.max(choice.raises || 1, 1), raises);
     dramatic = choice.firearm ? 1 : 0;
     updateInitiative(actor, raises - wounds);
   }
-  const state = { target: target.uuid, wounds, dramatic, result: null };
-  return ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    content: await renderWoundsCard(state),
-    flags: { svnsea2e: { wounds: state } },
-  });
+  return postWoundsCard(actor, target, wounds, dramatic);
 }
 
-function askRaises(raises) {
+/**
+ * A ship's Crew acts at the end of the Round (cap. 7): it rolls its Strength in dice and spends every Raise
+ * on one target, as Hits with the cannons or as Wounds. A Damaged or sunk ship can't fire.
+ */
+export async function crewAttack(ship, index) {
+  const crew = ship?.system.crews[index];
+  if (!ship?.isOwner || !crew?.strength || ship.system.damaged || ship.system.sunk) return;
+  const target = pickTarget();
+  if (!target?.system.wounds) return ui.notifications.warn('SVNSEA2E.WoundCard.PickTarget', { localize: true });
+  const bonus = await askCrewBonus();
+  if (bonus === null) return;
+
+  const roll = await new Roll(`${crew.strength}d10`).evaluate();
+  if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+  const dice = roll.dice[0].results.map((r) => r.result).sort((a, b) => b - a);
+  const { raises } = findBestPartition(dice, 10);
+  return postWoundsCard(ship, target, raises + bonus, 0, { dice, crew: crewName(crew, index) });
+}
+
+function askRaises(raises, firearm) {
   const t = (key) => game.i18n.localize(`SVNSEA2E.WoundCard.${key}`);
+  const firearmField = firearm
+    ? `<div class="form-group"><label>${t('Firearm')}</label><input type="checkbox" name="firearm"></div>`
+    : '';
   return foundry.applications.api.DialogV2.prompt({
     window: { title: t('Inflict') },
     content: `<div class="form-group"><label>${t('Raises')}</label>
-      <input type="number" name="raises" min="1" max="${raises}" value="${raises}" autofocus></div>
-      <div class="form-group"><label>${t('Firearm')}</label><input type="checkbox" name="firearm"></div>`,
+      <input type="number" name="raises" min="1" max="${raises}" value="${raises}" autofocus></div>${firearmField}`,
     ok: {
       label: t('Inflict'),
       callback: (event, button) => ({
         raises: button.form.elements.raises.valueAsNumber,
-        firearm: button.form.elements.firearm.checked,
+        firearm: !!button.form.elements.firearm?.checked,
       }),
     },
   });
+}
+
+/** +1 Hit or Wound from an Adventure (Riempire il Mare di Spettri, Trascinateli…): the first time each Round. */
+async function askCrewBonus() {
+  const t = (key) => game.i18n.localize(`SVNSEA2E.WoundCard.${key}`);
+  const result = await foundry.applications.api.DialogV2.prompt({
+    window: { title: t('CrewAct') },
+    content: `<div class="form-group"><label>${t('AdventureBonus')}</label><input type="checkbox" name="bonus"></div>`,
+    ok: { label: t('CrewAct'), callback: (event, button) => (button.form.elements.bonus.checked ? 1 : 0) },
+    rejectClose: false,
+  });
+  return result ?? null;
 }
 
 /** Only the target's owners see the controls, and only until the Wounds are taken. */
@@ -80,8 +131,10 @@ export function woundsChatHandler() {
     event.preventDefault();
     button.disabled = true;
     const messageId = button.closest('[data-message-id]')?.dataset.messageId;
-    const prevent = button.closest('.wounds-take')?.querySelector('[name=prevent]')?.valueAsNumber || 0;
-    request({ messageId, prevent }).finally(() => (button.disabled = false));
+    const controls = button.closest('.wounds-take');
+    const prevent = controls?.querySelector('[name=prevent]')?.valueAsNumber || 0;
+    const apply = controls?.querySelector('[name=apply]')?.value ?? 'hull';
+    request({ messageId, prevent, apply }).finally(() => (button.disabled = false));
   });
 }
 
@@ -102,11 +155,29 @@ async function request(data) {
   }
 }
 
+/**
+ * Who spends Raises to prevent the Wounds: the target itself, or for a ship the requester's own Hero
+ * (a ship has no Raises). Nobody for a Brute squad or a Damaged ship.
+ */
+function preventerOf(target, requester) {
+  if (isShip(target)) return target.system.damaged ? null : requester.character ?? null;
+  return target.type === ActorType.BRUTE ? null : target;
+}
+
+/** The ship update for the Wounds taken: Hits on the hull, or Strength lost by a valid Crew index. */
+function shipUpdate(target, apply, wounds) {
+  const index = Number(apply);
+  const crews = target.system.toObject?.().crews ?? target.system.crews;
+  if (apply !== 'hull' && Number.isInteger(index) && index >= 0 && index < crews.length)
+    return { update: crewWoundsUpdate(crews, index, wounds), crew: index };
+  return { update: shipHitsUpdate(target.system, wounds), crew: null };
+}
+
 /** Message ids being resolved right now: a second click (or player) can't apply the Wounds twice. */
 const resolving = new Set();
 
 /** Runs on the GM's client. Exported for tests. */
-export async function resolveWounds({ messageId, prevent, userId }) {
+export async function resolveWounds({ messageId, prevent, apply = 'hull', userId }) {
   const requester = game.users.get(userId);
   const message = game.messages.get(messageId);
   const state = message && stateOf(message);
@@ -116,10 +187,17 @@ export async function resolveWounds({ messageId, prevent, userId }) {
   try {
     const target = await fromUuid(state.target);
     if (!target?.testUserPermission(requester, 'OWNER')) throw new Error('not allowed');
-    const raises = target.type === ActorType.BRUTE ? 0 : raisesOf(target);
+    const preventer = preventerOf(target, requester);
+    const raises = preventer ? raisesOf(preventer) : 0;
     const result = takeWounds({ ...state, prevent: Number(prevent) || 0, raises });
-    if (result.spent) updateInitiative(target, raises - result.spent);
-    await target.update(woundsUpdate(target.system, result.wounds, result.dramatic));
+    if (result.spent) updateInitiative(preventer, raises - result.spent);
+    if (isShip(target)) {
+      const { update, crew } = shipUpdate(target, String(apply), result.wounds);
+      result.crew = crew;
+      await target.update(update);
+    } else {
+      await target.update(woundsUpdate(target.system, result.wounds, result.dramatic));
+    }
     const next = { ...state, result };
     return message.update({ content: await renderWoundsCard(next), 'flags.svnsea2e.wounds': next });
   } finally {
