@@ -26,7 +26,23 @@
         <input type="text" id="system.wealth" name="system.wealth" value="{{wealth}}" placeholder="{{localize 'SVNSEA2E.WealthPts'}}" />
       </div>
     </div>
-    {{> "systems/svnsea2e/templates/actors/parts/actor-wounds.hbs"}}
+    {{> "systems/svnsea2e/templates/actors/parts/actor-wounds.hbs" woundsLabel="SVNSEA2E.Hits"}}
+    {{#if damaged}}<p class="ship-damaged" role="status"><i class="fas fa-triangle-exclamation"></i> {{localize "SVNSEA2E.ShipDamaged"}}</p>{{/if}}
+    <div class="ship-crews">
+      <h3 class="flexrow">
+        <span>{{localize "SVNSEA2E.Crews"}} ({{crewTotal}}/<input type="number" name="system.crewMax" value="{{crewMax}}" min="0" step="1" class="twodigit" aria-label="{{localize 'SVNSEA2E.CrewMax'}}" />)</span>
+        <a class="item-control" data-action="crewAdd" title="{{localize 'SVNSEA2E.Add'}}"><i class="fas fa-plus"></i> {{localize "SVNSEA2E.Add"}}</a>
+      </h3>
+      <ol class="items-list">
+      {{#each crews as |crew i|}}
+        <li class="flexrow">
+          <input type="text" name="system.crews.{{i}}.name" value="{{crew.name}}" placeholder="{{localize 'SVNSEA2E.Crew'}}" />
+          <label>{{localize "SVNSEA2E.Strength"}} <input type="number" name="system.crews.{{i}}.strength" value="{{crew.strength}}" min="0" step="1" class="twodigit" /></label>
+          <a class="item-control" data-action="crewDelete" data-index="{{i}}" title="{{localize 'SVNSEA2E.Delete'}}"><i class="fas fa-trash"></i></a>
+        </li>
+      {{/each}}
+      </ol>
+    </div>
   </header>
   {{!-- Sheet Tab Navigation --}}
   <nav class="sheet-tabs tabs" data-group="primary">

@@ -59,3 +59,11 @@ export function compareInitiative(a, b) {
 export function stepCounter(value, step, max = Infinity) {
   return Math.min(Math.max((value ?? 0) + step, 0), max);
 }
+
+/** A ship is Damaged once every Critical Hit box is taken; the next Hit sinks her (cap. 7). */
+export function shipDerived(criticals, criticalsMax, crews = []) {
+  return {
+    damaged: criticals >= criticalsMax,
+    crewTotal: crews.reduce((sum, c) => sum + (c.strength ?? 0), 0),
+  };
+}

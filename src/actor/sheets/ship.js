@@ -6,7 +6,24 @@ import { getItems } from '../../helpers.js';
  * @extends {ItemSheet}
  */
 export class ActorSheetSS2eShip extends ActorSheetSS2e {
-  static DEFAULT_OPTIONS = { classes: ['ship'] };
+  static DEFAULT_OPTIONS = {
+    classes: ['ship'],
+    actions: {
+      crewAdd: ActorSheetSS2eShip.#onCrewAdd,
+      crewDelete: ActorSheetSS2eShip.#onCrewDelete,
+    },
+  };
+
+  static #onCrewAdd() {
+    const crews = this.actor.system.toObject().crews;
+    return this.actor.update({ 'system.crews': [...crews, { name: '', strength: 0 }] });
+  }
+
+  static #onCrewDelete(event, target) {
+    const crews = this.actor.system.toObject().crews;
+    crews.splice(Number(target.dataset.index), 1);
+    return this.actor.update({ 'system.crews': crews });
+  }
 
   static PARTS = { sheet: { template: 'systems/svnsea2e/templates/actors/ship.hbs' } };
 
@@ -27,6 +44,10 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
     sheetData.class = actorData.class;
     sheetData.crewstatus = actorData.crewstatus;
     sheetData.cargo = actorData.cargo;
+    sheetData.crews = actorData.crews;
+    sheetData.crewMax = actorData.crewMax;
+    sheetData.crewTotal = actorData.crewTotal;
+    sheetData.damaged = actorData.damaged;
   }
 
   /**

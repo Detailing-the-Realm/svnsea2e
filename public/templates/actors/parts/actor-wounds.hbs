@@ -75,7 +75,7 @@
 </div>
 {{else}}
 <div class="flex-group-left wounds">
-  {{localize "SVNSEA2E.Wounds" }}
+  {{#if woundsLabel}}{{localize woundsLabel}}{{else}}{{localize "SVNSEA2E.Wounds"}}{{/if}}
   {{#for 1 wounds.max 1 steps=dwounds.max}}
     {{#iff @remain '!=' 0}}
       {{#iff wounds.value '>=' @index}}

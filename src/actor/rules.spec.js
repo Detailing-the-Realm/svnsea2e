@@ -7,6 +7,7 @@ import {
   terrifyingFear,
   woundEffects,
   stepCounter,
+  shipDerived,
 } from './rules';
 
 describe('villainDerived', () => {
@@ -120,5 +121,19 @@ describe('stepCounter', () => {
     [undefined, 1, 4, 1],
   ])('%p %+i (max %p) -> %i', (value, step, max, expected) => {
     expect(stepCounter(value, step, max)).toBe(expected);
+  });
+});
+
+describe('shipDerived', () => {
+  test.each([
+    [3, 4, false],
+    [4, 4, true],
+    [4, 5, false], // background with 5 Critical Hits
+  ])('%i criticals of %i -> damaged %p', (criticals, max, damaged) => {
+    expect(shipDerived(criticals, max).damaged).toBe(damaged);
+  });
+
+  it('sums crew strength', () => {
+    expect(shipDerived(0, 4, [{ strength: 7 }, { strength: 3 }]).crewTotal).toBe(10);
   });
 });

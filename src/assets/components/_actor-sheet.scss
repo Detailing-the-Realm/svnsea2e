@@ -263,6 +263,30 @@
   font-weight: 700;
 }
 
+// Ship: Damaged warning and Crews list under the Hits track.
+.ship-damaged {
+  color: var(--ss-danger);
+  font-weight: 700;
+  margin: var(--ss-space-1) 0;
+}
+
+.ship-crews {
+  h3 {
+    align-items: center;
+    gap: var(--ss-space-2);
+  }
+
+  li {
+    align-items: center;
+    gap: var(--ss-space-2);
+  }
+
+  input.twodigit {
+    width: 3em;
+    flex: 0 0 auto;
+  }
+}
+
 // Death Spiral: each Dramatic Wound burns hotter; the 4th (Helpless) glows gold.
 .dramatic-wounds .fillable,
 .fillable.red {
