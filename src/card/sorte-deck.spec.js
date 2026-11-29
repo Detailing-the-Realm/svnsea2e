@@ -9,6 +9,7 @@ const {
   drawDistinct,
   orientation,
   isReadingLayout,
+  isFreshReveal,
 } = require('./sorte-deck-logic.js');
 
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'sorte-manifest.json'), 'utf8'));
@@ -95,5 +96,18 @@ describe('drawing', () => {
   test('reading layouts are 1, 3 or 5 positions only', () => {
     expect([1, 3, 5].every(isReadingLayout)).toBe(true);
     expect(isReadingLayout(2)).toBe(false);
+  });
+});
+
+describe('isFreshReveal', () => {
+  test('fires once when a face-down card is revealed', () => {
+    const seen = new Set();
+    expect(isFreshReveal(seen, 'm1', false)).toBe(false);
+    expect(isFreshReveal(seen, 'm1', true)).toBe(true);
+    expect(isFreshReveal(seen, 'm1', true)).toBe(false);
+  });
+
+  test('does not fire for a card first seen already revealed (chat reload)', () => {
+    expect(isFreshReveal(new Set(), 'm2', true)).toBe(false);
   });
 });

@@ -1,7 +1,7 @@
 // Interactive chat cards for the Carte della Sorte: a drawn card with Reveal, Interpret, Discard,
 // Pass to and Reshuffle. Operations on the shared deck, the discard pile and other hands run on the GM's
 // client: a player's click becomes a query to the active GM, which checks who asked before it acts.
-import { serializeSorteDraw, sorteMeaningKeys } from './sorte-deck-logic.js';
+import { isFreshReveal, serializeSorteDraw, sorteMeaningKeys } from './sorte-deck-logic.js';
 import {
   discardSorteCard,
   drawSorteCards,
@@ -30,7 +30,53 @@ export function renderSorteDraw(state) {
     orientation: game.i18n.localize(state.reversed ? 'SORTE.Card.Reversed' : 'SORTE.Card.Upright'),
     meaningLabel: game.i18n.localize(state.reversed ? 'SORTE.Card.Hubris' : 'SORTE.Card.Virtue'),
     meaning: hasMeaning ? game.i18n.localize(meaningKey) : '',
+    isMajor: state.arcana === 'major',
+    badge: state.reversed ? 'hubris' : 'virtue',
   });
+}
+
+/** Plays the optional Major Arcana sound on this client. A missing or broken file stays silent. */
+export function playArcanaSound() {
+  try {
+    const src = game.settings.get('svnsea2e', 'sorteArcanaSoundPath');
+    if (!src || !game.settings.get('svnsea2e', 'playSorteArcanaSound')) return;
+    Promise.resolve(foundry.audio.AudioHelper.play({ src, volume: 0.5, autoplay: true, loop: false }, false)).catch(
+      () => {},
+    );
+  } catch {
+    // Sound is decoration: never let it break the reveal.
+  }
+}
+
+/**
+ * Plays the reveal on a card element: flips it from the back to the face, and for a Major Arcana adds the
+ * golden glow and the sound. The face is in the DOM already, so the flip starts from `.is-flipped`.
+ */
+export function playSorteReveal(card) {
+  if (!card) return;
+  card.classList.add('is-flipped');
+  // The hook can run before Foundry puts the card in the page: wait until it is there, so the turn animates.
+  let frames = 0;
+  const unflip = () => {
+    if (!card.isConnected && ++frames < 30) return requestAnimationFrame(unflip);
+    requestAnimationFrame(() => card.classList.remove('is-flipped'));
+  };
+  requestAnimationFrame(unflip);
+  if (card.dataset.isMajor !== 'true') return;
+  card.classList.add('is-glowing');
+  // A timer, not animationend: with reduced motion no animation runs and the class would stay.
+  // Keep it longer than the 1.2s majorArcanaGlow in _sorte.scss.
+  setTimeout(() => card.classList.remove('is-glowing'), 1300);
+  playArcanaSound();
+}
+
+const seenFaceDown = new Set();
+
+/** Runs on every render of a message: animates the card only on the render that reveals it. */
+export function animateSorteReveal(message, html) {
+  const state = message.getFlag('svnsea2e', 'sorteDraw');
+  if (!state || !isFreshReveal(seenFaceDown, message.id, state.revealed)) return;
+  playSorteReveal(html.querySelector('.sorte-card'));
 }
 
 /** Posts a drawn card (a Card in `hand`, drawn from `deck`) as an interactive chat message by `author`. */
@@ -38,6 +84,7 @@ export async function postSorteDraw({ card, deck, hand, author }) {
   const state = {
     sorteId: flagOf(card, 'sorteId'),
     arcana: card.system.arcana,
+    suit: card.system.suit,
     ...serializeSorteDraw({ deckId: deck.id, cardId: card.id, reversed: flagOf(card, 'reversed') }),
     hand: hand.id,
     revealed: false,
@@ -63,6 +110,7 @@ export function hideSorteActions(message, html) {
     const action = button.dataset.sorteAction;
     const hide =
       (action !== 'interpret' && !canActOn(message, game.user)) ||
+      (action === 'interpret' && !state.revealed) ||
       (action === 'reveal' && state.revealed) ||
       ((action === 'reshuffle' || action === 'pass') && !game.user.isGM) ||
       ((action === 'discard' || action === 'pass') && state.discarded);
@@ -183,7 +231,7 @@ async function pass(message, state, targetUserId) {
 async function pickPlayer() {
   const options = game.users
     .filter((u) => !u.isGM)
-    .map((u) => `<option value="${u.id}">${u.name}</option>`)
+    .map((u) => `<option value="${u.id}">${foundry.utils.escapeHTML(u.name)}</option>`)
     .join('');
   if (!options) return null;
   return foundry.applications.api.DialogV2.prompt({

@@ -64,3 +64,15 @@ export function orientation(count, random = Math.random, reversedChance = 0.5) {
 export function isReadingLayout(positions) {
   return SORTE_READING_LAYOUTS.includes(positions);
 }
+
+/**
+ * True once, when a card this client saw face down is now revealed. `seen` is the client's Set of face-down ids:
+ * re-renders and chat reloads of an already revealed card return false, so the flip does not replay.
+ */
+export function isFreshReveal(seen, id, revealed) {
+  if (!revealed) {
+    seen.add(id);
+    return false;
+  }
+  return seen.delete(id);
+}

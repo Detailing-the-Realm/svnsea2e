@@ -53,7 +53,7 @@ import { ItemSheetSS2eStory } from './item/sheets/story.js';
 
 import { chatEventHandler, hideBuyDice } from './eventhandler.js';
 import { SorteCardModel } from './card/card-sorte-model.js';
-import { hideSorteActions, registerSorteQuery, sorteChatHandler } from './card/sorte-chat.js';
+import { animateSorteReveal, hideSorteActions, registerSorteQuery, sorteChatHandler } from './card/sorte-chat.js';
 import { SorteReadingApp } from './card/sorte-reading-app.js';
 import { compareInitiative } from './actor/rules.js';
 import { resetRaisesForRound, spendRaise } from './combat.js';
@@ -392,6 +392,7 @@ Hooks.on('preCreateActor', function (document, entity, options, userId) {
 
 Hooks.on('renderChatMessageHTML', hideBuyDice);
 Hooks.on('renderChatMessageHTML', hideSorteActions);
+Hooks.on('renderChatMessageHTML', animateSorteReveal);
 Hooks.on('renderChatMessageHTML', hideWoundsControls);
 
 // Entry point to the Sorte from the Cards sidebar: opens the reading of Fate.

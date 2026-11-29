@@ -1,22 +1,32 @@
 <div class="svnsea2e sorte-draw{{#if revealed}} is-revealed{{/if}}" data-sorte-id="{{sorteId}}">
   <header class="sorte-draw__title">{{localize "SORTE.Draw.Title"}}</header>
 
-  <figure class="sorte-draw__card{{#if reversed}} is-reversed{{/if}}">
+  <div class="sorte-draw__body">
+    {{!-- The face is rendered only once revealed, so a face-down card never puts its image in the page. --}}
+    <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}{{#unless revealed}} is-flipped{{/unless}}" data-is-major="{{#if isMajor}}true{{else}}false{{/if}}" data-suit="{{suit}}">
+      <span class="card-inner">
+        {{#if revealed}}
+          <img class="card-front" src="{{face}}" alt="{{name}}">
+          <img class="card-back" src="{{back}}" alt="">
+        {{else}}
+          <img class="card-back" src="{{back}}" alt="{{localize "SORTE.Draw.Hidden"}}">
+        {{/if}}
+      </span>
+    </span>
+
     {{#if revealed}}
-      <img class="sorte-draw__face" src="{{face}}" alt="{{name}}">
-    {{else}}
-      <img class="sorte-draw__back" src="{{back}}" alt="{{localize "SORTE.Draw.Hidden"}}">
+      <div class="sorte-draw__info">
+        <h4 class="sorte-draw__name">{{name}}</h4>
+        <p class="sorte-draw__orientation">{{orientation}}</p>
+        {{#if isMajor}}
+          <span class="sorte-badge sorte-badge--{{badge}}">{{meaningLabel}}</span>
+        {{/if}}
+        {{#if meaning}}
+          <p class="sorte-draw__meaning">{{meaning}}</p>
+        {{/if}}
+      </div>
     {{/if}}
-  </figure>
-
-  {{#if revealed}}
-    <h4 class="sorte-draw__name">{{name}}</h4>
-    <p class="sorte-draw__orientation">{{orientation}}</p>
-  {{/if}}
-
-  {{#if meaning}}
-    <p class="sorte-draw__meaning"><strong>{{meaningLabel}}:</strong> {{meaning}}</p>
-  {{/if}}
+  </div>
 
   {{#if discarded}}
     <p class="sorte-draw__status">{{localize "SORTE.Action.Discard"}}</p>
