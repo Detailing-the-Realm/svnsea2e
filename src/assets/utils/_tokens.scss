@@ -57,6 +57,18 @@
   --ss-fs-lg: 1.2rem;
   --ss-fs-xl: 1.5rem;
   --ss-fs-2xl: 2rem;
+
+  // Carte della Sorte
+  --ss-virtue: #2e6f40;
+  --ss-hubris: #7a1c24;
+  --ss-card-radius: 10px;
+  --ss-card-panel: rgba(244, 239, 230, 0.94);
+  --ss-glow-1: 0 0 15px rgba(197, 160, 89, 0.7);
+  --ss-glow-2: 0 0 30px rgba(245, 215, 130, 0.4);
+  --ss-suit-coins: #b8902f;
+  --ss-suit-cups: #2c5f8a;
+  --ss-suit-swords: #6b7280;
+  --ss-suit-wands: #6b4a2b;
 }
 
 // Dark mode follows Foundry v13's own theme setting (.theme-dark on body or on the app).
@@ -72,6 +84,7 @@
   --ss-text-muted: #b5ae9f;
   --ss-heading: #a9c1e4;
   --ss-danger: #e07482;
+  --ss-card-panel: #161920;
   --ss-header-bg: var(--ss-ocean-dk);
   --ss-header-border: #0b1729;
   --ss-line: rgba(197, 160, 89, 0.22);

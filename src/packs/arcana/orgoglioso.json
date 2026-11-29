@@ -6,6 +6,11 @@
     "description": "<p>Ottiene un Punto Eroe quando rifiuta un aiuto, per esempio i Dadi Bonus offerti da un alleato.</p>",
     "infosource": "Manuale Base, cap. 3"
   },
+  "flags": {
+    "svnsea2e": {
+      "arcana": "major-18-the-glyph"
+    }
+  },
   "effects": [],
   "_key": "!items!76556f39db00b778"
 }

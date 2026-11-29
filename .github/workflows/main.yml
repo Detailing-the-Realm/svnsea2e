@@ -60,6 +60,9 @@ jobs:
       - name: Build System
         run: yarn build
 
+      - name: Design gates (listeners, scoping, contrast)
+        run: node tools/check-design.mjs
+
       - name: Prepare release manifest
         run: |
           node <<'NODE'

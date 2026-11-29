@@ -1,4 +1,4 @@
-import { updateInitiative } from './combat.js';
+import { actorFromRef, updateInitiative } from './combat.js';
 import { ActorType } from './enums.js';
 import { isRepeatedManeuver, maneuverResult } from './actor/rules.js';
 
@@ -18,6 +18,12 @@ export function chatEventHandler() {
 export function hideBuyDice(message, html) {
   if (!game.user.isGM || message.getFlag('svnsea2e', 'diceBought'))
     html.querySelector('.gm-buy-dice')?.remove();
+}
+
+/** Hide "Add to initiative tracker" from users who do not own the actor: they cannot update it. */
+export function hideTrackerAdd(message, html) {
+  const button = html.querySelector('.initiative-tracker-add');
+  if (button && !actorFromRef(button.dataset.actor)?.isOwner) button.remove();
 }
 
 /** Message ids whose dice are being bought right now (blocks a fast second click). */
@@ -49,15 +55,15 @@ function _onAddToInitiativeTracker(event, target) {
   event.stopPropagation();
   event.preventDefault();
 
-  const dataset = target.dataset;
-
-  updateInitiative(dataset.actor, dataset.raise);
+  const actor = actorFromRef(target.dataset.actor);
+  if (!actor?.isOwner) return;
+  updateInitiative(actor, target.dataset.raise);
 }
 
 /** A Maneuver button: spend the Raises, track it against repeats this Round, post the effect. */
 async function _onManeuver(event, target) {
   event.preventDefault();
-  const actor = game.actors.get(target.dataset.actor);
+  const actor = actorFromRef(target.dataset.actor);
   if (!actor?.isOwner) return;
   const key = target.dataset.maneuver;
   const raises = actor.system.initiative ?? 0;
@@ -70,7 +76,7 @@ async function _onManeuver(event, target) {
   if (isRepeatedManeuver(actor.getFlag('svnsea2e', 'lastManeuver'), key, round))
     return ui.notifications.warn('SVNSEA2E.ManeuverRepeated', { localize: true });
 
-  updateInitiative(actor.id, raises - result.cost);
+  updateInitiative(actor, raises - result.cost);
   await actor.setFlag('svnsea2e', 'lastManeuver', { key, round });
   const name = game.i18n.localize(CONFIG.SVNSEA2E.maneuvers[key]);
   const parts = [];

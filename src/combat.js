@@ -1,46 +1,49 @@
 import { raiseAfterSpend } from './actor/rules.js';
 
-export function updateInitiative(actorId, raise) {
-  const nRaise = parseFloat(raise);
-  const activeCombat = game.combats.filter((combat) => combat.active);
+/**
+ * The combatants that stand for `actor`: an unlinked token's actor is only its own combatant, a world actor
+ * every combatant of its linked tokens. Two copies of the same monster keep their own Raises.
+ */
+const isCombatantOf = (actor) => (c) =>
+  actor.isToken ? c.tokenId === actor.token?.id : c.actorId === actor.id && (!c.token || c.token.actorLink);
 
-  if (activeCombat.length > 0) {
-    activeCombat.forEach((combat) => {
-      const actors = combat.combatants.filter((c) => c.actorId === actorId);
+/** An actor from a chat card: a uuid (token actors too), or a bare id on cards posted before uuids. */
+export const actorFromRef = (ref) => (ref?.includes('.') ? fromUuidSync(ref) : game.actors.get(ref));
 
-      if (actors.length > 0) {
-        combat.combatants
-          .filter((c) => c.actorId === actorId)
-          .map((c) => {
-            c.update({ initiative: parseFloat(nRaise) });
-          });
-      }
-    });
-  }
+/** Sets the Raises of an actor: on its combatants in every active combat and on the actor itself. */
+export function updateInitiative(actor, raise) {
+  if (!actor) return;
+  const initiative = parseFloat(raise);
+  for (const combat of game.combats.filter((c) => c.active))
+    for (const combatant of combat.combatants.filter(isCombatantOf(actor))) combatant.update({ initiative });
+  actor.update({ system: { initiative } });
+}
 
-  game.actors
-    .filter((a) => a.id === actorId)
-    .forEach((a) => {
-      a.update({system: { initiative: nRaise }});
-    });
+/**
+ * An Approach roll in combat sets the Raises by itself, but only while the actor has none this Round:
+ * a later roll must not overwrite Raises still being spent. The chat button still sets them by hand.
+ */
+export function setRaisesFromRoll(actor, raises) {
+  const combatants = game.combats.filter((c) => c.active).flatMap((c) => c.combatants.filter(isCombatantOf(actor)));
+  if (combatants.length && combatants.every((c) => !(c.initiative > 0))) updateInitiative(actor, raises);
 }
 
 /**
  * The owner spends one raise of this combatant only; ownership is re-checked here, not only in the UI.
- * The actor side goes to the base actor, the same place updateInitiative (rolls, maneuvers) writes.
+ * The actor side goes to the combatant's own actor (the token's for an unlinked token), as updateInitiative.
  */
 export function spendRaise(c) {
   const next = c?.isOwner ? raiseAfterSpend(c.initiative) : null;
   if (next === null) return;
   c.update({ initiative: next });
-  game.actors.get(c.actorId)?.update({ system: { initiative: next } });
+  c.actor?.update({ system: { initiative: next } });
 }
 
 /** A new Round starts with no raises: one GM (the active one) zeroes every combatant and its actor. */
 export function resetRaisesForRound(combat) {
   if (!game.users.activeGM?.isSelf) return;
   combat.updateEmbeddedDocuments('Combatant', combat.combatants.map((c) => ({ _id: c.id, initiative: 0 })));
-  for (const c of combat.combatants) game.actors.get(c.actorId)?.update({ system: { initiative: 0 } });
+  for (const c of combat.combatants) c.actor?.update({ system: { initiative: 0 } });
 }
 
 /** Who the combat HUD shows: a player their own combatants, the GM (who owns everyone) only whoever acts now. */

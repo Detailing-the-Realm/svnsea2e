@@ -6,6 +6,11 @@
     "description": "<p>Ottiene un Punto Eroe quando torna indietro per un compagno caduto o non vuole abbandonare un ferito.</p>",
     "infosource": "Manuale Base, cap. 3"
   },
+  "flags": {
+    "svnsea2e": {
+      "arcana": "major-09-the-war"
+    }
+  },
   "effects": [],
   "_key": "!items!10ac4709f7e0177d"
 }

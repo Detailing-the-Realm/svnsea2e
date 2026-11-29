@@ -2,6 +2,8 @@
   <ol class="items-list">
     <li class="flexrow item-header advantage">
         <h3 class="item-name flexrow">{{localize 'SVNSEA2E.Advantage'}}</h3>
+        {{!-- No name: the filter is view state, not actor data --}}
+        <input type="search" class="advantage-filter" placeholder="{{localize 'SVNSEA2E.FilterAdvantages'}}" aria-label="{{localize 'SVNSEA2E.FilterAdvantages'}}" />
         <div class="item-controls">
             <a class="item-control item-create" data-action="itemCreate" title="{{localize 'SVNSEA2E.AddAdvantage'}}" data-type="advantage" {{#each section.dataset as |v k|}}data-{{k}}="{{v}}"{{/each}}>
                 <i class="fas fa-plus"></i> {{localize "SVNSEA2E.Add"}}
@@ -9,9 +11,9 @@
         </div>
     </li>
     {{#each advantages as |item id|}}
-      <li class="item flexrow advantage" data-item-id="{{item._id}}">
+      <li class="item flexrow advantage" data-item-id="{{item._id}}" data-action="itemSummary">
         <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
-        <h4 class="item-name" data-action="itemSummary">{{item.name}}{{#if item.system.knack}}<span title="{{localize 'SVNSEA2E.Knack'}}"><i class="fas fa-award"></i></span>{{/if}}{{#if item.system.innate}}<span title="{{localize 'SVNSEA2E.Innate'}}"><i class="fas fa-male"></i></span>{{/if}}</h4>
+        <h4 class="item-name"><i class="fas fa-chevron-right item-chevron"></i> {{item.name}}{{#if item.system.knack}}<span title="{{localize 'SVNSEA2E.Knack'}}"><i class="fas fa-award"></i></span>{{/if}}{{#if item.system.innate}}<span title="{{localize 'SVNSEA2E.Innate'}}"><i class="fas fa-male"></i></span>{{/if}}</h4>
         <div class="item-controls">
           <a class="item-control item-edit" data-action="itemEdit" title="{{item.editlabel}}"><i class="fas fa-edit"></i></a>
           <a class="item-control item-delete" data-action="itemDelete" title="{{item.deletelabel}}"><i class="fas fa-trash"></i></a>

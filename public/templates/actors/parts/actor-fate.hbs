@@ -3,6 +3,11 @@
     <li class="flexrow item-header story">
       <h3 class="item-name flexrow">{{localize "SVNSEA2E.Virtue"}}</h3>
       <div class="item-controls">
+        {{#if canDrawArcana}}
+        <a class="item-control draw-arcana" data-action="drawArcana" title="{{localize 'SVNSEA2E.DrawArcana'}}">
+          <i class="fas fa-star"></i> {{localize "SVNSEA2E.DrawArcana"}}
+        </a>
+        {{/if}}
         <a class="item-control item-create" data-action="itemCreate" title="{{localize 'SVNSEA2E.AddVirtue'}}" data-type="virtue" {{#each section.dataset as |v k|}}data-{{k}}="{{v}}" {{/each}}>
         <i class="fas fa-plus"></i> {{localize "SVNSEA2E.Add"}}
         </a>

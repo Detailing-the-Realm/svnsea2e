@@ -5,6 +5,7 @@ import { getAllPackAdvantages } from '../../helpers.js';
 import { spendHeroPoints, stepCounter } from '../rules.js';
 import { backgroundAllowedFor } from '../../apps/character-creator/rules.js';
 import { roll } from '../../roll/roll.js';
+import { drawArcana } from '../../card/arcana-draw.js';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -42,7 +43,11 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       itemCreate: editable('_onItemCreate'),
       itemEdit: editable('_onItemEdit'),
       itemDelete: editable('_onItemDelete'),
-      itemSummary: editable('_onItemSummary'),
+      // Reading a description changes nothing, so observers can open it too
+      itemSummary: function (event, target) {
+        return this._onItemSummary(event, target);
+      },
+      drawArcana: editable('_onDrawArcana'),
       heroRoll: editable('_onHeroRoll'),
       villainRoll: editable('_onVillainRoll'),
       fillCircle: editable('_processCircle'),
@@ -156,6 +161,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       isVillain: actor.type === ActorType.VILLAIN,
       isMonster: actor.type === ActorType.MONSTER,
       isNotBrute: actor.type !== ActorType.BRUTE,
+      canDrawArcana: this.isEditable && [ActorType.PLAYER, ActorType.HERO].includes(actor.type),
       hasSkills: typeof actorData.skills !== 'undefined',
       hasLanguages: typeof actorData.languages !== 'undefined',
       config: CONFIG.SVNSEA2E,
@@ -260,11 +266,51 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
         callback: (event, tabs, active) => (this._activeTab = active),
       }).bind(this.element);
     }
+
+    // Advantage filter: view state, kept across the re-renders that every change to the actor causes.
+    const filter = this.element.querySelector('.advantage-filter');
+    if (filter) {
+      filter.value = this._advantageFilter ?? '';
+      filter.addEventListener('input', () => this._applyAdvantageFilter(filter.value));
+      // The form submits on change: a field without a name has nothing to submit
+      filter.addEventListener('change', (event) => event.stopPropagation());
+      this._applyAdvantageFilter(filter.value);
+    }
+
+    // Reopen the descriptions that were open before the re-render, without animating them again.
+    for (const id of this._expanded) {
+      const li = this.element.querySelector(`li.item[data-item-id="${id}"]`);
+      if (li) await this._showSummary(li, false);
+      else this._expanded.delete(id);
+    }
+  }
+
+  /** Item ids whose description is open on this sheet. */
+  _expanded = new Set();
+
+  _applyAdvantageFilter(value) {
+    this._advantageFilter = value;
+    const query = value.trim().toLocaleLowerCase();
+    for (const li of this.element.querySelectorAll('li.item.advantage')) {
+      const name = this.actor.items.get(li.dataset.itemId)?.name.toLocaleLowerCase() ?? '';
+      li.hidden = !name.includes(query);
+    }
+  }
+
+  async _onDrawArcana() {
+    // A double click would run two draws that both see no Arcana yet and both create them
+    if (this._drawingArcana) return;
+    this._drawingArcana = true;
+    try {
+      await drawArcana(this.actor);
+    } finally {
+      this._drawingArcana = false;
+    }
   }
 
   _onInitiativeStep(event, target) {
     const initiative = Math.max((this.actor.system.initiative || 0) + Number(target.dataset.step), 0);
-    updateInitiative(this.actor.id, initiative);
+    updateInitiative(this.actor, initiative);
   }
 
   /* -------------------------------------------- */
@@ -479,18 +525,43 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
   async _onItemSummary(event, target) {
     event.preventDefault();
     const li = target.closest('.item');
-    const item = this.actor.items.get(li.dataset.itemId);
+    // A click inside the open description (a link, selecting text) must not close it
+    if (event.target.closest('.item-summary')) return;
+    if (li.classList.contains('expanded')) return this._hideSummary(li);
+    return this._showSummary(li, true);
+  }
 
-    // Toggle summary
-    if (li.classList.toggle('expanded')) {
-      const chatData = await item.getChatData({ secrets: this.actor.isOwner });
-      li.insertAdjacentHTML(
-        'beforeend',
-        `<div class="item-summary">${chatData.description}<div class="item-metdata">${chatData.metadatahtml}</div></div>`,
+  async _showSummary(li, animate) {
+    const item = this.actor.items.get(li.dataset.itemId);
+    if (!item || li.classList.contains('expanded')) return;
+    li.classList.add('expanded');
+    this._expanded.add(item.id);
+    const chatData = await item.getChatData({ secrets: this.actor.isOwner });
+    li.insertAdjacentHTML(
+      'beforeend',
+      `<div class="item-summary">${chatData.description}<div class="item-metdata">${chatData.metadatahtml}</div></div>`,
+    );
+    const summary = li.querySelector('.item-summary');
+    if (animate && !reducedMotion())
+      summary.animate(
+        [{ height: '0px', opacity: 0 }, { height: `${summary.scrollHeight}px`, opacity: 1 }],
+        { duration: 200, easing: 'ease-out' },
       );
-    } else {
-      li.querySelector('.item-summary')?.remove();
-    }
+  }
+
+  async _hideSummary(li) {
+    li.classList.remove('expanded');
+    this._expanded.delete(li.dataset.itemId);
+    const summary = li.querySelector('.item-summary');
+    if (!summary) return;
+    if (!reducedMotion())
+      await summary
+        .animate([{ height: `${summary.scrollHeight}px`, opacity: 1 }, { height: '0px', opacity: 0 }], {
+          duration: 200,
+          easing: 'ease-in',
+        })
+        .finished.catch(() => {});
+    summary.remove();
   }
 
   /* -------------------------------------------- */
@@ -518,6 +589,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       );
     }
 
+    const data = item.toObject();
     if (item.type === 'background') {
       if (!backgroundAllowedFor(item.system.nation, this.actor.system.nation)) {
         return ui.notifications.error(
@@ -533,22 +605,26 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
         );
       }
 
-      // Process background drops.
-      await this._processBackgroundDrop(item);
+      // Process background drops, and remember which skills really went up for a later removal.
+      const raised = await this._processBackgroundDrop(item);
+      foundry.utils.setProperty(data, 'flags.svnsea2e.raisedSkills', raised);
     }
-    // Create the owned item
-    return await this.actor.createEmbeddedDocuments('Item', [item.toObject()]);
+    return this.actor.createEmbeddedDocuments('Item', [data]);
   }
 
-  async _updateBackgroundSkills(item, adj) {
-    const actorData = this.actor.system;
-    const updateData = item.system.skills.reduce((updateData, skill) => {
-      const skillAdjustment = actorData.skills[skill].value + adj;
-      const skillValue = Math.max(Math.min(skillAdjustment, 5), 0);
-      return { ...updateData, [`system.skills.${skill}.value`]: skillValue };
-    }, {});
-
-    await this.actor.update(updateData);
+  /** Adds `adj` to each skill, kept in 0..5. Returns the skills that really changed. */
+  async _updateBackgroundSkills(skills, adj) {
+    const updateData = {};
+    const changed = [];
+    for (const skill of skills) {
+      const value = this.actor.system.skills[skill].value;
+      const next = stepCounter(value, adj, 5);
+      if (next === value) continue;
+      updateData[`system.skills.${skill}.value`] = next;
+      changed.push(skill);
+    }
+    if (changed.length) await this.actor.update(updateData);
+    return changed;
   }
 
   /* -------------------------------------------- */
@@ -560,18 +636,16 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    */
   async _processBackgroundDrop(item) {
     const backgroundData = item.system;
+    // Index only (names): the matching document is loaded below, one per advantage.
+    const packAdvantages = await getAllPackAdvantages();
+    const sameName = (a, b) => a.toLowerCase() === b.toLowerCase();
 
     // Go through all the advantages on the background and find the matching
-    // Advantage Item and add it to the actor.
+    // Advantage Item (world first, then compendiums) and add it to the actor.
     for (const bAdvantage of backgroundData.advantages) {
-      const gameAdvantage = game.items.find(
-        (gItem) => gItem.name === bAdvantage,
-      );
-      const packAdvantages = await getAllPackAdvantages();
-      const packAdvantage = packAdvantages.find(
-        (pa) => pa.name.toLowerCase() === bAdvantage.toLowerCase(),
-      );
-      const assignedAdvantage = gameAdvantage || packAdvantage || null;
+      const gameAdvantage = game.items.find((i) => i.type === 'advantage' && sameName(i.name, bAdvantage));
+      const packEntry = gameAdvantage ? null : packAdvantages.find((pa) => sameName(pa.name, bAdvantage));
+      const assignedAdvantage = gameAdvantage ?? (packEntry ? await fromUuid(packEntry.uuid) : null);
 
       // If no source advantage was found, send the user an alert.
       if (!assignedAdvantage) {
@@ -604,7 +678,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       ]);
     }
     // Apply the skills.
-    await this._updateBackgroundSkills(item, 1);
+    return this._updateBackgroundSkills(backgroundData.skills, 1);
   }
 
   /* -------------------------------------------- */
@@ -615,7 +689,8 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * @param itemData data for the item that is being deleted
    */
   async _processBackgroundDelete(item) {
-    await this._updateBackgroundSkills(item, -1);
+    // Take back only what the drop added; backgrounds dropped before this flag existed fall back to all skills.
+    await this._updateBackgroundSkills(item.getFlag('svnsea2e', 'raisedSkills') ?? item.system.skills, -1);
 
     const advantageIds = (await this._getAdvantages())
       .filter((adv) => item.system.advantages.includes(adv.name))
@@ -811,6 +886,8 @@ function rollDialog(title, content, onRoll, onFail = null) {
     buttons,
   });
 }
+
+const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 /** Highest value `get` returns among the user's targeted tokens, 0 with no target. */
 function maxOverTargets(get) {

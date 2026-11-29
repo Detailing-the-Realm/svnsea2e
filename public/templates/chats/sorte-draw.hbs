@@ -1,27 +1,46 @@
-<div class="svnsea2e sorte-draw{{#if revealed}} is-revealed{{/if}}" data-sorte-id="{{sorteId}}">
+<div class="svnsea2e sorte-draw{{#if revealed}} is-revealed{{/if}}{{#if arcanaDraw}} is-open{{/if}}" data-sorte-id="{{sorteId}}">
   <header class="sorte-draw__title">{{localize "SORTE.Draw.Title"}}</header>
 
-  <figure class="sorte-draw__card{{#if reversed}} is-reversed{{/if}}">
+  <div class="sorte-draw__body">
+    {{!-- The face is rendered only once revealed, so a face-down card never puts its image in the page. --}}
+    <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}{{#unless revealed}} is-flipped{{/unless}}" data-suit="{{suit}}">
+      <span class="card-inner">
+        {{#if revealed}}
+          <img class="card-front" src="{{face}}" alt="{{name}}">
+          <img class="card-back" src="{{back}}" alt="">
+        {{else}}
+          <img class="card-back" src="{{back}}" alt="{{localize "SORTE.Draw.Hidden"}}">
+        {{/if}}
+      </span>
+    </span>
+
     {{#if revealed}}
-      <img class="sorte-draw__face" src="{{face}}" alt="{{name}}">
-    {{else}}
-      <img class="sorte-draw__back" src="{{back}}" alt="{{localize "SORTE.Draw.Hidden"}}">
+      <div class="sorte-draw__info">
+        <h4 class="sorte-draw__name">{{name}}</h4>
+        <p class="sorte-draw__orientation">{{orientation}}</p>
+        {{#if arcanaDraw}}
+          {{!-- A hero's Arcana draw: the card gives both its Virtue and its Hubris --}}
+          <span class="sorte-badge sorte-badge--virtue">{{localize "SORTE.Card.Virtue"}}</span>
+          <p class="sorte-draw__meaning">{{arcanaDraw.virtue}}</p>
+          <span class="sorte-badge sorte-badge--hubris">{{localize "SORTE.Card.Hubris"}}</span>
+          <p class="sorte-draw__meaning">{{arcanaDraw.hubris}}</p>
+        {{else}}
+          {{#if isMajor}}
+            <span class="sorte-badge sorte-badge--{{#if reversed}}hubris{{else}}virtue{{/if}}">{{meaningLabel}}</span>
+          {{/if}}
+          {{#if meaning}}
+            <p class="sorte-draw__meaning">{{meaning}}</p>
+          {{/if}}
+        {{/if}}
+      </div>
     {{/if}}
-  </figure>
-
-  {{#if revealed}}
-    <h4 class="sorte-draw__name">{{name}}</h4>
-    <p class="sorte-draw__orientation">{{orientation}}</p>
-  {{/if}}
-
-  {{#if meaning}}
-    <p class="sorte-draw__meaning"><strong>{{meaningLabel}}:</strong> {{meaning}}</p>
-  {{/if}}
+  </div>
 
   {{#if discarded}}
     <p class="sorte-draw__status">{{localize "SORTE.Action.Discard"}}</p>
   {{/if}}
 
+  {{#unless arcanaDraw}}
   <footer class="sorte-draw__actions">
     <button type="button" data-sorte-action="reveal">{{localize "SORTE.Action.Reveal"}}</button>
     <button type="button" data-sorte-action="interpret">{{localize "SORTE.Action.Interpret"}}</button>
@@ -29,4 +48,5 @@
     <button type="button" data-sorte-action="pass">{{localize "SORTE.Action.PassTo"}}</button>
     <button type="button" data-sorte-action="reshuffle">{{localize "SORTE.Action.Reshuffle"}}</button>
   </footer>
+  {{/unless}}
 </div>

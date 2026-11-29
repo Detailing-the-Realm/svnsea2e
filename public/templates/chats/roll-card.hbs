@@ -38,16 +38,16 @@
       </div>
     </div>
   </div>
-  <button class="initiative-tracker-add" data-raise="{{ raises }}" data-actor="{{ actor.id }}">
+  <button class="initiative-tracker-add" data-raise="{{ raises }}" data-actor="{{ actor.uuid }}">
     {{ localize "SVNSEA2E.AddToInitiativeTracker" }}
   </button>
-  <button type="button" data-wounds-action="inflict" data-actor="{{ actor.id }}">
+  <button type="button" data-wounds-action="inflict" data-actor="{{ actor.uuid }}">
     {{ localize "SVNSEA2E.WoundCard.Inflict" }}
   </button>
   {{#if maneuvers}}
   <div class="duel-maneuvers flexrow" role="group" aria-label="{{localize 'SVNSEA2E.Maneuvers'}}">
     {{#each maneuvers as |label key|}}
-      <button type="button" class="duel-maneuver" data-maneuver="{{key}}" data-actor="{{ ../actor.id }}">{{localize label}}</button>
+      <button type="button" class="duel-maneuver" data-maneuver="{{key}}" data-actor="{{ ../actor.uuid }}">{{localize label}}</button>
     {{/each}}
   </div>
   {{/if}}

@@ -1,20 +1,45 @@
-import { updateInitiative, resetRaisesForRound, spendRaise, hudCombatants } from './combat.js';
+import { actorFromRef, updateInitiative, resetRaisesForRound, spendRaise, hudCombatants, setRaisesFromRoll } from './combat.js';
 
 describe('updateInitiative', () => {
   it('still updates the fight when a combatant has lost its actor', () => {
-    const mine = { actorId: 'a1', update: jest.fn() };
+    const mine = { actorId: 'a1', token: { actorLink: true }, update: jest.fn() };
     const orphan = { actorId: 'gone', actor: null, update: jest.fn() };
-    const actorUpdate = jest.fn();
-    global.game = {
-      combats: [{ active: true, combatants: [orphan, mine] }],
-      actors: [{ id: 'a1', update: actorUpdate }],
-    };
+    const actor = { id: 'a1', isToken: false, update: jest.fn() };
+    global.game = { combats: [{ active: true, combatants: [orphan, mine] }] };
 
-    updateInitiative('a1', '3');
+    updateInitiative(actor, '3');
 
     expect(mine.update).toHaveBeenCalledWith({ initiative: 3 });
     expect(orphan.update).not.toHaveBeenCalled();
-    expect(actorUpdate).toHaveBeenCalledWith({ system: { initiative: 3 } });
+    expect(actor.update).toHaveBeenCalledWith({ system: { initiative: 3 } });
+  });
+
+  it('two unlinked copies of one monster keep their own Raises', () => {
+    const wolf1 = { actorId: 'wolf', tokenId: 't1', token: { actorLink: false }, update: jest.fn() };
+    const wolf2 = { actorId: 'wolf', tokenId: 't2', token: { actorLink: false }, update: jest.fn() };
+    const tokenActor = { id: 'wolf', isToken: true, token: { id: 't1' }, update: jest.fn() };
+    const baseActor = { id: 'wolf', isToken: false, update: jest.fn() };
+    global.game = { combats: [{ active: true, combatants: [wolf1, wolf2] }] };
+
+    updateInitiative(tokenActor, 4);
+    expect(wolf1.update).toHaveBeenCalledWith({ initiative: 4 });
+    expect(wolf2.update).not.toHaveBeenCalled();
+    expect(tokenActor.update).toHaveBeenCalledWith({ system: { initiative: 4 } });
+
+    // The base actor's sheet does not reach unlinked tokens
+    updateInitiative(baseActor, 2);
+    expect(wolf2.update).not.toHaveBeenCalled();
+  });
+});
+
+describe('actorFromRef', () => {
+  it('reads a uuid, or a bare id from cards posted before uuids', () => {
+    const a1 = { id: 'a1' };
+    global.fromUuidSync = jest.fn(() => 'token actor');
+    global.game = { actors: new Map([['a1', a1]]) };
+    expect(actorFromRef('Scene.s.Token.t.Actor.a1')).toBe('token actor');
+    expect(actorFromRef('a1')).toBe(a1);
+    expect(actorFromRef(undefined)).toBeUndefined();
   });
 });
 
@@ -22,10 +47,10 @@ describe('resetRaisesForRound', () => {
   const mk = (isSelf) => {
     const a1 = { update: jest.fn() };
     const combat = {
-      combatants: [{ id: 'c1', actorId: 'a1' }, { id: 'c2', actorId: 'gone' }],
+      combatants: [{ id: 'c1', actorId: 'a1', actor: a1 }, { id: 'c2', actorId: 'gone', actor: null }],
       updateEmbeddedDocuments: jest.fn(),
     };
-    global.game = { users: { activeGM: { isSelf } }, actors: new Map([['a1', a1]]) };
+    global.game = { users: { activeGM: { isSelf } } };
     return { combat, a1 };
   };
 
@@ -51,11 +76,10 @@ describe('spendRaise', () => {
   let actor;
   beforeEach(() => {
     actor = { update: jest.fn() };
-    global.game = { actors: new Map([['a1', actor]]) };
   });
-  const mk = (initiative, isOwner = true) => ({ initiative, isOwner, actorId: 'a1', update: jest.fn() });
+  const mk = (initiative, isOwner = true) => ({ initiative, isOwner, actorId: 'a1', actor, update: jest.fn() });
 
-  it('spends one raise on this combatant only, and on the base actor like updateInitiative', () => {
+  it('spends one raise on this combatant only, and on its own actor like updateInitiative', () => {
     const c = mk(3);
     const twin = mk(3);
     spendRaise(c);
@@ -90,5 +114,36 @@ describe('hudCombatants', () => {
 
   it('shows nothing without an active fight', () => {
     expect(hudCombatants(null, { isGM: false })).toEqual([]);
+  });
+});
+
+describe('setRaisesFromRoll', () => {
+  const actor = { id: 'a1', isToken: false };
+  const mk = (initiative, active = true) => {
+    const c = { actorId: 'a1', token: { actorLink: true }, initiative, update: jest.fn() };
+    actor.update = jest.fn();
+    global.game = { combats: [{ active, combatants: [c] }] };
+    return { c, actorUpdate: actor.update };
+  };
+
+  test.each([[null], [0]])('sets the Raises when the actor has none yet (%p)', (initiative) => {
+    const { c, actorUpdate } = mk(initiative);
+    setRaisesFromRoll(actor, 3);
+    expect(c.update).toHaveBeenCalledWith({ initiative: 3 });
+    expect(actorUpdate).toHaveBeenCalledWith({ system: { initiative: 3 } });
+  });
+
+  test('does not overwrite Raises still being spent this Round', () => {
+    const { c, actorUpdate } = mk(2);
+    setRaisesFromRoll(actor, 5);
+    expect(c.update).not.toHaveBeenCalled();
+    expect(actorUpdate).not.toHaveBeenCalled();
+  });
+
+  test('does nothing out of combat', () => {
+    const { c, actorUpdate } = mk(null, false);
+    setRaisesFromRoll(actor, 3);
+    expect(c.update).not.toHaveBeenCalled();
+    expect(actorUpdate).not.toHaveBeenCalled();
   });
 });

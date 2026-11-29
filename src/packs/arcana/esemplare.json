@@ -6,6 +6,11 @@
     "description": "<p><em>Il Ritrovo.</em> L'Eroe e un altro Eroe nella Scena uniscono gli Incrementi del Round in una riserva comune.</p>",
     "infosource": "Manuale Base, cap. 3"
   },
+  "flags": {
+    "svnsea2e": {
+      "arcana": "major-16-reunion"
+    }
+  },
   "effects": [],
   "_key": "!items!f35df30e7dd82960"
 }

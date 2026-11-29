@@ -10,9 +10,6 @@
         "requireConfigFile": false,
         "sourceType": "module"
     },
-    "plugins": [
-        "jsdoc"
-    ],
     "rules": {
     }
 }

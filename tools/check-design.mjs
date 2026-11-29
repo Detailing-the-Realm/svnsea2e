@@ -24,14 +24,16 @@ const selectorStrings = [
 // Foundry core binds these inside system templates.
 const core = ['sheet-tabs', 'sheet-body', 'tab', 'editor', 'item', 'item-name', 'items-list'];
 // toggled at runtime, or emitted by Foundry's {{editor}} helper, not literal in templates
-const generatedByJs = new Set(['expanded', 'inventory-header', 'editor']);
-const dynamicData = new Set(['data-role']); // ship.hbs writes data-{{k}} from role.dataset
+const generatedByJs = new Set(['expanded', 'inventory-header', 'editor', 'item-summary']);
+// data-role: ship.hbs writes data-{{k}} from role.dataset; data-message-id: Foundry core, on each chat message
+const dynamicData = new Set(['data-role', 'data-message-id']);
 const classes = new Set(core);
 for (const s of selectorStrings) for (const m of s.matchAll(/\.([\w-]+)/g)) classes.add(m[1]);
 const hbsClassAttr = [...hbs.matchAll(/class="([^"]*)"/g)].map((m) => m[1]).join(' ');
 for (const c of classes) {
   if (generatedByJs.has(c)) continue;
-  if (!new RegExp(`(^|[\\s"])${c}([\\s"]|$)`).test(' ' + hbsClassAttr + ' ')) fail(`.${c} used by JS but absent from templates`);
+  // `}` / `{` count as boundaries: class="sorte-card{{#if x}} is-x{{/if}}"
+  if (!new RegExp(`(^|[\\s"}])${c}([\\s"{]|$)`).test(' ' + hbsClassAttr + ' ')) fail(`.${c} used by JS but absent from templates`);
 }
 // data-* attributes JS reads through dataset
 for (const a of new Set([...js.matchAll(/dataset\.(\w+)/g)].map((m) => m[1]))) {
@@ -43,7 +45,7 @@ console.log(`  checked ${classes.size} classes`);
 // ---- Gate 3: scoping ---------------------------------------------------------
 console.log('Gate 3: scoping');
 const css = readFileSync('dist/svnsea2e.css', 'utf8');
-const roots = /\.svnsea2e\b|\.svnsea2e-roll\b|#svnsea-toolbox\b/;
+const roots = /\.svnsea2e\b|\.svnsea2e-roll\b|#svnsea-toolbox\b|#svnsea-combat-hud\b/;
 const root = postcss.parse(css);
 let rules = 0;
 root.walkRules((r) => {

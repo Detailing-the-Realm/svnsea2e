@@ -64,3 +64,38 @@ export function orientation(count, random = Math.random, reversedChance = 0.5) {
 export function isReadingLayout(positions) {
   return SORTE_READING_LAYOUTS.includes(positions);
 }
+
+/**
+ * True once, when a card this client saw face down is now revealed. `seen` is the client's Set of face-down ids:
+ * re-renders and chat reloads of an already revealed card return false, so the flip does not replay.
+ */
+export function isFreshReveal(seen, id, revealed) {
+  if (!revealed) {
+    seen.add(id);
+    return false;
+  }
+  return seen.delete(id);
+}
+
+/**
+ * Virtue and Hubris of each Arcano, from items flagged `flags.svnsea2e.arcana`. Only complete pairs are
+ * kept; the first entry of a kind wins (world items come before compendium entries).
+ */
+export function arcanaPairs(entries) {
+  const pairs = {};
+  for (const e of entries) {
+    const id = e.flags?.svnsea2e?.arcana;
+    if (!id || !['virtue', 'hubris'].includes(e.type)) continue;
+    pairs[id] ??= {};
+    pairs[id][e.type] ??= e;
+  }
+  return Object.fromEntries(Object.entries(pairs).filter(([, p]) => p.virtue && p.hubris));
+}
+
+/** One Arcano at random from `arcanaPairs`: { sorteId, virtue, hubris }, or null when there is none. */
+export function pickArcana(pairs, random = Math.random) {
+  const ids = Object.keys(pairs);
+  if (!ids.length) return null;
+  const sorteId = ids[Math.floor(random() * ids.length)];
+  return { sorteId, ...pairs[sorteId] };
+}

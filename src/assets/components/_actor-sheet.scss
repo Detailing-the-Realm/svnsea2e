@@ -82,6 +82,17 @@
   > label {
     text-align: center;
   }
+
+  // Hero Points, Wealth, Initiative: label and control centered in the panel.
+  &:not(.corruption) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    > label i {
+      margin-right: 0.3em;
+    }
+  }
 }
 
 // Hero Points are the currency of heroism: give them the gold frame.

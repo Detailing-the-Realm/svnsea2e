@@ -9,9 +9,18 @@
 
   <div class="sorte-reading__spread">
     {{#each cards}}
-      <figure class="sorte-reading__slot{{#if reversed}} is-reversed{{/if}}">
+      <figure class="sorte-reading__slot">
         <button type="button" data-action="flip" data-index="{{index}}">
-          <img src="{{#if revealed}}{{face}}{{else}}{{back}}{{/if}}" alt="{{#if revealed}}{{name}}{{else}}{{localize "SORTE.Draw.Hidden"}}{{/if}}">
+          <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}{{#unless revealed}} is-flipped{{/unless}}" data-suit="{{suit}}">
+            <span class="card-inner">
+              {{#if revealed}}
+                <img class="card-front" src="{{face}}" alt="{{name}}">
+                <img class="card-back" src="{{back}}" alt="">
+              {{else}}
+                <img class="card-back" src="{{back}}" alt="{{localize "SORTE.Draw.Hidden"}}">
+              {{/if}}
+            </span>
+          </span>
         </button>
         {{#if revealed}}
           <figcaption>{{name}} · {{orientation}}</figcaption>

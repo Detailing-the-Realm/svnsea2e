@@ -9,4 +9,23 @@ export const registerSystemSettings = function () {
     type: String,
     default: 0,
   });
+
+  // Carte della Sorte: optional sound when a Major Arcana is revealed. Per client, so each player chooses.
+  game.settings.register('svnsea2e', 'playSorteArcanaSound', {
+    name: 'SORTE.Settings.Sound.Name',
+    hint: 'SORTE.Settings.Sound.Hint',
+    scope: 'client',
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+  game.settings.register('svnsea2e', 'sorteArcanaSoundPath', {
+    name: 'SORTE.Settings.SoundPath.Name',
+    hint: 'SORTE.Settings.SoundPath.Hint',
+    scope: 'client',
+    config: true,
+    type: String,
+    filePicker: 'audio',
+    default: 'sounds/notify.wav',
+  });
 };

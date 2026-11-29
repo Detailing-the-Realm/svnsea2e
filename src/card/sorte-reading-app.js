@@ -2,17 +2,21 @@
 // and published to chat. Reading does not use up the cards: the deck is only read.
 import { drawDistinct, isReadingLayout, orientation, SORTE_READING_LAYOUTS } from './sorte-deck-logic.js';
 import { SORTE_PACK } from './sorte-deck.js';
-import { drawSorteToChat } from './sorte-chat.js';
+import { drawSorteToChat, playSorteReveal } from './sorte-chat.js';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const ASSETS = 'systems/svnsea2e/assets/cards/sorte';
 const TEMPLATE_CHAT = 'systems/svnsea2e/templates/chats/sorte-reading.hbs';
 
+/** The compendium deck, loaded once: its content never changes during a session. */
+let packDeck;
+
 /** The cards a reading can draw from: the world deck if the GM has one, otherwise the compendium deck. */
 async function readingPool() {
   const worldDeck = game.cards.find((c) => c.type === 'deck' && c.getFlag('svnsea2e', 'sorteDeck'));
-  const deck = worldDeck ?? (await game.packs.get(SORTE_PACK)?.getDocuments())?.[0];
-  return (deck?.cards ?? []).map((c) => ({ sorteId: c.getFlag('svnsea2e', 'sorteId'), arcana: c.system.arcana }));
+  if (!worldDeck) packDeck ??= (await game.packs.get(SORTE_PACK)?.getDocuments())?.[0];
+  const deck = worldDeck ?? packDeck;
+  return (deck?.cards ?? []).map((c) => ({ sorteId: c.getFlag('svnsea2e', 'sorteId'), arcana: c.system.arcana, suit: c.system.suit }));
 }
 
 const orientationKey = (reversed) => (reversed ? 'SORTE.Card.Reversed' : 'SORTE.Card.Upright');
@@ -23,7 +27,7 @@ export class SorteReadingApp extends HandlebarsApplicationMixin(ApplicationV2) {
     tag: 'div',
     classes: ['svnsea2e', 'sorte-reading-app'],
     window: { title: 'SORTE.Reading.Title', resizable: true },
-    position: { width: 640, height: 'auto' },
+    position: { width: 1050, height: 'auto' },
     actions: {
       setLayout: SorteReadingApp.#onSetLayout,
       draw: SorteReadingApp.#onDraw,
@@ -38,13 +42,14 @@ export class SorteReadingApp extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   #layout = 3;
-  #spread = []; // { sorteId, reversed, revealed }
+  #spread = []; // { sorteId, arcana, suit, reversed, revealed }
+  #justRevealed = null; // index of the card to animate on the next render
 
   async _prepareContext() {
     return {
       layouts: SORTE_READING_LAYOUTS.map((value) => ({
         value,
-        label: game.i18n.localize('SORTE.Reading.Positions', { count: value }),
+        label: game.i18n.localize(value === 1 ? 'SORTE.Reading.PositionOne' : 'SORTE.Reading.Positions', { count: value }),
         active: value === this.#layout,
       })),
       cards: this.#spread.map((card, index) => ({
@@ -54,8 +59,16 @@ export class SorteReadingApp extends HandlebarsApplicationMixin(ApplicationV2) {
         face: `${ASSETS}/${card.sorteId}.webp`,
         back: `${ASSETS}/back.webp`,
         orientation: game.i18n.localize(orientationKey(card.reversed)),
+        isMajor: card.arcana === 'major',
       })),
     };
+  }
+
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    if (this.#justRevealed === null) return;
+    playSorteReveal(this.element.querySelector(`[data-index="${this.#justRevealed}"] .sorte-card`));
+    this.#justRevealed = null;
   }
 
   static #onSetLayout(event, target) {
@@ -71,7 +84,7 @@ export class SorteReadingApp extends HandlebarsApplicationMixin(ApplicationV2) {
     if (pool.length < this.#layout) return ui.notifications.warn(game.i18n.localize('SORTE.Reading.Empty'));
     const picked = drawDistinct(pool, this.#layout);
     const turned = orientation(this.#layout);
-    this.#spread = picked.map((card, i) => ({ sorteId: card.sorteId, reversed: turned[i], revealed: false }));
+    this.#spread = picked.map((card, i) => ({ ...card, reversed: turned[i], revealed: false }));
     this.render();
   }
 
@@ -79,6 +92,7 @@ export class SorteReadingApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const card = this.#spread[Number(target.dataset.index)];
     if (!card) return;
     card.revealed = !card.revealed;
+    this.#justRevealed = card.revealed ? Number(target.dataset.index) : null;
     this.render();
   }
 
@@ -95,6 +109,7 @@ export class SorteReadingApp extends HandlebarsApplicationMixin(ApplicationV2) {
       img: `${ASSETS}/${card.sorteId}.webp`,
       name: game.i18n.localize(`SORTE.Card.${card.sorteId}`),
       orientation: game.i18n.localize(orientationKey(card.reversed)),
+      isMajor: card.arcana === 'major',
     }));
     const content = await foundry.applications.handlebars.renderTemplate(TEMPLATE_CHAT, {
       title: game.i18n.localize('SORTE.Reading.Title'),

@@ -6,6 +6,11 @@
     "description": "<p><em>Il Diavolo.</em> Dopo che un Malvagio ha speso Incrementi per un'Azione, l'Azione fallisce ma gli Incrementi restano spesi.</p>",
     "infosource": "Manuale Base, cap. 3"
   },
+  "flags": {
+    "svnsea2e": {
+      "arcana": "major-05-the-devil"
+    }
+  },
   "effects": [],
   "_key": "!items!f25ce22c0a44c578"
 }

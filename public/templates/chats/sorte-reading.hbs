@@ -2,8 +2,10 @@
   <header class="sorte-reading-chat__title">{{title}}</header>
   <ol class="sorte-reading-chat__cards">
     {{#each cards}}
-      <li class="sorte-reading-chat__card{{#if reversed}} is-reversed{{/if}}">
-        <img src="{{img}}" alt="{{name}}">
+      <li class="sorte-reading-chat__card">
+        <span class="sorte-card{{#if reversed}} is-reversed{{/if}}{{#if isMajor}} is-major-arcana{{/if}}" data-suit="{{suit}}">
+          <span class="card-inner"><img class="card-front" src="{{img}}" alt="{{name}}"></span>
+        </span>
         <span class="sorte-reading-chat__name">{{name}}</span>
         <em class="sorte-reading-chat__orientation">{{orientation}}</em>
       </li>

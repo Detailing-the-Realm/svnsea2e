@@ -8,7 +8,8 @@ const secretSocietySchema = {
   ...template_schema_base(),
   concern: new HTMLField(),
   earnfavor: new HTMLField(),
-  callupon: new StringField(),
+  // HTMLField: the server strips scripts from what a player types in the rich text editor
+  callupon: new HTMLField(),
   favor: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
 };
 
