@@ -41,6 +41,9 @@
   <button class="initiative-tracker-add" data-raise="{{ raises }}" data-actor="{{ actor.id }}">
     {{ localize "SVNSEA2E.AddToInitiativeTracker" }}
   </button>
+  <button type="button" data-wounds-action="inflict" data-actor="{{ actor.id }}">
+    {{ localize "SVNSEA2E.WoundCard.Inflict" }}
+  </button>
   {{#if maneuvers}}
   <div class="duel-maneuvers flexrow" role="group" aria-label="{{localize 'SVNSEA2E.Maneuvers'}}">
     {{#each maneuvers as |label key|}}

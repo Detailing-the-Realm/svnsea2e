@@ -94,6 +94,28 @@ export function isRepeatedManeuver(last, key, round) {
   return last?.key === key && last?.round === round;
 }
 
+/**
+ * Wounds a target takes (cap. 4): it prevents them 1:1 with Raises, in one single spend.
+ * A firearm's Dramatic Wound can't be prevented.
+ */
+export function takeWounds({ wounds, dramatic = 0, prevent = 0, raises = 0 }) {
+  const spent = Math.max(0, Math.min(prevent, wounds, raises));
+  return { spent, wounds: wounds - spent, dramatic };
+}
+
+/**
+ * Actor update for `wounds` more Wounds and `dramatic` more Dramatic Wounds. Dramatic Wounds are
+ * written explicitly (the track's ones plus the extra), so Actor._preUpdate doesn't recount them.
+ * Brutes have no Dramatic Wounds: a Wound is a point of Strength lost.
+ */
+export function woundsUpdate(system, wounds, dramatic) {
+  const value = Math.min(system.wounds.value + wounds, system.wounds.max);
+  if (!system.dwounds) return { 'system.wounds.value': value };
+  const { dwounds } = system;
+  const reached = Math.max(dramaticFromWounds(value, system.wounds.max, dwounds.max), dwounds.value);
+  return { 'system.wounds.value': value, 'system.dwounds.value': Math.min(reached + dramatic, dwounds.max) };
+}
+
 /** Raises left after the owner spends one, or null when there is none to spend. */
 export function raiseAfterSpend(initiative) {
   return initiative > 0 ? initiative - 1 : null;

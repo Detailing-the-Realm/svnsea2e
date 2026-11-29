@@ -57,6 +57,7 @@ import { hideSorteActions, registerSorteQuery, sorteChatHandler } from './card/s
 import { SorteReadingApp } from './card/sorte-reading-app.js';
 import { compareInitiative } from './actor/rules.js';
 import { resetRaisesForRound, spendRaise } from './combat.js';
+import { hideWoundsControls, inflictWounds, registerWoundsQuery, woundsChatHandler } from './wounds-chat.js';
 import { ItemSheetSS2eHubris } from './item/sheets/hubris.js';
 import { ItemSheetSS2eVirtue } from './item/sheets/virtue.js';
 import * as migrations from './migration.js';
@@ -311,6 +312,8 @@ Hooks.once('ready', async function () {
   chatEventHandler();
   sorteChatHandler();
   registerSorteQuery();
+  woundsChatHandler();
+  registerWoundsQuery();
 
   game.svnsea2e.toolbox.render(true);
 });
@@ -381,6 +384,7 @@ Hooks.on('preCreateActor', function (document, entity, options, userId) {
 
 Hooks.on('renderChatMessageHTML', hideBuyDice);
 Hooks.on('renderChatMessageHTML', hideSorteActions);
+Hooks.on('renderChatMessageHTML', hideWoundsControls);
 
 // Entry point to the Sorte from the Cards sidebar: opens the reading of Fate.
 Hooks.on('renderCardsDirectory', (app) => {
@@ -401,13 +405,21 @@ Hooks.on('updateCombat', (combat, changes, options) => {
   if ('round' in changes && options.direction === 1) resetRaisesForRound(combat);
 });
 
-Hooks.on('getCombatantContextOptions', (app, options) => {
+// V14 names this hook after the app class (get{Class}ContextOptions), not after the Combatant
+Hooks.on('getCombatTrackerContextOptions', (app, options) => {
   const combatant = (li) => app.viewed?.combatants.get(li.dataset.combatantId);
   options.push({
     label: 'SVNSEA2E.SpendRaise',
     icon: 'fa-solid fa-bolt',
     visible: (li) => combatant(li)?.isOwner && combatant(li).initiative > 0,
     onClick: (event, li) => spendRaise(combatant(li)),
+  });
+  // Brute squads don't roll, so this is where they attack
+  options.push({
+    label: 'SVNSEA2E.WoundCard.Inflict',
+    icon: 'fa-solid fa-burst',
+    visible: (li) => combatant(li)?.isOwner,
+    onClick: (event, li) => inflictWounds(combatant(li).actor),
   });
 });
 
