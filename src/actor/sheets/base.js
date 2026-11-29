@@ -103,7 +103,8 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     if (item.type === 'story') {
       const actsDone = stepCounter(item.system.actsDone, step, item.system.acts);
       const update = { 'system.actsDone': actsDone };
-      if (actsDone === item.system.acts && actsDone > 0) update['system.status'] = 'complete';
+      if (this.actor.type !== 'playercharacter' && actsDone === item.system.acts && actsDone > 0)
+        update['system.status'] = 'complete';
       return item.update(update);
     }
     return item.update({ 'system.favor': stepCounter(item.system.favor, step) });

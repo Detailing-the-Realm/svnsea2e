@@ -45,30 +45,75 @@
   {{/each}}
   </ol>
 {{#if isPlayerCharacter}}
-  <ol class="items-list">
-    <li class="flexrow item-header story">
-      <h3 class="item-name flexrow">{{localize "SVNSEA2E.Stories"}}</h3>
-      <div class="item-controls">
-        <a class="item-control item-create" data-action="itemCreate" title="{{localize 'SVNSEA2E.AddStory'}}" data-type="story" {{#each section.dataset as |v k|}}data-{{k}}="{{v}}" {{/each}}>
-          <i class="fas fa-plus"></i> {{localize "SVNSEA2E.Add"}}
-        </a>
-      </div>
-    </li>
-  {{#each stories as |item id|}}
-    <li class="item flexrow story" data-item-id="{{item._id}}">
-      <div class="item-image"><img src="{{ item.img }}" title="{{ item.name }}" /></div>
-      <h4 class="item-name" data-action="itemSummary">{{ item.name }}</h4>
-      <span class="flavor tag"><strong>{{localize 'SVNSEA2E.Steps'}}</strong>:
-        <a class="item-step" data-action="itemStep" data-step="-1" aria-label="{{localize 'SVNSEA2E.Decrease'}}"><i class="fas fa-minus"></i></a>
-        {{item.system.actsDone}}/{{item.system.acts}}
-        <a class="item-step" data-action="itemStep" data-step="1" aria-label="{{localize 'SVNSEA2E.Increase'}}"><i class="fas fa-plus"></i></a></span>
-      <div class="item-controls">
-        <a class="item-control item-edit" data-action="itemEdit" title="{{ item.editlabel }}"><i class="fas fa-edit"></i></a>
-        <a class="item-control item-delete" data-action="itemDelete" title="{{ item.deletelabel }}"><i class="fas fa-trash"></i></a>
-      </div>
-    </li>
-  {{/each}}
-  </ol>
+  <section class="personal-stories">
+    <h3>{{localize "SVNSEA2E.PersonalStory.Title"}}</h3>
+    <p>{{localize "SVNSEA2E.PersonalStory.Hint"}}</p>
+    {{#if editable}}
+    <span title="{{#unless canCreateStory}}{{localize 'SVNSEA2E.PersonalStory.Limit'}}{{/unless}}">
+      <button type="button" data-action="storyCreate" {{#unless canCreateStory}}disabled{{/unless}}>
+        <i class="fas fa-plus"></i> {{localize "SVNSEA2E.PersonalStory.New"}}
+      </button>
+    </span>
+    {{/if}}
+    <div class="story-cards">
+      {{#each activeStories}}
+      <article class="story-card item" data-item-id="{{item.id}}">
+        <h4>{{localize "SVNSEA2E.PersonalStory.Story"}} {{index}}: {{item.name}}</h4>
+        <p>{{localize "SVNSEA2E.PersonalStory.Reward"}}: {{item.system.rewardLabel}}</p>
+        <p>{{localize "SVNSEA2E.PersonalStory.CompletedActs"}}: {{item.system.actsDone}} / {{item.system.acts}}</p>
+        <div class="story-ticks">
+          {{#each ticks}}
+          <button type="button" data-action="storyTick" data-tick="{{number}}" aria-label="{{localize 'SVNSEA2E.PersonalStory.Act'}} {{number}}" aria-pressed="{{#if checked}}true{{else}}false{{/if}}" {{#unless ../../editable}}disabled{{/unless}}>{{#if checked}}✓{{else}}{{number}}{{/if}}</button>
+          {{/each}}
+        </div>
+        {{#if ../editable}}
+        <div class="story-actions">
+          <button type="button" data-action="itemEdit">{{localize "SVNSEA2E.PersonalStory.Edit"}}</button>
+          <button type="button" data-action="storyAbandon">{{localize "SVNSEA2E.PersonalStory.Abandon"}}</button>
+          <button type="button" data-action="storyComplete" {{#unless canComplete}}disabled{{/unless}}>{{localize "SVNSEA2E.PersonalStory.Complete"}}</button>
+        </div>
+        {{/if}}
+      </article>
+      {{/each}}
+      {{#each emptyStorySlots}}
+      <article class="story-card"><h4>{{localize "SVNSEA2E.PersonalStory.Story"}} {{index}}</h4><p>{{localize "SVNSEA2E.PersonalStory.EmptySlot"}}</p></article>
+      {{/each}}
+    </div>
+    <h3>{{localize "SVNSEA2E.PersonalStory.Logbook"}}</h3>
+    {{#unless storyHistory.length}}<p>{{localize "SVNSEA2E.PersonalStory.EmptyLog"}}</p>{{/unless}}
+    <ol class="story-log">
+      {{#each storyHistory as |item|}}
+      <li class="item" data-item-id="{{item.id}}">
+        <strong>{{item.name}}</strong> · {{item.system.actsDone}} / {{item.system.acts}}
+        · {{item.system.rewardLabel}} {{#if item.system.completedAt}}· <time datetime="{{item.system.completedAt}}">{{item.system.completedAt}}</time>{{/if}}
+        {{#if item.system.rewardRedeemed}}· {{localize "SVNSEA2E.PersonalStory.Redeemed"}}{{/if}}
+        {{#if item.system.reward}}<div>{{{item.system.reward}}}</div>{{/if}}
+        <a data-action="itemSummary" title="{{localize 'SVNSEA2E.Description'}}"><i class="fas fa-book-open"></i></a>
+        {{#if ../editable}}
+        <button type="button" data-action="itemEdit">{{localize "SVNSEA2E.PersonalStory.Edit"}}</button>
+        <span title="{{#unless ../canCreateStory}}{{localize 'SVNSEA2E.PersonalStory.Limit'}}{{/unless}}">
+          <button type="button" data-action="storyActivate" {{#unless ../canCreateStory}}disabled{{/unless}}>{{localize "SVNSEA2E.PersonalStory.Reopen"}}</button>
+        </span>
+        <button type="button" data-action="storyDelete">{{localize "SVNSEA2E.PersonalStory.DeleteHistory"}}</button>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ol>
+    {{#if otherStories.length}}
+    <h3>{{localize "SVNSEA2E.PersonalStory.OtherStories"}}</h3>
+    <ol class="story-log">
+      {{#each otherStories as |item|}}
+      <li class="item" data-item-id="{{item.id}}">{{item.name}} · {{item.system.status}}
+        <a data-action="itemEdit" title="{{localize 'SVNSEA2E.PersonalStory.Edit'}}"><i class="fas fa-book-open"></i></a>
+        {{#if ../editable}}
+        <button type="button" data-action="storyActivate" {{#unless ../canCreateStory}}disabled{{/unless}}>{{localize "SVNSEA2E.PersonalStory.Activate"}}</button>
+        <a data-action="itemDelete" title="{{localize 'SVNSEA2E.Delete'}}"><i class="fas fa-trash"></i></a>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ol>
+    {{/if}}
+  </section>
   {{#if isCorrupt}}
   <div class="redemption flexrow flex-group">
     <label for="system.redemption" class=""><h3 class="item-name">{{ localize "SVNSEA2E.Redemption" }}</h3></label>

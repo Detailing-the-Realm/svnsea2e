@@ -1,4 +1,5 @@
 <section class="creator-step">
+  <h2>{{localize "SVNSEA2E.PersonalStory.Title"}}</h2>
   <p class="hint">{{localize "SVNSEA2E.Creator.Hint.story"}}</p>
   <label class="creator-field">{{localize "SVNSEA2E.Creator.StoryName"}}
     <input type="text" name="story.name" value="{{draft.story.name}}">
@@ -9,7 +10,31 @@
   <label class="creator-field">{{localize "SVNSEA2E.Creator.StorySteps"}}
     <textarea name="story.steps" rows="3">{{draft.story.steps}}</textarea>
   </label>
-  <label class="creator-field">{{localize "SVNSEA2E.Creator.StoryReward"}}
-    <textarea name="story.reward" rows="2">{{draft.story.reward}}</textarea>
-  </label>
+  <fieldset>
+    <legend>{{localize "SVNSEA2E.PersonalStory.RewardAndActs"}}</legend>
+    <label class="creator-field">{{localize "SVNSEA2E.PersonalStory.RewardType"}}
+      <select name="story.rewardType">
+        {{#each rewardTypes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </label>
+    {{#if showRewardTarget}}
+    <label class="creator-field">{{localize "SVNSEA2E.PersonalStory.Target"}}
+      <select name="story.rewardTarget">
+        <option value="">{{localize "SVNSEA2E.PersonalStory.Choose"}}</option>
+        {{#each rewardChoices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </label>
+    {{/if}}
+    {{#if manualActs}}
+    <label class="creator-field">{{localize "SVNSEA2E.PersonalStory.RequiredActs"}}
+      <input type="number" name="story.acts" min="1" max="5" step="1" value="{{draft.story.acts}}">
+    </label>
+    {{else}}
+    <p>{{localize "SVNSEA2E.PersonalStory.RequiredActs"}}: {{#if requiredActs}}{{requiredActs}}{{else}}—{{/if}}</p>
+    {{/if}}
+    <label class="creator-field">{{localize "SVNSEA2E.Creator.StoryReward"}}
+      <textarea name="story.reward" rows="2">{{draft.story.reward}}</textarea>
+    </label>
+    <p>{{localize "SVNSEA2E.PersonalStory.CompletedActs"}}: 0 / {{#if requiredActs}}{{requiredActs}}{{else}}—{{/if}}</p>
+  </fieldset>
 </section>

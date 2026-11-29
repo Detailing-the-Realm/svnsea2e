@@ -72,6 +72,10 @@ Sorcery is a difficult item to deal with because each sorcery is different. I fo
 
 Stories are a type best created in the player character sheet and not added to the Item directory. Each story is personal to the character and typically not generic. Each story has a status to let players create stories before they are started and retain them after they are completed.
 
+In the Story step and Fate tab, select a reward to calculate Acts: the next rank for Traits and Skills, the cost of a non-innate Advantage, 2 for Sorcery, or 1–5 for a narrative goal. Mark progress with the ticks and explicitly complete the Story to add it to the Logbook and free its slot. The reward is marked redeemed but must be applied to the Hero sheet manually. A Hero has one active slot, or two with In Balia degli Eventi. Existing Stories remain available, including future and abandoned ones.
+
+Editing a Story's notes does not change its selected reward: if a sheet change makes that reward invalid, choose the advancement again before completing it. Logbook entries can be edited, deleted, or reopened when a slot is free. Reopening or deleting a Story does not undo already applied advancements.
+
 ### Player Character Creation
 ![Example character sheet](https://user-images.githubusercontent.com/1393032/97647289-3ed39600-1a28-11eb-8d1b-cd56bba8b168.png)
 

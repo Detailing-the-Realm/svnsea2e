@@ -80,6 +80,10 @@ La stregoneria è un oggetto difficile da gestire, perché ogni incantesimo è d
 
 Le storie si creano meglio nella scheda del personaggio giocatore, non nella directory degli oggetti. Ogni storia è personale per il personaggio e di solito non è generica. Ogni storia ha uno stato, così i giocatori possono creare storie prima di iniziarle e conservarle dopo averle concluse.
 
+Nel passo Storia e nella scheda Destino scegli la ricompensa per calcolare gli Atti: grado successivo per Tratti e Abilità, costo per i Vantaggi non innati, 2 per Stregoneria, oppure 1–5 per un obiettivo narrativo. Le tacche registrano i progressi; completa esplicitamente la Storia per inserirla nel Diario e liberare lo slot. La ricompensa viene segnata come riscattata, ma va applicata manualmente alla scheda. Un Eroe ha uno slot attivo, oppure due con In Balia degli Eventi. Le Storie precedenti restano disponibili, incluse quelle future o abbandonate.
+
+La ricompensa scelta non cambia modificando le note della Storia: se la scheda cambia e la rende non più valida, scegli di nuovo l'avanzamento prima di concluderla. Nel Diario puoi modificare i dettagli, eliminare una voce o riaprirla quando uno slot è libero. Riaprire o eliminare una Storia non annulla gli avanzamenti già applicati.
+
 ### Creazione del personaggio giocatore
 
 ![Esempio di scheda del personaggio](https://user-images.githubusercontent.com/1393032/97647289-3ed39600-1a28-11eb-8d1b-cd56bba8b168.png)

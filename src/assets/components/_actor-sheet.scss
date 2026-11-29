@@ -1,6 +1,44 @@
 // Shared actor sheet layout (PC, Hero, Villain, Monster, Brute, Ship, Danger Points).
 // Imported inside `.svnsea2e.sheet.actor`.
 
+.personal-stories {
+  .story-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--ss-space-2);
+    margin: var(--ss-space-2) 0;
+  }
+
+  .story-card, .story-log li {
+    padding: var(--ss-space-2);
+    background: var(--ss-surface);
+    border: 1px solid var(--ss-line-strong);
+    border-radius: var(--ss-radius-sm);
+  }
+
+  .story-ticks, .story-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ss-space-1);
+    margin: var(--ss-space-2) 0;
+  }
+
+  .story-ticks button {
+    flex: 0 0 2rem;
+    width: 2rem;
+    border-color: var(--ss-accent);
+  }
+
+  .story-ticks button[aria-pressed="true"] {
+    background: var(--ss-accent);
+    color: var(--ss-night);
+  }
+
+  .story-actions button { width: auto; }
+  .story-log { list-style: none; padding: 0; }
+  .story-log li { margin-bottom: var(--ss-space-1); }
+}
+
 .sheet-header {
   align-items: stretch;
   gap: var(--ss-space-3);

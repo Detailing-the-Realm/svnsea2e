@@ -70,7 +70,7 @@ export const newDraft = () => ({
   advantages: [],
   virtue: '',
   hubris: '',
-  story: { name: '', endings: '', steps: '', reward: '' },
+  story: { name: '', endings: '', steps: '', reward: '', rewardType: 'other', rewardTarget: '', acts: 1 },
   reputation: '',
   languages: [],
   secretSociety: '',
@@ -108,6 +108,28 @@ export function advantageCost(adv, nation) {
   const cost = adv.system?.cost ?? {};
   const reduced = cost.reducecost != null && (cost.reducedFor ?? []).includes(nation);
   return Number(reduced ? cost.reducecost : (cost.normal ?? 1));
+}
+
+export function storyReward(story, traits, skills, catalog, nation, owned = []) {
+  const { rewardType, rewardTarget } = story;
+  if (rewardType === 'other') {
+    const acts = Number(story.acts);
+    return Number.isInteger(acts) && acts >= 1 && acts <= 5 ? { acts } : null;
+  }
+  if (rewardType === 'sorcery') return { acts: 2 };
+  if (rewardType === 'trait' || rewardType === 'skill') {
+    const rank = (rewardType === 'trait' ? traits : skills)[rewardTarget];
+    if (!Number.isInteger(rank) || rank < 0 || rank >= 5) return null;
+    return { acts: rank + 1 };
+  }
+  if (rewardType === 'advantage') {
+    const advantage = catalog.advantage.find((a) => a.uuid === rewardTarget);
+    if (!advantage || advantage.system.innate || isStackable(advantage.name)
+      || owned.some((name) => key(name) === key(advantage.name))) return null;
+    const acts = advantageCost(advantage, nation);
+    return Number.isInteger(acts) && acts > 0 ? { acts } : null;
+  }
+  return null;
 }
 
 /**
@@ -164,6 +186,9 @@ export function skillTotals(draft, catalog) {
 const boughtAdvantages = (draft, catalog) =>
   draft.advantages.map((uuid) => byUuid(catalog.advantage, uuid)).filter(Boolean);
 
+export const ownedAdvantageNames = (draft, catalog) =>
+  [...backgroundAdvantages(draft, catalog).free, ...boughtAdvantages(draft, catalog)].map((a) => a.name);
+
 const validSwap = (duplicate, draft, catalog, bgNames) => {
   const swap = byUuid(catalog.advantage, duplicate.swap);
   return swap && !bgNames.has(key(swap.name)) && advantageCost(swap, draft.nation) === duplicate.cost;
@@ -217,6 +242,9 @@ export function validate(draft, catalog) {
     errors[6].push('SVNSEA2E.Creator.ErrArcana');
 
   if (!draft.story.name?.trim()) errors[7].push('SVNSEA2E.Creator.ErrStory');
+  const owned = [...given.free, ...boughtAdvantages(draft, catalog)].map((a) => a.name);
+  if (draft.story.rewardType && !storyReward(draft.story, traits, skillTotals(draft, catalog), catalog, draft.nation, owned))
+    errors[7].push('SVNSEA2E.PersonalStory.InvalidReward');
 
   if (draft.languages.length > traits.wits) errors[8].push('SVNSEA2E.Creator.ErrLanguages');
 
@@ -287,11 +315,14 @@ export function buildPayload(draft, catalog, labels = {}, newId = () => foundry.
   if (draft.secretSociety)
     items.push({ uuid: draft.secretSociety, changes: { system: { favor: SOCIETY_FAVOR } } });
 
-  const { name, endings, steps, reward } = draft.story;
+  const { name, endings, steps, reward, rewardType, rewardTarget, acts } = draft.story;
   const story = {
     name: name.trim(),
     type: 'story',
-    system: { endings: toHtml(endings), steps: toHtml(steps), reward: toHtml(reward), status: 'inprogress' },
+    system: {
+      endings: toHtml(endings), steps: toHtml(steps), reward: toHtml(reward), status: 'inprogress',
+      ...(rewardType && { rewardType, rewardTarget, acts: Number(acts) }),
+    },
   };
   return { system, items, story };
 }

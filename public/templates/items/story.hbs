@@ -3,7 +3,7 @@
     <img class="profile-img" src="{{img}}" data-action="editImage" data-edit="img" title="{{name}}" />
     <div class="header-fields">
       {{> "systems/svnsea2e/templates/items/parts/item-header.hbs"}}
-      <div class="form-group">
+      {{#unless personalStory}}<div class="form-group">
         <label for="system.nation">{{localize "SVNSEA2E.Status"}}</label>
         <select class="status" id="system.nation" name="system.status">
           {{selectOptions config.storyStatuses selected=storyStatus localize=true}}
@@ -15,8 +15,38 @@
         <span>/</span>
         <input type="number" name="system.acts" value="{{acts}}" min="0" step="1" aria-label="{{localize 'SVNSEA2E.StepsTotal'}}" />
       </div>
+      {{/unless}}
     </div>
   </header>
+
+  {{#if personalStory}}
+  <fieldset {{#if completedStory}}disabled{{/if}}>
+    <legend>{{localize "SVNSEA2E.PersonalStory.RewardAndActs"}}</legend>
+    <div class="form-group">
+      <label>{{localize "SVNSEA2E.PersonalStory.RewardType"}}</label>
+      <select name="system.rewardType">
+        <option value="">{{localize "SVNSEA2E.PersonalStory.Choose"}}</option>
+        {{#each rewardTypes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+    {{#if showRewardTarget}}
+    <div class="form-group">
+      <label>{{localize "SVNSEA2E.PersonalStory.Target"}}</label>
+      <select name="system.rewardTarget">
+        <option value="">{{localize "SVNSEA2E.PersonalStory.Choose"}}</option>
+        {{#each rewardChoices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+    {{/if}}
+    <div class="form-group">
+      <label>{{localize "SVNSEA2E.PersonalStory.RequiredActs"}}</label>
+      {{#if manualActs}}<input type="number" name="system.acts" min="1" max="5" step="1" value="{{story.acts}}">
+      {{else}}{{#unless story.rewardType}}<input type="number" name="system.acts" min="0" step="1" value="{{story.acts}}">
+      {{else}}<span>{{#if requiredActs}}{{requiredActs}}{{else}}—{{/if}}</span>{{/unless}}{{/if}}
+    </div>
+    {{#if staleReward}}<p class="notification warning">{{localize "SVNSEA2E.PersonalStory.StaleReward"}}</p>{{/if}}
+  </fieldset>
+  {{/if}}
 
   {{!-- Sheet Tab Navigation --}}
   <nav class="sheet-tabs tabs" data-group="primary">

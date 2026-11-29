@@ -21,8 +21,10 @@ import {
   reconcile,
   buildPayload,
   isStackable,
+  ownedAdvantageNames,
 } from './rules.js';
 import { buildCatalog } from './catalog.js';
+import { storyRewardContext } from './story-rules.js';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const T = 'systems/svnsea2e/templates/apps/creator';
@@ -256,7 +258,7 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
           hubrises: Object.fromEntries(catalog.hubris.map((h) => [h.uuid, h.name])),
         };
       case 'story':
-        return {};
+        return storyRewardContext(draft.story, traits, skills, catalog, draft.nation, ownedAdvantageNames(draft, catalog));
       case 'final':
         return {
           maxLanguages: traits.wits,
@@ -299,6 +301,12 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
   #commit(mutate, parts) {
     mutate(this.#draft);
     this.#draft = reconcile(this.#draft, this.#catalog);
+    const story = this.#draft.story;
+    const reward = storyRewardContext(
+      story, traitTotals(this.#draft), skillTotals(this.#draft, this.#catalog), this.#catalog, this.#draft.nation,
+      ownedAdvantageNames(this.#draft, this.#catalog),
+    );
+    if (!reward.manualActs && reward.requiredActs) story.acts = reward.requiredActs;
     return this.render(parts ? { parts } : undefined);
   }
 
@@ -314,6 +322,7 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
           if (['concept', 'story', 'swaps'].includes(k)) Object.assign(draft[k], v);
           else if (typeof draft[k] === 'string') draft[k] = String(v ?? '');
         }
+        if (event.target?.name === 'story.rewardType') draft.story.rewardTarget = '';
       },
       isText ? ['header', 'summary', 'footer'] : null,
     );
@@ -386,6 +395,10 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
   async #create() {
     const labels = Object.fromEntries(questionIds.map((q) => [q, loc(`SVNSEA2E.Creator.Question.${q}`)]));
     const { system, items, story } = buildPayload(this.#draft, this.#catalog, labels);
+    story.system.rewardLabel = storyRewardContext(
+      this.#draft.story, traitTotals(this.#draft), skillTotals(this.#draft, this.#catalog), this.#catalog, this.#draft.nation,
+      ownedAdvantageNames(this.#draft, this.#catalog),
+    ).rewardLabel ?? '';
     const itemData = await Promise.all(
       items.map(async ({ uuid, changes }) => {
         const doc = await fromUuid(uuid);
