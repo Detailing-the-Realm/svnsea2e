@@ -1,0 +1,14 @@
+<section>
+  <header>{{localize 'COMBAT.Round' round=round}}</header>
+  {{#each combatants as |c|}}
+  <div class="hud-combatant">
+    <img src="{{c.img}}" alt="">
+    <span class="name">{{c.name}}</span>
+    <span class="raises" data-tooltip="SVNSEA2E.Initiative"><i class="fas fa-star-of-life"></i> {{c.initiative}}</span>
+    <button type="button" data-action="spendRaise" data-combatant-id="{{c.id}}" {{#unless c.initiative}}disabled{{/unless}}
+      data-tooltip="SVNSEA2E.SpendRaise" aria-label="{{localize 'SVNSEA2E.SpendRaise'}}"><i class="fa-solid fa-bolt"></i></button>
+    <button type="button" data-action="inflict" data-combatant-id="{{c.id}}"
+      data-tooltip="SVNSEA2E.WoundCard.Inflict" aria-label="{{localize 'SVNSEA2E.WoundCard.Inflict'}}"><i class="fa-solid fa-burst"></i></button>
+  </div>
+  {{/each}}
+</section>

@@ -62,6 +62,7 @@ import { ItemSheetSS2eHubris } from './item/sheets/hubris.js';
 import { ItemSheetSS2eVirtue } from './item/sheets/virtue.js';
 import * as migrations from './migration.js';
 import { Toolbox } from './toolbox/toolbox.js';
+import { CombatHud } from './combat-hud.js';
 import CharacterCreatorApp from './apps/character-creator/creator-app.js';
 
 
@@ -77,6 +78,7 @@ Hooks.once('init', async function () {
     config: SVNSEA2E,
     migrations: migrations,
     toolbox: new Toolbox(),
+    combatHud: new CombatHud(),
   };
 
   /**
@@ -316,7 +318,13 @@ Hooks.once('ready', async function () {
   registerWoundsQuery();
 
   game.svnsea2e.toolbox.render(true);
+  game.svnsea2e.combatHud.refresh();
 });
+
+// Debounced: a new Round updates every combatant at once
+const refreshCombatHud = foundry.utils.debounce(() => game.svnsea2e.combatHud.refresh(), 50);
+for (const hook of ['createCombat', 'updateCombat', 'deleteCombat', 'createCombatant', 'updateCombatant', 'deleteCombatant', 'updateToken', 'canvasReady'])
+  Hooks.on(hook, refreshCombatHud);
 
 /* -------------------------------------------- */
 

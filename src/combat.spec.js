@@ -1,4 +1,4 @@
-import { updateInitiative, resetRaisesForRound, spendRaise } from './combat.js';
+import { updateInitiative, resetRaisesForRound, spendRaise, hudCombatants } from './combat.js';
 
 describe('updateInitiative', () => {
   it('still updates the fight when a combatant has lost its actor', () => {
@@ -71,5 +71,24 @@ describe('spendRaise', () => {
     }
     expect(actor.update).not.toHaveBeenCalled();
     expect(() => spendRaise(undefined)).not.toThrow();
+  });
+});
+
+describe('hudCombatants', () => {
+  const mine = { id: 'c1', isOwner: true };
+  const other = { id: 'c2', isOwner: false };
+  const combat = { combatants: [mine, other], combatant: other };
+
+  it('shows a player the combatants they own', () => {
+    expect(hudCombatants(combat, { isGM: false })).toEqual([mine]);
+  });
+
+  it('shows the GM only whoever acts now, not the whole fight', () => {
+    expect(hudCombatants(combat, { isGM: true })).toEqual([other]);
+    expect(hudCombatants({ ...combat, combatant: null }, { isGM: true })).toEqual([]);
+  });
+
+  it('shows nothing without an active fight', () => {
+    expect(hudCombatants(null, { isGM: false })).toEqual([]);
   });
 });

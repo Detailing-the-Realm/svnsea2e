@@ -42,3 +42,10 @@ export function resetRaisesForRound(combat) {
   combat.updateEmbeddedDocuments('Combatant', combat.combatants.map((c) => ({ _id: c.id, initiative: 0 })));
   for (const c of combat.combatants) game.actors.get(c.actorId)?.update({ system: { initiative: 0 } });
 }
+
+/** Who the combat HUD shows: a player their own combatants, the GM (who owns everyone) only whoever acts now. */
+export function hudCombatants(combat, user) {
+  if (!combat) return [];
+  if (user.isGM) return combat.combatant ? [combat.combatant] : [];
+  return combat.combatants.filter((c) => c.isOwner);
+}

@@ -79,6 +79,10 @@
   @import 'components/character-creator';
 }
 
+#svnsea-combat-hud {
+  @import 'components/combat-hud';
+}
+
 #svnsea-toolbox {
   @import 'components/toolbox';
 }
