@@ -1,4 +1,4 @@
-import { updateInitiative } from './combat.js';
+import { updateInitiative, resetRaisesForRound, spendRaise } from './combat.js';
 
 describe('updateInitiative', () => {
   it('still updates the fight when a combatant has lost its actor', () => {
@@ -15,5 +15,61 @@ describe('updateInitiative', () => {
     expect(mine.update).toHaveBeenCalledWith({ initiative: 3 });
     expect(orphan.update).not.toHaveBeenCalled();
     expect(actorUpdate).toHaveBeenCalledWith({ system: { initiative: 3 } });
+  });
+});
+
+describe('resetRaisesForRound', () => {
+  const mk = (isSelf) => {
+    const a1 = { update: jest.fn() };
+    const combat = {
+      combatants: [{ id: 'c1', actorId: 'a1' }, { id: 'c2', actorId: 'gone' }],
+      updateEmbeddedDocuments: jest.fn(),
+    };
+    global.game = { users: { activeGM: { isSelf } }, actors: new Map([['a1', a1]]) };
+    return { combat, a1 };
+  };
+
+  it('as the active GM, zeroes every combatant in one write and each actor', () => {
+    const { combat, a1 } = mk(true);
+    resetRaisesForRound(combat);
+    expect(combat.updateEmbeddedDocuments).toHaveBeenCalledWith('Combatant', [
+      { _id: 'c1', initiative: 0 },
+      { _id: 'c2', initiative: 0 },
+    ]);
+    expect(a1.update).toHaveBeenCalledWith({ system: { initiative: 0 } });
+  });
+
+  it('does nothing for anyone but the active GM, so there is one writer', () => {
+    const { combat, a1 } = mk(false);
+    resetRaisesForRound(combat);
+    expect(combat.updateEmbeddedDocuments).not.toHaveBeenCalled();
+    expect(a1.update).not.toHaveBeenCalled();
+  });
+});
+
+describe('spendRaise', () => {
+  let actor;
+  beforeEach(() => {
+    actor = { update: jest.fn() };
+    global.game = { actors: new Map([['a1', actor]]) };
+  });
+  const mk = (initiative, isOwner = true) => ({ initiative, isOwner, actorId: 'a1', update: jest.fn() });
+
+  it('spends one raise on this combatant only, and on the base actor like updateInitiative', () => {
+    const c = mk(3);
+    const twin = mk(3);
+    spendRaise(c);
+    expect(c.update).toHaveBeenCalledWith({ initiative: 2 });
+    expect(actor.update).toHaveBeenCalledWith({ system: { initiative: 2 } });
+    expect(twin.update).not.toHaveBeenCalled();
+  });
+
+  it('does nothing with no raise left or for a non-owner', () => {
+    for (const c of [mk(0), mk(null), mk(3, false)]) {
+      spendRaise(c);
+      expect(c.update).not.toHaveBeenCalled();
+    }
+    expect(actor.update).not.toHaveBeenCalled();
+    expect(() => spendRaise(undefined)).not.toThrow();
   });
 });

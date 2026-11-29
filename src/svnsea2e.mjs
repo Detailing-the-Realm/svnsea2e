@@ -56,7 +56,7 @@ import { SorteCardModel } from './card/card-sorte-model.js';
 import { hideSorteActions, registerSorteQuery, sorteChatHandler } from './card/sorte-chat.js';
 import { SorteReadingApp } from './card/sorte-reading-app.js';
 import { compareInitiative } from './actor/rules.js';
-import { updateInitiative } from './combat.js';
+import { resetRaisesForRound, spendRaise } from './combat.js';
 import { ItemSheetSS2eHubris } from './item/sheets/hubris.js';
 import { ItemSheetSS2eVirtue } from './item/sheets/virtue.js';
 import * as migrations from './migration.js';
@@ -394,17 +394,42 @@ Hooks.on('renderCardsDirectory', (app) => {
   header.prepend(button);
 });
 
+// Each new Round starts with no raises. updateCombat reaches every client (combatRound only the one that
+// advanced, often a player ending the last turn); the active GM does the write, checked inside.
+// Only a real advance resets; going back a Round (direction -1) must not wipe raises
+Hooks.on('updateCombat', (combat, changes, options) => {
+  if ('round' in changes && options.direction === 1) resetRaisesForRound(combat);
+});
+
 Hooks.on('getCombatantContextOptions', (app, options) => {
   const combatant = (li) => app.viewed?.combatants.get(li.dataset.combatantId);
   options.push({
     label: 'SVNSEA2E.SpendRaise',
     icon: 'fa-solid fa-bolt',
     visible: (li) => combatant(li)?.isOwner && combatant(li).initiative > 0,
-    onClick: (event, li) => {
-      const c = combatant(li);
-      updateInitiative(c.actorId, c.initiative - 1);
-    },
+    onClick: (event, li) => spendRaise(combatant(li)),
   });
+});
+
+// Spend Raise button on each combatant the user owns, added to the core tracker instead of a copied template
+Hooks.on('renderCombatTracker', (app, element) => {
+  for (const li of element.querySelectorAll('[data-combatant-id]')) {
+    const c = app.viewed?.combatants.get(li.dataset.combatantId);
+    // A render of other parts keeps this list, so skip rows that already have the button
+    if (!(c?.isOwner && c.initiative > 0) || li.querySelector('.spend-raise')) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'inline-control combatant-control icon fa-solid fa-bolt spend-raise';
+    button.dataset.tooltip = '';
+    button.ariaLabel = game.i18n.localize('SVNSEA2E.SpendRaise');
+    // Core's activateCombatant ignores clicks on buttons, so the row is not selected too
+    // Disabled until the re-render, so a fast double click cannot read the same value twice
+    button.addEventListener('click', () => {
+      button.disabled = true;
+      spendRaise(c);
+    });
+    li.querySelector('.combatant-controls')?.prepend(button);
+  }
 });
 
 // updateActor already fires on every client, so no socket is needed

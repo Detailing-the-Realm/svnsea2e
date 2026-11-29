@@ -11,6 +11,7 @@ import {
   spendHeroPoints,
   maneuverResult,
   isRepeatedManeuver,
+  raiseAfterSpend,
 } from './rules';
 
 describe('villainDerived', () => {
@@ -175,5 +176,17 @@ describe('isRepeatedManeuver', () => {
     expect(isRepeatedManeuver({ key: 'slash', round: 2 }, 'parry', 2)).toBe(false);
     expect(isRepeatedManeuver({ key: 'slash', round: 1 }, 'slash', 2)).toBe(false);
     expect(isRepeatedManeuver(undefined, 'slash', 0)).toBe(false);
+  });
+});
+
+describe('raiseAfterSpend', () => {
+  test('spending one raise leaves one less', () => {
+    expect(raiseAfterSpend(3)).toBe(2);
+    expect(raiseAfterSpend(1)).toBe(0);
+  });
+
+  test('no raise left (or no initiative yet) means nothing to spend', () => {
+    expect(raiseAfterSpend(0)).toBeNull();
+    expect(raiseAfterSpend(null)).toBeNull();
   });
 });

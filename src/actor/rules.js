@@ -93,3 +93,8 @@ export function maneuverResult(key, weaponry, raises) {
 export function isRepeatedManeuver(last, key, round) {
   return last?.key === key && last?.round === round;
 }
+
+/** Raises left after the owner spends one, or null when there is none to spend. */
+export function raiseAfterSpend(initiative) {
+  return initiative > 0 ? initiative - 1 : null;
+}
