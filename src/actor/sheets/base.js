@@ -579,8 +579,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     if (this.actor.uuid === item.parent?.uuid) return this._onSortItem(event, item);
 
     // Non-sorcery items cannot have duplicate entries on the actor.
-    const actorHasDrop = await this._doesActorHaveItem(item.type, item.name);
-    if (item.type !== 'sorcery' && actorHasDrop) {
+    if (item.type !== 'sorcery' && this._hasItem(item.type, item.name)) {
       return ui.notifications.error(
         game.i18n.localize('SVNSEA2E.ItemExists', {
           type: item.type,
@@ -605,9 +604,10 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
         );
       }
 
-      // Process background drops, and remember which skills really went up for a later removal.
-      const raised = await this._processBackgroundDrop(item);
+      // Remember which skills really went up and which advantages it really added, for a later removal.
+      const { raised, added } = await this._processBackgroundDrop(item);
       foundry.utils.setProperty(data, 'flags.svnsea2e.raisedSkills', raised);
+      foundry.utils.setProperty(data, 'flags.svnsea2e.addedAdvantages', added);
     }
     return this.actor.createEmbeddedDocuments('Item', [data]);
   }
@@ -633,8 +633,10 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    * Process for modifying the character sheet when a background is dropped on it.
    * Backgrounds increase skills and add advantages
    * @param item for the item that has been dropped on the character sheet
+   * @returns {{raised: string[], added: string[]}} skills raised and ids of the advantages created
    */
   async _processBackgroundDrop(item) {
+    const added = [];
     const backgroundData = item.system;
     // Index only (names): the matching document is loaded below, one per advantage.
     const packAdvantages = await getAllPackAdvantages();
@@ -656,13 +658,8 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
         );
         continue;
       }
-      const actorHas = await this._doesActorHaveItem(
-        'advantage',
-        assignedAdvantage.name,
-      );
-
       // Only Sorcery items can be duplicated, if it is invalid, send the user an alert.
-      if (assignedAdvantage.type !== 'sorcery' && actorHas) {
+      if (assignedAdvantage.type !== 'sorcery' && this._hasItem('advantage', assignedAdvantage.name)) {
         ui.notifications.error(
           game.i18n.localize('SVNSEA2E.ItemExists', {
             type: assignedAdvantage.type,
@@ -673,12 +670,14 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       }
 
       // Add the background's advantage to the actor.
-      await this.actor.createEmbeddedDocuments('Item', [
+      const [created] = await this.actor.createEmbeddedDocuments('Item', [
         foundry.utils.duplicate(assignedAdvantage),
       ]);
+      if (created) added.push(created.id);
     }
     // Apply the skills.
-    return this._updateBackgroundSkills(backgroundData.skills, 1);
+    const raised = await this._updateBackgroundSkills(backgroundData.skills, 1);
+    return { raised, added };
   }
 
   /* -------------------------------------------- */
@@ -692,46 +691,28 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     // Take back only what the drop added; backgrounds dropped before this flag existed fall back to all skills.
     await this._updateBackgroundSkills(item.getFlag('svnsea2e', 'raisedSkills') ?? item.system.skills, -1);
 
-    const advantageIds = (await this._getAdvantages())
-      .filter((adv) => item.system.advantages.includes(adv.name))
+    // Only the advantages this drop created: one the hero owned already stays, and so does one that
+    // another background on the hero still gives. Backgrounds dropped before this flag fall back to names.
+    const added = item.getFlag('svnsea2e', 'addedAdvantages');
+    const stillGiven = new Set(
+      this.actor.items
+        .filter((bg) => bg.type === 'background' && bg.id !== item.id)
+        .flatMap((bg) => bg.system.advantages),
+    );
+    const advantageIds = (
+      added
+        ? added.map((id) => this.actor.items.get(id)).filter(Boolean)
+        : this.actor.items.filter((adv) => adv.type === 'advantage' && item.system.advantages.includes(adv.name))
+    )
+      .filter((adv) => !stillGiven.has(adv.name))
       .map((adv) => adv.id);
     if (advantageIds.length)
       await this.actor.deleteEmbeddedDocuments('Item', advantageIds);
   }
 
-  /* -------------------------------------------- */
-
-  /**
-   * Determine if the actor as any item records associated with it.
-   * @private
-   */
-  async _doesActorHaveItem(type, name) {
-    const found = this.actor.items.find(
-      (item) => item.name === name && item.type === type,
-    );
-    return !!found;
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Retrive the names of advantages
-   * @private
-   */
-  async _getAdvantageNames() {
-    return this.actor.items
-      .filter((item) => item.type === 'advantage')
-      .map((item) => item.name);
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Retrieve all advantages the character has assigned
-   * @private
-   */
-  async _getAdvantages() {
-    return this.actor.items.filter((item) => item.type === 'advantage');
+  /** True when the actor already has an item of this type and name. */
+  _hasItem(type, name) {
+    return this.actor.items.some((item) => item.name === name && item.type === type);
   }
 
   /* -------------------------------------------- */

@@ -242,7 +242,8 @@ describe('reconcile', () => {
 describe('buildPayload', () => {
   test('actor system values and the items to fetch', () => {
     const d = { ...fullDraft(), secretSociety: 's.1', reputation: 'Bold', concept: { q1: 'Ussuran', q4: '<b>x</b>' } };
-    const p = buildPayload(d, catalog);
+    let n = 0;
+    const p = buildPayload(d, catalog, {}, () => `id${++n}`);
     expect(p.system).toMatchObject({
       nation: 'ussura',
       reputation: 'Bold',
@@ -263,14 +264,22 @@ describe('buildPayload', () => {
       'v.1', 'h.1', 's.1',
     ]);
     expect(p.items.at(-1).changes).toEqual({ system: { favor: 2 } });
+    // Each background records the free advantages it gave; the Sea Legs swap counts for the Pirate.
+    expect(p.items.slice(0, 5).map((i) => i.changes)).toEqual([
+      { flags: { svnsea2e: { addedAdvantages: ['id1'] } } },
+      { flags: { svnsea2e: { addedAdvantages: ['id2', 'id3'] } } },
+      { _id: 'id1' },
+      { _id: 'id2' },
+      { _id: 'id3' },
+    ]);
     expect(p.story).toEqual({ name: 'Revenge', type: 'story', system: { endings: '', steps: '', reward: '', status: 'inprogress' } });
   });
 
   test('free text becomes escaped HTML paragraphs', () => {
     const d = { ...fullDraft(), story: { name: ' Revenge ', endings: 'Win\n<script>x</script>', steps: '', reward: '' } };
-    const p = buildPayload(d, catalog);
+    const p = buildPayload(d, catalog, {}, () => 'id');
     expect(p.story.name).toBe('Revenge');
     expect(p.story.system.endings).toBe('<p>Win<br>&#60;script&#62;x&#60;/script&#62;</p>');
-    expect(buildPayload(newDraft(), catalog).system).not.toHaveProperty('concept');
+    expect(buildPayload(newDraft(), catalog, {}, () => 'id').system).not.toHaveProperty('concept');
   });
 });

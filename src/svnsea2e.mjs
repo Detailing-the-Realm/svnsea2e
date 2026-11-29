@@ -301,7 +301,8 @@ Hooks.once('ready', async function () {
   // Hooks.on('hotbarDrop', (bar, data, slot) => createSvnSea2EMacro(data, slot))
   const storedVersion = game.settings.get('svnsea2e', 'systemMigrationVersion');
   if (
-    game.user.isGM &&
+    // Only the active GM: two GMs migrating together would both add the missing effects.
+    game.users.activeGM?.isSelf &&
     migrations.needsMigration(storedVersion, game.system.version)
   ) {
     try {

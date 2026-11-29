@@ -112,11 +112,14 @@ export function advantageCost(adv, nation) {
 
 /**
  * The advantages the backgrounds give for free. An advantage given twice (Sorcery aside)
- * becomes a duplicate to swap for another one of equal cost.
+ * becomes a duplicate to swap for another one of equal cost. `from[i]` is the uuid of the
+ * background that gave `free[i]` (a swap counts for the background that repeated it).
  */
 export function backgroundAdvantages(draft, catalog) {
   const free = [];
+  const from = [];
   const duplicates = [];
+  const dupFrom = [];
   const missing = [];
   const seen = new Set();
   for (const bg of chosenBackgrounds(draft, catalog)) {
@@ -134,17 +137,21 @@ export function backgroundAdvantages(draft, catalog) {
           cost: advantageCost(adv, draft.nation),
           swap: draft.swaps[k] ?? null,
         });
+        dupFrom.push(bg.uuid);
         continue;
       }
       seen.add(k);
       free.push(adv);
+      from.push(bg.uuid);
     }
   }
-  for (const d of duplicates) {
+  duplicates.forEach((d, i) => {
     const swap = byUuid(catalog.advantage, d.swap);
-    if (swap) free.push(swap);
-  }
-  return { free, duplicates, missing };
+    if (!swap) return;
+    free.push(swap);
+    from.push(dupFrom[i]);
+  });
+  return { free, from, duplicates, missing };
 }
 
 export function skillTotals(draft, catalog) {
@@ -241,8 +248,9 @@ export function reconcile(draft, catalog) {
  * What finalizing writes: flat `system` update paths, the catalog items to copy (with optional
  * changes merged into their data) and the new story item.
  * @param {object} labels  question id (q1..q20) -> localized question, used in the concept HTML
+ * @param {() => string} newId  makes a document id (injectable for tests)
  */
-export function buildPayload(draft, catalog, labels = {}) {
+export function buildPayload(draft, catalog, labels = {}, newId = () => foundry.utils.randomID()) {
   const traits = traitTotals(draft);
   const skills = skillTotals(draft, catalog);
   const answers = Array.from({ length: QUESTIONS }, (_, i) => `q${i + 1}`)
@@ -259,14 +267,18 @@ export function buildPayload(draft, catalog, labels = {}) {
   for (const t of TRAITS) system[`traits.${t}.value`] = traits[t];
   for (const s of SKILLS) system[`skills.${s}.value`] = skills[s];
 
-  const uuids = [
-    ...draft.backgrounds,
-    ...backgroundAdvantages(draft, catalog).free.map((a) => a.uuid),
-    ...draft.advantages,
-    draft.virtue,
-    draft.hubris,
-  ].filter(Boolean);
-  const items = uuids.map((uuid) => ({ uuid }));
+  // Free advantages get their ids now, so each background records what it gave, as a sheet drop does:
+  // removing the background later takes back only those.
+  const given = backgroundAdvantages(draft, catalog);
+  const givenIds = given.free.map(() => newId());
+  const items = [
+    ...draft.backgrounds.map((uuid) => ({
+      uuid,
+      changes: { flags: { svnsea2e: { addedAdvantages: givenIds.filter((_, i) => given.from[i] === uuid) } } },
+    })),
+    ...given.free.map((a, i) => ({ uuid: a.uuid, changes: { _id: givenIds[i] } })),
+    ...[...draft.advantages, draft.virtue, draft.hubris].filter(Boolean).map((uuid) => ({ uuid })),
+  ];
   if (draft.secretSociety)
     items.push({ uuid: draft.secretSociety, changes: { system: { favor: SOCIETY_FAVOR } } });
 

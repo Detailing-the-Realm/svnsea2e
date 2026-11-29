@@ -137,3 +137,63 @@ describe('background skills', () => {
     expect(actor.update).toHaveBeenCalledWith({ 'system.skills.notice.value': 3 });
   });
 });
+
+describe('background advantages', () => {
+  const itemsOf = (list) => {
+    const items = new Map(list.map((i) => [i.id, i]));
+    items.some = (fn) => list.some(fn);
+    items.filter = (fn) => list.filter(fn);
+    return items;
+  };
+
+  it('the drop records only the advantages it created, not one the hero already had', async () => {
+    const ActorSheetSS2e = require('./base.js').default;
+    global.game = {
+      packs: [],
+      items: [
+        { type: 'advantage', name: 'Sesto Senso' },
+        { type: 'advantage', name: 'Linguista' },
+      ],
+      i18n: { localize: (k) => k },
+    };
+    global.foundry.utils = { ...global.foundry.utils, duplicate: (x) => ({ ...x }) };
+    global.ui = { notifications: { error: jest.fn() } };
+    const actor = {
+      items: itemsOf([{ id: 'own', type: 'advantage', name: 'Sesto Senso' }]),
+      createEmbeddedDocuments: jest.fn(async () => [{ id: 'new' }]),
+    };
+    const sheet = { actor, _hasItem: ActorSheetSS2e.prototype._hasItem, _updateBackgroundSkills: async () => [] };
+    const background = { system: { skills: [], advantages: ['Sesto Senso', 'Linguista'] } };
+    const { added } = await ActorSheetSS2e.prototype._processBackgroundDrop.call(sheet, background);
+    expect(added).toEqual(['new']);
+    expect(actor.createEmbeddedDocuments).toHaveBeenCalledTimes(1);
+  });
+
+  it('removing the background deletes only the advantages its drop created', async () => {
+    const ActorSheetSS2e = require('./base.js').default;
+    const actor = {
+      items: itemsOf([
+        { id: 'own', type: 'advantage', name: 'Sesto Senso' },
+        { id: 'new', type: 'advantage', name: 'Linguista' },
+      ]),
+      deleteEmbeddedDocuments: jest.fn(),
+    };
+    const flags = { raisedSkills: [], addedAdvantages: ['new'] };
+    const background = { system: { skills: [], advantages: ['Sesto Senso', 'Linguista'] }, getFlag: (scope, key) => flags[key] };
+    await ActorSheetSS2e.prototype._processBackgroundDelete.call({ actor, _updateBackgroundSkills: async () => [] }, background);
+    expect(actor.deleteEmbeddedDocuments).toHaveBeenCalledWith('Item', ['new']);
+  });
+
+  it('an advantage another background on the hero still gives stays', async () => {
+    const ActorSheetSS2e = require('./base.js').default;
+    const first = { id: 'a', type: 'background', system: { skills: [], advantages: ['Linguista'] } };
+    const second = { id: 'b', type: 'background', system: { skills: [], advantages: ['Linguista'] } };
+    const actor = {
+      items: itemsOf([first, second, { id: 'new', type: 'advantage', name: 'Linguista' }]),
+      deleteEmbeddedDocuments: jest.fn(),
+    };
+    first.getFlag = (scope, key) => ({ raisedSkills: [], addedAdvantages: ['new'] })[key];
+    await ActorSheetSS2e.prototype._processBackgroundDelete.call({ actor, _updateBackgroundSkills: async () => [] }, first);
+    expect(actor.deleteEmbeddedDocuments).not.toHaveBeenCalled();
+  });
+});
