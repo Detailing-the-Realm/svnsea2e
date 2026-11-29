@@ -9,6 +9,8 @@ import { takeWounds, woundsUpdate } from './actor/rules.js';
 const TEMPLATE = 'systems/svnsea2e/templates/chats/wounds-card.hbs';
 const QUERY = 'svnsea2e.wounds';
 const stateOf = (message) => message.getFlag('svnsea2e', 'wounds');
+// Raises live on the base actor (updateInitiative writes there); an unlinked token's copy goes stale.
+const raisesOf = (actor) => (game.actors.get(actor.id) ?? actor).system.initiative ?? 0;
 
 function renderWoundsCard(state) {
   const target = fromUuidSync(state.target);
@@ -29,7 +31,7 @@ export async function inflictWounds(actor) {
   let wounds = actor.system.damage ?? 0;
   let dramatic = 0;
   if (actor.type !== ActorType.BRUTE) {
-    const raises = actor.system.initiative ?? 0;
+    const raises = raisesOf(actor);
     if (raises < 1) return ui.notifications.warn('SVNSEA2E.NotEnoughRaises', { localize: true });
     const choice = await askRaises(raises);
     if (!choice) return;
@@ -112,7 +114,7 @@ async function resolveWounds({ messageId, prevent, userId }) {
   if (!target?.testUserPermission(requester, 'OWNER')) throw new Error('not allowed');
   resolving.add(messageId);
   try {
-    const raises = target.type === ActorType.BRUTE ? 0 : target.system.initiative ?? 0;
+    const raises = target.type === ActorType.BRUTE ? 0 : raisesOf(target);
     const result = takeWounds({ ...state, prevent: Number(prevent) || 0, raises });
     if (result.spent) updateInitiative(target.id, raises - result.spent);
     await target.update(woundsUpdate(target.system, result.wounds, result.dramatic));

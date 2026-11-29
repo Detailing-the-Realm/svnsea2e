@@ -415,6 +415,7 @@
   "SVNSEA2E.WoundCard.Prevent": "Incrementi per prevenire",
   "SVNSEA2E.WoundCard.Take": "Subisci le Ferite",
   "SVNSEA2E.WoundCard.Result": "{target} previene {p} e subisce {w} Ferite",
+  "SVNSEA2E.WoundCard.Took": "{target} subisce {w} Ferite",
   "SVNSEA2E.WoundCard.Failed": "Impossibile applicare le Ferite: serve un GM connesso",
   "SVNSEA2E.ReducedCostFor": "Costo ridotto per",
   "SVNSEA2E.Creator.Title": "Creazione dell’Eroe",

@@ -1,0 +1,42 @@
+// Frameless, floating just above the hotbar.
+& {
+  position: fixed;
+  bottom: 10rem; // shortcut: clears the default v14 hotbar; move it if the hotbar layout changes
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-index-ui, 30);
+  padding: $padding-sm $padding-md;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  pointer-events: all;
+}
+
+header {
+  text-align: center;
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+.hud-combatant {
+  display: flex;
+  align-items: center;
+  gap: $margin-md;
+
+  img {
+    width: 32px;
+    height: 32px;
+    border: none;
+    object-fit: cover;
+  }
+
+  .raises {
+    min-width: 3ch;
+    font-weight: bold;
+  }
+
+  button {
+    width: auto;
+    padding: 0 $padding-md;
+  }
+}
