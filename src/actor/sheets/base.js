@@ -1,7 +1,8 @@
 import LanguageSelector from '../../apps/language-selector.js';
 import { updateInitiative } from '../../combat.js';
 import { ActorType } from '../../enums.js';
-import { getAllPackAdvantages, isValidGlamorIsles } from '../../helpers.js';
+import { getAllPackAdvantages } from '../../helpers.js';
+import { backgroundAllowedFor } from '../../apps/character-creator/rules.js';
 import { roll } from '../../roll/roll.js';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -437,7 +438,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     const actorHasDrop = await this._doesActorHaveItem(item.type, item.name);
     if (item.type !== 'sorcery' && actorHasDrop) {
       return ui.notifications.error(
-        game.i18n.format('SVNSEA2E.ItemExists', {
+        game.i18n.localize('SVNSEA2E.ItemExists', {
           type: item.type,
           name: item.name,
         }),
@@ -445,15 +446,9 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     }
 
     if (item.type === 'background') {
-      if (
-        // If the background is nation specific the actor must be of the same nation.
-        (item.system.nation !== 'none' &&
-          item.system.nation !== this.actor.system.nation) ||
-        // Glamour Isles backgrounds applies to Highland, Avalon, and Inismore.
-        (item.system.nation === 'gisles' && !isValidGlamorIsles(this.actor))
-      ) {
+      if (!backgroundAllowedFor(item.system.nation, this.actor.system.nation)) {
         return ui.notifications.error(
-          game.i18n.format('SVNSEA2E.WrongNation', {
+          game.i18n.localize('SVNSEA2E.WrongNation', {
             bgnation: game.i18n.localize(
               CONFIG.SVNSEA2E.nations[item.system.nation],
             ),
@@ -508,7 +503,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       // If no source advantage was found, send the user an alert.
       if (!assignedAdvantage) {
         ui.notifications.error(
-          game.i18n.format('SVNSEA2E.ItemDoesntExist', {
+          game.i18n.localize('SVNSEA2E.ItemDoesntExist', {
             name: bAdvantage,
           }),
         );
@@ -522,7 +517,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       // Only Sorcery items can be duplicated, if it is invalid, send the user an alert.
       if (assignedAdvantage.type !== 'sorcery' && actorHas) {
         ui.notifications.error(
-          game.i18n.format('SVNSEA2E.ItemExists', {
+          game.i18n.localize('SVNSEA2E.ItemExists', {
             type: assignedAdvantage.type,
             name: assignedAdvantage.name,
           }),
@@ -637,7 +632,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       dialogData,
     );
 
-    const title = game.i18n.format('SVNSEA2E.ApproachPromptTitle', {
+    const title = game.i18n.localize('SVNSEA2E.ApproachPromptTitle', {
       skill: CONFIG.SVNSEA2E.skills[dataset.label],
     });
     return rollDialog(title, html, (form) =>
@@ -647,7 +642,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
         data,
         form,
         template: 'systems/svnsea2e/templates/chats/roll-card.hbs',
-        title: game.i18n.format('SVNSEA2E.ApproachRollChatTitle', {
+        title: game.i18n.localize('SVNSEA2E.ApproachRollChatTitle', {
           trait: form.trait[form.trait.selectedIndex].text,
           skill: CONFIG.SVNSEA2E.skills[dataset.label],
         }),
@@ -694,7 +689,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       dialogData,
     );
 
-    const title = game.i18n.format('SVNSEA2E.TraitRollTitle', {
+    const title = game.i18n.localize('SVNSEA2E.TraitRollTitle', {
       trait: CONFIG.SVNSEA2E.traits[dataset.label],
     });
     return rollDialog(title, html, (form) =>
@@ -755,6 +750,6 @@ async function declareFailure(actor, title) {
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     flavor: title,
-    content: `<p>${game.i18n.format('SVNSEA2E.IFailMessage', { name: Handlebars.escapeExpression(actor.name) })}</p>`,
+    content: `<p>${game.i18n.localize('SVNSEA2E.IFailMessage', { name: Handlebars.escapeExpression(actor.name) })}</p>`,
   });
 }

@@ -1,0 +1,16 @@
+<section class="creator-step">
+  <p class="hint">{{localize "SVNSEA2E.Creator.Hint.advantages"}}</p>
+  {{#if free}}<p><strong>{{localize "SVNSEA2E.Creator.FreeAdvantages"}}:</strong> {{free}}</p>{{/if}}
+  <p class="creator-remaining">{{localize "SVNSEA2E.Creator.Remaining"}}: {{remaining}}</p>
+  {{#unless rows.length}}<p class="notification warning">{{localize "SVNSEA2E.Creator.EmptyCatalog"}}</p>{{/unless}}
+  <ul class="creator-rows">
+    {{#each rows}}
+    <li>
+      <span class="label">{{name}} <small>({{cost}}){{#if innate}} · {{localize "SVNSEA2E.Innate"}}{{/if}}</small></span>
+      <button type="button" data-action="dec" data-field="advantages" data-key="{{uuid}}" aria-label="{{localize "SVNSEA2E.Creator.Decrease"}} {{name}}" {{#unless canDec}}disabled{{/unless}}><i class="fa-solid fa-minus" inert></i></button>
+      <span class="value">{{count}}</span>
+      <button type="button" data-action="inc" data-field="advantages" data-key="{{uuid}}" aria-label="{{localize "SVNSEA2E.Creator.Increase"}} {{name}}" {{#unless canInc}}disabled{{/unless}}><i class="fa-solid fa-plus" inert></i></button>
+    </li>
+    {{/each}}
+  </ul>
+</section>

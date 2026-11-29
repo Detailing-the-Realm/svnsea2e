@@ -1,0 +1,12 @@
+<section class="creator-step">
+  {{#if missingContent}}<p class="notification warning" role="alert">{{localize "SVNSEA2E.Creator.MissingContent" steps=missingContent}}</p>{{/if}}
+  <label class="creator-field">{{localize "SVNSEA2E.Creator.HeroName"}}
+    <input type="text" name="name" value="{{draft.name}}">
+  </label>
+  <p class="hint">{{localize "SVNSEA2E.Creator.Hint.concept"}}</p>
+  {{#each questions}}
+  <label class="creator-field">{{label}}
+    <textarea name="concept.{{id}}" rows="2">{{value}}</textarea>
+  </label>
+  {{/each}}
+</section>

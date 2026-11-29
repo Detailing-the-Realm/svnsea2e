@@ -61,6 +61,7 @@ export class ItemSheetSS2e extends HandlebarsApplicationMixin(
     } else if (item.type === 'advantage') {
       sheetData.normalCost = itemData.cost.normal;
       sheetData.reducedCost = itemData.cost.reducecost;
+      sheetData.reducedFor = itemData.cost.reducedFor;
       sheetData.knack = itemData.knack;
       sheetData.innate = itemData.innate;
     } else if (item.type === 'duelstyle') {

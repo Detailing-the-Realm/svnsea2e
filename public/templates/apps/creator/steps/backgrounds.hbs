@@ -1,0 +1,18 @@
+<section class="creator-step">
+  <p class="hint">{{localize "SVNSEA2E.Creator.Hint.backgrounds"}}</p>
+  {{#unless backgrounds.length}}<p class="notification warning">{{localize "SVNSEA2E.Creator.EmptyCatalog"}}</p>{{/unless}}
+  {{#if missing}}<p class="notification warning">{{localize "SVNSEA2E.Creator.Missing" names=missing}}</p>{{/if}}
+  {{#each duplicates}}
+  <label class="creator-field">{{localize "SVNSEA2E.Creator.Swap" name=name cost=cost}}
+    <select name="swaps.{{key}}">{{selectOptions options selected=swap blank=""}}</select>
+  </label>
+  {{/each}}
+  <ul class="creator-choices">
+    {{#each backgrounds}}
+    <li>
+      <button type="button" data-action="toggle" data-field="backgrounds" data-key="{{uuid}}" aria-pressed="{{chosen}}" class="{{#if chosen}}chosen{{/if}}">{{name}}</button>
+      <small>{{skills}}{{#if advantages}} · {{advantages}}{{/if}}</small>
+    </li>
+    {{/each}}
+  </ul>
+</section>

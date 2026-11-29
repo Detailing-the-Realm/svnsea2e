@@ -25,6 +25,4 @@ export async function getAllPackAdvantages() {
   return a.flatMap((a) => a);
 }
 
-export const GLAMOR_NATIONS = ['highland', 'avalon', 'insmore'];
-export const isValidGlamorIsles = (actor) =>
-  GLAMOR_NATIONS.includes(actor.system.nation);
+export const GLAMOR_NATIONS = ['highland', 'avalon', 'inismore'];

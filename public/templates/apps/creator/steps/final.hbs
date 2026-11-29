@@ -1,0 +1,17 @@
+<section class="creator-step">
+  <p class="hint">{{localize "SVNSEA2E.Creator.Hint.final"}}</p>
+  <label class="creator-field">{{localize "SVNSEA2E.Reputation"}}
+    <input type="text" name="reputation" value="{{draft.reputation}}">
+  </label>
+  <fieldset>
+    <legend>{{localize "SVNSEA2E.Creator.Languages" max=maxLanguages}}</legend>
+    <ul class="creator-choices">
+      {{#each languages}}
+      <li><button type="button" data-action="toggle" data-field="languages" data-key="{{key}}" aria-pressed="{{chosen}}" class="{{#if chosen}}chosen{{/if}}">{{label}}</button></li>
+      {{/each}}
+    </ul>
+  </fieldset>
+  <label class="creator-field">{{localize "SVNSEA2E.SecretSociety"}}
+    <select name="secretSociety">{{selectOptions societies selected=draft.secretSociety blank=""}}</select>
+  </label>
+</section>

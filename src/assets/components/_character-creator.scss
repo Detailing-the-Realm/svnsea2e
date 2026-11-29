@@ -1,0 +1,152 @@
+// Hero creation wizard: stepper on top, step and live summary side by side, navigation below.
+.window-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+.creator-steps,
+.creator-footer {
+  grid-column: 1 / -1;
+}
+
+.creator-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+
+  button {
+    flex: 1 1 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+
+  button.active {
+    background: var(--ss-header-bg);
+    color: white;
+  }
+
+  button.done:not(.active) {
+    border-color: var(--ss-accent);
+  }
+}
+
+.creator-step,
+.creator-summary {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.creator-step {
+  .hint {
+    font-style: italic;
+  }
+
+  fieldset {
+    border: 1px solid var(--ss-line-strong);
+    border-radius: var(--ss-radius-sm);
+  }
+}
+
+.creator-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.creator-remaining {
+  font-weight: bold;
+}
+
+.creator-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2rem 2.5rem 2rem;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0;
+    border-bottom: 1px solid var(--ss-line-strong);
+  }
+
+  .value {
+    text-align: center;
+    font-weight: bold;
+  }
+
+  button {
+    width: 2rem;
+    line-height: 1.5rem;
+  }
+}
+
+.creator-choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.375rem;
+
+  li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  button.chosen {
+    background: var(--ss-header-bg);
+    color: white;
+  }
+}
+
+.creator-summary {
+  border-left: 1px solid var(--ss-line-strong);
+  padding-left: 0.5rem;
+
+  dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin: 0 0 0.5rem;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: bold;
+  }
+}
+
+.creator-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .creator-errors {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-level-error, #b00);
+  }
+
+  button {
+    flex: 0 0 auto;
+    width: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  .window-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .creator-summary {
+    border-left: none;
+    padding-left: 0;
+  }
+}

@@ -57,6 +57,7 @@ import { ItemSheetSS2eHubris } from './item/sheets/hubris.js';
 import { ItemSheetSS2eVirtue } from './item/sheets/virtue.js';
 import * as migrations from './migration.js';
 import { Toolbox } from './toolbox/toolbox.js';
+import CharacterCreatorApp from './apps/character-creator/creator-app.js';
 
 
 Hooks.once('init', async function () {
@@ -66,6 +67,7 @@ Hooks.once('init', async function () {
     applications: {
       SvnSea2EActor,
       SvnSea2EItem,
+      CharacterCreatorApp,
     },
     config: SVNSEA2E,
     migrations: migrations,
@@ -384,25 +386,26 @@ Hooks.on('updateActor', function () {
   game.svnsea2e.toolbox.refresh();
 });
 
-Hooks.on('renderActorDirectory', (app, html, data) => {
-  if (game.user.isGM) {
-    const div = document.createElement('div');
-    div.className = 'header-actions action-buttons flexrow';
-    
+Hooks.on('renderActorDirectory', (app, html) => {
+  const buttons = [];
+  if (game.user.can('ACTOR_CREATE'))
+    buttons.push(['SVNSEA2E.Creator.Open', () => new CharacterCreatorApp().render({ force: true })]);
+  if (game.user.isGM)
+    buttons.push(['SVNSEA2E.OpenToolbox', () => game.svnsea2e.toolbox.render(true)]);
+  const el = html?.querySelector('.directory-header');
+  if (!buttons.length || !el) return;
+
+  // Full width buttons between the default header actions and the directory search box.
+  const div = document.createElement('div');
+  div.className = 'header-actions action-buttons flexrow';
+  for (const [label, onClick] of buttons) {
     const button = document.createElement('button');
-    button.style.width = '95%';
-    button.innerHTML = game.i18n.localize('SVNSEA2E.OpenToolbox');
-    button.addEventListener('click', () => {
-      game.svnsea2e.toolbox.render(true);
-    });
-    // We want the "Open Toolbox" button to Actors directory but we want it to be a
-    // full width button between the defefault header actions and the directory
-    // search box.
-    const el = html?.querySelector('.directory-header');
-    const searchBox = el.querySelector('search');  
+    button.type = 'button';
+    button.textContent = game.i18n.localize(label);
+    button.addEventListener('click', onClick);
     div.appendChild(button);
-    el.insertBefore(div, searchBox);
   }
+  el.insertBefore(div, el.querySelector('search'));
 });
 
 /* -------------------------------------------- */

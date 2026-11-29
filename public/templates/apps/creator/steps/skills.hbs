@@ -1,0 +1,14 @@
+<section class="creator-step">
+  <p class="hint">{{localize "SVNSEA2E.Creator.Hint.skills"}}</p>
+  <p class="creator-remaining">{{localize "SVNSEA2E.Creator.Remaining"}}: {{remaining}}</p>
+  <ul class="creator-rows">
+    {{#each rows}}
+    <li>
+      <span class="label">{{label}}{{#if base}} <small>({{localize "SVNSEA2E.Background"}} {{base}})</small>{{/if}}</span>
+      <button type="button" data-action="dec" data-field="skillPoints" data-key="{{key}}" aria-label="{{localize "SVNSEA2E.Creator.Decrease"}} {{label}}" {{#unless canDec}}disabled{{/unless}}><i class="fa-solid fa-minus" inert></i></button>
+      <span class="value">{{total}}</span>
+      <button type="button" data-action="inc" data-field="skillPoints" data-key="{{key}}" aria-label="{{localize "SVNSEA2E.Creator.Increase"}} {{label}}" {{#unless canInc}}disabled{{/unless}}><i class="fa-solid fa-plus" inert></i></button>
+    </li>
+    {{/each}}
+  </ul>
+</section>

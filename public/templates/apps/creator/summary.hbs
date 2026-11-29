@@ -1,0 +1,24 @@
+<aside class="creator-summary">
+  <h2>{{#if summary.name}}{{summary.name}}{{else}}{{localize "SVNSEA2E.Creator.DefaultName"}}{{/if}}</h2>
+  {{#if summary.nation}}<p>{{summary.nation}}</p>{{/if}}
+  <dl class="creator-budgets">
+    {{#each summary.budgets}}<dt>{{label}}</dt><dd>{{used}} / {{max}}</dd>{{/each}}
+  </dl>
+  <h3>{{localize "SVNSEA2E.Traits"}}</h3>
+  <dl>{{#each summary.traits}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}</dl>
+  {{#if summary.skills.length}}
+  <h3>{{localize "SVNSEA2E.Skills"}}</h3>
+  <dl>{{#each summary.skills}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}</dl>
+  {{/if}}
+  {{#if summary.backgrounds.length}}
+  <h3>{{localize "SVNSEA2E.Backgrounds"}}</h3>
+  <p>{{#each summary.backgrounds}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+  {{/if}}
+  {{#if summary.advantages.length}}
+  <h3>{{localize "SVNSEA2E.Advantages"}}</h3>
+  <p>{{#each summary.advantages}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+  {{/if}}
+  {{#if summary.virtue}}<p><strong>{{localize "SVNSEA2E.Virtue"}}:</strong> {{summary.virtue}}</p>{{/if}}
+  {{#if summary.hubris}}<p><strong>{{localize "SVNSEA2E.Hubris"}}:</strong> {{summary.hubris}}</p>{{/if}}
+  {{#if summary.story}}<p><strong>{{localize "SVNSEA2E.Story"}}:</strong> {{summary.story}}</p>{{/if}}
+</aside>

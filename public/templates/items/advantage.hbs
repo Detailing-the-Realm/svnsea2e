@@ -35,6 +35,12 @@
         <input name="system.cost.reducecost" id="system.cost.reducecost" type="text" value="{{reducedCost}}" />
       </div>
       <div class="form-group">
+        <label for="system.cost.reducedFor" class="resource-label">{{localize "SVNSEA2E.ReducedCostFor"}}</label>
+        <multi-select name="system.cost.reducedFor" id="system.cost.reducedFor">
+          {{selectOptions config.nations selected=reducedFor localize=true}}
+        </multi-select>
+      </div>
+      <div class="form-group">
         <label for="system.knack" class="resource-label">{{localize "SVNSEA2E.Knack"}}</label>
         <input type="checkbox" name="system.knack" id="system.knack" value="{{knack}}" data-dtype="Boolean" {{checked knack}} />
       </div>

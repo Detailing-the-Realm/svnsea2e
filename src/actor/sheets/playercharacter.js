@@ -1,12 +1,32 @@
 import ActorSheetSS2e from './base.js';
 import { getItems, skillsToSheetData } from '../../helpers.js';
+import CharacterCreatorApp, { isBlankHero } from '../../apps/character-creator/creator-app.js';
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @ext'../../dice.js't}
  */
 export class ActorSheetSS2ePlayerCharacter extends ActorSheetSS2e {
-  static DEFAULT_OPTIONS = { classes: ['pc'] };
+  static DEFAULT_OPTIONS = {
+    classes: ['pc'],
+    actions: {
+      openCreator() {
+        new CharacterCreatorApp({ actor: this.document }).render({ force: true });
+      },
+    },
+  };
+
+  /** Offer the guided creation while the hero is still empty. */
+  _getHeaderControls() {
+    const controls = super._getHeaderControls();
+    controls.push({
+      icon: 'fa-solid fa-feather',
+      label: 'SVNSEA2E.Creator.Title',
+      action: 'openCreator',
+      visible: () => isBlankHero(this.document),
+    });
+    return controls;
+  }
 
   static PARTS = { sheet: { template: 'systems/svnsea2e/templates/actors/playercharacter.hbs' } };
 

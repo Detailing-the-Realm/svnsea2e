@@ -1,0 +1,17 @@
+<footer class="creator-footer">
+  <ul class="creator-errors" aria-live="polite">
+    {{#each stepErrors}}<li><i class="fa-solid fa-triangle-exclamation" inert></i> {{this}}</li>{{/each}}
+  </ul>
+  <button type="button" data-action="prev" {{#unless step}}disabled{{/unless}}>
+    <i class="fa-solid fa-arrow-left" inert></i> {{localize "SVNSEA2E.Creator.Prev"}}
+  </button>
+  {{#if isLast}}
+  <button type="button" data-action="finalize" class="bright" {{#unless canFinish}}disabled{{/unless}}>
+    <i class="fa-solid fa-check" inert></i> {{localize "SVNSEA2E.Creator.Finish"}}
+  </button>
+  {{else}}
+  <button type="button" data-action="next" {{#unless canNext}}disabled{{/unless}}>
+    {{localize "SVNSEA2E.Creator.Next"}} <i class="fa-solid fa-arrow-right" inert></i>
+  </button>
+  {{/if}}
+</footer>

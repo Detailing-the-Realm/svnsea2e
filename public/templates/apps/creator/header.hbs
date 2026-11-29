@@ -1,0 +1,9 @@
+<nav class="creator-steps" aria-label="{{localize "SVNSEA2E.Creator.Title"}}">
+  {{#each steps}}
+  <button type="button" data-action="goto" data-step="{{index}}"
+    class="{{#if active}}active{{/if}} {{#if done}}done{{/if}}"
+    {{#if active}}aria-current="step"{{/if}} {{#if disabled}}disabled{{/if}}>
+    {{#if done}}<i class="fa-solid fa-check" inert></i>{{/if}} {{label}}
+  </button>
+  {{/each}}
+</nav>
