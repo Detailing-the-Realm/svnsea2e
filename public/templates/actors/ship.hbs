@@ -67,7 +67,7 @@
             <h3 class="item-name flexrow" {{#each role.dataset as |v k|}}data-{{k}}="{{v}}" {{/each}}>{{role.label}}</h3>
           </li>
           {{#each role.actors as |actor a|}}
-            <li class="item flexrow draggable {{role.cssClass}}" data-actor-id="{{actor.id}}">
+            <li class="item flexrow draggable {{role.cssClass}}" data-actor-id="{{actor.id}}" data-role="{{role.dataset.role}}">
               <div class="item-image"><img src="{{actor.img}}" title="{{actor.name}}" /></div>
               <h4 class="item-name">{{actor.name}}</h4>
               <div class="item-controls">

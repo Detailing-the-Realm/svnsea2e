@@ -1,6 +1,25 @@
 import ActorSheetSS2e, { editable } from './base.js';
 import { getItems } from '../../helpers.js';
 
+/** Crew roles in roster order, with their label keys. */
+const CREW_ROLES = [
+  ['captain', 'SVNSEA2E.Captain'],
+  ['firstmate', 'SVNSEA2E.FirstMate'],
+  ['quartermaster', 'SVNSEA2E.QuaterMaster'],
+  ['accountant', 'SVNSEA2E.Accountant'],
+  ['boatswain', 'SVNSEA2E.Boatswain'],
+  ['shipsmaster', 'SVNSEA2E.ShipsMaster'],
+  ['captaintops', 'SVNSEA2E.CaptainTops'],
+  ['surgeon', 'SVNSEA2E.Surgeon'],
+  ['cook', 'SVNSEA2E.Cook'],
+  ['mastergunner', 'SVNSEA2E.MasterGunner'],
+  ['mastermariner', 'SVNSEA2E.MasterMariner'],
+  ['midshipmen', 'SVNSEA2E.Midshipmen'],
+  ['powdermonkey', 'SVNSEA2E.PowderMonkey'],
+  ['ableseaman', 'SVNSEA2E.AbleSeaman'],
+  ['seaman', 'SVNSEA2E.Seaman'],
+];
+
 /**
  * Extend the basic ItemSheet with some very simple modifications
  * @extends {ItemSheet}
@@ -58,212 +77,17 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
    * @param {Object} flags The set of flags for the Actor
    */
   _processFlags(data, flags, sheetData) {
-    let svnsea2e = flags.svnsea2e;
-
-    if (!svnsea2e) svnsea2e = {};
-    if (!svnsea2e.shipsCrew) svnsea2e.shipsCrew = {};
-    if (!svnsea2e.shipsCrew.members) svnsea2e.shipsCrew.members = [];
-
-    const crew = {
-      captain: {
-        label: game.i18n.localize('SVNSEA2E.Captain'),
-        cssClass: 'captain',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'captain',
-        },
-      },
-      firstmate: {
-        label: game.i18n.localize('SVNSEA2E.FirstMate'),
-        cssClass: 'firstmate',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'firstmate',
-        },
-      },
-      quartermaster: {
-        label: game.i18n.localize('SVNSEA2E.QuaterMaster'),
-        cssClass: 'quartermaster',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'quartermaster',
-        },
-      },
-      accountant: {
-        label: game.i18n.localize('SVNSEA2E.Accountant'),
-        cssClass: 'accountant',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'accountant',
-        },
-      },
-      boatswain: {
-        label: game.i18n.localize('SVNSEA2E.Boatswain'),
-        cssClass: 'boatswain',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'boatswain',
-        },
-      },
-      shipsmaster: {
-        label: game.i18n.localize('SVNSEA2E.ShipsMaster'),
-        cssClass: 'shipsmaster',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'shipsmaster',
-        },
-      },
-      captaintops: {
-        label: game.i18n.localize('SVNSEA2E.CaptainTops'),
-        cssClass: 'captaintops',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'captaintops',
-        },
-      },
-      surgeon: {
-        label: game.i18n.localize('SVNSEA2E.Surgeon'),
-        cssClass: 'surgeon',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'surgeon',
-        },
-      },
-      cook: {
-        label: game.i18n.localize('SVNSEA2E.Cook'),
-        cssClass: 'cook',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'cook',
-        },
-      },
-      mastergunner: {
-        label: game.i18n.localize('SVNSEA2E.MasterGunner'),
-        cssClass: 'mastergunner',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'mastergunner',
-        },
-      },
-      mastermariner: {
-        label: game.i18n.localize('SVNSEA2E.MasterMariner'),
-        cssClass: 'mastermariner',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'mastermariner',
-        },
-      },
-      midshipmen: {
-        label: game.i18n.localize('SVNSEA2E.Midshipmen'),
-        cssClass: 'midshipmen',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'midshipmen',
-        },
-      },
-      powdermonkey: {
-        label: game.i18n.localize('SVNSEA2E.PowderMonkey'),
-        cssClass: 'powdermonkey',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'powdermonkey',
-        },
-      },
-      ableseaman: {
-        label: game.i18n.localize('SVNSEA2E.AbleSeaman'),
-        cssClass: 'ableseaman',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'ableseaman',
-        },
-      },
-      seaman: {
-        label: game.i18n.localize('SVNSEA2E.Seaman'),
-        cssClass: 'seaman',
-        actors: [],
-        dataset: {
-          type: 'shipsCrew',
-          role: 'seaman',
-        },
-      },
-    };
-
-    const [
-      ableseaman,
-      accountant,
-      boatswain,
-      captain,
-      captaintops,
-      cook,
-      firstmate,
-      mastergunner,
-      mastermariner,
-      midshipmen,
-      powdermonkey,
-      quartermaster,
-      seaman,
-      shipsmaster,
-      surgeon,
-    ] = svnsea2e.shipsCrew.members.reduce(
-      (arr, id) => {
-        const actor = game.actors.get(id);
-
-        if (!actor) return arr;
-
-        const crewMember = actor.getFlag('svnsea2e', 'crewMember') || null;
-        if (!crewMember) return arr;
-
-        if (crewMember.role === 'ableseaman') arr[0].push(actor);
-        else if (crewMember.role === 'accountant') arr[1].push(actor);
-        else if (crewMember.role === 'boatswain') arr[2].push(actor);
-        else if (crewMember.role === 'captain') arr[3].push(actor);
-        else if (crewMember.role === 'captaintops') arr[4].push(actor);
-        else if (crewMember.role === 'cook') arr[5].push(actor);
-        else if (crewMember.role === 'firstmate') arr[6].push(actor);
-        else if (crewMember.role === 'mastergunner') arr[7].push(actor);
-        else if (crewMember.role === 'mastermariner') arr[8].push(actor);
-        else if (crewMember.role === 'midshipmen') arr[9].push(actor);
-        else if (crewMember.role === 'powdermonkey') arr[10].push(actor);
-        else if (crewMember.role === 'quartermaster') arr[11].push(actor);
-        else if (crewMember.role === 'seaman') arr[12].push(actor);
-        else if (crewMember.role === 'shipsmaster') arr[13].push(actor);
-        else if (crewMember.role === 'surgeon') arr[14].push(actor);
-
-        return arr;
-      },
-      [[], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+    const crew = Object.fromEntries(
+      CREW_ROLES.map(([role, label]) => [
+        role,
+        { label: game.i18n.localize(label), cssClass: role, actors: [], dataset: { type: 'shipsCrew', role } },
+      ]),
     );
-
-    crew.ableseaman.actors = ableseaman;
-    crew.accountant.actors = accountant;
-    crew.boatswain.actors = boatswain;
-    crew.captain.actors = captain;
-    crew.captaintops.actors = captaintops;
-    crew.cook.actors = cook;
-    crew.firstmate.actors = firstmate;
-    crew.mastergunner.actors = mastergunner;
-    crew.mastermariner.actors = mastermariner;
-    crew.midshipmen.actors = midshipmen;
-    crew.powdermonkey.actors = powdermonkey;
-    crew.quartermaster.actors = quartermaster;
-    crew.seaman.actors = seaman;
-    crew.shipsmaster.actors = shipsmaster;
-    crew.surgeon.actors = surgeon;
-
+    for (const id of flags.svnsea2e?.shipsCrew?.members ?? []) {
+      const crewMember = game.actors.get(id)?.getFlag('svnsea2e', 'crewMember');
+      // The flag holds one ship: an actor moved to another ship is no longer listed here
+      if (crewMember?.shipId === this.actor.id) crew[crewMember.role]?.actors.push(game.actors.get(id));
+    }
     sheetData.crew = Object.values(crew);
   }
 
@@ -287,14 +111,15 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
    */
   async _onDropActor(event, actor) {
     event.target.style.background = '';
+    // A drop on a crew row (not only on a role header) still finds its role; a world actor is needed
+    const role = event.target.closest('[data-role]')?.dataset.role;
+    if (!role || actor.pack || !game.actors.has(actor.id)) return null;
 
     const crew = foundry.utils.duplicate(
       this.actor.getFlag('svnsea2e', 'shipsCrew') ?? {},
     );
     crew.members ??= [];
     if (!crew.members.includes(actor.id)) crew.members.push(actor.id);
-
-    const role = event.target.dataset.role;
 
     await actor.setCrewMemberRole(this.actor.id, role);
     await this.actor.update({ 'flags.svnsea2e.shipsCrew': crew });
@@ -337,20 +162,6 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
   _onCrewDragOver(event) {
     event.preventDefault();
     event.dataTransfer.dropEffect = 'move';
-  }
-
-  /**
-   * Handles updating this crew's role on the ship.
-   *
-   * @param {Event} event The originating click event
-   */
-  async _onChangeCrewRole(event) {
-    event.preventDefault();
-
-    const actorId = event.currentTarget.parentElement.dataset.actorId;
-    const actor = game.actors.get(actorId);
-
-    await actor.setCrewMemberRole(this.actor.id);
   }
 
   /**

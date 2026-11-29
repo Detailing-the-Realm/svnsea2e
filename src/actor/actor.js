@@ -16,9 +16,8 @@ export class SvnSea2EActor extends Actor {
 
     // Make separate methods for each Actor type (character, npc, etc.) to keep
     // things organized.
-    if (this.type === ActorType.PLAYER)
-      this._preparePlayerCharacterData(actorData);
-    if (this.type === ActorType.HERO) this._prepareHeroData(actorData);
+    if (this.type === ActorType.PLAYER || this.type === ActorType.HERO)
+      this._prepareHeroData(actorData);
     if (this.type === ActorType.VILLAIN || this.type === ActorType.MONSTER)
       this._prepareVillainData(actorData);
     if (this.type === ActorType.BRUTE) this._prepareBruteData(actorData);
@@ -43,28 +42,7 @@ export class SvnSea2EActor extends Actor {
   }
 
   /**
-   * Keep the value within the minimum and maxium values
-   */
-  _validateMinMaxData(value, min, max) {
-    if (parseInt(value) > parseInt(max)) {
-      return max;
-    } else if (parseInt(value) < parseInt(min)) {
-      return min;
-    }
-    return value;
-  }
-
-  /**
-   * Prepare Character type specific data
-   */
-  _preparePlayerCharacterData(actorData) {
-    this._prepareWounds(actorData);
-    this._prepareTraits(actorData);
-    this._prepareSkills(actorData);
-  }
-
-  /**
-   * Prepare Hero type specific data
+   * Player characters and Heroes: keep wounds, traits and skills within their ranges
    */
   _prepareHeroData(actorData) {
     this._prepareWounds(actorData);
@@ -84,11 +62,8 @@ export class SvnSea2EActor extends Actor {
    * Prepare Brute type specific data
    */
   _prepareBruteData(actorData) {
-    actorData.traits.strength.value = this._validateMinMaxData(
-      actorData.traits.strength.value,
-      actorData.traits.strength.min,
-      actorData.traits.strength.max,
-    );
+    const { strength } = actorData.traits;
+    strength.value = Math.clamp(strength.value, strength.min, strength.max);
     // wounds.max is derived in BruteModel
   }
 
@@ -119,7 +94,7 @@ export class SvnSea2EActor extends Actor {
    */
   _prepareTraits(actorData) {
     for (const trait of Object.values(actorData.traits)) {
-      trait.value = this._validateMinMaxData(trait.value, trait.min, trait.max);
+      trait.value = Math.clamp(trait.value, trait.min, trait.max);
     }
   }
 
@@ -128,7 +103,7 @@ export class SvnSea2EActor extends Actor {
    */
   _prepareSkills(actorData) {
     for (const skill of Object.values(actorData.skills)) {
-      skill.value = this._validateMinMaxData(skill.value, skill.min, skill.max);
+      skill.value = Math.clamp(skill.value, skill.min, skill.max);
     }
   }
 
@@ -136,10 +111,7 @@ export class SvnSea2EActor extends Actor {
    * Establish the wound values based on the min and max for the actor type
    */
   _prepareWounds(actorData) {
-    actorData.wounds.value = this._validateMinMaxData(
-      actorData.wounds.value,
-      actorData.wounds.min,
-      actorData.wounds.max,
-    );
+    const { wounds } = actorData;
+    wounds.value = Math.clamp(wounds.value, wounds.min, wounds.max);
   }
 }

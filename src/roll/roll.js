@@ -186,7 +186,7 @@ export async function roll({
 
   const raises = result.raises;
   // In combat the Approach roll is the initiative (cap. 4): its Raises go to the tracker
-  setRaisesFromRoll(actor.id, raises);
+  setRaisesFromRoll(actor, raises);
   const combos = result.groups.map((group) =>
     group.sort(rollComparator).join(' + '),
   );

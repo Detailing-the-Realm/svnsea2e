@@ -128,7 +128,19 @@ export function sorteChatHandler() {
 /** Registers the query that the GM's client answers for player requests. Call once in `init`. */
 export function registerSorteQuery() {
   // Foundry passes the real sender: never trust a userId inside the query data.
-  CONFIG.queries[QUERY] = (data, { user }) => runSorteOperation({ ...data, userId: user.id });
+  CONFIG.queries[QUERY] = (data, { user }) => queued({ ...data, userId: user.id });
+}
+
+let queue = Promise.resolve();
+
+/**
+ * The GM runs one operation at a time: two first draws arriving together would otherwise both find
+ * "no deck yet" (or "no hand yet") and create two.
+ */
+function queued(payload) {
+  const run = queue.then(() => runSorteOperation(payload));
+  queue = run.catch(() => {}); // one failed operation must not block the next ones
+  return run;
 }
 
 /** Draws one card from the deck into the requester's hand and posts it to chat. */
@@ -158,7 +170,7 @@ async function onSorteAction(event, button) {
 async function request(data) {
   const payload = { ...data, userId: game.user.id };
   try {
-    if (game.user.isGM) return await runSorteOperation(payload);
+    if (game.user.isGM) return await queued(payload);
     return await game.users.activeGM.query(QUERY, payload, { timeout: 15000 });
   } catch (err) {
     console.error('SVNSEA2E | Sorte operation failed', err);

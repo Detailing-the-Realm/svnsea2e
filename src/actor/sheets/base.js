@@ -298,12 +298,19 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
   }
 
   async _onDrawArcana() {
-    return drawArcana(this.actor);
+    // A double click would run two draws that both see no Arcana yet and both create them
+    if (this._drawingArcana) return;
+    this._drawingArcana = true;
+    try {
+      await drawArcana(this.actor);
+    } finally {
+      this._drawingArcana = false;
+    }
   }
 
   _onInitiativeStep(event, target) {
     const initiative = Math.max((this.actor.system.initiative || 0) + Number(target.dataset.step), 0);
-    updateInitiative(this.actor.id, initiative);
+    updateInitiative(this.actor, initiative);
   }
 
   /* -------------------------------------------- */

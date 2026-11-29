@@ -2,15 +2,15 @@
 // its Strength left) on one targeted token; the target's owner prevents some with Raises and takes the rest.
 // The card and the target belong to other users, so taking the Wounds runs on the active GM's client,
 // which checks the requester owns the target, like the Sorte cards.
-import { updateInitiative } from './combat.js';
+import { actorFromRef, updateInitiative } from './combat.js';
 import { ActorType } from './enums.js';
 import { takeWounds, woundsUpdate } from './actor/rules.js';
 
 const TEMPLATE = 'systems/svnsea2e/templates/chats/wounds-card.hbs';
 const QUERY = 'svnsea2e.wounds';
 const stateOf = (message) => message.getFlag('svnsea2e', 'wounds');
-// Raises live on the base actor (updateInitiative writes there); an unlinked token's copy goes stale.
-const raisesOf = (actor) => (game.actors.get(actor.id) ?? actor).system.initiative ?? 0;
+// Raises live on the combatant's own actor (the token's for an unlinked token), where updateInitiative writes.
+const raisesOf = (actor) => actor.system.initiative ?? 0;
 
 function renderWoundsCard(state) {
   const target = fromUuidSync(state.target);
@@ -37,7 +37,7 @@ export async function inflictWounds(actor) {
     if (!choice) return;
     wounds = Math.min(Math.max(choice.raises || 1, 1), raises);
     dramatic = choice.firearm ? 1 : 0;
-    updateInitiative(actor.id, raises - wounds);
+    updateInitiative(actor, raises - wounds);
   }
   const state = { target: target.uuid, wounds, dramatic, result: null };
   return ChatMessage.create({
@@ -74,7 +74,7 @@ export function hideWoundsControls(message, html) {
 export function woundsChatHandler() {
   document.addEventListener('click', (event) => {
     const inflict = event.target.closest('[data-wounds-action="inflict"]');
-    if (inflict) return inflictWounds(game.actors.get(inflict.dataset.actor));
+    if (inflict) return inflictWounds(actorFromRef(inflict.dataset.actor));
     const button = event.target.closest('[data-wounds-action="take"]');
     if (!button) return;
     event.preventDefault();
@@ -118,7 +118,7 @@ export async function resolveWounds({ messageId, prevent, userId }) {
     if (!target?.testUserPermission(requester, 'OWNER')) throw new Error('not allowed');
     const raises = target.type === ActorType.BRUTE ? 0 : raisesOf(target);
     const result = takeWounds({ ...state, prevent: Number(prevent) || 0, raises });
-    if (result.spent) updateInitiative(target.id, raises - result.spent);
+    if (result.spent) updateInitiative(target, raises - result.spent);
     await target.update(woundsUpdate(target.system, result.wounds, result.dramatic));
     const next = { ...state, result };
     return message.update({ content: await renderWoundsCard(next), 'flags.svnsea2e.wounds': next });

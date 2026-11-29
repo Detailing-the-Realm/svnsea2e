@@ -8,10 +8,14 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const ASSETS = 'systems/svnsea2e/assets/cards/sorte';
 const TEMPLATE_CHAT = 'systems/svnsea2e/templates/chats/sorte-reading.hbs';
 
+/** The compendium deck, loaded once: its content never changes during a session. */
+let packDeck;
+
 /** The cards a reading can draw from: the world deck if the GM has one, otherwise the compendium deck. */
 async function readingPool() {
   const worldDeck = game.cards.find((c) => c.type === 'deck' && c.getFlag('svnsea2e', 'sorteDeck'));
-  const deck = worldDeck ?? (await game.packs.get(SORTE_PACK)?.getDocuments())?.[0];
+  if (!worldDeck) packDeck ??= (await game.packs.get(SORTE_PACK)?.getDocuments())?.[0];
+  const deck = worldDeck ?? packDeck;
   return (deck?.cards ?? []).map((c) => ({ sorteId: c.getFlag('svnsea2e', 'sorteId'), arcana: c.system.arcana, suit: c.system.suit }));
 }
 

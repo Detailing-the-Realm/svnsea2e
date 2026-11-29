@@ -30,6 +30,25 @@ describe('Sorte operations on the GM client', () => {
     expect(reshuffleSorteDeck).not.toHaveBeenCalled();
   });
 
+  it('runs two draws one after the other, so the first-use deck is created once', async () => {
+    const { getSorteDeck } = jest.requireMock('./sorte-deck.js');
+    let running = 0;
+    let overlapped = false;
+    getSorteDeck.mockImplementation(async () => {
+      overlapped ||= running > 0;
+      running++;
+      await new Promise((r) => setTimeout(r, 5));
+      running--;
+      return { id: 'd1', availableCards: [] };
+    });
+    const results = await Promise.allSettled([query({ action: 'draw' }, { user: player }), query({ action: 'draw' }, { user: gm })]);
+    expect(overlapped).toBe(false);
+    // The first failure (empty deck) does not block the second one
+    expect(results.map((r) => r.status)).toEqual(['rejected', 'rejected']);
+    expect(getSorteDeck).toHaveBeenCalledTimes(2);
+    getSorteDeck.mockImplementation(async () => ({ id: 'd1', availableCards: [] }));
+  });
+
   it('an empty deck fails with a message the player can read, before drawing', async () => {
     await expect(query({ action: 'draw' }, { user: player })).rejects.toThrow('SORTE.Deck.Empty');
     expect(drawSorteCards).not.toHaveBeenCalled();

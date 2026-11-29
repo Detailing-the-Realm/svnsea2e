@@ -1,4 +1,4 @@
-jest.mock('./combat.js', () => ({ updateInitiative: jest.fn() }));
+jest.mock('./combat.js', () => ({ updateInitiative: jest.fn(), actorFromRef: jest.fn() }));
 import { registerWoundsQuery, resolveWounds } from './wounds-chat.js';
 
 describe('taking Wounds on the GM client', () => {

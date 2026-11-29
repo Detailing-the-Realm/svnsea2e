@@ -80,7 +80,7 @@ export class SvnSea2EItem extends Item {
 
     let advNames = '';
     for (let i = 0; i < data.advantages.length; i++) {
-      advNames += `<li class="tag">${data.advantages[i]}</li>`;
+      advNames += `<li class="tag">${Handlebars.escapeExpression(data.advantages[i])}</li>`;
     }
 
     data.metadatahtml = `<h5>${game.i18n.localize('SVNSEA2E.Quirk')}</h5>
@@ -156,23 +156,10 @@ export class SvnSea2EItem extends Item {
     return data;
   }
 
-  _validateMinMaxData(value, min, max) {
-    if (value > max) {
-      return max;
-    } else if (value < min) {
-      return min;
-    }
-    return value;
-  }
-
   /**
    * Prepare scheme type specific data
    */
   _prepareSchemeData(data) {
-    data.influence.value = this._validateMinMaxData(
-      data.influence.value,
-      data.influence.min,
-      data.influence.max,
-    );
+    data.influence.value = Math.clamp(data.influence.value, data.influence.min, data.influence.max);
   }
 }
