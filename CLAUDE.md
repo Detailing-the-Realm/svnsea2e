@@ -39,3 +39,19 @@ Il sistema richiede Foundry v14 (ApplicationV2, `CONFIG.queries`, DialogV2).
   2. **Ordine di Iniziativa a Incrementi (Raises):** Esecuzione del tiro di iniziativa/approccio per entrambe le navi e verifica che il `CombatTracker` ordini i turni in base agli **Incrementi (10+)** ottenuti e NON tramite d20.
   3. **Manovra / Bordata & Calcolo Danni:** Esecuzione di un'azione navale (es. bordata di cannoni o speronamento), verifica del rendering della Chat Card navale con gli Incrementi spesi e verifica dell'aggiornamento corretto dei valori di **Scafo / Ferite della Nave / Equipaggio** sull'attore bersaglio.
   4. **Visual Regression:** Cattura screenshot della scena con le due navi, l'HUD navale di `causodes-shipcombat-core` restilizzata e la Chat Card della bordata in `tests/screenshots/naval-combat-*.png`.
+
+  ## Standard Tecnici Obbligatori: Compatibilità Foundry VTT v14
+
+### 1. Architettura UI & ApplicationV2 (Eliminazione API Deprecate v11/v12)
+- **ApplicationV2:** Tutte le nuove finestre, schede (`ActorSheetV2`, `ItemSheetV2`), finestre delle carte (`CardsConfig` / `CardHand` custom) e dialoghi devono estendere `foundry.applications.api.ApplicationV2` combinata con `foundry.applications.api.HandlebarsApplicationMixin`.
+- **Niente jQuery (`html.find` vietato):** Nei listener e nel ciclo di vita `_onRender(context, options)`, usa esclusivamente DOM nativo (`this.element.querySelector`, `this.element.querySelectorAll`, `addEventListener`) e la mappa dichiarativa `DEFAULT_OPTIONS.actions` di ApplicationV2 (`data-action="..."`).
+- **Struttura DOM & CSS ApplicationV2:** Incapsula gli stili tenendo conto del wrapper nativo `.application` e `.window-content` di ApplicationV2, evitando selettori legacy basati su `.app.window-app`.
+
+### 2. DataModel, Combat & Audio API v14
+- **DataModel:** Usa `foundry.abstract.TypeDataModel` e `foundry.data.fields` per eventuali estensioni ai dati di Navi, Vantaggi o Arcani.
+- **Combat & Iniziativa:** Usa i metodi aggiornati di `Combat` e `Combatant` v14 per impostare `initiative` in base agli Incrementi (Raises), rispettando la reattività della sidebar `CombatTracker` v14.
+- **Audio:** Usa esclusivamente il namespace completo `foundry.audio.AudioHelper.play(...)` (mai il globale deprecato `AudioHelper`).
+
+### 3. Compendium Packs & JournalEntry v14
+- **Manifest (`module.json` / `system.json`):** Dichiara `"compatibility": { "minimum": "14", "verified": "14" }`.
+- **JournalEntry & Pagine v14:** Per i compendi di documentazione (`type: "JournalEntry"`), struttura i dati secondo lo schema `JournalEntryPage` v14 (`type: "text"`, `text.format: 1`, `text.content`) con supporti nativi per il pacchettamento LevelDB (`@foundryvtt/foundryvtt-cli` / `fvtt package pack`) o popolazione sicura tramite `JournalEntry.create` / `pack.importDocument`.
