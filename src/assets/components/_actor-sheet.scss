@@ -271,9 +271,14 @@
 }
 
 .ship-crews {
-  h3 {
+  .crews-header {
     align-items: center;
     gap: var(--ss-space-2);
+
+    h3 {
+      margin: 0;
+      white-space: nowrap;
+    }
   }
 
   li {

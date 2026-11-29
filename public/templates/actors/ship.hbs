@@ -29,10 +29,11 @@
     {{> "systems/svnsea2e/templates/actors/parts/actor-wounds.hbs" woundsLabel="SVNSEA2E.Hits"}}
     {{#if damaged}}<p class="ship-damaged" role="status"><i class="fas fa-triangle-exclamation"></i> {{localize "SVNSEA2E.ShipDamaged"}}</p>{{/if}}
     <div class="ship-crews">
-      <h3 class="flexrow">
-        <span>{{localize "SVNSEA2E.Crews"}} ({{crewTotal}}/<input type="number" name="system.crewMax" value="{{crewMax}}" min="0" step="1" class="twodigit" aria-label="{{localize 'SVNSEA2E.CrewMax'}}" />)</span>
+      <div class="flexrow crews-header">
+        <h3>{{localize "SVNSEA2E.Crews"}} ({{crewTotal}})</h3>
+        <label>{{localize "SVNSEA2E.CrewMax"}} <input type="number" name="system.crewMax" value="{{crewMax}}" min="0" step="1" class="twodigit" /></label>
         <a class="item-control" data-action="crewAdd" title="{{localize 'SVNSEA2E.Add'}}"><i class="fas fa-plus"></i> {{localize "SVNSEA2E.Add"}}</a>
-      </h3>
+      </div>
       <ol class="items-list">
       {{#each crews as |crew i|}}
         <li class="flexrow">

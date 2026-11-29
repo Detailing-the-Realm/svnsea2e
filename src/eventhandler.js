@@ -74,7 +74,8 @@ async function _onManeuver(event, target) {
   await actor.setFlag('svnsea2e', 'lastManeuver', { key, round });
   const name = game.i18n.localize(CONFIG.SVNSEA2E.maneuvers[key]);
   const parts = [];
-  if (result.wounds) parts.push(game.i18n.localize('SVNSEA2E.ManeuverWounds', { n: result.wounds }));
+  // an attack still reports 0 Wounds (Weaponry 0), so the card is never empty
+  if (result.wounds || !result.prevented) parts.push(game.i18n.localize('SVNSEA2E.ManeuverWounds', { n: result.wounds }));
   if (result.prevented) parts.push(game.i18n.localize('SVNSEA2E.ManeuverPrevents', { n: result.prevented }));
   const note = game.i18n.localize(`SVNSEA2E.ManeuverNote.${key}`);
   await ChatMessage.create({
