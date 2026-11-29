@@ -41,6 +41,13 @@
   <button class="initiative-tracker-add" data-raise="{{ raises }}" data-actor="{{ actor.id }}">
     {{ localize "SVNSEA2E.AddToInitiativeTracker" }}
   </button>
+  {{#if maneuvers}}
+  <div class="duel-maneuvers flexrow" role="group" aria-label="{{localize 'SVNSEA2E.Maneuvers'}}">
+    {{#each maneuvers as |label key|}}
+      <button type="button" class="duel-maneuver" data-maneuver="{{key}}" data-actor="{{ ../actor.id }}">{{localize label}}</button>
+    {{/each}}
+  </div>
+  {{/if}}
   {{#if canBuyDice}}
   <button class="gm-buy-dice" data-dice="{{ unusedDice }}" data-actor="{{ actor.id }}">
     {{ localize "SVNSEA2E.GMBuyDice" }}

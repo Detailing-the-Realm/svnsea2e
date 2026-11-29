@@ -221,6 +221,8 @@ export async function roll({
     reroll: reroll,
     unusedDice,
     canBuyDice: unusedDice > 0 && actor.type === ActorType.PLAYER,
+    // Duelists (anyone with a Duel Style) get Maneuver buttons
+    maneuvers: actor.items?.some((i) => i.type === 'duelstyle') ? CONFIG.SVNSEA2E.maneuvers : null,
     dicesNumber: nd,
     threshold: game.i18n.localize('SVNSEA2E.RollThreshold', {
       threshold: thresholdmsg,

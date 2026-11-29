@@ -72,3 +72,24 @@ export function shipDerived(criticals, criticalsMax, crews = []) {
 export function spendHeroPoints(heroPoints, cost) {
   return heroPoints >= cost ? heroPoints - cost : null;
 }
+
+/**
+ * A duel Maneuver (cap. 6): costs 1 Raise (Lunge spends them all) and deals or prevents
+ * Wounds equal to the Weaponry rank. Feint and Bash deal 1 Wound plus a note on the next hit.
+ */
+export function maneuverResult(key, weaponry, raises) {
+  switch (key) {
+    case 'slash': return { cost: 1, wounds: weaponry, prevented: 0 };
+    case 'parry': return { cost: 1, wounds: 0, prevented: weaponry };
+    case 'feint': return { cost: 1, wounds: 1, prevented: 0 };
+    case 'bash': return { cost: 1, wounds: 1, prevented: 0 };
+    case 'riposte': return { cost: 1, wounds: weaponry, prevented: weaponry };
+    case 'lunge': return { cost: raises, wounds: weaponry + raises, prevented: 0, unpreventable: true };
+    default: return null;
+  }
+}
+
+/** The same Maneuver can't be performed twice in a row within a Round. */
+export function isRepeatedManeuver(last, key, round) {
+  return last?.key === key && last?.round === round;
+}

@@ -164,6 +164,15 @@ SVNSEA2E.sorceryTypes = {
   redtouch: 'SVNSEA2E.SorceryRedTouch',
 };
 
+SVNSEA2E.maneuvers = {
+  slash: 'SVNSEA2E.ManeuverSlash',
+  parry: 'SVNSEA2E.ManeuverParry',
+  feint: 'SVNSEA2E.ManeuverFeint',
+  lunge: 'SVNSEA2E.ManeuverLunge',
+  bash: 'SVNSEA2E.ManeuverBash',
+  riposte: 'SVNSEA2E.ManeuverRiposte',
+};
+
 SVNSEA2E.durations = {
   none: 'SVNSEA2E.Empty',
   scene: 'SVNSEA2E.Scene',

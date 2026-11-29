@@ -9,6 +9,8 @@ import {
   stepCounter,
   shipDerived,
   spendHeroPoints,
+  maneuverResult,
+  isRepeatedManeuver,
 } from './rules';
 
 describe('villainDerived', () => {
@@ -147,5 +149,31 @@ describe('spendHeroPoints', () => {
     [0, 0, 0],
   ])('%i points, cost %i -> %p', (points, cost, expected) => {
     expect(spendHeroPoints(points, cost)).toBe(expected);
+  });
+});
+
+describe('maneuverResult', () => {
+  test.each([
+    ['slash', 3, 5, { cost: 1, wounds: 3, prevented: 0 }],
+    ['parry', 3, 5, { cost: 1, wounds: 0, prevented: 3 }],
+    ['feint', 3, 5, { cost: 1, wounds: 1, prevented: 0 }],
+    ['bash', 3, 5, { cost: 1, wounds: 1, prevented: 0 }],
+    ['riposte', 2, 5, { cost: 1, wounds: 2, prevented: 2 }],
+    ['lunge', 3, 4, { cost: 4, wounds: 7, prevented: 0, unpreventable: true }],
+  ])('%s with Weaponry %i and %i Raises', (key, weaponry, raises, expected) => {
+    expect(maneuverResult(key, weaponry, raises)).toEqual(expected);
+  });
+
+  it('rejects unknown maneuvers', () => {
+    expect(maneuverResult('dance', 3, 3)).toBeNull();
+  });
+});
+
+describe('isRepeatedManeuver', () => {
+  it('blocks the same maneuver in the same round only', () => {
+    expect(isRepeatedManeuver({ key: 'slash', round: 2 }, 'slash', 2)).toBe(true);
+    expect(isRepeatedManeuver({ key: 'slash', round: 2 }, 'parry', 2)).toBe(false);
+    expect(isRepeatedManeuver({ key: 'slash', round: 1 }, 'slash', 2)).toBe(false);
+    expect(isRepeatedManeuver(undefined, 'slash', 0)).toBe(false);
   });
 });

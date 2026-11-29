@@ -1,5 +1,6 @@
 import { updateInitiative } from './combat.js';
 import { ActorType } from './enums.js';
+import { isRepeatedManeuver, maneuverResult } from './actor/rules.js';
 
 export function chatEventHandler() {
   // Delegated on document so it covers the chat log, its popout and chat notifications.
@@ -8,6 +9,8 @@ export function chatEventHandler() {
     if (target) _onAddToInitiativeTracker(event, target);
     const buy = event.target.closest('.gm-buy-dice');
     if (buy) _onBuyDice(event, buy);
+    const maneuver = event.target.closest('.duel-maneuver');
+    if (maneuver) _onManeuver(event, maneuver);
   });
 }
 
@@ -49,4 +52,34 @@ function _onAddToInitiativeTracker(event, target) {
   const dataset = target.dataset;
 
   updateInitiative(dataset.actor, dataset.raise);
+}
+
+/** A Maneuver button: spend the Raises, track it against repeats this Round, post the effect. */
+async function _onManeuver(event, target) {
+  event.preventDefault();
+  const actor = game.actors.get(target.dataset.actor);
+  if (!actor?.isOwner) return;
+  const key = target.dataset.maneuver;
+  const raises = actor.system.initiative ?? 0;
+  const weaponry = actor.system.skills?.weaponry?.value ?? actor.system.skillEquivalent ?? 0;
+  const result = maneuverResult(key, weaponry, raises);
+  if (!result) return;
+  if (raises < Math.max(result.cost, 1))
+    return ui.notifications.warn('SVNSEA2E.NotEnoughRaises', { localize: true });
+  const round = `${game.combat?.id ?? ''}:${game.combat?.round ?? 0}`;
+  if (isRepeatedManeuver(actor.getFlag('svnsea2e', 'lastManeuver'), key, round))
+    return ui.notifications.warn('SVNSEA2E.ManeuverRepeated', { localize: true });
+
+  updateInitiative(actor.id, raises - result.cost);
+  await actor.setFlag('svnsea2e', 'lastManeuver', { key, round });
+  const name = game.i18n.localize(CONFIG.SVNSEA2E.maneuvers[key]);
+  const parts = [];
+  if (result.wounds) parts.push(game.i18n.localize('SVNSEA2E.ManeuverWounds', { n: result.wounds }));
+  if (result.prevented) parts.push(game.i18n.localize('SVNSEA2E.ManeuverPrevents', { n: result.prevented }));
+  const note = game.i18n.localize(`SVNSEA2E.ManeuverNote.${key}`);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    flavor: name,
+    content: `<p>${parts.join(', ')}</p><p><em>${note}</em></p>`,
+  });
 }
