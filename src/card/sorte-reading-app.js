@@ -1,6 +1,6 @@
 // Reading of Fate: a configurable spread (1, 3 or 5 positions) drawn from the deck, turned card by card,
 // and published to chat. Reading does not use up the cards: the deck is only read.
-import { drawDistinct, isReadingLayout, orientation, SORTE_READING_LAYOUTS } from './sorte-deck-logic.js';
+import { drawDistinct, isReadingLayout, orientation, sorteMeaningKeys, SORTE_READING_LAYOUTS } from './sorte-deck-logic.js';
 import { SORTE_PACK } from './sorte-deck.js';
 import { drawSorteToChat, playSorteReveal } from './sorte-chat.js';
 
@@ -27,10 +27,12 @@ export class SorteReadingApp extends HandlebarsApplicationMixin(ApplicationV2) {
     tag: 'div',
     classes: ['svnsea2e', 'sorte-reading-app'],
     window: { title: 'SORTE.Reading.Title', resizable: true },
-    position: { width: 1050, height: 'auto' },
+    // Fixed height: the spread scrolls inside, so cards never push the action buttons off screen.
+    position: { width: 780, height: 560 },
     actions: {
       setLayout: SorteReadingApp.#onSetLayout,
       draw: SorteReadingApp.#onDraw,
+      select: SorteReadingApp.#onSelect,
       flip: SorteReadingApp.#onFlip,
       publish: SorteReadingApp.#onPublish,
       drawChat: SorteReadingApp.#onDrawChat,
@@ -44,30 +46,41 @@ export class SorteReadingApp extends HandlebarsApplicationMixin(ApplicationV2) {
   #layout = 3;
   #spread = []; // { sorteId, arcana, suit, reversed, revealed }
   #justRevealed = null; // index of the card to animate on the next render
+  #selected = 0; // index of the card shown in the preview pane
 
   async _prepareContext() {
+    const cards = this.#spread.map((card, index) => ({
+      ...card,
+      index,
+      name: game.i18n.localize(`SORTE.Card.${card.sorteId}`),
+      face: `${ASSETS}/${card.sorteId}.webp`,
+      back: `${ASSETS}/back.webp`,
+      orientation: game.i18n.localize(orientationKey(card.reversed)),
+      isMajor: card.arcana === 'major',
+      active: index === this.#selected,
+    }));
+    const selected = cards[this.#selected];
+    if (selected) {
+      const keys = sorteMeaningKeys({ id: selected.sorteId, arcana: selected.arcana });
+      const meaningKey = keys && (selected.reversed ? keys.hubris : keys.virtue);
+      selected.meaningLabel = game.i18n.localize(selected.reversed ? 'SORTE.Card.Hubris' : 'SORTE.Card.Virtue');
+      selected.meaning = meaningKey && game.i18n.has(meaningKey) ? game.i18n.localize(meaningKey) : '';
+    }
     return {
+      selected,
       layouts: SORTE_READING_LAYOUTS.map((value) => ({
         value,
         label: game.i18n.localize(value === 1 ? 'SORTE.Reading.PositionOne' : 'SORTE.Reading.Positions', { count: value }),
         active: value === this.#layout,
       })),
-      cards: this.#spread.map((card, index) => ({
-        ...card,
-        index,
-        name: game.i18n.localize(`SORTE.Card.${card.sorteId}`),
-        face: `${ASSETS}/${card.sorteId}.webp`,
-        back: `${ASSETS}/back.webp`,
-        orientation: game.i18n.localize(orientationKey(card.reversed)),
-        isMajor: card.arcana === 'major',
-      })),
+      cards,
     };
   }
 
   async _onRender(context, options) {
     await super._onRender(context, options);
     if (this.#justRevealed === null) return;
-    playSorteReveal(this.element.querySelector(`[data-index="${this.#justRevealed}"] .sorte-card`));
+    playSorteReveal(this.element.querySelector('.sorte-reading__preview .sorte-card'));
     this.#justRevealed = null;
   }
 
@@ -76,6 +89,7 @@ export class SorteReadingApp extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!isReadingLayout(layout)) return;
     this.#layout = layout;
     this.#spread = [];
+    this.#selected = 0;
     this.render();
   }
 
@@ -85,9 +99,22 @@ export class SorteReadingApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const picked = drawDistinct(pool, this.#layout);
     const turned = orientation(this.#layout);
     this.#spread = picked.map((card, i) => ({ ...card, reversed: turned[i], revealed: false }));
+    this.#selected = 0;
     this.render();
   }
 
+  /** A thumbnail brings its card into the preview, turning it face up the first time. */
+  static #onSelect(event, target) {
+    const index = Number(target.dataset.index);
+    const card = this.#spread[index];
+    if (!card) return;
+    this.#selected = index;
+    this.#justRevealed = card.revealed ? null : index;
+    card.revealed = true;
+    this.render();
+  }
+
+  /** The preview card turns back and forth. */
   static #onFlip(event, target) {
     const card = this.#spread[Number(target.dataset.index)];
     if (!card) return;
