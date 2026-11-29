@@ -13,3 +13,7 @@ reports/
 foundryconfig.json
 
 .claude/previews/
+
+# Carte della Sorte source files (Chaosium material): keep a local copy outside the repo.
+src/card/*.pdf
+src/card/*.png
