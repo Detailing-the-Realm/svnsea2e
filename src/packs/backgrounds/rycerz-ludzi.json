@@ -1,0 +1,25 @@
+{
+  "_id": "1ee51874ec78ee8a",
+  "name": "Rycerz Ludzi",
+  "type": "background",
+  "system": {
+    "description": "<p>Cavaliere che difende i cittadini dalle minacce.</p>",
+    "infosource": "Nazioni di Théah, volume 2, appendice",
+    "quirk": "<p>Ottiene un Punto Eroe quando convince un gruppo ad affrontare un problema unito e senza aiuti esterni.</p>",
+    "skills": [
+      "ride",
+      "convince",
+      "empathy",
+      "weaponry",
+      "notice"
+    ],
+    "advantages": [
+      "Comando",
+      "Lama Fulminea",
+      "Linguista"
+    ],
+    "nation": "sarmatia"
+  },
+  "effects": [],
+  "_key": "!items!1ee51874ec78ee8a"
+}

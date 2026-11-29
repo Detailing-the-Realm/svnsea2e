@@ -86,6 +86,8 @@ Le storie si creano meglio nella scheda del personaggio giocatore, non nella dir
 
 La creazione guidata sceglie la Nazione prima di assegnare i Tratti, mostrando subito il bonus nazionale. Cambiare Nazione ricalcola il bonus e rimuove i Background e le sostituzioni incompatibili; le altre scelte che superano i limiti restano visibili per essere corrette. I Background nazionali sono proposti insieme ai Background generici.
 
+I Background Sarmatia includono quattro opzioni da *Nazioni di Théah, volume 2*. Le loro descrizioni riportano la specializzazione Nascondersi e il mecenate Senat dove previsti; i Vantaggi associati usano gli oggetti generici esistenti.
+
 ### Creazione del bruto
 
 ![scheda del bruto](https://user-images.githubusercontent.com/1393032/97649087-d33ff780-1a2c-11eb-8475-3b1a5cdc53c0.png)

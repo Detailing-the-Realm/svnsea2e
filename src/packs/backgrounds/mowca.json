@@ -1,0 +1,24 @@
+{
+  "_id": "6c4a11aae3fa9e6c",
+  "name": "Mówca",
+  "type": "background",
+  "system": {
+    "description": "<p>Oratore che aiuta gli altri a ritrovare la propria bontà.</p>",
+    "infosource": "Nazioni di Théah, volume 2, appendice",
+    "quirk": "<p>Ottiene un Punto Eroe quando risolve un problema persuadendo qualcuno a seguire la propria coscienza.</p>",
+    "skills": [
+      "tempt",
+      "convince",
+      "empathy",
+      "scholarship",
+      "hide"
+    ],
+    "advantages": [
+      "Appello Accorato",
+      "Un Semplice Malinteso"
+    ],
+    "nation": "sarmatia"
+  },
+  "effects": [],
+  "_key": "!items!6c4a11aae3fa9e6c"
+}

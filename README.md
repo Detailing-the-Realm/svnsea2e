@@ -77,6 +77,8 @@ Stories are a type best created in the player character sheet and not added to t
 
 The guided creator chooses a nation before allocating Traits, so its bonus is visible immediately. Changing nations recalculates the bonus and removes incompatible Backgrounds and swaps; other choices that exceed their limits remain visible for correction. National Backgrounds are offered alongside the general Backgrounds.
 
+The Sarmatia Backgrounds include four options from *Nazioni di Théah, volume 2*. Their descriptions record the fixed Hide specialization and Senat patron where applicable; the associated Advantages use the existing general items.
+
 ### Brute Creation
 ![brute sheet](https://user-images.githubusercontent.com/1393032/97649087-d33ff780-1a2c-11eb-8475-3b1a5cdc53c0.png)
 

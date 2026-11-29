@@ -1,0 +1,18 @@
+{
+  "_id": "58a443927371071d",
+  "name": "Lama Fulminea",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Una volta per Round, durante un Rischio di Mischia, può spendere 1 Punto Eroe per infliggere a un altro personaggio o Squadra nella Scena le stesse Ferite inflitte con gli Incrementi spesi.</p>",
+    "infosource": "Nazioni di Théah, volume 2, appendice",
+    "cost": {
+      "normal": 3,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!58a443927371071d"
+}

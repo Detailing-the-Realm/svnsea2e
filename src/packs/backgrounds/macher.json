@@ -1,0 +1,24 @@
+{
+  "_id": "346dfe44fe3eaea0",
+  "name": "Macher",
+  "type": "background",
+  "system": {
+    "description": "<p>Operativo che porta a termine missioni e protegge la squadra. La specializzazione di Specialista è Nascondersi.</p>",
+    "infosource": "Nazioni di Théah, volume 2, appendice",
+    "quirk": "<p>Ottiene un Punto Eroe se si espone al nemico per aiutare un altro a uscire dai guai.</p>",
+    "skills": [
+      "athletics",
+      "convince",
+      "theft",
+      "hide",
+      "notice"
+    ],
+    "advantages": [
+      "Gioco di Squadra",
+      "Specialista"
+    ],
+    "nation": "sarmatia"
+  },
+  "effects": [],
+  "_key": "!items!346dfe44fe3eaea0"
+}

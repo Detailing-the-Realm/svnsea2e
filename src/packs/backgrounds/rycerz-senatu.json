@@ -1,0 +1,24 @@
+{
+  "_id": "53d9461cfa815dbc",
+  "name": "Rycerz Senatu",
+  "type": "background",
+  "system": {
+    "description": "<p>Portavoce del Senat, al quale risponde. Il Mecenate di questo Background è il Senat.</p>",
+    "infosource": "Nazioni di Théah, volume 2, appendice",
+    "quirk": "<p>Ottiene un Punto Eroe quando nasconde qualcosa alle autorità per motivi nobili, anche a proprio rischio.</p>",
+    "skills": [
+      "athletics",
+      "ride",
+      "convince",
+      "empathy",
+      "weaponry"
+    ],
+    "advantages": [
+      "Linguista",
+      "Mecenate"
+    ],
+    "nation": "sarmatia"
+  },
+  "effects": [],
+  "_key": "!items!53d9461cfa815dbc"
+}

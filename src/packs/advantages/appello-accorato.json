@@ -1,0 +1,18 @@
+{
+  "_id": "5ae144c819753380",
+  "name": "Appello Accorato",
+  "type": "advantage",
+  "system": {
+    "description": "<p>Spendendo 1 Punto Eroe, implora un personaggio di ascoltare la coscienza e compiere un'azione giusta anche se contraria ai suoi interessi.</p>",
+    "infosource": "Nazioni di Théah, volume 2, appendice",
+    "cost": {
+      "normal": 2,
+      "reducecost": null,
+      "reducedFor": []
+    },
+    "knack": true,
+    "innate": false
+  },
+  "effects": [],
+  "_key": "!items!5ae144c819753380"
+}

@@ -99,19 +99,53 @@ describe('traits', () => {
 });
 
 describe('backgrounds', () => {
-  test('Sarmatia offers four national and 32 base backgrounds from the packs', () => {
+  test('Sarmatia offers eight national and 32 base backgrounds from the packs', () => {
     const dir = path.join(__dirname, '../../packs/backgrounds');
     const backgrounds = fs.readdirSync(dir)
       .filter((file) => file.endsWith('.json'))
       .map((file) => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')));
     const allowed = backgrounds.filter((b) => backgroundAllowedFor(b.system.nation, 'sarmatia'));
-    expect(allowed).toHaveLength(36);
+    expect(allowed).toHaveLength(40);
     expect(allowed.filter((b) => b.system.nation === 'sarmatia').map((b) => b.name).sort())
-      .toEqual(['Poseł (Inviato)', 'Tremtis (Esule)', 'Ussaro Alato', 'Žynys (Veggente)'].sort());
+      .toEqual([
+        'Macher', 'Mówca', 'Poseł (Inviato)', 'Rycerz Ludzi', 'Rycerz Senatu',
+        'Tremtis (Esule)', 'Ussaro Alato', 'Žynys (Veggente)',
+      ].sort());
     expect(allowed.filter((b) => !b.system.nation || b.system.nation === 'none')).toHaveLength(32);
     expect(new Set(allowed.map((b) => b.name.toLowerCase())).size).toBe(allowed.length);
     expect(allowed.find((b) => b.name === 'Žynys (Veggente)').system.advantages)
       .toEqual(['Linguista', 'Stregoneria', 'Stregoneria']);
+  });
+
+  test('supplement backgrounds grant their skills and resolvable advantages', () => {
+    const load = (dir) => {
+      const root = path.join(__dirname, '../../packs', dir);
+      return fs.readdirSync(root).filter((file) => file.endsWith('.json')).map((file) => {
+        const doc = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+        return { ...doc, uuid: `pack.${doc._id}` };
+      });
+    };
+    const realCatalog = { ...catalog, background: load('backgrounds'), advantage: load('advantages') };
+    const expected = [
+      ['Macher', ['athletics', 'convince', 'theft', 'hide', 'notice'], ['Gioco di Squadra', 'Specialista']],
+      ['Mówca', ['tempt', 'convince', 'empathy', 'scholarship', 'hide'], ['Appello Accorato', 'Un Semplice Malinteso']],
+      ['Rycerz Ludzi', ['ride', 'convince', 'empathy', 'weaponry', 'notice'], ['Comando', 'Lama Fulminea', 'Linguista']],
+      ['Rycerz Senatu', ['athletics', 'ride', 'convince', 'empathy', 'weaponry'], ['Linguista', 'Mecenate']],
+    ];
+    for (const [name, skills, advantages] of expected) {
+      const bgDoc = realCatalog.background.find((b) => b.name === name);
+      expect(bgDoc?.system.nation).toBe('sarmatia');
+      expect(bgDoc.system.skills).toEqual(skills);
+      expect(bgDoc.system.advantages).toEqual(advantages);
+      expect(backgroundAllowedFor(bgDoc.system.nation, 'eisen')).toBe(false);
+      const given = backgroundAdvantages({ ...newDraft(), nation: 'sarmatia', backgrounds: [bgDoc.uuid] }, realCatalog);
+      expect(given.missing).toEqual([]);
+      expect(given.free.map((a) => a.name)).toEqual(advantages);
+    }
+    expect(realCatalog.background.find((b) => b.name === 'Macher').system.description).toContain('Nascondersi');
+    expect(realCatalog.background.find((b) => b.name === 'Rycerz Senatu').system.description).toContain('Senat');
+    expect(advantageCost(realCatalog.advantage.find((a) => a.name === 'Appello Accorato'), 'sarmatia')).toBe(2);
+    expect(advantageCost(realCatalog.advantage.find((a) => a.name === 'Lama Fulminea'), 'sarmatia')).toBe(3);
   });
 
   test('nation gate, Glamour Isles included', () => {

@@ -80,8 +80,9 @@ test('navigating back to change nation refreshes traits and background choices',
   actions.next.call(app);
   actions.next.call(app);
   const choices = (await step()).backgrounds;
-  expect(choices).toHaveLength(36);
+  expect(choices).toHaveLength(40);
   expect(choices.map((b) => b.name)).toEqual(expect.arrayContaining([
+    'Macher', 'Mówca', 'Rycerz Ludzi', 'Rycerz Senatu',
     'Poseł (Inviato)', 'Tremtis (Esule)', 'Ussaro Alato', 'Žynys (Veggente)', 'Archeologo',
   ]));
   expect(choices.map((b) => b.name)).not.toContain('Mousquetaire');
