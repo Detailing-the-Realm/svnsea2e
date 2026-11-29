@@ -54,3 +54,8 @@ export function compareInitiative(a, b) {
   const villain = (c) => VILLAINOUS.includes(c.actor?.type);
   return ib - ia || villain(b) - villain(a) || (a.id > b.id ? 1 : -1);
 }
+
+/** A ± click on a tracked counter (Favor, story acts): stays within 0..max. */
+export function stepCounter(value, step, max = Infinity) {
+  return Math.min(Math.max((value ?? 0) + step, 0), max);
+}

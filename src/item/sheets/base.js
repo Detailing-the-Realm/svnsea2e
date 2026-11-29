@@ -85,6 +85,8 @@ export class ItemSheetSS2e extends HandlebarsApplicationMixin(
       sheetData.reward = itemData.reward;
       sheetData.endings = itemData.endings;
       sheetData.steps = itemData.steps;
+      sheetData.acts = itemData.acts;
+      sheetData.actsDone = itemData.actsDone;
     } else if (item.type === 'artifact') {
       sheetData.artifactType = itemData.artifactType;
     }

@@ -9,6 +9,12 @@
           {{selectOptions config.storyStatuses selected=storyStatus localize=true}}
         </select>
       </div>
+      <div class="form-group">
+        <label for="system.actsDone">{{localize "SVNSEA2E.Steps"}}</label>
+        <input type="number" id="system.actsDone" name="system.actsDone" value="{{actsDone}}" min="0" step="1" />
+        <span>/</span>
+        <input type="number" name="system.acts" value="{{acts}}" min="0" step="1" aria-label="{{localize 'SVNSEA2E.StepsTotal'}}" />
+      </div>
     </div>
   </header>
 

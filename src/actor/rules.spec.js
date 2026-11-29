@@ -6,6 +6,7 @@ import {
   bruteDerived,
   terrifyingFear,
   woundEffects,
+  stepCounter,
 } from './rules';
 
 describe('villainDerived', () => {
@@ -108,5 +109,16 @@ describe('compareInitiative', () => {
 
   test('no initiative goes last', () => {
     expect(order(c('a', null, 'villain'), c('b', 0, 'playercharacter'))).toEqual(['b', 'a']);
+  });
+});
+
+describe('stepCounter', () => {
+  test.each([
+    [2, 1, undefined, 3],
+    [0, -1, undefined, 0],
+    [3, 1, 3, 3],
+    [undefined, 1, 4, 1],
+  ])('%p %+i (max %p) -> %i', (value, step, max, expected) => {
+    expect(stepCounter(value, step, max)).toBe(expected);
   });
 });

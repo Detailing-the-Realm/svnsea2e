@@ -2,6 +2,7 @@ import LanguageSelector from '../../apps/language-selector.js';
 import { updateInitiative } from '../../combat.js';
 import { ActorType } from '../../enums.js';
 import { getAllPackAdvantages } from '../../helpers.js';
+import { stepCounter } from '../rules.js';
 import { backgroundAllowedFor } from '../../apps/character-creator/rules.js';
 import { roll } from '../../roll/roll.js';
 
@@ -25,6 +26,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       effectEdit: ActorSheetSS2e.#onEffectEdit,
       effectToggle: ActorSheetSS2e.#onEffectToggle,
       effectDelete: ActorSheetSS2e.#onEffectDelete,
+      itemStep: ActorSheetSS2e.#onItemStep,
     },
   };
 
@@ -65,6 +67,20 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
 
   static #onEffectDelete(event, target) {
     return this._effectFromRow(target)?.deleteDialog();
+  }
+
+  /** ± on an item row counter: Secret Society Favor or story Steps done. */
+  static #onItemStep(event, target) {
+    const item = this.actor.items.get(target.closest('[data-item-id]').dataset.itemId);
+    if (!item) return;
+    const step = Number(target.dataset.step);
+    if (item.type === 'story') {
+      const actsDone = stepCounter(item.system.actsDone, step, item.system.acts);
+      const update = { 'system.actsDone': actsDone };
+      if (actsDone === item.system.acts && actsDone > 0) update['system.status'] = 'complete';
+      return item.update(update);
+    }
+    return item.update({ 'system.favor': stepCounter(item.system.favor, step) });
   }
 
   /** First tab shown; null for sheets without tabs. */
