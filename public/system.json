@@ -3,7 +3,7 @@
   "name": "svnsea2e",
   "title": "7th Sea Second Edition (Unofficial)",
   "description": "The 7th Sea Second Edition (Unofficial) system for FoundryVTT!",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.370"
