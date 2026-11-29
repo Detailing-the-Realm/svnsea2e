@@ -56,7 +56,8 @@ import { SorteCardModel } from './card/card-sorte-model.js';
 import { hideSorteActions, registerSorteQuery, sorteChatHandler } from './card/sorte-chat.js';
 import { SorteReadingApp } from './card/sorte-reading-app.js';
 import { compareInitiative } from './actor/rules.js';
-import { updateInitiative } from './combat.js';
+import { resetRaisesForRound, spendRaise } from './combat.js';
+import { hideWoundsControls, inflictWounds, registerWoundsQuery, woundsChatHandler } from './wounds-chat.js';
 import { ItemSheetSS2eHubris } from './item/sheets/hubris.js';
 import { ItemSheetSS2eVirtue } from './item/sheets/virtue.js';
 import * as migrations from './migration.js';
@@ -311,6 +312,8 @@ Hooks.once('ready', async function () {
   chatEventHandler();
   sorteChatHandler();
   registerSorteQuery();
+  woundsChatHandler();
+  registerWoundsQuery();
 
   game.svnsea2e.toolbox.render(true);
 });
@@ -381,6 +384,7 @@ Hooks.on('preCreateActor', function (document, entity, options, userId) {
 
 Hooks.on('renderChatMessageHTML', hideBuyDice);
 Hooks.on('renderChatMessageHTML', hideSorteActions);
+Hooks.on('renderChatMessageHTML', hideWoundsControls);
 
 // Entry point to the Sorte from the Cards sidebar: opens the reading of Fate.
 Hooks.on('renderCardsDirectory', (app) => {
@@ -394,17 +398,50 @@ Hooks.on('renderCardsDirectory', (app) => {
   header.prepend(button);
 });
 
-Hooks.on('getCombatantContextOptions', (app, options) => {
+// Each new Round starts with no raises. updateCombat reaches every client (combatRound only the one that
+// advanced, often a player ending the last turn); the active GM does the write, checked inside.
+// Only a real advance resets; going back a Round (direction -1) must not wipe raises
+Hooks.on('updateCombat', (combat, changes, options) => {
+  if ('round' in changes && options.direction === 1) resetRaisesForRound(combat);
+});
+
+// V14 names this hook after the app class (get{Class}ContextOptions), not after the Combatant
+Hooks.on('getCombatTrackerContextOptions', (app, options) => {
   const combatant = (li) => app.viewed?.combatants.get(li.dataset.combatantId);
   options.push({
     label: 'SVNSEA2E.SpendRaise',
     icon: 'fa-solid fa-bolt',
     visible: (li) => combatant(li)?.isOwner && combatant(li).initiative > 0,
-    onClick: (event, li) => {
-      const c = combatant(li);
-      updateInitiative(c.actorId, c.initiative - 1);
-    },
+    onClick: (event, li) => spendRaise(combatant(li)),
   });
+  // Brute squads don't roll, so this is where they attack
+  options.push({
+    label: 'SVNSEA2E.WoundCard.Inflict',
+    icon: 'fa-solid fa-burst',
+    visible: (li) => combatant(li)?.isOwner,
+    onClick: (event, li) => inflictWounds(combatant(li).actor),
+  });
+});
+
+// Spend Raise button on each combatant the user owns, added to the core tracker instead of a copied template
+Hooks.on('renderCombatTracker', (app, element) => {
+  for (const li of element.querySelectorAll('[data-combatant-id]')) {
+    const c = app.viewed?.combatants.get(li.dataset.combatantId);
+    // A render of other parts keeps this list, so skip rows that already have the button
+    if (!(c?.isOwner && c.initiative > 0) || li.querySelector('.spend-raise')) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'inline-control combatant-control icon fa-solid fa-bolt spend-raise';
+    button.dataset.tooltip = '';
+    button.ariaLabel = game.i18n.localize('SVNSEA2E.SpendRaise');
+    // Core's activateCombatant ignores clicks on buttons, so the row is not selected too
+    // Disabled until the re-render, so a fast double click cannot read the same value twice
+    button.addEventListener('click', () => {
+      button.disabled = true;
+      spendRaise(c);
+    });
+    li.querySelector('.combatant-controls')?.prepend(button);
+  }
 });
 
 // updateActor already fires on every client, so no socket is needed

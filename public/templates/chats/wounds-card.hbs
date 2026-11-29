@@ -1,0 +1,16 @@
+<div class="svnsea2e-wounds">
+  <h4>{{localize "SVNSEA2E.WoundCard.Dealt" n=wounds target=targetName}}</h4>
+  {{#if dramatic}}<p>{{localize "SVNSEA2E.WoundCard.Dramatic"}}</p>{{/if}}
+  {{#if result}}
+    <p><strong>{{localize "SVNSEA2E.WoundCard.Result" target=targetName p=result.spent w=result.wounds}}</strong></p>
+  {{else}}
+    <div class="wounds-take flexrow">
+      {{#if canPrevent}}
+        <label>{{localize "SVNSEA2E.WoundCard.Prevent"}}
+          <input type="number" name="prevent" min="0" max="{{wounds}}" value="0">
+        </label>
+      {{/if}}
+      <button type="button" data-wounds-action="take">{{localize "SVNSEA2E.WoundCard.Take"}}</button>
+    </div>
+  {{/if}}
+</div>

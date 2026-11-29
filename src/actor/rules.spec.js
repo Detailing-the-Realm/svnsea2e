@@ -10,7 +10,10 @@ import {
   shipDerived,
   spendHeroPoints,
   maneuverResult,
+  takeWounds,
+  woundsUpdate,
   isRepeatedManeuver,
+  raiseAfterSpend,
 } from './rules';
 
 describe('villainDerived', () => {
@@ -175,5 +178,51 @@ describe('isRepeatedManeuver', () => {
     expect(isRepeatedManeuver({ key: 'slash', round: 2 }, 'parry', 2)).toBe(false);
     expect(isRepeatedManeuver({ key: 'slash', round: 1 }, 'slash', 2)).toBe(false);
     expect(isRepeatedManeuver(undefined, 'slash', 0)).toBe(false);
+  });
+});
+
+describe('raiseAfterSpend', () => {
+  test('spending one raise leaves one less', () => {
+    expect(raiseAfterSpend(3)).toBe(2);
+    expect(raiseAfterSpend(1)).toBe(0);
+  });
+
+  test('no raise left (or no initiative yet) means nothing to spend', () => {
+    expect(raiseAfterSpend(0)).toBeNull();
+    expect(raiseAfterSpend(null)).toBeNull();
+  });
+});
+
+describe('takeWounds', () => {
+  test('each Raise prevents one Wound, never more than the Wounds or the Raises', () => {
+    expect(takeWounds({ wounds: 3, prevent: 2, raises: 5 })).toEqual({ spent: 2, wounds: 1, dramatic: 0 });
+    expect(takeWounds({ wounds: 3, prevent: 9, raises: 5 })).toEqual({ spent: 3, wounds: 0, dramatic: 0 });
+    expect(takeWounds({ wounds: 3, prevent: 4, raises: 1 })).toEqual({ spent: 1, wounds: 2, dramatic: 0 });
+    expect(takeWounds({ wounds: 3, prevent: -2, raises: 5 })).toEqual({ spent: 0, wounds: 3, dramatic: 0 });
+  });
+
+  test('the firearm Dramatic Wound cannot be prevented', () => {
+    expect(takeWounds({ wounds: 2, dramatic: 1, prevent: 2, raises: 2 })).toEqual({ spent: 2, wounds: 0, dramatic: 1 });
+  });
+});
+
+describe('woundsUpdate', () => {
+  const hero = (w, dw) => ({ wounds: { value: w, max: 20 }, dwounds: { value: dw, max: 4 } });
+
+  test('adds the Wounds and the Dramatic Wounds the track reaches', () => {
+    expect(woundsUpdate(hero(3, 0), 2, 0)).toEqual({ 'system.wounds.value': 5, 'system.dwounds.value': 1 });
+  });
+
+  test('a firearm adds one Dramatic Wound on top, capped at the track', () => {
+    expect(woundsUpdate(hero(3, 0), 2, 1)).toEqual({ 'system.wounds.value': 5, 'system.dwounds.value': 2 });
+    expect(woundsUpdate(hero(19, 4), 5, 1)).toEqual({ 'system.wounds.value': 20, 'system.dwounds.value': 4 });
+  });
+
+  test('keeps Dramatic Wounds given directly before (Lunge, earlier firearm)', () => {
+    expect(woundsUpdate(hero(1, 2), 1, 0)).toEqual({ 'system.wounds.value': 2, 'system.dwounds.value': 2 });
+  });
+
+  test('a Brute squad only loses Strength', () => {
+    expect(woundsUpdate({ wounds: { value: 1, max: 5 } }, 6, 1)).toEqual({ 'system.wounds.value': 5 });
   });
 });
