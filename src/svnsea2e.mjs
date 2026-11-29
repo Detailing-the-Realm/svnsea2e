@@ -13,6 +13,7 @@ import { MonsterModel } from './actor/models/monsterModel';
 import { PlayerModel } from './actor/models/playerModel';
 import { ShipModel } from './actor/models/shipModel';
 import { VillainModel } from './actor/models/villainModel';
+import { woundBox } from './helpers.js';
 
 import { AdvantageModel } from './item/models/advantageModel';
 import { ArtifactModel } from './item/models/artifactModel';
@@ -236,15 +237,13 @@ Hooks.once('init', async function () {
     var accum = '';
 
     const count = parseInt(from) + parseInt(to);
-    // wound tracks pass steps=dwounds.max (5 with Duro da Uccidere) so every step-th box is a Dramatic Wound
-    const nWoundByStep = Math.ceil((count - 1) / (block.hash?.steps || 4));
 
     for (var i = from; i < count; i += incr) {
       block.data.index = i;
       block.data.first = i === 0;
       block.data.last = i === to;
-      block.data.mod = Math.trunc(i / nWoundByStep);
-      block.data.remain = i % nWoundByStep;
+      // wound tracks pass steps=dwounds.max (5 with Duro da Uccidere)
+      Object.assign(block.data, woundBox(i, count - 1, block.hash?.steps));
       accum += block.fn(this);
     }
     return accum;

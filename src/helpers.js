@@ -26,3 +26,12 @@ export async function getAllPackAdvantages() {
 }
 
 export const GLAMOR_NATIONS = ['highland', 'avalon', 'inismore'];
+
+/**
+ * Box `i` of a wound track with `total` boxes split into `steps` Dramatic Wounds:
+ * `remain` 0 marks a Dramatic Wound box, `mod` is its number.
+ */
+export function woundBox(i, total, steps) {
+  const perStep = Math.ceil(total / (steps || 4));
+  return { mod: Math.trunc(i / perStep), remain: i % perStep };
+}

@@ -55,9 +55,7 @@ describe('missingHardToKillEffect', () => {
       ['system.hardToKill', 'system.dwounds.max', 'system.wounds.max']);
   });
 
-  test('matches a renamed copy by compendium source and the English name', () => {
-    expect(missingHardToKillEffect(adv({ name: 'Tough', _stats: {
-      compendiumSource: 'Compendium.svnsea2e.advantages.Item.96f3394083446c79' } }))).not.toBeNull();
+  test('matches the English name, ignoring case and spaces', () => {
     expect(missingHardToKillEffect(adv({ name: ' Hard to Kill ' }))).not.toBeNull();
   });
 

@@ -130,7 +130,6 @@ export const HARD_TO_KILL_CHANGES = [
   { key: 'system.dwounds.max', type: 'add', value: 1, phase: 'initial' },
   { key: 'system.wounds.max', type: 'add', value: 5, phase: 'initial' },
 ];
-const HARD_TO_KILL_PACK_ID = '96f3394083446c79';
 const HARD_TO_KILL_NAMES = ['duro da uccidere', 'hard to kill'];
 
 /**
@@ -139,8 +138,8 @@ const HARD_TO_KILL_NAMES = ['duro da uccidere', 'hard to kill'];
  */
 export function missingHardToKillEffect(item) {
   if (item.type !== 'advantage') return null;
-  const fromPack = item._stats?.compendiumSource?.endsWith(HARD_TO_KILL_PACK_ID);
-  if (!fromPack && !HARD_TO_KILL_NAMES.includes(item.name?.trim().toLowerCase())) return null;
+  // 5.0.0 shipped no compendium, so older copies are hand-made and only the name identifies them
+  if (!HARD_TO_KILL_NAMES.includes(item.name?.trim().toLowerCase())) return null;
   const has = [...item.effects].some((e) => e.system?.changes?.some((c) => c.key === 'system.hardToKill'));
   if (has) return null;
   return {
