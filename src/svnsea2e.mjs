@@ -225,21 +225,6 @@ Hooks.once('init', async function () {
   // Stored rich text printed with {{{ }}} goes through the cleaner, so a shared item cannot run a script
   Handlebars.registerHelper('richText', (html) => cleanRichText(html));
 
-  // If you need to add Handlebars helpers, here are a few useful examples:
-  Handlebars.registerHelper('concat', function () {
-    var outStr = '';
-    for (var arg in arguments) {
-      if (typeof arguments[arg] !== 'object') {
-        outStr += arguments[arg];
-      }
-    }
-    return outStr;
-  });
-
-  Handlebars.registerHelper('toLowerCase', function (str) {
-    return str.toLowerCase();
-  });
-
   Handlebars.registerHelper('capitalize', function (str) {
     return str.charAt(0).toUpperCase() + str.slice(1);
   });

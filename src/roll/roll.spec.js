@@ -61,6 +61,7 @@ describe('roll', () => {
     global.ChatMessage = {
       create: jest.fn(),
       applyMode: jest.fn(),
+      getSpeaker: jest.fn(() => ({})),
     };
     global.CONFIG = {
       SVNSEA2E,

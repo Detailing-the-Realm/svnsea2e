@@ -73,3 +73,47 @@ describe('Sorte operations on the GM client', () => {
     expect(drawSorteCards).not.toHaveBeenCalled();
   });
 });
+
+describe('Sorte rollbacks when a save fails', () => {
+  const gm = { id: 'gm', isGM: true, name: 'GM' };
+  const target = { id: 'p2', isGM: false, name: 'Other' };
+  const state = { sorteId: 'major-00-the-fool', hand: 'h1', card: 'c1', discarded: false };
+  let message;
+  let hand;
+  let query;
+
+  beforeEach(() => {
+    message = { getFlag: () => state, update: jest.fn(async () => {}) };
+    hand = { id: 'h1', cards: new Map([['c1', { id: 'c1' }]]), pass: jest.fn(async () => {}) };
+    global.game = {
+      users: new Map([['gm', gm], ['p2', target]]),
+      messages: new Map([['m1', message]]),
+      cards: new Map([['h1', hand]]),
+      i18n: { localize: (k) => k, has: () => false },
+    };
+    global.foundry = { applications: { handlebars: { renderTemplate: async () => '' } } };
+    global.CONFIG = { queries: {} };
+    registerSorteQuery();
+    query = CONFIG.queries['svnsea2e.sorte'];
+  });
+
+  const savedStates = () => message.update.mock.calls.map(([data]) => data['flags.svnsea2e.sorteDraw']);
+
+  it('a discard that cannot move the card reopens the chat card', async () => {
+    const { discardSorteCard } = jest.requireMock('./sorte-deck.js');
+    discardSorteCard.mockRejectedValueOnce(new Error('offline'));
+    await expect(query({ action: 'discard', messageId: 'm1' }, { user: gm })).rejects.toThrow('offline');
+    expect(savedStates().map((s) => s.discarded)).toEqual([true, false]);
+  });
+
+  it('a pass whose chat card cannot be saved moves the card back', async () => {
+    const { getHand } = jest.requireMock('./sorte-deck.js');
+    const moved = { id: 'c9', getFlag: () => state.sorteId };
+    const targetHand = { id: 'h2', cards: [moved], pass: jest.fn(async () => {}) };
+    getHand.mockResolvedValueOnce(targetHand);
+    message.update.mockRejectedValueOnce(new Error('offline'));
+    await expect(query({ action: 'pass', messageId: 'm1', targetUserId: 'p2' }, { user: gm })).rejects.toThrow('offline');
+    expect(hand.pass).toHaveBeenCalledWith(targetHand, ['c1']);
+    expect(targetHand.pass).toHaveBeenCalledWith(hand, ['c9']);
+  });
+});

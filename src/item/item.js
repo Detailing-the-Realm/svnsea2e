@@ -50,9 +50,6 @@ export class SvnSea2EItem extends Item {
         ? game.i18n.localize('SVNSEA2E.Point')
         : game.i18n.localize('SVNSEA2E.Points');
     data.metadatahtml = `<ul class="details-list"><li class="tag">${data.cost.normal} ${pts}</li>`;
-    data.metadatahtml += data.cost.specreq
-      ? '<li class="tag">' + data.cost.specreq + '</li>'
-      : '';
     data.metadatahtml += data.knack
       ? '<li class="tag">' + game.i18n.localize('SVNSEA2E.Knack') + '</li>'
       : '';

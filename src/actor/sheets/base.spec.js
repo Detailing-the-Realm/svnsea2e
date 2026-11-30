@@ -279,17 +279,29 @@ describe('background advantages', () => {
     expect(actor.deleteEmbeddedDocuments).toHaveBeenCalledWith('Item', ['new']);
   });
 
-  it('an advantage another background on the hero still gives stays', async () => {
+  it('an advantage another background still gives stays, and goes when that one is removed too', async () => {
     const ActorSheetSS2e = require('./base.js').default;
     const first = { id: 'a', type: 'background', system: { skills: [], advantages: ['Linguista'] } };
     const second = { id: 'b', type: 'background', system: { skills: [], advantages: ['Linguista'] } };
-    const actor = {
-      items: itemsOf([first, second, { id: 'new', type: 'advantage', name: 'Linguista' }]),
-      deleteEmbeddedDocuments: jest.fn(),
+    const flags = {};
+    const linguista = {
+      id: 'new', type: 'advantage', name: 'Linguista',
+      getFlag: (scope, key) => flags[key],
+      update: jest.fn(async (data) => (flags.grantedByBackground = data['flags.svnsea2e.grantedByBackground'])),
     };
+    const actor = { items: itemsOf([first, second, linguista]), deleteEmbeddedDocuments: jest.fn() };
+    // The second drop found Linguista already there, so it recorded nothing
     first.getFlag = (scope, key) => ({ raisedSkills: [], addedAdvantages: ['new'] })[key];
-    await ActorSheetSS2e.prototype._processBackgroundDelete.call({ actor, _updateBackgroundSkills: async () => [] }, first);
+    second.getFlag = (scope, key) => ({ raisedSkills: [], addedAdvantages: [] })[key];
+    const sheet = { actor, _updateBackgroundSkills: async () => [] };
+
+    await ActorSheetSS2e.prototype._processBackgroundDelete.call(sheet, first);
     expect(actor.deleteEmbeddedDocuments).not.toHaveBeenCalled();
+    expect(linguista.update).toHaveBeenCalledWith({ 'flags.svnsea2e.grantedByBackground': 'b' });
+
+    actor.items = itemsOf([second, linguista]);
+    await ActorSheetSS2e.prototype._processBackgroundDelete.call(sheet, second);
+    expect(actor.deleteEmbeddedDocuments).toHaveBeenCalledWith('Item', ['new']);
   });
 
   it('removes a restored advantage linked to an already owned Background', async () => {

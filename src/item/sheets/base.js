@@ -49,7 +49,6 @@ export class ItemSheetSS2e extends HandlebarsApplicationMixin(
       editable: this.isEditable,
       cssClass: isOwner ? 'editable' : 'locked',
       config: CONFIG.SVNSEA2E,
-      dtypes: ['String', 'Number', 'Boolean'],
 
       name: item.name,
       img: item.img,

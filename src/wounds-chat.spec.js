@@ -104,25 +104,35 @@ describe('taking Hits on a ship', () => {
   });
 
   it('turns Wounds into Hits on the hull, prevented with the requester Hero Raises', async () => {
-    await resolveWounds({ messageId: 'm1', prevent: 1, apply: 'hull', userId: 'owner' });
+    await resolveWounds({ messageId: 'm1', prevent: 1, userId: 'owner' });
     expect(updateInitiative).toHaveBeenCalledWith(hero, 1);
     expect(ship.update).toHaveBeenCalledWith({ 'system.wounds.value': 2, 'system.dwounds.value': 0 });
   });
 
   it('does not spend the Raises of a Hero the requester does not own', async () => {
     hero.testUserPermission = () => false;
-    await resolveWounds({ messageId: 'm1', prevent: 1, apply: 'hull', userId: 'owner' });
+    await resolveWounds({ messageId: 'm1', prevent: 1, userId: 'owner' });
     expect(updateInitiative).not.toHaveBeenCalledWith(hero, expect.anything());
     expect(ship.update).toHaveBeenCalledWith({ 'system.wounds.value': 3, 'system.dwounds.value': 0 });
   });
 
-  it('applies the Wounds to the chosen Crew', async () => {
-    await resolveWounds({ messageId: 'm1', prevent: 0, apply: '0', userId: 'owner' });
+  const aimAt = (apply) => (message.getFlag = () => ({ target: 'Actor.s1', wounds: 3, dramatic: 0, result: null, apply }));
+
+  it('applies the Wounds to the Crew the attacker chose', async () => {
+    aimAt('0');
+    await resolveWounds({ messageId: 'm1', prevent: 0, userId: 'owner' });
     expect(ship.update).toHaveBeenCalledWith({ 'system.crews': [{ name: 'Prua', strength: 2 }] });
   });
 
+  it('ignores a target owner who asks for a Crew when the attacker aimed at the hull', async () => {
+    aimAt('hull');
+    await resolveWounds({ messageId: 'm1', prevent: 0, apply: '0', userId: 'owner' });
+    expect(ship.update).toHaveBeenCalledWith({ 'system.wounds.value': 3, 'system.dwounds.value': 0 });
+  });
+
   it('falls back to the hull for an unknown Crew index', async () => {
-    await resolveWounds({ messageId: 'm1', prevent: 0, apply: '7', userId: 'owner' });
+    aimAt('7');
+    await resolveWounds({ messageId: 'm1', prevent: 0, userId: 'owner' });
     expect(ship.update).toHaveBeenCalledWith({ 'system.wounds.value': 3, 'system.dwounds.value': 0 });
   });
 
@@ -148,7 +158,7 @@ describe('taking Hits on a ship', () => {
 
   it('lets nobody prevent Hits on a Damaged ship, and the Hit sinks her', async () => {
     Object.assign(ship.system, { damaged: true, wounds: { value: 20, max: 20 }, dwounds: { value: 4, max: 4 } });
-    await resolveWounds({ messageId: 'm1', prevent: 3, apply: 'hull', userId: 'owner' });
+    await resolveWounds({ messageId: 'm1', prevent: 3, userId: 'owner' });
     expect(updateInitiative).not.toHaveBeenCalled();
     expect(ship.update).toHaveBeenCalledWith(expect.objectContaining({ 'system.sunk': true }));
   });
@@ -165,7 +175,7 @@ describe('a Crew acting at the end of the Round', () => {
       isOwner: true,
       system: { damaged: false, sunk: false, crews: [{ name: 'Prua', strength: 4 }, { name: '', strength: 0 }] },
     };
-    prompt = jest.fn(async () => 0);
+    prompt = jest.fn(async () => ({ bonus: 0, apply: '0' }));
     global.Roll = class {
       constructor(formula) {
         this.formula = formula;
@@ -185,16 +195,17 @@ describe('a Crew acting at the end of the Round', () => {
     global.fromUuidSync = () => enemy;
     global.foundry = {
       applications: { api: { DialogV2: { prompt } }, handlebars: { renderTemplate: jest.fn(async () => '') } },
+      utils: { escapeHTML: (t) => t },
     };
   });
 
   it('rolls its Strength and posts its Raises, plus the Adventure bonus', async () => {
     await crewAttack(ship, 0);
     expect(ChatMessage.create.mock.calls[0][0].flags.svnsea2e.wounds).toMatchObject({
-      target: 'Actor.e1', wounds: 2, crew: 'Prua', dice: [9, 5, 5, 1],
+      target: 'Actor.e1', wounds: 2, crew: 'Prua', dice: [9, 5, 5, 1], apply: '0',
     });
 
-    prompt.mockResolvedValue(1);
+    prompt.mockResolvedValue({ bonus: 1, apply: 'hull' });
     await crewAttack(ship, 0);
     expect(ChatMessage.create.mock.calls[1][0].flags.svnsea2e.wounds.wounds).toBe(3);
   });

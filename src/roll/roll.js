@@ -241,11 +241,8 @@ export async function roll({
     style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     content: html,
     image: actor.img,
-    speaker: {
-      actor: actor.id,
-      token: actor.token,
-      alias: actor.name,
-    },
+    // getSpeaker also sets the scene, so an unlinked token's card points at the token, not the world actor
+    speaker: ChatMessage.getSpeaker({ actor }),
     flavor: title,
   };
   ChatMessage.applyMode(chatData, messageMode);

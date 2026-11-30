@@ -1,7 +1,7 @@
 import LanguageSelector from '../../apps/language-selector.js';
 import { updateInitiative } from '../../combat.js';
 import { ActorType } from '../../enums.js';
-import { getAllPackAdvantages } from '../../helpers.js';
+import { cleanRichText, getAllPackAdvantages } from '../../helpers.js';
 import { heroWoundTrack, normalHeroWounds, spendHeroPoints, stepCounter } from '../rules.js';
 import { backgroundAllowedFor } from '../../apps/character-creator/rules.js';
 import { roll } from '../../roll/roll.js';
@@ -171,7 +171,6 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       hasSkills: typeof actorData.skills !== 'undefined',
       hasLanguages: typeof actorData.languages !== 'undefined',
       config: CONFIG.SVNSEA2E,
-      dtypes: ['String', 'Number', 'Boolean'],
 
       // Core Actor data:
       name: actor.name,
@@ -562,9 +561,12 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     li.classList.add('expanded');
     this._expanded.add(item.id);
     const chatData = await item.getChatData({ secrets: this.actor.isOwner });
+    // Stored rich text goes through the cleaner, as in the templates: a shared item cannot run a script
     li.insertAdjacentHTML(
       'beforeend',
-      `<div class="item-summary">${chatData.description}<div class="item-metdata">${chatData.metadatahtml}</div></div>`,
+      cleanRichText(
+        `<div class="item-summary">${chatData.description}<div class="item-metdata">${chatData.metadatahtml}</div></div>`,
+      ),
     );
     const summary = li.querySelector('.item-summary');
     if (animate && !reducedMotion())
@@ -747,7 +749,8 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     const restored = this.actor.items.filter(
       (adv) => item.id && adv.type === 'advantage' && adv.getFlag?.('svnsea2e', 'grantedByBackground') === item.id,
     );
-    for (const adv of restored) {
+    // A kept advantage passes to the background that still gives it, so removing that one takes it back too
+    for (const adv of new Set([...recorded, ...restored])) {
       const next = remainingBackgrounds.find((bg) => bg.system.advantages.includes(adv.name));
       if (next) await adv.update({ 'flags.svnsea2e.grantedByBackground': next.id });
     }

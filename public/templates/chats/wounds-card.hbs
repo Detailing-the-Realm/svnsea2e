@@ -7,15 +7,8 @@
     {{#if hitCrew}}<p>{{localize "SVNSEA2E.WoundCard.CrewHit" crew=hitCrew}}</p>{{/if}}
     {{#if sunk}}<p class="ship-sunk" role="status">{{localize "SVNSEA2E.ShipSunk"}}</p>{{/if}}
   {{else}}
+    {{#if aim}}<p class="wounds-aim">{{localize "SVNSEA2E.WoundCard.ApplyTo"}}: {{aim}}</p>{{/if}}
     <div class="wounds-take flexrow">
-      {{#if ship}}
-        <label>{{localize "SVNSEA2E.WoundCard.ApplyTo"}}
-          <select name="apply">
-            <option value="hull">{{localize "SVNSEA2E.WoundCard.Hull"}}</option>
-            {{#each crews}}<option value="{{index}}">{{name}}</option>{{/each}}
-          </select>
-        </label>
-      {{/if}}
       {{#if canPrevent}}
         <label>{{localize "SVNSEA2E.WoundCard.Prevent"}}
           <input type="number" name="prevent" min="0" max="{{wounds}}" value="0">
