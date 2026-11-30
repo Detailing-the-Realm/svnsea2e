@@ -77,12 +77,12 @@ describe('resetRaisesForRound', () => {
     return { combat, a1 };
   };
 
-  it('as the active GM, zeroes every combatant in one write and each actor', () => {
+  it('as the active GM, clears every combatant in one write and zeroes each actor', () => {
     const { combat, a1 } = mk(true);
     resetRaisesForRound(combat);
     expect(combat.updateEmbeddedDocuments).toHaveBeenCalledWith('Combatant', [
-      { _id: 'c1', initiative: 0 },
-      { _id: 'c2', initiative: 0 },
+      { _id: 'c1', initiative: null },
+      { _id: 'c2', initiative: null },
     ]);
     expect(a1.update).toHaveBeenCalledWith({ system: { initiative: 0 } });
   });
@@ -158,15 +158,18 @@ describe('setRaisesFromRoll', () => {
     return { c, actorUpdate: actor.update };
   };
 
-  test.each([[null], [0]])('sets the Raises when the actor has none yet (%p)', (initiative) => {
+  test.each([[null], [undefined]])('sets the Raises when the actor has not rolled this Round (%p)', (initiative) => {
     const { c, actorUpdate } = mk(initiative);
     setRaisesFromRoll(actor, 3);
     expect(c.update).toHaveBeenCalledWith({ initiative: 3 });
     expect(actorUpdate).toHaveBeenCalledWith({ system: { initiative: 3 } });
   });
 
-  test('does not overwrite Raises still being spent this Round', () => {
-    const { c, actorUpdate } = mk(2);
+  test.each([
+    ['still being spent', 2],
+    ['all spent: a second roll this Round must not refill them', 0],
+  ])('does not overwrite Raises %s', (_, initiative) => {
+    const { c, actorUpdate } = mk(initiative);
     setRaisesFromRoll(actor, 5);
     expect(c.update).not.toHaveBeenCalled();
     expect(actorUpdate).not.toHaveBeenCalled();

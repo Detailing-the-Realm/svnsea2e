@@ -265,7 +265,8 @@ export async function resolveWounds({ messageId, prevent, userId }) {
       await message.update({ content: await renderWoundsCard(state), 'flags.svnsea2e.wounds': state });
       throw err;
     }
-    if (result.spent) updateInitiative(preventer, raises - result.spent);
+    // Awaited: a failed save must reach the requester, not leave the prevention unpaid in silence
+    if (result.spent) await updateInitiative(preventer, raises - result.spent);
   } finally {
     resolving.delete(messageId);
   }

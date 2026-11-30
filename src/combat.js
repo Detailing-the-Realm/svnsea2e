@@ -22,12 +22,13 @@ export function updateInitiative(actor, raise) {
 }
 
 /**
- * An Approach roll in combat sets the Raises by itself, but only while the actor has none this Round:
- * a later roll must not overwrite Raises still being spent. The chat button still sets them by hand.
+ * An Approach roll in combat sets the Raises by itself, but only once per Round: a later roll must not
+ * overwrite Raises still being spent, nor refill them once spent (0). A new Round clears them to null.
+ * The chat button still sets them by hand.
  */
 export function setRaisesFromRoll(actor, raises) {
   const combatants = game.combats.filter((c) => c.active).flatMap((c) => c.combatants.filter(isCombatantOf(actor)));
-  if (combatants.length && combatants.every((c) => !(c.initiative > 0))) updateInitiative(actor, raises);
+  if (combatants.length && combatants.every((c) => c.initiative == null)) updateInitiative(actor, raises);
 }
 
 /**
@@ -48,11 +49,14 @@ export async function spendRaise(c) {
 
 const spending = new Set();
 
-/** A new Round starts with no raises: one GM (the active one) zeroes every combatant and its actor. */
+/**
+ * A new Round starts with no raises: one GM (the active one) clears every combatant and zeroes its actor.
+ * The combatant gets null, not 0, so "not rolled yet" stays apart from "all spent" (see setRaisesFromRoll).
+ */
 export function resetRaisesForRound(combat) {
   if (!game.users.activeGM?.isSelf) return;
   return reportClearFailure([
-    combat.updateEmbeddedDocuments('Combatant', combat.combatants.map((c) => ({ _id: c.id, initiative: 0 }))),
+    combat.updateEmbeddedDocuments('Combatant', combat.combatants.map((c) => ({ _id: c.id, initiative: null }))),
     ...combat.combatants.map((c) => c.actor?.update({ system: { initiative: 0 } })),
   ]);
 }

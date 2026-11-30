@@ -31,18 +31,12 @@ export function woundBox(i, total, steps) {
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 /**
- * Stored rich text for a sheet that prints it unescaped (triple braces). In a browser it drops scripts,
- * frames, event-handler attributes and javascript: links. Without a DOM parser it escapes everything.
+ * Stored rich text for a sheet that prints it unescaped (triple braces). In Foundry it goes through the core
+ * allow-list cleaner (tags, attributes and URL schemes); a deny-list misses tricks like "java&#9;script:".
+ * Outside Foundry it escapes everything.
  */
 export function cleanRichText(html) {
   const text = String(html ?? '');
-  if (typeof DOMParser === 'undefined') return text.replace(/[&<>"']/g, (c) => ESCAPES[c]);
-  const { body } = new DOMParser().parseFromString(text, 'text/html');
-  body.querySelectorAll('script,style,iframe,object,embed,link,meta,base,form').forEach((el) => el.remove());
-  for (const el of body.querySelectorAll('*')) {
-    for (const { name, value } of [...el.attributes]) {
-      if (name.startsWith('on') || /^[\s\x00-\x1f]*(javascript|vbscript):/i.test(value)) el.removeAttribute(name);
-    }
-  }
-  return body.innerHTML;
+  const clean = globalThis.foundry?.utils?.cleanHTML;
+  return clean ? clean(text) : text.replace(/[&<>"']/g, (c) => ESCAPES[c]);
 }

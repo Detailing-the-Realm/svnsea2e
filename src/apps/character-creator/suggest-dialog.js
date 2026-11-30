@@ -1,4 +1,4 @@
-import { buildCatalog } from './catalog.js';
+import { applyBuild, buildCatalog, buildItemData } from './catalog.js';
 import { ARCHETYPE_IDS, SUGGEST_NATIONS, suggest, buildApplyPlan } from './suggest.js';
 import { TRAITS, SKILLS, ADVANTAGE_POINTS } from './rules.js';
 
@@ -83,22 +83,7 @@ async function preview(actor, s) {
 
 async function applySuggestion(actor, s, owned, setNation) {
   const { system, items } = buildApplyPlan(s, owned, { setNation });
-  const itemData = await Promise.all(
-    items.map(async ({ uuid, changes }) => {
-      const doc = await fromUuid(uuid);
-      if (!doc) throw new Error(fmt('SVNSEA2E.ItemDoesntExist', { name: uuid }));
-      const data = doc.pack ? game.items.fromCompendium(doc) : doc.toObject();
-      delete data._id;
-      return changes ? foundry.utils.mergeObject(data, changes) : data;
-    }),
-  );
-  const created = itemData.length ? await actor.createEmbeddedDocuments('Item', itemData, { keepId: true }) : [];
-  try {
-    await actor.update({ system: foundry.utils.expandObject(system) });
-  } catch (err) {
-    if (created.length) await actor.deleteEmbeddedDocuments('Item', created.map((i) => i.id));
-    throw err;
-  }
+  await applyBuild(actor, await buildItemData(items), { system: foundry.utils.expandObject(system) });
 }
 
 /**
