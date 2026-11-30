@@ -51,14 +51,26 @@ const spending = new Set();
 /** A new Round starts with no raises: one GM (the active one) zeroes every combatant and its actor. */
 export function resetRaisesForRound(combat) {
   if (!game.users.activeGM?.isSelf) return;
-  combat.updateEmbeddedDocuments('Combatant', combat.combatants.map((c) => ({ _id: c.id, initiative: 0 })));
-  for (const c of combat.combatants) c.actor?.update({ system: { initiative: 0 } });
+  return reportClearFailure([
+    combat.updateEmbeddedDocuments('Combatant', combat.combatants.map((c) => ({ _id: c.id, initiative: 0 }))),
+    ...combat.combatants.map((c) => c.actor?.update({ system: { initiative: 0 } })),
+  ]);
 }
 
 /** A deleted fight leaves no Raises on its actors, or they could still be spent out of combat: the active GM clears them. */
 export function clearRaisesAfterCombat(combat) {
   if (!game.users.activeGM?.isSelf) return;
-  for (const c of combat.combatants) if (c.actor?.system.initiative) c.actor.update({ system: { initiative: 0 } });
+  return reportClearFailure(
+    combat.combatants.filter((c) => c.actor?.system.initiative).map((c) => c.actor.update({ system: { initiative: 0 } })),
+  );
+}
+
+/** A Raise left uncleared could still be spent: tell the GM instead of failing in silence. */
+function reportClearFailure(saves) {
+  return Promise.all(saves).catch((err) => {
+    console.error('SVNSEA2E | Clearing Raises failed', err);
+    ui.notifications.error('7th Sea 2E: some Raises could not be cleared, see console.');
+  });
 }
 
 /** Who the combat HUD shows: a player their own combatants, the GM (who owns everyone) only whoever acts now. */

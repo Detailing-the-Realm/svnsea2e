@@ -76,6 +76,7 @@ export async function inflictWounds(actor) {
   let wounds = actor.system.damage ?? 0;
   let dramatic = 0;
   let apply = 'hull';
+  let raisesLeft = null;
   if (actor.type !== ActorType.BRUTE) {
     const raises = raisesOf(actor);
     if (raises < 1) return ui.notifications.warn('SVNSEA2E.NotEnoughRaises', { localize: true });
@@ -84,14 +85,17 @@ export async function inflictWounds(actor) {
     wounds = Math.min(Math.max(choice.raises || 1, 1), raises);
     dramatic = choice.firearm ? 1 : 0;
     apply = choice.apply;
-    updateInitiative(actor, raises - wounds);
+    raisesLeft = raises - wounds;
   } else if (isShip(target)) {
     // A Brute squad has no dialog: ask only where it strikes the ship
     const choice = await askApply(target);
     if (choice === null) return;
     apply = choice;
   }
-  return postWoundsCard(actor, target, wounds, dramatic, isShip(target) ? { apply } : {});
+  // The card first: if it can't be posted, no Raises are spent
+  const message = await postWoundsCard(actor, target, wounds, dramatic, isShip(target) ? { apply } : {});
+  if (message && raisesLeft !== null) await updateInitiative(actor, raisesLeft);
+  return message;
 }
 
 /**

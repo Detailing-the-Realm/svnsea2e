@@ -87,6 +87,15 @@ describe('resetRaisesForRound', () => {
     expect(a1.update).toHaveBeenCalledWith({ system: { initiative: 0 } });
   });
 
+  it('tells the GM when a Raise could not be cleared', async () => {
+    const { combat, a1 } = mk(true);
+    a1.update.mockRejectedValue(new Error('offline'));
+    global.ui = { notifications: { error: jest.fn() } };
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    await resetRaisesForRound(combat);
+    expect(ui.notifications.error).toHaveBeenCalled();
+  });
+
   it('does nothing for anyone but the active GM, so there is one writer', () => {
     const { combat, a1 } = mk(false);
     resetRaisesForRound(combat);

@@ -1,5 +1,5 @@
 jest.mock('./combat.js', () => ({ updateInitiative: jest.fn(), actorFromRef: jest.fn() }));
-import { crewAttack, hideWoundsControls, registerWoundsQuery, resolveWounds } from './wounds-chat.js';
+import { crewAttack, hideWoundsControls, inflictWounds, registerWoundsQuery, resolveWounds } from './wounds-chat.js';
 
 describe('taking Wounds on the GM client', () => {
   let target;
@@ -222,5 +222,38 @@ describe('a Crew acting at the end of the Round', () => {
     prompt.mockResolvedValue(null);
     await crewAttack(ship, 0);
     expect(ChatMessage.create).not.toHaveBeenCalled();
+  });
+});
+
+describe('inflicting Wounds', () => {
+  const { updateInitiative } = jest.requireMock('./combat.js');
+  const hero = { isOwner: true, type: 'hero', system: { initiative: 3 } };
+  const enemy = { uuid: 'Actor.e1', type: 'villain', name: 'Malvagio', system: { wounds: { value: 0 } } };
+
+  beforeEach(() => {
+    updateInitiative.mockClear();
+    global.ChatMessage = { create: jest.fn(async (data) => data), getSpeaker: () => ({}) };
+    global.ui = { notifications: { warn: jest.fn() } };
+    global.game = { user: { targets: { size: 1, first: () => ({ actor: enemy }) } }, i18n: { localize: (k) => k } };
+    global.fromUuidSync = () => enemy;
+    global.foundry = {
+      applications: {
+        api: { DialogV2: { prompt: jest.fn(async () => ({ raises: 2, firearm: false, apply: 'hull' })) } },
+        handlebars: { renderTemplate: jest.fn(async () => '') },
+      },
+      utils: { escapeHTML: (t) => t },
+    };
+  });
+
+  it('spends the Raises once the card is posted', async () => {
+    await inflictWounds(hero);
+    expect(ChatMessage.create.mock.calls[0][0].flags.svnsea2e.wounds.wounds).toBe(2);
+    expect(updateInitiative).toHaveBeenCalledWith(hero, 1);
+  });
+
+  it('keeps the Raises when the card cannot be posted', async () => {
+    ChatMessage.create.mockRejectedValue(new Error('offline'));
+    await expect(inflictWounds(hero)).rejects.toThrow('offline');
+    expect(updateInitiative).not.toHaveBeenCalled();
   });
 });
