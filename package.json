@@ -12,7 +12,7 @@
     "lint": "eslint src tools --ext .js,.mjs",
     "check:design": "vite build && node tools/check-design.mjs",
     "test": "jest",
-    "test:ci": "cross-env CI=true jest --reporters=jest-junit",
+    "test:ci": "jest --ci --reporters=jest-junit",
     "test:watch": "jest --watch",
     "link-package": "node ./tools/link-package.mjs"
   },
@@ -30,7 +30,6 @@
     "@babel/preset-env": "^7.17.12",
     "@foundryvtt/foundryvtt-cli": "^3.0.5",
     "@playwright/test": "1.65.1",
-    "cross-env": "^7.0.3",
     "eslint": "^8.41.0",
     "husky": "^7.0.0",
     "jest": "^28.1.0",

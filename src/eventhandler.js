@@ -1,6 +1,7 @@
 import { actorFromRef, updateInitiative } from './combat.js';
 import { ActorType } from './enums.js';
 import { isRepeatedManeuver, maneuverResult } from './actor/rules.js';
+import { saveFailed } from './helpers.js';
 
 export function chatEventHandler() {
   // Delegated on document so it covers the chat log, its popout and chat notifications.
@@ -12,12 +13,6 @@ export function chatEventHandler() {
     const maneuver = event.target.closest('.duel-maneuver');
     if (maneuver) _onManeuver(event, maneuver).catch(saveFailed);
   });
-}
-
-/** A save that fails in a click handler would otherwise vanish as an unhandled promise rejection. */
-function saveFailed(err) {
-  console.error('SVNSEA2E | Saving from a chat card failed', err);
-  ui.notifications.error('7th Sea 2E: the change could not be saved, see console.');
 }
 
 /** Hide "GM buys the dice" from players and once the dice are bought. */
@@ -35,7 +30,7 @@ export function hideTrackerAdd(message, html) {
 /** Message ids whose dice are being bought right now (blocks a fast second click). */
 const buying = new Set();
 
-/** The GM buys the unused dice: +1 Hero Point to the Hero (cap. 4) and +1 Danger Point per die. */
+/** The GM buys the unused dice: +1 Hero Point to the Hero and +1 Danger Point per die (cap. 4, no limit). */
 async function _onBuyDice(event, target) {
   event.preventDefault();
   if (!game.user.isGM) return;
@@ -47,9 +42,7 @@ async function _onBuyDice(event, target) {
   if (!hero) return;
   buying.add(message.id);
   const heroBefore = hero.system.heropts;
-  // The Hero's cap (4) limits the Points gained; the GM pays Danger Points only for those.
-  const heroAfter = Math.min(heroBefore + dice, 4);
-  const gained = heroAfter - heroBefore;
+  const heroAfter = heroBefore + dice;
   let heroPaid = false;
   try {
     // Mark the card first. If a save fails, the card is reopened and the Hero's Points are given back,
@@ -58,7 +51,7 @@ async function _onBuyDice(event, target) {
     try {
       await hero.update({ 'system.heropts': heroAfter });
       heroPaid = true;
-      if (danger) await danger.update({ 'system.points': danger.system.points + gained });
+      if (danger) await danger.update({ 'system.points': danger.system.points + dice });
       else ui.notifications.warn(game.i18n.localize('SVNSEA2E.NoDangerPointsActor'));
     } catch (err) {
       if (heroPaid) await hero.update({ 'system.heropts': heroBefore });
@@ -76,7 +69,7 @@ function _onAddToInitiativeTracker(event, target) {
 
   const actor = actorFromRef(target.dataset.actor);
   if (!actor?.isOwner) return;
-  updateInitiative(actor, target.dataset.raise);
+  updateInitiative(actor, target.dataset.raise).catch(saveFailed);
 }
 
 /** A Maneuver button: spend the Raises, track it against repeats this Round, post the effect. */
@@ -111,8 +104,8 @@ async function performManeuver(actor, key) {
   const name = game.i18n.localize(CONFIG.SVNSEA2E.maneuvers[key]);
   const parts = [];
   // an attack still reports 0 Wounds (Weaponry 0), so the card is never empty
-  if (result.wounds || !result.prevented) parts.push(game.i18n.localize('SVNSEA2E.ManeuverWounds', { n: result.wounds }));
-  if (result.prevented) parts.push(game.i18n.localize('SVNSEA2E.ManeuverPrevents', { n: result.prevented }));
+  if (result.wounds || !result.prevented) parts.push(game.i18n.format('SVNSEA2E.ManeuverWounds', { n: result.wounds }));
+  if (result.prevented) parts.push(game.i18n.format('SVNSEA2E.ManeuverPrevents', { n: result.prevented }));
   const note = game.i18n.localize(`SVNSEA2E.ManeuverNote.${key}`);
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),

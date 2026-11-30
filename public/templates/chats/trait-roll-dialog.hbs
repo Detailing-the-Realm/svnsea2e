@@ -3,11 +3,11 @@
     <label>{{ localize "SVNSEA2E.NumberTraitDice" }}</label>
     <select name="trait">
     {{#for 1 traitmax 1 }}
-      {{#iff @index '==' traitmax}}
+      {{#if (eq @index traitmax)}}
         <option value="{{@index}}" selected>{{ @index }}</option>
       {{else}}
           <option value="{{@index}}">{{ @index }}</option>
-      {{/iff}}
+      {{/if}}
     {{/for}}
     </select>
   </div>

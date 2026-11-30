@@ -372,6 +372,7 @@
   "SVNSEA2E.WoundCard.Take": "Sofrer os Ferimentos",
   "SVNSEA2E.WoundCard.Result": "{target} previne {p} e sofre {w} Ferimentos",
   "SVNSEA2E.WoundCard.Took": "{target} sofre {w} Ferimentos",
+  "SVNSEA2E.NoGM": "É preciso um Mestre conectado para isso.",
   "SVNSEA2E.WoundCard.Failed": "Não foi possível aplicar os Ferimentos: um Mestre precisa estar conectado",
   "SVNSEA2E.ReducedCostFor": "Reduced cost for",
   "SVNSEA2E.Creator.Title": "Hero Creation",

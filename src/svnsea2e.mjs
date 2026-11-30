@@ -141,87 +141,30 @@ Hooks.once('init', async function () {
 
   // Register sheet application classes
   const { DocumentSheetConfig } = foundry.applications.apps;
-  DocumentSheetConfig.registerSheet(Actor, 'svnsea2e', ActorSheetSS2ePlayerCharacter, {
-    types: [ActorType.PLAYER],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Actor, 'svnsea2e', ActorSheetSS2eHero, {
-    types: [ActorType.HERO],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Actor, 'svnsea2e', ActorSheetSS2eBrute, {
-    types: [ActorType.BRUTE],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Actor, 'svnsea2e', ActorSheetSS2eMonster, {
-    types: [ActorType.MONSTER],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Actor, 'svnsea2e', ActorSheetSS2eVillain, {
-    types: [ActorType.VILLAIN],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Actor, 'svnsea2e', ActorSheetSS2eShip, {
-    types: [ActorType.SHIP],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Actor, 'svnsea2e', ActorSheetSS2eDangerPts, {
-    types: [ActorType.DANGERPOINTS],
-    makeDefault: true,
-  });
-
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eAdvantage, {
-    types: [ItemTypes.ADVANTAGE],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eArtifact, {
-    types: [ItemTypes.ARTIFACT],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eBackground, {
-    types: [ItemTypes.BACKGROUND],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eDuelStyle, {
-    types: [ItemTypes.DUEL_STYLE],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eMonsterQuality, {
-    types: [ItemTypes.MONSTER_QUALITY],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eScheme, {
-    types: [ItemTypes.SCHEME],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eSecretSociety, {
-    types: [ItemTypes.SECRET_SOCIETY],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eShipAdventure, {
-    types: [ItemTypes.SHIP_ADVENTURE],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eShipBackground, {
-    types: [ItemTypes.SHIP_BACKGROUND],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eSorcery, {
-    types: [ItemTypes.SORCERY],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eStory, {
-    types: [ItemTypes.STORY],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eVirtue, {
-    types: [ItemTypes.VIRTUE],
-    makeDefault: true,
-  });
-  DocumentSheetConfig.registerSheet(Item, 'svnsea2e', ItemSheetSS2eHubris, {
-    types: [ItemTypes.HUBRIS],
-    makeDefault: true,
-  });
+  const sheets = [
+    [Actor, ActorType.PLAYER, ActorSheetSS2ePlayerCharacter],
+    [Actor, ActorType.HERO, ActorSheetSS2eHero],
+    [Actor, ActorType.BRUTE, ActorSheetSS2eBrute],
+    [Actor, ActorType.MONSTER, ActorSheetSS2eMonster],
+    [Actor, ActorType.VILLAIN, ActorSheetSS2eVillain],
+    [Actor, ActorType.SHIP, ActorSheetSS2eShip],
+    [Actor, ActorType.DANGERPOINTS, ActorSheetSS2eDangerPts],
+    [Item, ItemTypes.ADVANTAGE, ItemSheetSS2eAdvantage],
+    [Item, ItemTypes.ARTIFACT, ItemSheetSS2eArtifact],
+    [Item, ItemTypes.BACKGROUND, ItemSheetSS2eBackground],
+    [Item, ItemTypes.DUEL_STYLE, ItemSheetSS2eDuelStyle],
+    [Item, ItemTypes.MONSTER_QUALITY, ItemSheetSS2eMonsterQuality],
+    [Item, ItemTypes.SCHEME, ItemSheetSS2eScheme],
+    [Item, ItemTypes.SECRET_SOCIETY, ItemSheetSS2eSecretSociety],
+    [Item, ItemTypes.SHIP_ADVENTURE, ItemSheetSS2eShipAdventure],
+    [Item, ItemTypes.SHIP_BACKGROUND, ItemSheetSS2eShipBackground],
+    [Item, ItemTypes.SORCERY, ItemSheetSS2eSorcery],
+    [Item, ItemTypes.STORY, ItemSheetSS2eStory],
+    [Item, ItemTypes.VIRTUE, ItemSheetSS2eVirtue],
+    [Item, ItemTypes.HUBRIS, ItemSheetSS2eHubris],
+  ];
+  for (const [documentClass, type, sheet] of sheets)
+    DocumentSheetConfig.registerSheet(documentClass, 'svnsea2e', sheet, { types: [type], makeDefault: true });
 
   // Stored rich text printed with {{{ }}} goes through the cleaner, so a shared item cannot run a script
   Handlebars.registerHelper('richText', (html) => cleanRichText(html));
@@ -237,45 +180,11 @@ Hooks.once('init', async function () {
 
     for (var i = from; i < count; i += incr) {
       block.data.index = i;
-      block.data.first = i === 0;
-      block.data.last = i === to;
       // wound tracks pass steps=dwounds.max (5 with Duro da Uccidere)
       Object.assign(block.data, woundBox(i, count - 1, block.hash?.steps));
       accum += block.fn(this);
     }
     return accum;
-  });
-
-  Handlebars.registerHelper('iff', function (a, operator, b, opts) {
-    var bool = false;
-    switch (operator) {
-      case '==':
-        bool = a == b;
-        break;
-      case '!=':
-        bool = a != b;
-        break;
-      case '>=':
-        bool = a >= b;
-        break;
-      case '<=':
-        bool = a <= b;
-        break;
-      case '>':
-        bool = a > b;
-        break;
-      case '<':
-        bool = a < b;
-        break;
-      default:
-        throw 'Unknown operator ' + operator;
-    }
-
-    if (bool) {
-      return opts.fn(this);
-    } else {
-      return opts.inverse(this);
-    }
   });
 
   // Preload Handlebars Templates
@@ -314,8 +223,12 @@ Hooks.once('ready', async function () {
 
 // Debounced: a new Round updates every combatant at once
 const refreshCombatHud = foundry.utils.debounce(() => game.svnsea2e.combatHud.refresh(), 50);
-for (const hook of ['createCombat', 'updateCombat', 'deleteCombat', 'createCombatant', 'updateCombatant', 'deleteCombatant', 'updateToken', 'canvasReady'])
+for (const hook of ['createCombat', 'updateCombat', 'deleteCombat', 'createCombatant', 'updateCombatant', 'deleteCombatant', 'canvasReady'])
   Hooks.on(hook, refreshCombatHud);
+// The HUD shows the token's name and image: a token that only moves needs no refresh
+Hooks.on('updateToken', (token, changes) => {
+  if (['name', 'texture', 'actorId', 'actorLink', 'delta'].some((key) => key in changes)) refreshCombatHud();
+});
 
 /* -------------------------------------------- */
 
@@ -344,15 +257,12 @@ Hooks.once('setup', function () {
     'storyStatuses',
   ];
 
-  // Exclude some from sorting where the default order matters
-  const noSort = [];
-
   // Localize and sort CONFIG objects
   for (const o of toLocalize) {
     const localized = Object.entries(CONFIG.SVNSEA2E[o]).map((e) => {
       return [e[0], game.i18n.localize(e[1])];
     });
-    if (!noSort.includes(o)) localized.sort((a, b) => a[1].localeCompare(b[1]));
+    localized.sort((a, b) => a[1].localeCompare(b[1]));
     CONFIG.SVNSEA2E[o] = localized.reduce((obj, e) => {
       obj[e[0]] = e[1];
       return obj;

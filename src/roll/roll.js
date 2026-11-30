@@ -150,7 +150,7 @@ export async function roll({
       const rerollDice = getSortedRolls(rerollRoll);
       sortedRolls.splice(index, 1, ...rerollDice);
       sortedRolls.sort(rollComparator);
-      reroll = game.i18n.localize('SVNSEA2E.Reroll', {
+      reroll = game.i18n.format('SVNSEA2E.Reroll', {
         roll1: original,
         roll2: rerollDice.join(', '),
       });
@@ -226,7 +226,7 @@ export async function roll({
     // Duelists (anyone with a Duel Style) get Maneuver buttons
     maneuvers: actor.items?.some((i) => i.type === 'duelstyle') ? CONFIG.SVNSEA2E.maneuvers : null,
     dicesNumber: nd,
-    threshold: game.i18n.localize('SVNSEA2E.RollThreshold', {
+    threshold: game.i18n.format('SVNSEA2E.RollThreshold', {
       threshold: thresholdmsg,
     }),
   };

@@ -106,7 +106,7 @@ describe('sheet actions', () => {
       },
     };
     ActorSheetSS2e = require('./base.js').default;
-    global.game = { i18n: { localize: (key) => key } };
+    global.game = { i18n: { localize: (key) => key, format: (key) => key } };
   });
 
   describe('player wound actions', () => {
@@ -223,7 +223,7 @@ describe('background advantages', () => {
         { type: 'advantage', name: 'Sesto Senso' },
         { type: 'advantage', name: 'Linguista' },
       ],
-      i18n: { localize: (k) => k },
+      i18n: { localize: (k) => k, format: (k) => k },
     };
     global.foundry.utils = { ...global.foundry.utils, duplicate: (x) => ({ ...x }) };
     global.ui = { notifications: { error: jest.fn() } };
@@ -246,7 +246,7 @@ describe('background advantages', () => {
         { type: 'advantage', name: 'Sesto Senso' },
         { type: 'advantage', name: 'Linguista' },
       ],
-      i18n: { localize: (k) => k },
+      i18n: { localize: (k) => k, format: (k) => k },
     };
     global.foundry.utils = { ...global.foundry.utils, duplicate: (x) => ({ ...x }) };
     global.ui = { notifications: { error: jest.fn() } };

@@ -4,11 +4,11 @@
       <span class="status-label">{{ localize "SVNSEA2E.CorruptionPoints" }}</span>
       <span class="corruption-track">
       {{#for 1 10 1}}
-        {{#iff corruptionpts '>=' @index}}
+        {{#if (gte corruptionpts @index)}}
           <i data-name="system.corruptionpts" data-value="{{@index}}" data-type="corrupt" data-key="corruptionpts" data-action="fillCircle" class="fillable fas fa-circle"></i>
         {{else}}
           <i data-name="system.corruptionpts" data-value="{{@index}}" data-type="corrupt" data-key="corruptionpts" data-action="fillCircle" class="fillable far fa-circle"></i>
-        {{/iff}}
+        {{/if}}
       {{/for}}
       </span>
     </div>
@@ -65,21 +65,21 @@
 <div class="flex-group-left wounds">
   {{#if woundsLabel}}{{localize woundsLabel}}{{else}}{{localize "SVNSEA2E.Wounds"}}{{/if}}
   {{#for 1 wounds.max 1 steps=dwounds.max}}
-    {{#iff @remain '!=' 0}}
-      {{#iff wounds.value '>=' @index}}
+    {{#if (ne @remain 0)}}
+      {{#if (gte wounds.value @index)}}
         <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" data-action="wound" class="fillable fas fa-heart fa-lg"></i>
       {{else}}
         <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" data-action="wound" class="fillable far fa-heart fa-lg"></i>
-      {{/iff}}
+      {{/if}}
     {{else}}
       {{#if isNotBrute}}
-        {{#iff dwounds.value '>=' @mod}}
+        {{#if (gte dwounds.value @mod)}}
           <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" data-action="wound" class="fillable fas fa-heart red fa-lg"></i>
         {{else}}
           <i data-name="system.dwounds.value" data-value="{{@mod}}" data-type="dwounds" data-action="wound" class="fillable far fa-heart red fa-lg"></i>
-        {{/iff}}
+        {{/if}}
       {{/if}}
-    {{/iff}}
+    {{/if}}
   {{/for}}
 </div>
 {{/if}}

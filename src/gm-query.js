@@ -22,6 +22,7 @@ export function askGm(name, payload, runHere) {
  * (a localized text). Returns undefined when it failed.
  */
 export async function requestGm(name, data, runHere, { label, warn }) {
+  if (!game.users.activeGM) return ui.notifications.warn('SVNSEA2E.NoGM', { localize: true });
   try {
     return await askGm(name, { ...data, userId: game.user.id }, runHere);
   } catch (err) {

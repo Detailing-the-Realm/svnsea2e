@@ -28,7 +28,13 @@ export function woundBox(i, total, steps) {
   return { mod: Math.trunc(i / perStep), remain: i % perStep };
 }
 
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+/** A save that fails in a click handler would otherwise vanish as an unhandled promise rejection. */
+export function saveFailed(err) {
+  console.error('SVNSEA2E | Saving failed', err);
+  ui.notifications.error('7th Sea 2E: the change could not be saved, see console.');
+}
+
+const ESCAPES ={ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 /**
  * Stored rich text for a sheet that prints it unescaped (triple braces). In Foundry it goes through the core
