@@ -1,0 +1,244 @@
+{
+  "_id": "e6e7aa3436cba581",
+  "name": "Samo Sokolof",
+  "type": "hero",
+  "system": {
+    "nation": "sarmatia",
+    "traits": {
+      "brawn": {
+        "value": 2
+      },
+      "finesse": {
+        "value": 2
+      },
+      "resolve": {
+        "value": 3
+      },
+      "wits": {
+        "value": 3
+      },
+      "panache": {
+        "value": 3
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 1
+      },
+      "intimidate": {
+        "value": 0
+      },
+      "warfare": {
+        "value": 0
+      },
+      "scholarship": {
+        "value": 3
+      },
+      "athletics": {
+        "value": 0
+      },
+      "aim": {
+        "value": 0
+      },
+      "ride": {
+        "value": 2
+      },
+      "weaponry": {
+        "value": 0
+      },
+      "convince": {
+        "value": 3
+      },
+      "hide": {
+        "value": 2
+      },
+      "empathy": {
+        "value": 3
+      },
+      "sailing": {
+        "value": 0
+      },
+      "perform": {
+        "value": 2
+      },
+      "notice": {
+        "value": 2
+      },
+      "theft": {
+        "value": 0
+      },
+      "brawl": {
+        "value": 2
+      }
+    },
+    "concept": "<blockquote><p>“So che è allettante, ma non potete rispondere sì a quella cosa. Non lo dico solo per esperienza personale. Ho parlato con dozzine di persone che hanno sofferto quanto me e non ho mai incontrato nessuno che non se ne sia pentito. Lasciate che vi offra una birra e vi racconti… ma prima troviamo un locale più distante dall’università. Credo che ci sia la mia faccia su quel manifesto da ricercato.”</p></blockquote>\n<p><strong>Tipologia:</strong> Eroi Ingannatori</p>\n<h3>Storia</h3>\n<p>La battaglia infuriò per tutta la notte e il Dr. Samo Sokolof era sempre pochi passi avanti al mostro, mentre la sua anima si agitava tra istinti violenti e dubbi schiaccianti. La donna che il <em>dievas</em> aveva resuscitato era un tempo sua moglie ma ora il suo cadavere senz'anima puntava a divorarlo. Già una volta l'aveva vista morire a causa di una malattia che non poteva curare, ora l'aveva dovuta addirittura uccidere.</p>\n<p>Sconfortato, Samo chiuse il suo ambulatorio, smise di mangiare e dormire. I suoi amici riuscirono a convincerlo che c'era ancora qualcosa per cui valeva la pena vivere, ma il ricordo di quella notte lo tormentò sempre.</p>\n<p>Samo finì per incontrare un gruppo di <em>ex-losejai</em>, che si ritrovavano nella cantina di un locale a Szablewo. Tutti loro avevano avuto esperienze diverse con i <em>dievai</em> e mostravano umori e comportamenti differenti. Alcuni tratti, però, sembravano comuni, specie la tristezza. Forse – Samo iniziò a riflettere – chi è vittima di un trauma cade in uno stato simile alla malattia, ma che colpisce l'anima. Aveva sentito parlare della melanconia, ma vi era così tanto di più…</p>\n<p>Quando Samo presentò le sue ipotesi al convegno di medicina della sua università, venne pubblicamente deriso. L'idea che esistessero mali dell'anima e non del corpo sembrava a tutti assurda e priva di basi scientifiche, quasi una vergogna per un medico. Tuttavia, quando Samo cominciò a ricevere minacce dalla <em>Ratas</em> e a notare figure che lo seguivano nell'ombra, iniziò a domandarsi se i <em>losejai</em> sapessero qualcosa che la medicina ufficiale ignorava.</p>\n<p>Oggi Samo viaggia per Théah, tenendo conferenze segrete a studenti interessati. La comunità medica lo ha radiato, vietando a medici e studenti di ascoltarlo, eppure molti si stanno rendendo conto che potrebbe avere ragione. Ovunque vada tende la mano a losejai vittime dei loro dievai o della <em>Ratas</em>, perché queste anime perdute e sole non hanno nessun altro a cui rivolgersi. Samo parla con loro, spiegando quali tecniche possano usare per aiutarli a riprendersi e a reinserirsi nella società.</p>\n<p>La comunità medica di Théah può credere che il Dr. Sokolof sia solo un ingenuo venditore di fumo, ma un giorno vedrà in lui il fondatore della psicologia moderna.</p>\n<h3>Obiettivi</h3>\n<h3>Dare la caccia al Wight Urlante che infesta le strade.</h3>\n<p>Samo non è sicuro del perché solo chi soffre di sindromi simili alla sua possa vedere il Wight Urlante. È possibile che abbiano qualche qualità che li rende sensibili ai mostri? Sta cercando di trovare un punto di equilibrio tra ricercare un effetto indesiderato affascinante e salvare ulteriori innocenti dagli artigli di questa creatura.</p>\n<h3>Far approvare al Sejm un’amnistia per i losejai pentiti.</h3>\n<p>In molte parti di Sarmatia, specie nella Vaticina Rzeczpospolita, è illegale fare patti con i <em>dievai</em>. Poiché le guardie cittadine sono rare, spesso i sospetti <em>losejai</em> vengono linciati da folle inferocite. Una protezione legale per i <em>losejai</em> pentiti non fermerebbe le folle, ma sarebbe un primo passo importante.</p>\n<h3>Identificare il cacciatore di streghe che sta sterminando i losejai.</h3>\n<p>Chiunque stia facendo strage di <em>losejai</em> non è certo un Inquisitore. L'Inquisizione pubblicizza le sue uccisioni, mentre questo misterioso cacciatore di streghe colpisce in silenzio e fa sparire i corpi. Non è neppure un Purificatore, dato che alcuni membri di questo gruppo sono tra le vittime (a meno che non si tratti di una faida interna). Purtroppo Samo è un uomo solo e questo cacciatore, o gruppo di cacciatori, potrebbe nascondersi ovunque.</p>\n<h3>Giocare Samo Sokolof</h3>\n<p>Samo è sopravvissuto a un cuore spezzato, al tradimento e al trauma di avere perso sua moglie. Vive in uno stato di melanconia che ha solo iniziato a comprendere. È un ottimo ascoltatore ed è sempre disponibile a prestare orecchio alle vicende altrui, specie se nessun altro vi crede.</p>\n<p>Ha un eccellente senso dell'umorismo – una necessità per sopravvivere quando si è proponenti di teorie mediche impopolari – e lo usa spesso nelle sue conferenze. Nonostante il disprezzo di cui è oggetto, non si è mai opposto alla medicina ufficiale né ha accusato la comunità universitaria di cospirare contro di lui. È fiducioso verso il sistema che lo ha formato, anche se le sue battute sulla loro inflessibilità potrebbero far pensare diversamente.</p>"
+  },
+  "folder": "7c44a7e2eaa53f71",
+  "items": [
+    {
+      "_id": "f74ca0637282d8d2",
+      "flags": {},
+      "name": "Cattedra",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ospitalità e accesso alle biblioteche in ogni università; 2 Dadi Bonus nei Rischi sociali verso accademici o chi rispetta lo studio.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!e6e7aa3436cba581.f74ca0637282d8d2"
+    },
+    {
+      "_id": "7066dd5036bf6ac6",
+      "flags": {},
+      "name": "Fautore di Miracoli",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Spendendo 1 Punto Eroe e 1 Incremento cura 1 Ferita Drammatica a un altro Eroe che sta toccando.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!e6e7aa3436cba581.7066dd5036bf6ac6"
+    },
+    {
+      "_id": "722cbe1fe52e42a3",
+      "flags": {},
+      "name": "Gioco di Squadra",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Quando crea un'Opportunità può spendere un secondo Incremento per attivarla a favore di un altro Eroe consenziente.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!e6e7aa3436cba581.722cbe1fe52e42a3"
+    },
+    {
+      "_id": "a76c6dfe015fd497",
+      "flags": {},
+      "name": "Orologio Biologico",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Conosce sempre l'ora e sa stimare alba e tramonto al minuto.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!e6e7aa3436cba581.a76c6dfe015fd497"
+    },
+    {
+      "_id": "f8ad5ef7d259e72c",
+      "flags": {},
+      "name": "Un Semplice Malinteso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trasforma una frase appena detta (sua o altrui) in un complimento sincero.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!e6e7aa3436cba581.f8ad5ef7d259e72c"
+    },
+    {
+      "_id": "f4a04cfa53b16318",
+      "flags": {},
+      "name": "Volontà Indomabile",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe resiste automaticamente a chi tenta di intimidirlo, sedurlo o manipolarlo.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!e6e7aa3436cba581.f4a04cfa53b16318"
+    },
+    {
+      "_id": "63c9bfffa38d474f",
+      "flags": {},
+      "name": "Intuitivo",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>La Strega.</em> Attivando questa Virtù, l’Eroe può porre al GM una domanda con risposta sì/no riguardante un PNG. Il GM dovrà rispondere onestamente e, se possibile, aggiungere dettagli.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!e6e7aa3436cba581.63c9bfffa38d474f"
+    },
+    {
+      "_id": "eb9ef1dabe119743",
+      "flags": {},
+      "name": "Superstizioso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Glifo.</em> L’Eroe riceve un Punto Eroe quando si rifiuta di risolvere un problema con l’aiuto della Stregoneria, di un artefatto o di un altro effetto mistico di cui non si fida.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!e6e7aa3436cba581.eb9ef1dabe119743"
+    },
+    {
+      "_id": "f5ed0462255330a9",
+      "flags": {},
+      "name": "Dottore",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che si occupa delle ferite di un Malvagio o delle sue vittime innocenti.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!e6e7aa3436cba581.f5ed0462255330a9"
+    },
+    {
+      "_id": "d8c6ddc4e7b9c623",
+      "flags": {},
+      "name": "Professore",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che usa la conoscenza di un trattato oscuro per risolvere un problema complesso.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!e6e7aa3436cba581.d8c6ddc4e7b9c623"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!e6e7aa3436cba581"
+}

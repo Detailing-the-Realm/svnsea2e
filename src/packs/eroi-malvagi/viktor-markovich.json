@@ -1,0 +1,244 @@
+{
+  "_id": "c825992abd43bf73",
+  "name": "Viktor Markovich",
+  "type": "hero",
+  "system": {
+    "nation": "ussura",
+    "traits": {
+      "brawn": {
+        "value": 2
+      },
+      "finesse": {
+        "value": 3
+      },
+      "resolve": {
+        "value": 3
+      },
+      "wits": {
+        "value": 3
+      },
+      "panache": {
+        "value": 2
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 1
+      },
+      "intimidate": {
+        "value": 1
+      },
+      "warfare": {
+        "value": 0
+      },
+      "scholarship": {
+        "value": 2
+      },
+      "athletics": {
+        "value": 3
+      },
+      "aim": {
+        "value": 2
+      },
+      "ride": {
+        "value": 1
+      },
+      "weaponry": {
+        "value": 0
+      },
+      "convince": {
+        "value": 0
+      },
+      "hide": {
+        "value": 2
+      },
+      "empathy": {
+        "value": 2
+      },
+      "sailing": {
+        "value": 0
+      },
+      "perform": {
+        "value": 3
+      },
+      "notice": {
+        "value": 2
+      },
+      "theft": {
+        "value": 1
+      },
+      "brawl": {
+        "value": 0
+      }
+    },
+    "concept": "<p><strong>Tipologia:</strong> Eroi Baluardo</p>\n<h3>Storia</h3>\n<p>Viktor venne esiliato per ordine della sua gemella cattiva Agafya Markova, ma non poteva restare a lungo lontano dalle sue terre e tornò per distribuire cibo e medicine alla popolazione sofferente. Arrestato da una pattuglia, si arrese senza combattere ma, per ragioni misteriose, la sorella lo bandì nuovamente, invece di condannarlo a morte.</p>\n<p>Viktor vagò per le selve, piangendo e cercando conforto nelle canzoni popolari che aveva imparato da piccolo. Si chiedeva perché sua sorella voleva condannarlo a una vita di solitudine lontano dalle sue terre tanto amate. Quando si addormentò, Mathuska apparve e lo chiamò: “Viktor Markovich, ti offro il potere di controllare gli animali in cambio—” “No grazie, Madre.” rispose Viktor svegliandosi circondato da creature della foresta. “Credo… credo di essere a posto!”</p>\n<p>Le sue canzoni tristi avevano attirato gli animali. Mathuska, stupita e oberata di cose da fare nella notte, decise di lasciare andare quel ragazzo piangente. Con lo stomaco che brontolava, Viktor si cucinò dei funghi e li condivise con un cinghiale selvatico. Si rese conto che non sarebbe mai stato davvero solo nella natura e il suo spirito si riprese.</p>\n<p>Oggi, Viktor ha smesso di scappare, ma non di cantare. È diventato un simbolo di speranza contro la tirannia della sorella. Gli animali che tanto ama sono i suoi assistenti: la sua voce li calma e permette agli studenti del giovane ussurano di avvicinarli senza pericolo e apprendere le loro movenze. Viktor insegna a combattere come una tigre, cacciare in branco come dei lupi, muoversi furtivamente come una volpe e correre come una renna. Quando le guardie di Agafya vengono a cercarlo non ha più bisogno di scappare, dato che non sono ancora riuscite a superare i suoi leali cani da guardia.</p>\n<p>Per ora Viktor ha solo insegnato, ma non si è mai battuto. Ha guadagnato molti amici nei villaggi delle terre dei Markovich e ha addestrato una resistenza organizzata intorno a sé. L'ora di armare il suo arco e dare una svolta allo scontro, però, è sempre più vicina. Scoccherà frecce contro sua sorella? O troverà un'altra via?</p>\n<h3>Obiettivi</h3>\n<h3>Ritrovare il blasone di famiglia.</h3>\n<p>Da oltre una generazione la famiglia di Viktor e Agafya non ha un blasone riconosciuto. Ai tempi del nonno, un misterioso incidente aveva provocato la perdita di tutte le informazioni sull'araldica di famiglia. Se Viktor vuole risultare vincitore dallo scontro con Agafya, avrà bisogno di questo simbolo e ciò significa avventurarsi sul luogo dell'incidente o inviare agenti fidati.</p>\n<h3>Riprendere le terre di famiglia alla sua gemella.</h3>\n<p>Viktor non userebbe mai la violenza, eccetto come ultima risorsa, ma sua sorella non ha di questi problemi e uccide tutti coloro che ne sfidano il dominio. Le sue guardie sono brutali e senza pietà. Viktor deve continuare ad addestrare la popolazione con le lezioni che ha appreso dalla natura, per resistere al dominio di Agafya.</p>\n<h3>Curare la sorella della sua fredda crudeltà.</h3>\n<p>Viktor non ha perso le speranze che la sorella buona e gentile che conosceva sia ancora da qualche parte. Forse è vittima di una maledizione? Oppure viene manipolata? O, magari, ha solo dimenticato l'amore e la speranza che i genitori hanno insegnato loro? Non importa se dovrà farlo attraverso le sbarre di una prigione, Viktor ritroverà sua sorella.</p>\n<h3>Giocare Viktor Markovich</h3>\n<p>Viktor può sembrare un rude esperto di sopravvivenza, ma chi lo avvicina scopre che è un personaggio pieno di speranza, estroverso e amichevole. Ama incontrare persone nuove, in particolare bambini e animali. È capace di calmare gli animali, selvatici e domestici, cantando. È una fonte inesauribile di canzoni popolari ussurane e passa il suo tempo libero a improvvisare motivetti che insegna agli amici.</p>\n<p>Viktor non ama la violenza, non importa che stia cacciando per mangiare o combattendo gli uomini di sua sorella. Ferisce altri esseri viventi solo quando è strettamente necessario per sopravvivere. Ogni volta che uccide con una freccia – che sia un cervo o un nemico – rivolge al cielo una preghiera di scusa.</p>"
+  },
+  "folder": "afd7f8d619547c64",
+  "items": [
+    {
+      "_id": "6ac77057fa9118b6",
+      "flags": {},
+      "name": "Cecchino",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Mira con moschetto, arco lungo o balestra.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c825992abd43bf73.6ac77057fa9118b6"
+    },
+    {
+      "_id": "1932bac106e84d72",
+      "flags": {},
+      "name": "Compagno Fidato: Animali della Foresta",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Un alleato devoto (persona, gruppo o animale): 1 Dado Bonus quando aiuta direttamente, tira 5 dadi se agisce da solo e regge 5 Ferite prima di diventare Inerme.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c825992abd43bf73.1932bac106e84d72"
+    },
+    {
+      "_id": "6995fffeab0a556d",
+      "flags": {},
+      "name": "Esperto di Sopravvivenza",
+      "type": "advantage",
+      "system": {
+        "description": "<p>In territori selvaggi procura cibo per sé e altre cinque persone; in condizioni estreme per sé e due compagni.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c825992abd43bf73.6995fffeab0a556d"
+    },
+    {
+      "_id": "fe0e1b939ba4a28f",
+      "flags": {},
+      "name": "Fatto!",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe apre una serratura o una cassaforte, o disinnesca una trappola, all'istante.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c825992abd43bf73.fe0e1b939ba4a28f"
+    },
+    {
+      "_id": "145d055f3e2527b4",
+      "flags": {},
+      "name": "Ispirare Generosità",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe convince un personaggio a regalargli un oggetto, già posseduto o da procurare.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c825992abd43bf73.145d055f3e2527b4"
+    },
+    {
+      "_id": "a656a6de63ea848c",
+      "flags": {},
+      "name": "Virtuoso: Canto",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelta una forma d'arte, ottiene 1 Dado Bonus nei Rischi di Esibirsi che la riguardano.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c825992abd43bf73.a656a6de63ea848c"
+    },
+    {
+      "_id": "4d927701a779361c",
+      "flags": {},
+      "name": "Confortante",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>I Troni.</em> Attivando questa Virtù, l’Eroe cancella gli effetti della Paura su se stesso e i suoi amici.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!c825992abd43bf73.4d927701a779361c"
+    },
+    {
+      "_id": "6bd97c724a2c07df",
+      "flags": {},
+      "name": "Indeciso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>L’Impiccato.</em> L’Eroe riceve un Punto Eroe quando spreca un’Azione esitando in preda al dubbio o all’incertezza.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!c825992abd43bf73.6bd97c724a2c07df"
+    },
+    {
+      "_id": "b650ed78f4cd616f",
+      "flags": {},
+      "name": "Cacciatore",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che il suo istinto di cacciatore salva qualcuno da un pericolo.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!c825992abd43bf73.b650ed78f4cd616f"
+    },
+    {
+      "_id": "5b7c3c8e5fed1c9e",
+      "flags": {},
+      "name": "Intrattenitore",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che usa le sue abilità per qualcosa di più del semplice guadagno.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!c825992abd43bf73.5b7c3c8e5fed1c9e"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!c825992abd43bf73"
+}

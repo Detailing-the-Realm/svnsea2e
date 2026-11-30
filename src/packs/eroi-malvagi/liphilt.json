@@ -1,0 +1,183 @@
+{
+  "_id": "2a6a25fe2448af7a",
+  "name": "Liphilt",
+  "type": "villain",
+  "system": {
+    "nation": "eisen",
+    "traits": {
+      "strength": {
+        "value": 10
+      },
+      "influence": {
+        "value": 3
+      }
+    },
+    "servants": "I membri della banda di Liphilt la seguono per paura delle sue azioni. Molti sono Ladri o Pirati, ma la maggioranza è formata da Sgherri semplici. Non ci sono individui carismatici o influenti tra loro: Liphilt li considera una minaccia.",
+    "concept": "<blockquote><p>“La libertà è a una vita di distanza. Sta a te scegliere se la tua o quella di un altro.”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Belva</p>\n<h3>Storia</h3>\n<p>Liphilt rimase orfana durante la Guerra della Croce quando la madre si suicidò per paura della sua stessa figlia. Sola nell'oscurità, Liphilt venne ritrovata dentro un carrello pieno di minerale nella miniera di ferro delle famiglia Baaken nei Monti Drachenberg. Il minatore che la trovò fu tanto impaurito dallo sguardo feroce della bambina da farsi il segno della croce. La portò alla vicina città di Atemlos e la affidò alle amorevoli cure dell'Accademia Strauss per orfani di guerra gestita da monache Vaticine.</p>\n<p>Liphilt era considerata toccata dalla Legione, una bambina malefica. Nessun tentativo delle reverende sorelle riuscì a lenire l'odio che albergava nel suo cuore di pietra e dovettero spesso rinchiuderla per proteggere gli altri bambini. Dalla finestra della cella nella torre, Liphilt osservava Atemlos e i suoi abitanti. Odiava la città per la sua ricchezza, la cattedrale che</p>\n<p>stava venendo costruita con quei denari e, in particolare, Baaken, il magnate delle miniere, che aveva finanziato tali opere. C'era davvero poco al mondo che non odiasse.</p>\n<p>Con il passare degli anni, questo odio si trasformò in una brutalità che costò la vita alle monache pietose che avevano tentato sino all'ultimo di salvarla da sé stessa. Una notte Liphilt fuggì e si unì al movimento Obiezionista, almeno nominalmente. Quegli sciocchi le diedero l'opportunità di bruciare, razziare e uccidere in una folle missione volta a radere al suolo Atemlos.</p>\n<p>Godendo della distruzione, Liphilt partecipò a non meno di tre assalti contro la città e ogni fallimento fece crescere la sua furia e la spinse verso nuovi abissi di depravazione.</p>\n<p>La famiglia Baaken e gli abitanti di Atemlos riuscirono a sconfiggerla più volte. Quando Liphilt bruciò i campi, riseminarono. Quando li torturò, resistettero. Quando li attaccò con enorme ferocia, si difesero fino all'ultimo. Venne infine catturata dopo un ultimo assalto suicida e si ritrovò di fronte all'augusto magistrato di Atemlos, l'Onorevole Gerhard Stein. Questi la condannò ai lavori forzati a vita nella miniera dei Baaken.</p>\n<p>Anni di lavoro nel luogo in cui era nata incendiarono l'anima di Liphilt di un odio ancor più febbrile, che</p>\n<p>aumentava ad ogni scudisciata. Non passò molto tempo che Liphilt escogitò un piano di fuga. Dopo aver strangolato una guardia con i propri ceppi, rubò le chiavi e fuggi tra i Monti Drachenberg.</p>\n<p>Sfruttando paura e intimidazione, Liphilt riunì una banda di criminali e rifugiati e si preparò a razziare le miniere lungo tutto l'arco montano. Durante ogni spedizione concedeva ai lavoratori la scelta tra guadagnarsi la libertà uccidendo i sorveglianti o morire per mano sua. Per garantirsi la lealtà di queste nuove reclute, ognuna è obbligata a lasciare una confessione scritta di suo pugno sul corpo della propria vittima. Per Liphilt il tempo dell'attesa è finito, sta tornando ad Atemlos e stavolta nulla potrà fermarla.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Rapire il giudice che l’ha condannata e farlo lavorare fino alla morte.</h4>\n<p>La prima tappa del viaggio di Liphilt verso la vendetta sarà regolare i conti con il magistrato. Gerhard Stein ama andare a caccia vicino ai Dranchenberg e non ha idea che Liphilt progetti di rapirlo, incatenarlo a chiunque lo accompagni e farli lavorare tutti sino alla morte.</p>\n<h4>(3) Uccidere il magnate Tomas Bakeen e la sua famiglia.</h4>\n<p>La seconda fase del piano è uccidere la famiglia Bakeen. Preoccupato per i recenti attacchi, Tomas ha assoldato delle guardie straniere per proteggere i suoi cari, al momento rinchiusi ad Atemlos. Ciò che non sa è che la sua figlia più piccola, Elsa, e il fratello Conrad si divertono a scappare nelle miniere per giocare ai soldati.</p>\n<h4>(5) Minare la Cattedrale di Atemlos e farla crollare durante una Messa solenne.</h4>\n<p>Liphilt ha una vasta conoscenza delle miniere e dei tunnel sotto Atemlos. Con il giorno dell'inaugurazione ormai alle porte, ci si aspetta che tutta la popolazione sarà presente alla prima Messa solenne e la banda di Liphilt sta lavorando senza sosta per minare le fondamenta dell'edificio e farlo crollare. Una struttura temporanea in legno reggerà la costruzione sino al momento opportuno, poi la banda le darà fuoco e si godrà lo spettacolo della cattedrale e della città che bruciano.</p>\n<h3>Qualità Mostruose</h3>\n<p>Liphilt è tecnicamente umana, ma una vita di deliberate barbarie le ha conferito la Qualità Terrificante.</p>\n<h3>Redenzione</h3>\n<p>C’è sempre stata un’ombra nel cuore di Liphilt. Non può essere redenta.</p>"
+  },
+  "folder": "3db94b567d91bed6",
+  "items": [
+    {
+      "_id": "bcb2b8a04cfd8cce",
+      "flags": {},
+      "name": "Divincolarsi",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe si libera da manette, corde o altri vincoli.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a6a25fe2448af7a.bcb2b8a04cfd8cce"
+    },
+    {
+      "_id": "1d53cf0ef32f0b97",
+      "flags": {},
+      "name": "Esperta di Sopravvivenza",
+      "type": "advantage",
+      "system": {
+        "description": "<p>In territori selvaggi procura cibo per sé e altre cinque persone; in condizioni estreme per sé e due compagni.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a6a25fe2448af7a.1d53cf0ef32f0b97"
+    },
+    {
+      "_id": "b8c22a616c7efd98",
+      "flags": {},
+      "name": "Psst, Da Questa Parte",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Restando nascosto, con 1 Punto Eroe allontana un personaggio e lo stordisce senza che gli altri presenti se ne accorgano.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a6a25fe2448af7a.b8c22a616c7efd98"
+    },
+    {
+      "_id": "2c7752a4daf8e423",
+      "flags": {},
+      "name": "Pugilatore",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Rissa a mani nude.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a6a25fe2448af7a.2c7752a4daf8e423"
+    },
+    {
+      "_id": "65e24792e12beac5",
+      "flags": {},
+      "name": "Riflessi Rapidi: Rissa",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelta un'Abilità, quando la usa calcola l'iniziativa come se avesse un Incremento in più. Acquistabile più volte per Abilità diverse.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a6a25fe2448af7a.65e24792e12beac5"
+    },
+    {
+      "_id": "7d943d1a52f641a7",
+      "flags": {},
+      "name": "Sguardo di Ghiaccio",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe intimidisce un personaggio per farlo desistere, ottenere un accesso o farlo allontanare. Costa 1 per gli Eiseniani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": 1,
+          "reducedFor": [
+            "eisen"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a6a25fe2448af7a.7d943d1a52f641a7"
+    },
+    {
+      "_id": "0f8cdbabba1fdcd8",
+      "flags": {},
+      "name": "Volontà Indomabile",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe resiste automaticamente a chi tenta di intimidirlo, sedurlo o manipolarlo.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a6a25fe2448af7a.0f8cdbabba1fdcd8"
+    },
+    {
+      "_id": "8cf01a0495b7d3f4",
+      "flags": {},
+      "name": "Scaltra",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Il Matto.</em> Attivando questa Virtù, il Malvagio può sfuggire al pericolo nella Scena in corso. Potrà salvare solo se stesso.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!2a6a25fe2448af7a.8cf01a0495b7d3f4"
+    },
+    {
+      "_id": "df7c65b784f41984",
+      "flags": {},
+      "name": "Implacabile",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Le Monete.</em> Il Malvagio riceve un Punto Pericolo quando si mette nei guai rifiutandosi di lasciare in pace qualcuno o di ritirarsi quando è in vantaggio.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!2a6a25fe2448af7a.df7c65b784f41984"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!2a6a25fe2448af7a"
+}

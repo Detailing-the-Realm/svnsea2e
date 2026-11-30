@@ -1,0 +1,145 @@
+{
+  "_id": "59bd73adf61e6177",
+  "name": "Lotje Abbing",
+  "type": "villain",
+  "system": {
+    "nation": "eisen",
+    "traits": {
+      "strength": {
+        "value": 11
+      },
+      "influence": {
+        "value": 8
+      }
+    },
+    "servants": "Le Guardie, i Duellanti e i Ladri che agiscono come spie per Lotje mostrano un’incredibile lealtà. I suoi agenti sanno bene che chi la serve viene ben ricompensato.",
+    "concept": "<blockquote><p>“Uccidere non è abbastanza. Tutti possono uccidere. Per essere un vero predatore è necessario diventare tutt’uno con la preda. Essere la mia preda è un privilegio, ti farà comprendere il tuo posto nell’ordine delle cose.”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Geni del Male</p>\n<h3>Storia</h3>\n<p>Lotje Abbing nacque durante la Guerra della Croce, da una famiglia della nobiltà minore padrona di vaste foreste ai piedi dei Monti Drachenberg. Venne educata in modo rigido alla tradizione famigliare di dare la caccia ai banditi e ai mostri che minacciavano i loro possedimenti.</p>\n<p>Sin da giovane, Lotje amava andare a caccia ma, dopo avere combattuto nella Guerra ed avere appreso il versatile stile Drexel per la <em>Zweihänder</em>, divenne per lei più importante che la preda comprendesse di essere stata battuta, più dell'atto dell'uccisione. Si rese conto che, tra tutte le prede possibili, erano gli umani quelli che potevano comprendere con maggior chiarezza il loro fato imminente.</p>\n<p>La Guerra aveva ucciso tutti i parenti di Lotje, eccetto il suo gemello Lothar. I due erano inseparabili e si protessero a vicenda dagli orrori del conflitto, per poi tornare a casa e tentare di ricostruire ciò che era rimasto. Lothar prese il controllo delle terre, convinto che la sorella lo avrebbe appoggiato. Lei invece organizzò una Grande Caccia in suo onore, liberando un magnifico cervo e, mentre Lothar festeggiava sul corpo dell'animale abbattuto, Lotje gli sparò alla schiena e prese la sua testa come trofeo.</p>\n<p>La dimora di Lotje è ora una collezione di pelli, trofei e prodotti della tassidermia, tanto esotici quanto orripilanti. È andata a caccia in tutto il continente per aggiungere alcune di queste meraviglie alla sua collezione di macabre mostruosità. Nelle sue stanze, lontana da occhi indiscreti, c'è poi la sua collezione di teschi umani, con Lothar al posto d'onore. Solo chi si dimostri suo pari nell'arte della caccia, senza però sembrare una minaccia, potrebbe visitare questa collezione, scoprendo così la soluzione di molti omicidi.</p>\n<p>Nonostante la sua indole sanguinaria, Lotje è profondamente protettiva nei confronti dei Bauern del suo feudo. Chi commette crimini viene punito diventando la preda di Lotje, ma chi rispetta la legge ottiene il tetro rispetto della signora. Mentre i territori circostanti soffrono la fame – e le persone scomparse nella foresta sono numerose – Lotje e i suoi cacciatori riportano abbastanza carne da mantenere la popolazione ben nutrita.</p>\n<p>In cambio di questa protezione, i Bauern le segnalano ogni vagabondo, straniero o individuo insolito che passi per la regione. Alcuni di questi sono invitati a restare e certi ritornano persino volentieri. La reputazione di Lotje è stata gestita con cura e un invito presso la sua magione per una caccia è considerato da molti Adel un privilegio, nonostante alcuni sfortunati incidenti.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Catturare e dare la caccia a Valentin, ambasciatore di Ussura.</h4>\n<p>A una riunione di Adel a Starke, Lotje ha incontrato l'ambasciatore di Ussura, Valentin, e ha scoperto il comune interesse per la caccia. Intrigata, lo ha seguito quando questi lasciò la città e lo vide tramutarsi in lupo. È eccitata all'idea di cacciare una bestia con l'intelligenza di un uomo e ha invitato il diplomatico a farle visita presto, con il pretesto di una possibile alleanza.</p>\n<h4>(3) Invitare degli Eroi a una battuta di caccia, come prede.</h4>\n<p>Lotje ha sentito parlare del valore e delle imprese di numerosi Eroi. Cinica di fronte all'idea di grandi ideali, vuole metterne alcuni alla prova, per vedere se è più forte l'istinto di sopravvivenza o la loro moralità e amicizia. Ha in mente di liberare gli Eroi nel suo feudo assieme a una banda di tagliagole, informando tutti che solo a uno di loro sarà permesso di andarsene vivo. A prescindere da chi sopravvivrà, è convinta che si rivelerà uno spettacolo interessante.</p>\n<h4>(5) Liberare un Drachen e dargli la caccia dopo che si è nutrito di contadini.</h4>\n<p>Nelle più antiche carte di famiglia, Lotje ha trovato dei riferimenti a un Drachen che pare sia rimasto intrappolato in una grotta da una frana. Con l'aiuto di esplosivi ed equipaggiamento minerario all'avanguardia, potrebbe essere possibile liberarlo. Avrà bisogno di esperti e ingegneri, oltre a una quantità di carne umana pari a una piccola città, perché la preda possa rimettersi in forze. Si potrebbe rivelare la più grande sfida di tutta Théah.</p>\n<h3>Redenzione</h3>\n<p>C’è sempre stata un’oscurità nel cuore di Lotje sin da quando era giovane; non può essere redenta.</p>"
+  },
+  "folder": "fc1db7f99420de10",
+  "items": [
+    {
+      "_id": "0a4308025d12fc43",
+      "flags": {},
+      "name": "Accademia Militare",
+      "type": "advantage",
+      "system": {
+        "description": "<p>+1 al risultato di tutti i dadi nei Rischi di Atletica, Cavalcare e Arte della Guerra.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!59bd73adf61e6177.0a4308025d12fc43"
+    },
+    {
+      "_id": "ec5888d9817d37e5",
+      "flags": {},
+      "name": "Mano Pesante",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Mischia con armi a due mani (claymore, zweihander, ascia, alabarda…).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!59bd73adf61e6177.ec5888d9817d37e5"
+    },
+    {
+      "_id": "0ac6622952f6c0a1",
+      "flags": {},
+      "name": "Ricca",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Inizia ogni sessione con Ricchezza 3.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!59bd73adf61e6177.0ac6622952f6c0a1"
+    },
+    {
+      "_id": "cd3f35703c148f1a",
+      "flags": {},
+      "name": "Sala d'Armi: Drexel",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ottiene uno Stile di Duello (vedi cap. 6); ogni acquisto successivo ne aggiunge un altro.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 5,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!59bd73adf61e6177.cd3f35703c148f1a"
+    },
+    {
+      "_id": "f51d7fc923f9054c",
+      "flags": {},
+      "name": "Sguardo di Ghiaccio",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe intimidisce un personaggio per farlo desistere, ottenere un accesso o farlo allontanare. Costa 1 per gli Eiseniani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": 1,
+          "reducedFor": [
+            "eisen"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!59bd73adf61e6177.f51d7fc923f9054c"
+    },
+    {
+      "_id": "c13441b6b2c9f6e1",
+      "flags": {},
+      "name": "Astuta",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Il Diavolo.</em> Il Malvagio può attivare questa Virtù dopo che un Eroe ha speso degli Incrementi per un’Azione. L’Azione fallirà automaticamente, ma gli Incrementi saranno spesi comunque.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!59bd73adf61e6177.c13441b6b2c9f6e1"
+    },
+    {
+      "_id": "da00c163120fea0c",
+      "flags": {},
+      "name": "Arrogante",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>La Torre.</em> Il Malvagio riceve un Punto Pericolo quando mostra disprezzo o considera indegno di attenzione un Eroe o chi potrebbe causare danno ai suoi amici.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!59bd73adf61e6177.da00c163120fea0c"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!59bd73adf61e6177"
+}

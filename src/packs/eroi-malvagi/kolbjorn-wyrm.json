@@ -1,0 +1,145 @@
+{
+  "_id": "6ad1a283704a3df6",
+  "name": "Kolbjorn Wyrm",
+  "type": "villain",
+  "system": {
+    "nation": "vesten",
+    "traits": {
+      "strength": {
+        "value": 12
+      },
+      "influence": {
+        "value": 6
+      }
+    },
+    "servants": "I seguaci di Kolbjorn sono principalmente Duellanti e qualche Assassino. Kolbjorn premia la ferocia nei suoi uomini e quindi tende a non impiegare chi si specializza in azioni difensive o furtive.",
+    "concept": "<blockquote><p>“Non soffrirai più, perché è giunta la morte. La Grande Serpe ti renderà libero!”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Folli</p>\n<h3>Storia</h3>\n<p>Sono trascorsi anni da quella notte e i Figli sono ormai completamente dediti alla causa di Kolbjorn. Peggio ancora, hanno cominciato ad avere un certo seguito tra i perduti, i confusi e i disgraziati delle città dove si recano i loro predicatori. Questi individui precedono sempre di un giorno un assalto e offrono agli abitanti la possibilità di sacrificare i loro compaesani alla Grande Serpe prima dell'arrivo di Kolbjorn. Chi compie questo atto viene risparmiato e chi sopravvive ha la possibilità di unirsi al culto.</p>\n<p>Sin da piccolissimo, Bjorn Magmarsson era uno strano bambino. A differenza di molti coetanei era pigro e scostante. Il padre tentò di insegnargli il valore del duro lavoro, ma senza successo. Alla fine, lo spedì a vivere con suo zio Malor vicino alla scogliera. Padre e figlio non si parlarono mai più.</p>\n<p>Quando Bjorn raggiunse l'adolescenza era considerato uno degli scioperati del villaggio. Malor non era molto diverso e i due sopravvivevano grazie alla rendita dello zio. Tuttavia, qualcosa infastidiva il ragazzo che si sentiva uno sbandato privo di scopo.</p>\n<p>I paesi lungo la costa occidentale sono ormai divenuti luoghi agiati grazie alle ricchezze della Lega Vendel. È necessario attaccarne uno di essi per mostrare agli abitanti che il potere della Serpe è ancora grande a Vestenmennavenjar.</p>\n<p>Bjorn lasciò la casa dello zio per iniziare la propria crociata. Tutti i testi che ritrovò concordavano che la Grande Serpe sarebbe tornata solo grazie al sangue e Bjorn cercò i migliori istruttori per divenire</p>\n<p>un autentico guerriero. Un gruppo di mercenari Vestenmennavenjar, i Figli del Vento del Nord, lo accolse e gli insegnò a combattere. Non era un'attività facile per un ragazzo tanto pigro, ma la sua dedizione lo spinse a divenire un assassino feroce e selvaggio.</p>\n<p>Questo impressionò i Figli, ma non quanto le sue prediche sulla Grande Serpe. Ben presto numerosi mercenari si convertirono all'ideologia di Bjorn. Questo non fece piacere al loro capo che una notte tentò di uccidere il giovane. Bjorn ebbe la meglio sul vecchio guerriero e gli frantumò la testa: per questo i mercenari lo ribattezzarono Kolbjorn Wyrm, ossia “Araldo della Resurrezione della Grande Serpe”.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Depredare nel nome della Serpe.</h4>\n<p>Una sera, mentre sedevano a cena, Bjorn confessò questi sentimenti allo zio. Malor poggiò il boccale e raggiunse un armadietto lungo e basso. In seguito, Bjorn comprese che lo zio gli aveva consegnato le Pergamene della Grande Serpe solo per zittirlo, ma quando vide l'emblema che le suggellava ne fu affascinato. Leggere della Grande Serpe e del suo inevitabile ritorno colmò il vuoto nella sua anima. Si alzò con un nuovo proposito: sarebbe stato lui, Bjorn, a riportare la Grande Serpe alla sua antica gloria.</p>\n<h4>(3) Trovare i resti dell’antico culto della Grande Serpe.</h4>\n<p>Esistono racconti che parlano di una caverna, nelle profondità delle rovine di Costa, dove sono nascosti antichi documenti, reliquie di un culto della Grande Serpe. Per Bjorn è necessario ritrovare la caverna e le reliquie che spieghino le pratiche del culto e i poteri che nascondono.</p>\n<h4>(5) Distruggere la flotta di Avalon in nome della Grande Serpe.</h4>\n<p>La flotta di Avalon è simbolo di quest'epoca decadente che ha dimenticato la vera devozione dei giorni passati. Bjorn vuole affrontare la flotta con la sua nave e distruggerla nel nome della Grande Serpe.</p>\n<h3>Redenzione</h3>\n<p>Ora che ha finalmente trovato uno scopo, nulla potrà distogliere Kolbjorn dalla sua Malvagità.</p>"
+  },
+  "folder": "b51cd12705b5c65f",
+  "items": [
+    {
+      "_id": "0a62c461b15059d2",
+      "flags": {},
+      "name": "Fama: Feroce",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Si sceglie un aggettivo che definisce la reputazione: 1 Dado Bonus nei Rischi sociali in cui la sfrutta. Acquistabile più volte (più dadi o nuova Fama).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!6ad1a283704a3df6.0a62c461b15059d2"
+    },
+    {
+      "_id": "baf456c8d15b9ceb",
+      "flags": {},
+      "name": "Famiglia Allargata",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe rivela che un lontano parente vive nei paraggi e può offrire informazioni, risorse o rifugio. Costa 1 per gli Ussurani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": 1,
+          "reducedFor": [
+            "ussura"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!6ad1a283704a3df6.baf456c8d15b9ceb"
+    },
+    {
+      "_id": "2539a259f125b95f",
+      "flags": {},
+      "name": "Mano Pesante",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Mischia con armi a due mani (claymore, zweihander, ascia, alabarda…).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!6ad1a283704a3df6.2539a259f125b95f"
+    },
+    {
+      "_id": "fe55813dd89822c1",
+      "flags": {},
+      "name": "Oggetto Distintivo: Pergamene della Grande Serpe",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Un oggetto caro all'Eroe. Con Punti Eroe può: recuperarlo dopo averlo perso; ottenere 2 Dadi Bonus quando è coinvolto; usarlo per infliggere o evitare Ferite pari agli Incrementi spesi più il Tratto più alto.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!6ad1a283704a3df6.fe55813dd89822c1"
+    },
+    {
+      "_id": "71206d31b7f350d1",
+      "flags": {},
+      "name": "Sala d'Armi: Leegstra",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ottiene uno Stile di Duello (vedi cap. 6); ogni acquisto successivo ne aggiunge un altro.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 5,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!6ad1a283704a3df6.71206d31b7f350d1"
+    },
+    {
+      "_id": "7ded39be2d4a521e",
+      "flags": {},
+      "name": "Vittorioso",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>La Guerra.</em> Quando il Malvagio ferisce per la prima volta un Eroe in combattimento può attivare questa Virtù per infliggere una Ferita Drammatica aggiuntiva oltre al normale danno.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!6ad1a283704a3df6.7ded39be2d4a521e"
+    },
+    {
+      "_id": "4a631ab6a9ac3dc2",
+      "flags": {},
+      "name": "Ambizioso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Mago.</em> Il Malvagio riceve un Punto Pericolo quando insegue il potere mettendosi in pericolo o causando guai.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!6ad1a283704a3df6.4a631ab6a9ac3dc2"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!6ad1a283704a3df6"
+}

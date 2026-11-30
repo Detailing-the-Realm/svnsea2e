@@ -1,0 +1,151 @@
+{
+  "_id": "5b813b8fc54cf4d3",
+  "name": "Tassine Bullet",
+  "type": "villain",
+  "system": {
+    "nation": "montaigne",
+    "traits": {
+      "strength": {
+        "value": 7
+      },
+      "influence": {
+        "value": 4
+      }
+    },
+    "servants": "Le Ragazze del Nastro d’Oro sono Duellanti, Guardie e Ladre. Alcune sono infastidite da Tassine e potrebbero essere persuase a rivoltarsi contro di lei (persino a diventare la Compagna Fidata di un Eroe), ma la maggior parte si gode il clima di prestigio, sfarzo e sorellanza.",
+    "concept": "<blockquote><p>“Cosa fa risaltare di più il bel colore dei miei capelli? La sciabola o la pistola?”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Camaleontici</p>\n<h3>Storia</h3>\n<p><em>“L’argentea luna crescente dell’autunno luccicava misteriosa tra gli alberi ondeggianti, illuminando la figura robusta eppure procace della famigerata rapinatrice, duellante e icona della moda, Tassine Anastasia Jade de la Croix Bullet. ‘Quale ironia’ pensò, ‘che una preda tanto allettante mi distragga dalle meditazioni sui tragici anni della mia giovinezza!’ Nonostante tutto, balzò arditamente in sella al suo destriero color nocciola, Chanson-deMinuit, e galoppò rapida all’inseguimento della carrozza.”</em></p>\n<p><em>—Estratto da</em> Tassine Bullet, Regina dei Ladri <em>, di</em> <em>~~Modestine Porcher~~ Tassine Bullet</em></p>\n<p>Dopo una breve storia d'amore, la madre di Modestine si ritrovò con una figlia non voluta. Sopportò di farle da genitore per circa due anni, prima di lasciare la piccola sulla soglia della casa paterna, insieme con un biglietto che diceva che la bambina meritava di meglio di quanto lei potesse darle.</p>\n<p>L'educazione di Modestine fu seria e banale ma quest'ultima, grazie alla professione di scrivano di Monsieur Porcher, almeno aveva molto da leggere. Divorò romanzi di avventura, idealizzando la madre in un anti-eroina romantica e spavalda, in contrasto con il padre noioso. A 13 anni Modestine scappò di casa e si unì alle Ragazze del Nastro d'Oro, una banda di rapinatrici che lavorava sulle strade fuori da Charouse e prendeva il nome dall'ornamento che tutte portavano sulle spade.</p>\n<p>Mentre si faceva strada tra i ranghi della cricca, la giovane scrisse un fiume di storie basate su personaggi popolari. I suoi racconti erano infestati dall'abuso della forma passiva e da aggettivi e avverbi poco eleganti, ma Modestine continuò a credere che fosse la mancanza di soggetti originali, non di talento, a impedire la pubblicazione degli scritti.</p>\n<p>Solo dopo essere diventata capo delle Ragazze del Nastro d'Oro la situazione si rovesciò. Cambiò il suo</p>\n<p>nome in “Tassine Bullet”, picchiando chiunque insistesse a chiamarla Modestine, e rivoluzionò il modus operandi della banda: invece di prendersela con bersagli facili cominciarono a dedicarsi a quelli di alto profilo, per assicurarsi che le rapine facessero parlare di loro. Tassine è diventata, intenzionalmente, la più nota criminale della regione intorno a Charouse.</p>\n<p>Le Ragazze si dedicano anche ai rapimenti come metodo per creare la loro leggenda. Tengono le vittime</p>\n<p>prigioniere nei boschi, dove Tassine le tortura per ore con letture drammatiche delle sue avventure e costringendole a memorizzare resoconti esagerati sulle abilità della banda. Così, una volta liberate, potranno far sapere a tutti di Tassine Bullet e delle Ragazze del Nastro d'Oro.</p>\n<p>Ogni volta che sente parlare di un altro criminale che sta diventando famoso, Tassine lo cerca e gli stringe le mani al collo, finché questi non sceglie un pensionamento anticipato. Se sente parlare di un Eroe o Malvagio che sta diventando celebre a Charouse diventa ossessionata dalla sua fama e la vuole per sé. Affronta gli Eroi più interessanti solo per crearsi delle rivalità famose. La domanda “Cosa posso fare per diventare più famosa?” domina tutte le sue azioni.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Distruggere il proprio certificato di nascita, ultima prova del suo vero nome.</h4>\n<p>Di tutti gli errori dei suoi genitori, chiamarla “Modestine” è stato certamente il più tragico. A Tassine non importa quante guardie dovrà ricattare, stendere o bruciare vive per entrare negli Archivi Imperiali e distruggere l'ultima prova di essere mai stata altri che Tassine Bullet.</p>\n<h4>(3) Sedurre il Capitano Cailloux dei Moschettieri e farne un alleato.</h4>\n<p>Il Capitano Cailloux, ufficiale di collegamento tra i Moschettieri e le guardie delle strade, è tanto sexy quanto corrotto. Avendolo come alleato (e amante) le Ragazze del Nastro d'Oro avrebbero mano libera. Purtroppo è già impegnato con Talia Besson! Sarebbe un peccato se le accadesse qualcosa…</p>\n<h4>(5) Rapire Aron Pons, capo delle guardie delle strade.</h4>\n<p>Tassine sogna una Montaigne in cui i viaggiatori paghino dazi ai banditi e non al governo, in cui le sue rapine la rendano un eroe popolare. Aron Pons è uno degli ultimi uomini onesti tra le guardie, incorruttibile e immune al fascino di Tassine. Toglierlo dalle strade maestre darebbe alle Ragazze lo spazio necessario per rubare ed estorcere a loro piacimento.</p>\n<h3>Redenzione</h3>\n<p>Gli atti Malvagi di Tassine nascono dalla sua visione romantica del mondo. Dimostrarle che potrebbe ottenere lo stesso come Eroe, probabilmente la spingerebbe a cambiare. Non è certo però che il mondo sia pronto ad affrontare una versione Eroica di Tassine…</p>"
+  },
+  "folder": "614fa36d23f11d47",
+  "items": [
+    {
+      "_id": "499761a2e072d7f7",
+      "flags": {},
+      "name": "Cameratismo",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Quando spende un Punto Eroe per aiutare un alleato, questi riceve 4 dadi invece di 3. Costa 2 per i Montaigne.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": 2,
+          "reducedFor": [
+            "montaigne"
+          ]
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!5b813b8fc54cf4d3.499761a2e072d7f7"
+    },
+    {
+      "_id": "a06e57de2127f649",
+      "flags": {},
+      "name": "Comando",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe dà ordini ragionevoli a un gruppo neutrale o amichevole che lo sente, e il gruppo obbedisce. Costa 1 per i Sarmatiani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": 1,
+          "reducedFor": [
+            "sarmatia"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!5b813b8fc54cf4d3.a06e57de2127f649"
+    },
+    {
+      "_id": "ee1b4cddd78b240d",
+      "flags": {},
+      "name": "Joie de Vivre",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Prima di affrontare un Malvagio, con 1 Punto Eroe e una battuta brillante fa sì che gli Eroi che lo sentono contino come 10 i dadi pari o inferiori alla propria Abilità nel tiro successivo. Costa 3 per i Montaigne.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 5,
+          "reducecost": 3,
+          "reducedFor": [
+            "montaigne"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!5b813b8fc54cf4d3.ee1b4cddd78b240d"
+    },
+    {
+      "_id": "b1ef5c4cd1db1ed1",
+      "flags": {},
+      "name": "Schermidore",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Mischia con stocco, daga, sciabola o armi simili.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!5b813b8fc54cf4d3.b1ef5c4cd1db1ed1"
+    },
+    {
+      "_id": "7f5236564449ba6b",
+      "flags": {},
+      "name": "Sguardo di Ghiaccio",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe intimidisce un personaggio per farlo desistere, ottenere un accesso o farlo allontanare. Costa 1 per gli Eiseniani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": 1,
+          "reducedFor": [
+            "eisen"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!5b813b8fc54cf4d3.7f5236564449ba6b"
+    },
+    {
+      "_id": "8c8ee7a898f8f6b4",
+      "flags": {},
+      "name": "Adattabile",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Le Monete.</em> Attivando questa Virtù, il Malvagio può eseguire la sua prima Azione anticipando chiunque altro nel corso di un Round.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!5b813b8fc54cf4d3.8c8ee7a898f8f6b4"
+    },
+    {
+      "_id": "062b146d945e925b",
+      "flags": {},
+      "name": "Divisi dal Destino",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Gli Amanti.</em> Il Malvagio riceve un Punto Pericolo ogni volta che si innamora di qualcuno di cui non dovrebbe.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!5b813b8fc54cf4d3.062b146d945e925b"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!5b813b8fc54cf4d3"
+}

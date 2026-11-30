@@ -1,0 +1,145 @@
+{
+  "_id": "950fbde74134e7a1",
+  "name": "Sakse Tryggvasson",
+  "type": "villain",
+  "system": {
+    "nation": "vesten",
+    "traits": {
+      "strength": {
+        "value": 10
+      },
+      "influence": {
+        "value": 2
+      }
+    },
+    "servants": "Sakse non ha servitori devoti, ma sta cercando un nuovo equipaggio per la _Gyllen_. Sa dove trovare malfattori pronti a tutto per denaro, principalmente Duellanti, Ladri e Pirati.",
+    "concept": "<blockquote><p>“Comprendi il significato del sacrificio, mia cara? Qualche ricciolo dorato è un piccolo prezzo per un amore come il nostro…”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Folli</p>\n<h3>Storia</h3>\n<p>Tornato a Kopingsvik, Sakse si introdusse nottetempo nella casa del carl. Entrò all'improvviso nella stanza di Snorri e vide due bellezze dai capelli dorati che lo fissavano terrorizzate. Incapace di distinguerne i volti, Sakse affondò il coltello nella più vicina, mentre l'altra fuggiva. Le urla del padrone di casa lo spinsero a scappare in fretta, con le guardie alle calcagna.</p>\n<p>Da piccolo Sakse era un bullo, un ladruncolo e uno spaccone, l'imbarazzo della famiglia. Con il passare degli anni questi comportamenti divennero rabbia e poi ossessione: il solo punto fermo nella sua costante furia era Snorri, la figlia del carl locale, sua amica d'infanzia. Snorri aveva i capelli come l'oro e una voce che rischiarava l'animo di Sakse, anche se solo per poco.</p>\n<p>In seguito scoprì di aver ucciso la sorella di Snorri. Un semplice malinteso che, è sicuro, la sua amata gli perdonerà, perché l'amore di lei non può essere inferiore al suo. Lo vedrà quando tornerà per farle lo scalpo.</p>\n<p>Man mano che Sakse cresceva, da bambino rancoroso ad adulto rabbioso, la sua ossessione per evitare il Fato crebbe di pari passo con “l'amore” per Snorri. La osservava da lontano, convinto che un semplice pescatore come lui non avrebbe mai potuto impressionare la figlia del carl… ma se fosse stato qualcosa di più? Armato del suo fedele coltello per scuoiare abbandonò Kopingsvik e si arruolò come corsaro Vendel.</p>\n<p>Sakse dimostrò di essere più pirata che corsaro, avido e sanguinario in egual misura. Raramente faceva prigionieri ed era crudele con i pochi sfortunati che catturava. Un giorno la sua nave avvistò un mercantile Avaloniano danneggiato che stava entrando in acque Vendel. Sakse condusse di persona l'abbordaggio e si trovò di fronte un nobiluomo ferito, un ribelle che chiedeva asilo dopo la salita al trono della Regina Elaine.</p>\n<p>L'abilità con i coltelli di Demarque, già leggendaria, è ulteriormente potenziata dalle “Lacrime del Sole”. Questa coppia di pugnali venne realizzata con il ferro estratto da un meteorite, la cui caduta sulla Terra fu descritta come una pioggia d'oro. Il Duellante ha salvato Snorri dal secondo tentativo di Sakse di farle lo scalpo, provocando l'ira e l'ossessione del corsaro, che non si fermerà davanti a nulla pur di ucciderlo e usare i suoi pugnali contro il Sidhe che lo ha maledetto.</p>\n<p>La banda di Sakse si fece strada per tutta Avalon bruciando e terrorizzando finché non giunse al paese di Silverdale, distruggendolo fino alle fondamenta e passando tutta la popolazione a fil di spada. Mentre scendeva la notte, i razziatori scavarono la collina alle spalle della residenza del lord alla ricerca dell'oro, ma trovarono solo la furia incontrollabile di un antico Sidhe. Solo Sakse uscì vivo da Silverdale, con appena un barlume di sanità mentale intatto, dopo aver subito mezzo scalpo e essere stato maledetto con l'incapacità di riconoscere i volti altrui. Il Sidhe gli disse che l'unico modo per rompere la maledizione era di fare lo scalpo all'oggetto della sua ossessione, Snorri, e riportargli i capelli.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Riunire un equipaggio per razziare le coste di Avalon.</h4>\n<p>Un effetto collaterale della maledizione è che Sakse è in grado di percepire gli individui con il potere dell'Incanto. Da quando ha ribattezzato la sua nave <em>Gyllen</em>, Sakse ha cominciato a sfogare la sua rabbia contro le coste di Avalon. L'equipaggio è formato da una banda di Vendel esiliati che indossano le chiome bionde delle loro vittime come cinture.</p>\n<h4>(3) Rubare le “Lacrime del Sole”, i pugnali del Maestro di Boucher Demarque.</h4>\n<p>Febbricitante per le ferite ricevute durante la fuga da Avalon, il nobile parlò di come aveva astutamente nascosto il tesoro di famiglia ai piedi di un colle, dove Elaine non lo avrebbe mai trovato. Mentre il lord spirava tra le sua braccia, Sakse vide di fronte a sé una strada lastricata di oro straniero, che lo avrebbe condotto dritto da Snorri. La prima cosa che fece fu pugnalare al cuore il suo capitano, gettarlo fuoribordo e prendere il comando con la violenza.</p>\n<h4>(5) Fare lo scalpo a Snorri per rompere la maledizione e uccidere il Sidhe per vendicarsi.</h4>\n<p>Sakse non avrà riposo finché non romperà la maledizione. Il suo primo tentativo è stato rovinato dal caso, il secondo da Demarque. Non intende fallire una terza volta, né a causa del carl né di Demarque. Ha intenzione di tornare a Silverdale con lo scalpo stretto in pugno e poi vendicarsi.</p>\n<h3>Redenzione</h3>\n<p>Persino prima di incontrare il Sidhe, Sakse era un individuo tremendo. Non c’è redenzione per lui.</p>"
+  },
+  "folder": "b51cd12705b5c65f",
+  "items": [
+    {
+      "_id": "984d088fceae78f9",
+      "flags": {},
+      "name": "Mano Pesante",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Mischia con armi a due mani (claymore, zweihander, ascia, alabarda…).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!950fbde74134e7a1.984d088fceae78f9"
+    },
+    {
+      "_id": "5631bba38648a540",
+      "flags": {},
+      "name": "Riflessi Rapidi: Mischia",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelta un'Abilità, quando la usa calcola l'iniziativa come se avesse un Incremento in più. Acquistabile più volte per Abilità diverse.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!950fbde74134e7a1.5631bba38648a540"
+    },
+    {
+      "_id": "9d94a909975d8d79",
+      "flags": {},
+      "name": "Solo Contro Tutti",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Quando subisce Ferite da una Squadra di Sgherri le riduce della propria Risolutezza (minimo 1).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!950fbde74134e7a1.9d94a909975d8d79"
+    },
+    {
+      "_id": "77c1770ce8a9d2a3",
+      "flags": {},
+      "name": "Ti Porto con Me",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe aumenta le Ferite inflitte in questo Round del numero di Ferite Drammatiche subite. Costa 3 per i Vesten.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 5,
+          "reducecost": 3,
+          "reducedFor": [
+            "vesten"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!950fbde74134e7a1.77c1770ce8a9d2a3"
+    },
+    {
+      "_id": "82004b02082bc370",
+      "flags": {},
+      "name": "Volontà Indomabile",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe resiste automaticamente a chi tenta di intimidirlo, sedurlo o manipolarlo.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!950fbde74134e7a1.82004b02082bc370"
+    },
+    {
+      "_id": "2532c0834074ea3c",
+      "flags": {},
+      "name": "Scaltro",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Il Matto.</em> Attivando questa Virtù, il Malvagio può sfuggire al pericolo nella Scena in corso. Potrà salvare solo se stesso.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!950fbde74134e7a1.2532c0834074ea3c"
+    },
+    {
+      "_id": "17091d38c612ea2b",
+      "flags": {},
+      "name": "Divisi dal Destino",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Gli Amanti.</em> Il Malvagio riceve un Punto Pericolo ogni volta che si innamora di qualcuno di cui non dovrebbe.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!950fbde74134e7a1.17091d38c612ea2b"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!950fbde74134e7a1"
+}

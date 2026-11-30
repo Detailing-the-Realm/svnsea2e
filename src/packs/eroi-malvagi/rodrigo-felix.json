@@ -1,0 +1,246 @@
+{
+  "_id": "68a6e5d47f61f93c",
+  "name": "Rodrigo Félix",
+  "type": "hero",
+  "system": {
+    "nation": "castille",
+    "traits": {
+      "brawn": {
+        "value": 2
+      },
+      "finesse": {
+        "value": 3
+      },
+      "resolve": {
+        "value": 3
+      },
+      "wits": {
+        "value": 3
+      },
+      "panache": {
+        "value": 2
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 2
+      },
+      "intimidate": {
+        "value": 1
+      },
+      "warfare": {
+        "value": 0
+      },
+      "scholarship": {
+        "value": 3
+      },
+      "athletics": {
+        "value": 2
+      },
+      "aim": {
+        "value": 0
+      },
+      "ride": {
+        "value": 1
+      },
+      "weaponry": {
+        "value": 0
+      },
+      "convince": {
+        "value": 2
+      },
+      "hide": {
+        "value": 3
+      },
+      "empathy": {
+        "value": 2
+      },
+      "sailing": {
+        "value": 0
+      },
+      "perform": {
+        "value": 1
+      },
+      "notice": {
+        "value": 2
+      },
+      "theft": {
+        "value": 0
+      },
+      "brawl": {
+        "value": 1
+      }
+    },
+    "concept": "<blockquote><p>“Buona sorte? Cattiva sorte? Niente accade a causa della ‘fortuna’. Tutto ciò che viviamo, specialmente le nostre sofferenze, è volontà del Creatore. Per quanto mi riguarda, non intendo mettere in discussione i Suoi piani, mi limito ad accettarli e cercare di ricavarne il meglio.”</p></blockquote>\n<p><strong>Tipologia:</strong> Eroi Baluardo</p>\n<p><strong>Affiliazione:</strong> Accademia Invisibile</p>\n<h3>Storia</h3>\n<p>Rodrigo Félix ha sempre avuto una vita difficile, sin dal giorno in cui i suoi genitori lo abbandonarono, ancora in fasce, di fronte alla cappella di <em>La Esperanza</em>. Per fortuna, Rodrigo si è dimostrato resistente e tenace alle avversità della vita. Non importava se doveva studiare una materia difficile o far fronte a un gruppo di bulli, lui resisteva.</p>\n<p>L'incontro con Madre Clara, la Superiora di <em>La Esperanza</em>, ne cementò il carattere. Lei prese Rodrigo sotto la propria ala. Gli insegnò tutto ciò che sapeva su Theus e il Suo disegno. Insegnò al giovane ragazzo di desiderare la conoscenza, portandolo con sé alla ricerca della Quarta Veglia. Ancor oggi Rodrigo ricorda il Credo e i versi recitati da Madre Clara, con la sua voce calma e pulita.</p>\n<p>L'unico amico d'infanzia di Rodrigo era un altro orfano chiamato Mario. I due erano l'uno l'opposto dell'altro. Mario era schietto, rumoroso e aveva una tendenza a ignorare le regole. Nonostante questo erano inseparabili, finché la tragedia non colpì: Madre Clara venne accusata di stregoneria. Sebbene Rodrigo considerasse tali accuse inconcepibili, non fu questo a distruggerlo, ma il vedere Mario al banco dell'accusa il giorno del processo.</p>\n<p>Rodrigo testimoniò a favore di Madre Clara, ma le sue parole furono ignorate. Disperato di salvare la donna che considerava sua madre, tentò di raggiungerla, rifiutandosi di arretrare un passo persino sotto la minaccia delle armi. Dovettero stenderlo con una randellata al capo. Scandalizzato dalla scena, l'Alto Inquisitore ordinò che venisse incarcerato affinché potesse “riflettere sulle sue azioni, chiaramente il risultato di un influsso demoniaco”.</p>\n<p>Rodrigo venne risvegliato dall'odore di carne che bruciava. Balzò in piedi e vide l'intera comunità di <em>La Esperanza</em> che osservava il cadavere bruciato della Superiora. Senza un attimo d'indugio, corse alla cappella alla ricerca di Mario.</p>\n<h3>Obiettivi</h3>\n<p>Rintracciare i suoi veri genitori.</p>\n<p>Rodrigo ha un solo indizio sulle sue origini. Prima del processo, Madre Clara disse che i suoi genitori sarebbero stati fieri dell'uomo che era diventato. Quando Rodrigo chiese di saperne di più lei si rifiutò di rispondere, ma menzionò la Foresta di Sandoval.</p>\n<h3>Scoprire la vera identità della diabolica “Madre Guineu”.</h3>\n<p>Dopo il pestaggio, Mario scomparve misteriosamente da <em>La Esperanza</em>, insieme alle speranze di Rodrigo di sapere altro sul mostro responsabile della morte di Madre Clara. Da quel momento ha cominciato a frequentare taverne e altri luoghi sordidi sperando di scoprire di più.</p>\n<h3>Svelare la verità sulla Quarta Veglia nascosta a Castille.</h3>\n<p>Ora che è padrone della sua vita, Rodrigo è determinato ad aiutare la Chiesa quanto più possibile. A questo scopo, sta seguendo una serie di indizi sulla Veglia Perduta nascosta tra le montagne lungo la costa del Golfo del Vaticinio.</p>\n<h3>Giocare Rodrigo Félix</h3>\n<p>Rodrigo è un uomo forte con un cuore d'oro. Possiede una fede incrollabile in Theus e nella Sua Chiesa. Questa devozione lo spinge ad aiutare tutti, credenti o meno. Ascolta molto, parla poco e sceglie con cura le parole per non offendere nessuno. Sorride spesso e la sua risata è come un fiume in piena.</p>\n<p>Rodrigo fa tutto ciò che è in suo potere per raddrizzare i torti di cui è a conoscenza. Se poi vi è coinvolto un individuo pio o fedele, non si fermerà davanti a nulla per svelare la verità. Non crede che la violenza sia una scelta giusta, ma è pronto a battersi se necessario.</p>\n<p>Quando lo trovò lo prese a pugni con tutta la rabbia che aveva in corpo. Vedendo il sangue del suo ex-amico macchiargli le mani si riscosse e finalmente parlò: “Perché?”. Dapprima Mario non fu cooperativo, ma dopo altri due pugni mormorò un nome: “Madre Guineu”.</p>"
+  },
+  "folder": "afd7f8d619547c64",
+  "items": [
+    {
+      "_id": "50e6f6c62339aee4",
+      "flags": {},
+      "name": "Aggressione Sconsiderata",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe sconfigge all'istante un'intera Squadra di Sgherri, qualunque sia la Forza, subendo 1 Ferita Drammatica.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!68a6e5d47f61f93c.50e6f6c62339aee4"
+    },
+    {
+      "_id": "5869ef73b838572d",
+      "flags": {},
+      "name": "Consacrato",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ha preso i voti: ospitalità e accesso alle biblioteche in ogni chiesa, 2 Dadi Bonus nei Rischi sociali verso fedeli della sua stessa fede. Costa 2 per i Castilliani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": 2,
+          "reducedFor": [
+            "castille"
+          ]
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!68a6e5d47f61f93c.5869ef73b838572d"
+    },
+    {
+      "_id": "cc227fa195180762",
+      "flags": {},
+      "name": "Ispirare Generosità",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe convince un personaggio a regalargli un oggetto, già posseduto o da procurare.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!68a6e5d47f61f93c.cc227fa195180762"
+    },
+    {
+      "_id": "f0fbe1e1843074ac",
+      "flags": {},
+      "name": "Mano Lesta",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe sottrae o infila un oggetto addosso a un personaggio senza essere notato.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!68a6e5d47f61f93c.f0fbe1e1843074ac"
+    },
+    {
+      "_id": "d108700b48820e0d",
+      "flags": {},
+      "name": "Sorriso Disarmante",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe impedisce a un personaggio di dare inizio alla violenza: potrà difendersi ma non attaccherà per primo.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!68a6e5d47f61f93c.d108700b48820e0d"
+    },
+    {
+      "_id": "1d4d056e5891bd3d",
+      "flags": {},
+      "name": "Un Semplice Malinteso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trasforma una frase appena detta (sua o altrui) in un complimento sincero.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!68a6e5d47f61f93c.1d4d056e5891bd3d"
+    },
+    {
+      "_id": "1d91c5df5c127250",
+      "flags": {},
+      "name": "Altruista",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>L’Impiccato.</em> Attivando questa Virtù, l’Eroe può subire le Conseguenze di un Rischio al posto di un altro.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!68a6e5d47f61f93c.1d91c5df5c127250"
+    },
+    {
+      "_id": "b8aad2ae43ef081a",
+      "flags": {},
+      "name": "Superstizioso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Glifo.</em> L’Eroe riceve un Punto Eroe quando si rifiuta di risolvere un problema con l’aiuto della Stregoneria, di un artefatto o di un altro effetto mistico di cui non si fida.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!68a6e5d47f61f93c.b8aad2ae43ef081a"
+    },
+    {
+      "_id": "d85171d4179b8e89",
+      "flags": {},
+      "name": "Orfano",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che corre un rischio per assicurarsi che qualcun altro non debba restare solo.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!68a6e5d47f61f93c.d85171d4179b8e89"
+    },
+    {
+      "_id": "e5db4829743eba7c",
+      "flags": {},
+      "name": "Sacerdote",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che lascia da parte la retorica e mette in pratica le virtù che professa.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!68a6e5d47f61f93c.e5db4829743eba7c"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!68a6e5d47f61f93c"
+}

@@ -1,0 +1,158 @@
+{
+  "_id": "049e9c62755b795a",
+  "name": "Jorunn Snø",
+  "type": "villain",
+  "system": {
+    "nation": "vesten",
+    "traits": {
+      "strength": {
+        "value": 5
+      },
+      "influence": {
+        "value": 5
+      }
+    },
+    "servants": "Jorunn comanda numerose creature e spiriti maligni che dominano le selve in inverno. I lupi, gli spettri di chi è rimasto intrappolato sulle montagne, gli spiriti del vento e del ghiaccio lo seguono nella sua ricerca della vendetta.",
+    "concept": "<blockquote><p>“Vi prego, mi sentite? Fa così freddo qui fuori… ehi?”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Furie Inarrestabili</p>\n<h3>Storia</h3>\n<p>Si dice che chi si perde nelle gelide propaggini settentrionali di Vestenmennavenjar non potrà mai fare ritorno. Il suo cadavere sarà ritrovato sbiancato dal ghiaccio, con gli occhi vitrei e vuoti. Queste sono caratteristiche che descrivono bene Jorunn Snø, eccetto un dettaglio: non è morto.</p>\n<p>Jorunn crebbe nel paese di Vorlenjarl, era il ragazzino più piccolo e malaticcio della comunità e preferiva prendersi cura dei piccoli animali delle fattorie, piuttosto che fare a botte con i suoi coetanei. Si vociferava che sua madre fosse una grande guerriera, che un giorno era partita per non tornare mai più. Gli altri ragazzi dicevano che sua madre si era presa tutta la forza della famiglia non gli aveva lasciato nulla.</p>\n<p>In genere, Jorunn ignorava i bulli. Trovò rifugio tra le vecchie del paese, che gli insegnarono a cucire e a tessere. Quando divenne adulto aveva già aperto, con grande successo, una sartoria.</p>\n<p>Fu questo, non il suo carattere gentile, ad attrarre Mara Orlunsdatter, una bellezza dai capelli rossi che lo sposò per profitto anziché per amore. Il tranquillo Jorunn era cotto della moglie e aveva ormai tutto ciò che potesse desiderare. Ma aveva anche dei nemici. Molti, compreso il locandiere Bjarni Rossiek, lo odiavano sin da ragazzi. Quando Bjarni cominciò una storia con Mara, cospirò con gli altri per liberarsi per sempre del timido Jorunn.</p>\n<p>Jorunn aveva appena compiuto 26 anni, quando gli altri uomini del paese lo invitarono a una battuta di caccia, sostenendo di voler dimenticare il passato. Essendo buono e tollerante di natura, Jorunn accettò. Il mattino seguente incontrò Bjarni e gli altri nei boschi. Questi gli offrirono del vino drogato che gli fece perdere i sensi. Quando si riprese, le sue provviste erano sparite ed era caduta tanta neve che non riusciva a orientarsi.</p>\n<p>Tre notti dopo, Jorunn emerse dai boschi e tornò a casa. La sua pelle era sbiancata dalla neve, i suoi occhi vitrei e inespressivi. Trovò Bjarni a casa sua, mentre abbracciava appassionatamente Mara. Quando lei lo vide svenne. L'uomo di ghiaccio prese la moglie tra le braccia, ma appena la toccò lei si congelò e andò in mille pezzi. L'amante urlò e scappò, lasciando Jorunn tra le rovine della sua vita.</p>\n<p>Da allora, Bjarni non ha mai più smesso di scappare, perché Jorunn lo sta inseguendo. L'ex-sarto sente che sono stati quei bulli a renderlo ciò che è. Ovunque loro fuggano, lui appare, seguito da un freddo intenso e dal vento ululante. Guai a chiunque si metterà sulla sua strada.</p>\n<p>Vagò per i boschi, consumandosi lentamente e pregando gli dei o chiunque potesse sentirlo. Uno spirito del gelo lo trovò ed entrò nel suo corpo, stravolgendo l'anima di un uomo innocente con la rabbia e il desiderio di vendetta.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Congelare Bjarni ei suoi amici.</h4>\n<p>Bjarni ha condotto Jorunn alla sua morte nei boschi per avere Mara tutta per sé. Ora lei è morta, ma la vendetta dell'uomo congelato non è ancora completa. Bjarni e suoi sono in fuga, ma Jorunn gli sta appresso, inevitabile come una tempesta invernale.</p>\n<h4>(3) Inseguire un Eroe finché non riuscirà a congelarlo.</h4>\n<p>Le persone buone rendono Jorunn furioso. Il suo cuore è gelido e amareggiato e vede nel bene solo un ricordo di ciò che ha perduto. Vuole prendere un Eroe e congelarlo, per dimostrare che la virtù non è abbastanza forte.</p>\n<h4>(5) Trovare la persona più innocente in cambio della sua libertà.</h4>\n<p>Lo spirito che possiede Jorunn è pronto a fare un patto: lo libererà se la persona più innocente della Nazione sarà disposta a prendere il suo posto.</p>\n<h3>Qualità Mostruose</h3>\n<p>Jorunn ha le Qualità Chitinoso, Elementale (ghiaccio), Rapido e Terrificante.</p>\n<h3>Redenzione</h3>\n<p>Sono gli spiriti vendicativi dell’inverno che possiedono Jorunn e controllano la sua Malvagità. Servono grandi dimostrazioni di lealtà, vera amicizia e altre qualità Eroiche per risvegliare il brav’uomo che dorme dentro di lui, imprigionato da catene di ghiaccio.</p>"
+  },
+  "folder": "7916155f9c5eacf2",
+  "items": [
+    {
+      "_id": "b5d7c01a1edc29bf",
+      "flags": {},
+      "name": "Duro da Uccidere",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ha un livello di Ferite in più: diventa Inerme solo alla quinta Ferita Drammatica; dalla quarta i Malvagi ottengono 3 Dadi Bonus contro di lui.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [
+        {
+          "_id": "03a18e88fd536e46",
+          "name": "Duro da Uccidere",
+          "img": "icons/svg/regen.svg",
+          "type": "base",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "system.hardToKill",
+                "type": "override",
+                "value": true,
+                "phase": "initial"
+              },
+              {
+                "key": "system.dwounds.max",
+                "type": "add",
+                "value": 1,
+                "phase": "initial"
+              },
+              {
+                "key": "system.wounds.max",
+                "type": "add",
+                "value": 5,
+                "phase": "initial"
+              }
+            ]
+          },
+          "_key": "!actors.items.effects!049e9c62755b795a.b5d7c01a1edc29bf.03a18e88fd536e46"
+        }
+      ],
+      "_key": "!actors.items!049e9c62755b795a.b5d7c01a1edc29bf"
+    },
+    {
+      "_id": "841e5543e2b65d07",
+      "flags": {},
+      "name": "Mastro Artigiano: Sarto",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Sceglie una categoria di manufatti: impiegando più tempo ne migliora la qualità e, con materiali eccezionali, può creare un Oggetto Distintivo. Costa 2 per i Vesten.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": 2,
+          "reducedFor": [
+            "vesten"
+          ]
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!049e9c62755b795a.841e5543e2b65d07"
+    },
+    {
+      "_id": "36b49feb75edec85",
+      "flags": {},
+      "name": "Vista d'Aquila",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Vede nitidamente fino a circa due chilometri (con un cannocchiale coglie dettagli minimi) e ottiene 1 Dado Bonus quando la vista acuta conta.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!049e9c62755b795a.36b49feb75edec85"
+    },
+    {
+      "_id": "fb5cd42ea3abd120",
+      "flags": {},
+      "name": "Volontà Indomabile",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe resiste automaticamente a chi tenta di intimidirlo, sedurlo o manipolarlo.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!049e9c62755b795a.fb5cd42ea3abd120"
+    },
+    {
+      "_id": "e61eb27b4bdc3fcb",
+      "flags": {},
+      "name": "Umile",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>La Torre.</em> Attivando questa Virtù, il Malvagio riceverà 1 Punto Pericolo aggiuntivo quando attiverà la sua Hubris o una delle sue Peculiarità.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!049e9c62755b795a.e61eb27b4bdc3fcb"
+    },
+    {
+      "_id": "4b70d9943af0ef1a",
+      "flags": {},
+      "name": "Rancoroso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Ritrovo.</em> Il Malvagio riceve un Punto Pericolo quando si mette nei guai rimanendo ancorato a vecchi rancori e cattivi sentimenti.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!049e9c62755b795a.4b70d9943af0ef1a"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!049e9c62755b795a"
+}

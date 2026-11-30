@@ -1,0 +1,244 @@
+{
+  "_id": "62e5d0966309d2db",
+  "name": "Cadha Mag Raith",
+  "type": "hero",
+  "system": {
+    "nation": "highland",
+    "traits": {
+      "brawn": {
+        "value": 4
+      },
+      "finesse": {
+        "value": 2
+      },
+      "resolve": {
+        "value": 2
+      },
+      "wits": {
+        "value": 3
+      },
+      "panache": {
+        "value": 2
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 0
+      },
+      "intimidate": {
+        "value": 2
+      },
+      "warfare": {
+        "value": 2
+      },
+      "scholarship": {
+        "value": 0
+      },
+      "athletics": {
+        "value": 3
+      },
+      "aim": {
+        "value": 0
+      },
+      "ride": {
+        "value": 2
+      },
+      "weaponry": {
+        "value": 3
+      },
+      "convince": {
+        "value": 1
+      },
+      "hide": {
+        "value": 0
+      },
+      "empathy": {
+        "value": 2
+      },
+      "sailing": {
+        "value": 0
+      },
+      "perform": {
+        "value": 2
+      },
+      "notice": {
+        "value": 2
+      },
+      "theft": {
+        "value": 0
+      },
+      "brawl": {
+        "value": 1
+      }
+    },
+    "concept": "<blockquote><p>“Certo, sono ‘solo una ragazza’ milord, ma quella spada non vi sarà di molto aiuto. Potrei anche ordinare subito il mio whisky perché non sarà uno scontro lungo.”</p></blockquote>\n<p><strong>Tipologia:</strong> Eroi Baluardo</p>\n<h3>Storia</h3>\n<p>Gli Highlander sono tenaci, ma pochi di essi sono duri quanto Cadha Mag Raith. Cresciuta nei pressi delle paludi, che furono parte delle terre del clan MacIver, con un padre severissimo e otto fratelli maggiori, fece sempre del suo meglio per seguire il loro esempio. La madre morì di parto e, per questo, Cadha non venne mai educata come una donna delle Highland e preferì le lezioni dei suoi fratelli a base di spada, brocchiere e lividi.</p>\n<p>Messa in minoranza dai fratelli e mai considerata abbastanza brava dal padre, Cadha si sforzò sempre di renderli fieri di lei. Di giorno faticava nei campi e di notte esplorava le paludi dei MacIver, dove fece amicizia con un gruppo di rifugiati. Tra questi vi era una donna che la prese in simpatia, si chiamava Einhir, aveva un occhio solo e un temperamento feroce. Era veterana di numerose guerre e passò ore ad addestrare Cadha all'arte della spada, del combattimento a mani nude e del bere.</p>\n<p>Con il passare del tempo, il lavoro costante fece crescere Cadha in modo prodigioso in forza e altezza, tanto che si diceva fosse imparentata con gli ogre. Cominciò a battere i fratelli nella lotta, poi gli sfidanti del villaggio, quindi altri che giungevano da più lontano, sempre costringendo il perdente a pagarle da bere.</p>\n<p>A un certo punto, giunse notizia che una nuova regina aveva reclamato il trono di Avalon. Laird MacIver si oppose e reclutò il padre e i fratelli di Cadha nel suo esercito. Combatterono tutti valorosamente, ma nessuno fece ritorno. L'unica famiglia rimasta a Cadha erano gli abitanti della palude, ormai tanto numerosi da attirare l'attenzione del Laird. I suoi uomini arrivarono per reclutare la gente della palude, ma si scontrarono con Cadha e nessuno di loro fece ritorno.</p>\n<p>Auto-nominatasi “Regina delle Paludi”, Cadha ne protesse gli abitanti contro il signorotto e la popolazione locale. Reso sicuro il territorio, rivolse la sua attenzione verso Sud, alla Regina Elaine. Sapeva che c'erano numerosi altri signori prepotenti come il Laird e diventare Campione di questa Regina, che sembrava essere un difensore del popolo e custode del Graal, era il modo migliore per sfidarli.</p>\n<p>Cadha ritiene che, se l'Alto Re e il parlamento credono in Elaine, allora forse è davvero degna dei suoi servigi. Per questo motivo la Highlander si sta dirigendo verso Sud, per “discutere” con la sovrana.</p>\n<h3>Obiettivi</h3>\n<h3>Addestrare la prossima Regina delle Paludi.</h3>\n<p>Cadha sa che Laird MacIver non dimentica e che non lascerà per sempre in pace la gente della palude. Per questo motivo, vuole addestrare una nuova “Regina della Paludi”, che la protegga, proprio come Einhir aveva fatto con lei.</p>\n<h3>Divenire il nuovo campione della Regina Elaine.</h3>\n<p>Il desiderio di proteggere il popolo ha ormai superato i confini del “regno” di Cadha. Come campione di Elaine, potrebbe sfruttare la sua incredibile abilità marziale per difendere tutte le Isole Incantate. Se Cadha deciderà che Elaine è davvero degna, avrà un'infinita schiera di nemici. Pochi avversari sono più pericolosi di coloro che vogliono il male della Regina.</p>\n<h3>Sfidare e battere ogni degno avversario.</h3>\n<p>Il viaggio di Cadha verso Sud è rallentato dal suo costante bisogno di affrontare ogni guerriero che incontra. Di recente ha scoperto che un cugino di Laird MacIver è un nobile avaloniano con una folta schiera di letali seguaci e un profondo odio per la Regina. Sembra che il suo viaggio sarà ancora più lungo del previsto.</p>\n<h3>Giocare Cadha Mag Raith</h3>\n<p>La risata di Cadha è come un ruggito che spaventa i mostri. La sua incapacità di opporsi al Laird quando reclutò la sua famiglia e la loro morte la ossessionano ancora, è questo il motivo per cui non abbandona mai chi è in pericolo. Non cerca lo scontro, ma affronta chiunque la sfidi, non importa il luogo e l'ora, e il perdente paga sempre da bere (Cadha non ricorda l'ultima volta che ha pagato). Sempre sicura di sé, sempre alla ricerca di una bella rissa o di un contadino in pericolo, Cadha potrebbe essere la prossima Bonnie McGee… e lo sa bene…</p>"
+  },
+  "folder": "afd7f8d619547c64",
+  "items": [
+    {
+      "_id": "96bbdb87cb26d551",
+      "flags": {},
+      "name": "Colosso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi in cui la grande stazza aiuta. Non cumulabile con Minuto.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!62e5d0966309d2db.96bbdb87cb26d551"
+    },
+    {
+      "_id": "2eea33482b8ae73b",
+      "flags": {},
+      "name": "Esperta di Sopravvivenza",
+      "type": "advantage",
+      "system": {
+        "description": "<p>In territori selvaggi procura cibo per sé e altre cinque persone; in condizioni estreme per sé e due compagni.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!62e5d0966309d2db.2eea33482b8ae73b"
+    },
+    {
+      "_id": "081d42ea2b7b61c9",
+      "flags": {},
+      "name": "Sala d'Armi: Drexel",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ottiene uno Stile di Duello (vedi cap. 6); ogni acquisto successivo ne aggiunge un altro.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 5,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!62e5d0966309d2db.081d42ea2b7b61c9"
+    },
+    {
+      "_id": "15a74148ce41f99c",
+      "flags": {},
+      "name": "Spirito Valoroso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Inizia ogni sessione con 2 Punti Eroe anziché 1.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!62e5d0966309d2db.15a74148ce41f99c"
+    },
+    {
+      "_id": "5318061f969dafbe",
+      "flags": {},
+      "name": "Tratto Leggendario: Vigore",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelto un Tratto, nei Rischi che lo usano tira un dado in meno che conta come un 10 automatico (esplode se i suoi 10 esplodono).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!62e5d0966309d2db.5318061f969dafbe"
+    },
+    {
+      "_id": "91928f7e3591d53d",
+      "flags": {},
+      "name": "Volontà Indomabile",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe resiste automaticamente a chi tenta di intimidirlo, sedurlo o manipolarlo.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!62e5d0966309d2db.91928f7e3591d53d"
+    },
+    {
+      "_id": "868c7acf7a5f212d",
+      "flags": {},
+      "name": "Confortante",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>I Troni.</em> Attivando questa Virtù, l’Eroe cancella gli effetti della Paura su se stesso e i suoi amici.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!62e5d0966309d2db.868c7acf7a5f212d"
+    },
+    {
+      "_id": "893086dd0bd05b9b",
+      "flags": {},
+      "name": "Leale",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>La Guerra.</em> L’Eroe riceve un Punto Eroe quando torna indietro per aiutare un compagno caduto o si rifiuta di abbandonare un ferito.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!62e5d0966309d2db.893086dd0bd05b9b"
+    },
+    {
+      "_id": "6b767b0a4a9db886",
+      "flags": {},
+      "name": "Contadina",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che risolve un problema complesso usando semplici e vecchie soluzioni contadine.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!62e5d0966309d2db.6b767b0a4a9db886"
+    },
+    {
+      "_id": "86eb25aab6e03632",
+      "flags": {},
+      "name": "Duellante",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che la sua spada difende un nobile ideale.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!62e5d0966309d2db.86eb25aab6e03632"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!62e5d0966309d2db"
+}

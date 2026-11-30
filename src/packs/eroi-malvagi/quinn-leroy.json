@@ -1,0 +1,246 @@
+{
+  "_id": "23ceba9b3c6fdffd",
+  "name": "Quinn Leroy",
+  "type": "hero",
+  "system": {
+    "nation": "montaigne",
+    "traits": {
+      "brawn": {
+        "value": 2
+      },
+      "finesse": {
+        "value": 3
+      },
+      "resolve": {
+        "value": 2
+      },
+      "wits": {
+        "value": 3
+      },
+      "panache": {
+        "value": 3
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 2
+      },
+      "intimidate": {
+        "value": 1
+      },
+      "warfare": {
+        "value": 0
+      },
+      "scholarship": {
+        "value": 0
+      },
+      "athletics": {
+        "value": 2
+      },
+      "aim": {
+        "value": 1
+      },
+      "ride": {
+        "value": 0
+      },
+      "weaponry": {
+        "value": 0
+      },
+      "convince": {
+        "value": 3
+      },
+      "hide": {
+        "value": 2
+      },
+      "empathy": {
+        "value": 2
+      },
+      "sailing": {
+        "value": 0
+      },
+      "perform": {
+        "value": 0
+      },
+      "notice": {
+        "value": 2
+      },
+      "theft": {
+        "value": 3
+      },
+      "brawl": {
+        "value": 2
+      }
+    },
+    "concept": "<blockquote><p>“La disparità tra ricchi e poveri a Montaigne è un problema serio. Tuttavia non credo che dobbiamo lasciarci abbattere neppure dalle peggiori difficoltà, perciò cerchiamo di divertirci mentre proviamo a colmare questo divario.”</p></blockquote>\n<p><strong>Tipologia:</strong> Eroi Ingannatori</p>\n<h3>Storia</h3>\n<p>Entrambi furono generosamente ricompensati delle loro perdite. È poi passata agli orfanotrofi, ai contadini bisognosi e a quei cittadini che faticavano per magri salari.</p>\n<p>Come molte pessime idee, questa nacque davanti a un tavolo macchiato di vino nel famigerato bar <em>Auge À Cochon</em>. Era quasi l'alba e due persone sedevano a discutere in tono strascicato: “Dici un sacco di cazzate, Quinn! Imbucarti al banchetto del Duca! Scommetto che non riuscirai mai a sentirne neppure l'odore prima di incontrare Theus!” Quinn non era mai stata capace di rifiutare una sfida e così, su istigazione del suo amico Antoine, cominciò la sua carriera come la più celebre imbucata di Montaigne.</p>\n<h3>Obiettivi</h3>\n<p>Fare uno scherzo a Sir Leo Aurele Gilbert. A volte Quinn non attende l'occasione di una festa per presentarsi a casa di un nobiluomo che abbia bisogno di una lezione. Sir Leo Aurele Gilbert, detto “Flagello dei Servi”, è uno di questi: la popolazione delle sue provincie è tartassata da tasse micidiali e dalle crudeli punizioni verso gli insolventi. È tempo che questo pomposo buffone riceva una lezione.</p>\n<p>Antoine aveva buoni motivi per essere scettico: il duca non era certo uso a invitare chi, come Quinn Leroy, era povera e cresciuta per le strade. La giovane era stata abbandonata in fasce sull'uscio dell'orfanotrofio Vaticino e ne era fuggita appena possibile.</p>\n<p>Imbucarsi a una festa dell’Empereur. Sin dalla sua prima truffa, Quinn è stata in grado di ingannare alcuni dei nobiluomini più rispettati del Paese. Riuscire a imbucarsi a una festa organizzata dall'Empereur sarebbe il suo capolavoro.</p>\n<p>Stufa di lezioni, coprifuoco e vergate, aveva imparato a sopravvivere con poco, a trovare riparo quando non poteva pagare l'affitto e ad andare a cercare avanzi quando lo stomaco le brontolava. Lavoretti ai moli le procuravano abbastanza denaro per tirare avanti. La vita poteva essere dura, ma era libera di seguire il proprio cuore.</p>\n<h3>Rubare i Gioielli della Corona di Avalon a Sir Gerald Maximilien.</h3>\n<p>La prima truffa di Quinn iniziò con un abito da serva rubato e un pollo, e si concluse con il suo ingresso al <em>Auge À Cochon</em> indossando un vestito di seta della Duchessa accompagnato da un trucco perfetto e gioielli costosissimi. Questa scena viene ancora raccontata dagli habitué che ne furono testimoni. Infiltrarsi a casa del Duca era stato facile e la sensazione di poter essere scoperta in qualsiasi momento aveva reso l'esperienza ancor più esaltante. Quinn decise, perciò, di riprovarci, alzando la posta ogni volta.</p>\n<p>Il nome di Quinn Leroy può essere ben noto nell'alta società, ma i dettagli del suo passato per le strade non lo sono. Tuttavia qualcuno lo ha scoperto e ora minaccia di far del male al suo vecchio amico Antoine, se Quinn non riuscirà a rubare i Gioielli della Corona di Avalon, custoditi da Sir Gerald Maximilien.</p>\n<h3>Giocare Quinn Leroy</h3>\n<p>Quinn è sempre alla ricerca del brivido, ama l'emozione che le danno le sue avventure, si potrebbe quasi dire che ne è dipendente. Non rifiuta mai una sfida e, persino quando sospetta una trappola, è probabile che si getti nelle fauci del pericolo. Nonostante sia una combinaguai e una ladra, il suo cuore è al posto giusto e non ruberebbe mai un oggetto con un valore sentimentale.</p>\n<p>Man mano che i bottini si accumulavano nella sua stanza ammuffita al porto, Quinn si accorse che doveva fare qualcosa di tutti questi beni rubati. Non che le rimordesse la coscienza per avere rubato a degli aristocratici che avevano centinaia di oggetti per ognuno di quelli che lei aveva sottratto, ma le dispiaceva tenere tutto per sé. Questo la faceva sentire simile a uno di quegli avidi nobili. Cominciò a rivendere gli oggetti, pochi alla volta, e a lasciare borse di Guilder sull'uscio dei poveri e degli sfortunati, a partire dalla serva e dal padrone del pollo della sua prima truffa.</p>"
+  },
+  "folder": "7c44a7e2eaa53f71",
+  "items": [
+    {
+      "_id": "e0dea7e60f81ac28",
+      "flags": {},
+      "name": "Aggressione Sconsiderata",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe sconfigge all'istante un'intera Squadra di Sgherri, qualunque sia la Forza, subendo 1 Ferita Drammatica.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!23ceba9b3c6fdffd.e0dea7e60f81ac28"
+    },
+    {
+      "_id": "92bc231abe694cb1",
+      "flags": {},
+      "name": "Approccio Dinamico",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe cambia Approccio durante una Sequenza d'Azione o Drammatica.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!23ceba9b3c6fdffd.92bc231abe694cb1"
+    },
+    {
+      "_id": "0683bb198ba5d56d",
+      "flags": {},
+      "name": "Cameratismo",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Quando spende un Punto Eroe per aiutare un alleato, questi riceve 4 dadi invece di 3. Costa 2 per i Montaigne.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": 2,
+          "reducedFor": [
+            "montaigne"
+          ]
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!23ceba9b3c6fdffd.0683bb198ba5d56d"
+    },
+    {
+      "_id": "3171475b1fcbf5f6",
+      "flags": {},
+      "name": "Lavorare sui Tetti",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trova un accesso a un edificio o area sorvegliata, portando con sé al massimo un altro personaggio.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!23ceba9b3c6fdffd.3171475b1fcbf5f6"
+    },
+    {
+      "_id": "7ceafd52a925d841",
+      "flags": {},
+      "name": "Mano Lesta",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe sottrae o infila un oggetto addosso a un personaggio senza essere notato.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!23ceba9b3c6fdffd.7ceafd52a925d841"
+    },
+    {
+      "_id": "2a8e72fea7360bac",
+      "flags": {},
+      "name": "Scafata",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trova un ricettatore, un informatore o un altro contatto della malavita.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!23ceba9b3c6fdffd.2a8e72fea7360bac"
+    },
+    {
+      "_id": "ebaabe1cbfb419ef",
+      "flags": {},
+      "name": "Adattabile",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Le Monete.</em> Attivando questa Virtù, l’Eroe può eseguire la sua prima Azione anticipando chiunque altro nel corso di un Round.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!23ceba9b3c6fdffd.ebaabe1cbfb419ef"
+    },
+    {
+      "_id": "c58033764d57bfdd",
+      "flags": {},
+      "name": "Avventata",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>L’Eroe.</em> L’Eroe riceve un Punto Eroe quando la sua eccessiva sicurezza nell’agire mette nei guai lui e un altro.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!23ceba9b3c6fdffd.c58033764d57bfdd"
+    },
+    {
+      "_id": "4600c175345d32d0",
+      "flags": {},
+      "name": "Fuorilegge",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che viola la legge per uno scopo nobile.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!23ceba9b3c6fdffd.4600c175345d32d0"
+    },
+    {
+      "_id": "baedf4395b8d06e8",
+      "flags": {},
+      "name": "Orfana",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che corre un rischio per assicurarsi che qualcun altro non debba restare solo.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!23ceba9b3c6fdffd.baedf4395b8d06e8"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!23ceba9b3c6fdffd"
+}

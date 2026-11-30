@@ -1,16 +1,14 @@
-// Generate the private "eroi-malvagi" Actor pack sources (packs-private/_source/eroi-malvagi, git-ignored) from
-// the user's "7th Sea — Eroi & Malvagi" JSON and Markdown, then `npm run build:private` compiles them.
+// Generate the "eroi-malvagi" Actor pack sources (src/packs/eroi-malvagi) from the user's
+// "7th Sea — Eroi & Malvagi" JSON and Markdown, then `node tools/packs.mjs build` compiles them.
 //   node tools/import-eroi-malvagi.mjs "<path>/7th Sea - Eroi e Malvagi.json" --book "<path>/Eroi e Malvagi.md"
-// Re-runnable: ids are derived from names, so rebuilding updates the same documents. This file holds no book text.
+// Re-runnable: ids are derived from names, so rebuilding updates the same documents. The Appendix text comes from --book.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { slugify } from './packs.mjs';
 
-const PACK = 'eroi-malvagi';
-const OUT = `packs-private/_source/${PACK}`;
-const MANIFEST = 'packs-private/system.private.json';
+const OUT = 'src/packs/eroi-malvagi';
 const ADV_DIR = 'src/packs/advantages';
 const SOURCE = 'Eroi & Malvagi';
 
@@ -232,12 +230,6 @@ async function main(jsonPath, bookPath) {
     if (fs.existsSync(file)) throw new Error(`file duplicato: ${file}`);
     fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
   }
-  // Declared only in the git-ignored private manifest: the published system.json never lists this pack.
-  const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : { packs: [], packFolders: [] };
-  manifest.packs = [...manifest.packs.filter((p) => p.name !== PACK),
-    { name: PACK, label: '7th Sea — Eroi & Malvagi', path: `packs-private/${PACK}`, type: 'Actor', system: 'svnsea2e', ownership: { PLAYER: 'NONE', ASSISTANT: 'OWNER' } }];
-  manifest.packFolders = [...manifest.packFolders.filter((f) => f.name !== 'Eroi & Malvagi'), { name: 'Eroi & Malvagi', sorting: 'm', packs: [PACK] }];
-  fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(`${actors.length} Actor (${data.eroi.length} Eroi, ${data.malvagi.length} Malvagi), ${folders.length} cartelle → ${OUT}`);
   console.log(`Appendix advantages with text: ${Object.keys(newAdvText).length}/${Object.keys(NEW_ADV).length}`);
   if (warnings.length) console.warn(`Da verificare:\n- ${warnings.join('\n- ')}`);

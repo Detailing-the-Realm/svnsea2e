@@ -1,0 +1,250 @@
+{
+  "_id": "06c7007701869e49",
+  "name": "Isaac Paige",
+  "type": "hero",
+  "system": {
+    "nation": "avalon",
+    "traits": {
+      "brawn": {
+        "value": 3
+      },
+      "finesse": {
+        "value": 3
+      },
+      "resolve": {
+        "value": 2
+      },
+      "wits": {
+        "value": 2
+      },
+      "panache": {
+        "value": 3
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 2
+      },
+      "intimidate": {
+        "value": 0
+      },
+      "warfare": {
+        "value": 1
+      },
+      "scholarship": {
+        "value": 0
+      },
+      "athletics": {
+        "value": 2
+      },
+      "aim": {
+        "value": 2
+      },
+      "ride": {
+        "value": 0
+      },
+      "weaponry": {
+        "value": 3
+      },
+      "convince": {
+        "value": 1
+      },
+      "hide": {
+        "value": 0
+      },
+      "empathy": {
+        "value": 1
+      },
+      "sailing": {
+        "value": 3
+      },
+      "perform": {
+        "value": 0
+      },
+      "notice": {
+        "value": 2
+      },
+      "theft": {
+        "value": 2
+      },
+      "brawl": {
+        "value": 1
+      }
+    },
+    "concept": "<blockquote><p>“Dritto di corsa fino al margine del tetto, poi un salto sull’asta della bandiera, un calcio in avanti… quindi, se scalo l’abbaino sopra il pub, posso raggiungere quella fune tra il tetto e l’albero della nave arenata. A quel punto dovrò solo lanciarmi sul sartiame, quella è la parte facile. Meglio che nessuno di voi mi dica le probabilità.”</p></blockquote>\n<p><strong>Tipologia:</strong> Eroi Indomiti</p>\n<h3>Storia</h3>\n<p>Il giovane Isaac Paige si unì ai Cani di Mare invece che alla Fratellanza della Costa perché i Cani non avevano alcuna regola contro il gioco d'azzardo. Chi non lo conosce bene lo definirebbe un drogato del gioco, ma questo non è del tutto esatto. Isaac ama giocare, la sensazione dei dadi tra le mani, la soddisfazione di un mazzo ben mescolato, la matematica delle probabilità, la sfida del tenere il conto delle carte, la gioia di apprendere giochi nuovi da terre lontane e il cameratismo del giocare con gli amici.</p>\n<p>Isaac era un combattente formidabile, un buon marinaio e un abile capitano, che catturò molti trofei per Avalon e ne ricavò una piccola fortuna. Nei suoi piani voleva ritirarsi presto, sposare il suo compagno Yves, tenersi la sua fregata, la <em>Lady Luck</em>, e navigare di porto in porto come un semplice mercante e viaggiatore. Isaac sapeva che la rigida madre di Yves non gli avrebbe neppure rivolto la parola senza una cerimonia costosa, con il cibo migliore, la musica più bella e un numero di invitati pari a un piccolo stato. Perciò, per la prima volta in vita sua, giocò per soldi invece che per diletto. Isaac sovrastimò le sue abilità, come spesso gli accade, e perse la seconda cosa per lui più preziosa, la sua nave. Era convinto di poter battere facilmente ai dadi il capitano pirata Cormick McCormick, ma la pura sfortuna lo fece indebitare al punto che questi si prese la <em>Lady Luck</em> come extra.</p>\n<p>Oggi, Isaac è un personaggio caratteristico dei tetti di Wandesborrow. Non ha più una nave, né equipaggio e, di certo, nessun fidanzamento finché la fortuna non cambierà. I giovani corridori – corrieri, ladri e fuggitivi, che balzano di tetto in tetto, fanno acrobazie sulle aste di bandiera e scivolano giù per le grondaie – sono stupiti dalle apparizioni di questo pirata di mezz'età, armato di spada e pistola, che li segue studiando i loro trucchi. Ridono quando cade (e spesso anche quando non cade), ma Isaac è un uomo con una missione: quando sarà il momento di riprendersi la <em>Lady Luck</em> sarà al massimo delle forze e, fisicamente, più pronto di quanto sia mai stato, persino da giovane.</p>\n<h3>Obiettivi</h3>\n<h3>Riunire un equipaggio di corsari.</h3>\n<p>Per quanto brutto sia stato perdere la <em>Lady Luck</em>, dirlo all'equipaggio è stato anche peggio. Ogni Cane di Mare, ogni marinaio in realtà, conosce la triste vicenda di Isaac e molti lo ritengono responsabile. Per riunire un nuovo equipaggio Isaac dovrà dimostrarsi ancora una volta un capo, un guerriero e un marinaio.</p>\n<h3>Riprendersi la <em>Lady Luck</em> mentre è alla fonda.</h3>\n<p>Il capitano McCormick è un famigerato pirata e un abile comandante, la <em>Lady Luck</em> è veloce e ben armata e ad Isaac non piace l'idea di riprendersela in mare. Infiltrarsi a bordo mentre si trova alla fonda, con Mc Cormick e il grosso dell'equipaggio impegnati a ubriacarsi, potrebbe essere un'occasione migliore.</p>\n<h3>Chiedere a Yves di sposarlo, con la <em>Lady Luck</em> come dote.</h3>\n<p>Isaac vuole chiedere al suo compagno da ormai quattro anni di sposarlo e la <em>Lady Luck</em> sarebbe il regalo perfetto. Yves era furioso e ha cominciato a perdonare Isaac solo di recente, ma Isaac sa di dover dimostrare alla famiglia di Yves di essere affidabile.</p>\n<h3>Giocare Isaac Paige</h3>\n<p>Isaac tende a vestirsi in modo fin troppo formale in ogni occasione e la sua espressione più comune è un sorriso affascinante, ma nervoso. È schivo e ha l'abitudine di elargire complimenti anche a coloro che ha appena conosciuto. Appare tanto gentile e fiducioso che la sua ferocia e l'acume tattico in battaglia risultano sorprendenti, anche se considera combattere solo parte di un lavoro, non qualcosa che ama. Sa di avere fatto molti errori, ma è pronto a dedicarsi anima a corpo per dimostrare di essere cambiato. L'unica cosa a cui non sa resistere è una scommessa: il gioco d'azzardo è la sua debolezza e, nonostante lo voglia disperatamente, gli risulta difficile superarla.</p>"
+  },
+  "folder": "852116ed64e1b577",
+  "items": [
+    {
+      "_id": "dbe0b55af4a34da3",
+      "flags": {},
+      "name": "Comando",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe dà ordini ragionevoli a un gruppo neutrale o amichevole che lo sente, e il gruppo obbedisce. Costa 1 per i Sarmatiani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": 1,
+          "reducedFor": [
+            "sarmatia"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!06c7007701869e49.dbe0b55af4a34da3"
+    },
+    {
+      "_id": "9a85be8103008a4e",
+      "flags": {},
+      "name": "Equilibrio Perfetto",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe esegue acrobazie, salti o passaggi su appigli stretti con equilibrio impeccabile.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!06c7007701869e49.9a85be8103008a4e"
+    },
+    {
+      "_id": "a330eb6ccb9e40f9",
+      "flags": {},
+      "name": "La Fortuna del Diavolo",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Dopo un Rischio, con 1 Punto Eroe ritira i dadi che vuole tenendo il nuovo risultato; una volta per Scena. Costa 3 per chi proviene dalle Isole Incantate.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 5,
+          "reducecost": 3,
+          "reducedFor": [
+            "avalon",
+            "inismore",
+            "highland"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!06c7007701869e49.a330eb6ccb9e40f9"
+    },
+    {
+      "_id": "cd7776e154264e62",
+      "flags": {},
+      "name": "Rissoso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Rissa con armi improvvisate.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!06c7007701869e49.cd7776e154264e62"
+    },
+    {
+      "_id": "e410c705b3bdaf01",
+      "flags": {},
+      "name": "Schermidore",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Mischia con stocco, daga, sciabola o armi simili.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!06c7007701869e49.e410c705b3bdaf01"
+    },
+    {
+      "_id": "5f891ad6905d150b",
+      "flags": {},
+      "name": "Vista d'Aquila",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Vede nitidamente fino a circa due chilometri (con un cannocchiale coglie dettagli minimi) e ottiene 1 Dado Bonus quando la vista acuta conta.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!06c7007701869e49.5f891ad6905d150b"
+    },
+    {
+      "_id": "3e2acdf89bb928b7",
+      "flags": {},
+      "name": "Adattabile",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Le Monete.</em> Attivando questa Virtù, l’Eroe può eseguire la sua prima Azione anticipando chiunque altro nel corso di un Round.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!06c7007701869e49.3e2acdf89bb928b7"
+    },
+    {
+      "_id": "845bc921d6fd11ae",
+      "flags": {},
+      "name": "Avventato",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>L’Eroe.</em> L’Eroe riceve un Punto Eroe quando la sua eccessiva sicurezza nell’agire mette nei guai lui e un altro.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!06c7007701869e49.845bc921d6fd11ae"
+    },
+    {
+      "_id": "3bb001592d0bb7d8",
+      "flags": {},
+      "name": "Corsaro",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che sconfigge i nemici di Avalon.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!06c7007701869e49.3bb001592d0bb7d8"
+    },
+    {
+      "_id": "cad903c0d829db81",
+      "flags": {},
+      "name": "Marinaio",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che mette da parte i suoi desideri per garantire la sicurezza o la comodità dei suoi compagni.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!06c7007701869e49.cad903c0d829db81"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!06c7007701869e49"
+}

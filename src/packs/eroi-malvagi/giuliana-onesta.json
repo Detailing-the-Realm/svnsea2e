@@ -1,0 +1,124 @@
+{
+  "_id": "196622872d870075",
+  "name": "Giuliana Onesta",
+  "type": "villain",
+  "system": {
+    "nation": "vodacce",
+    "traits": {
+      "strength": {
+        "value": 7
+      },
+      "influence": {
+        "value": 8
+      }
+    },
+    "servants": "I sottoposti di Giuliana sono quasi sempre Inquisitori. _Inquisitori._ Quando la Forza della Squadra è sul punto di essere ridotta mediante l’uso di Allettare, Convincere, Intimidire o altri simili effetti di coercizione, spendendo un Punto Pericolo la fede incrollabile di questi Sgherri permette loro di ignorare tale effetto.",
+    "concept": "<blockquote><p>“Hai due possibilità. Una è morire qui, in modo vergognoso e scomposto. L’altra è fare esattamente ciò che ti dirò per il resto della tua miserabile vita. Spero vivamente che tu scelga la prima.”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Belva</p>\n<h3>Storia</h3>\n<p>Quando Giuliana aveva solo 6 anni, il padre uccise la madre. Lei non ha un ricordo preciso dell'accaduto ma, da quella notte, la sua memoria si è arricchita di dettagli, nello stesso modo in cui un tronco abbattuto si riempie di muffe. Tuttavia, l'immagine del ruolo di sua sorella Giachetta è sempre rimasta immutata: fu lei a far impazzire il padre e a guidarne la sua mano, costringendolo a uccidere la propria moglie per motivi che Giuliana non ha mai saputo, né ha mai voluto investigare per timore di ciò che potrebbe scoprire. Questo ricordo, mezzo vero e mezzo falso, è il motore ruggente che muove Giuliana, come devota Vaticina e Inquisitore.</p>\n<p>L'Inquisizione era uno spettro terrificante per altre giovani dell'età di Giuliana, un mostro che le avrebbe carpite se non dicevano le preghiere o se non andavano a letto in orario. Per lei, invece, era un obiettivo. Era il motivo per cui studiò tanto accanitamente, finché un'università Vaticina non le offrì una borsa di studio; era quello per cui si svegliava prima di tutti i suoi compagni di corso per esercitarsi al tiro al bersaglio finché non superò gli istruttori. A 16 anni era già un cadetto dell'Inquisizione a tutti gli effetti, a 18 un Inquisitore a pieno titolo. Tuttavia, quando raggiunse il suo scopo i suoi compagni le parvero inadeguati.</p>\n<p>La sete di sangue dell'Inquisizione ne ostacolava l'efficacia. Dai suoi studi, Giuliana sapeva che l'organizzazione non aveva sempre agito in questo modo. In origine, gli Inquisitori erano astuti e riservati, agivano con discrezione, senza rivelare il loro vero scopo finché la preda non veniva catturata. L'Inquisizione moderna non funzionava così, ma Giuliana si rese conto che non ne aveva bisogno.</p>\n<p>Usò la sua posizione per legarsi ai Principi Mercanti di Vodacce, promettendo di ignorare i loro peccatucci se le avessero dato accesso alle loro reti commerciali e ai loro territori. Liberò dalle carceri dell'Inquisizione prigionieri appositamente scelti perché diventassero suoi informatori. Nelle città in cui ha liberato questi individui il numero di crimini è aumentato, ma le informazioni ricevute hanno permesso all'Inquisitore Onesta di catturare ed uccidere molte più streghe ed eretici di quanto avrebbe potuto fare solo con le sue pistole.</p>\n<p>Oggi, Giuliana viaggia per tutta Vodacce, seguendo le indicazioni della sue rete di informatori, nella speranza di impedire tragedie come quella accaduta a lei. La sua unica debolezza è l'abitudine di garantire una tacita amnistia a chi le è vicino. Per esempio, Giachetta vive ancora, travestita da serva in casa della sorella e senza mai usare i suoi poteri magici. Giuliana sfoga sugli altri la sua rabbia per l'incapacità di condannare qualcuno che le è caro.</p>\n<p>L'Inquisitore Onesta sarebbe terrorizzata rendendosi conto che ciò che sinora ha considerato un semplice atto di egoismo potrebbe diventare un sentimento che non ha mai tollerato: la compassione.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Rubare un Malleus Maleficarum dalla tomba del Pontefice Sixtus.</h4>\n<p>Il celebre “Generale Pontefice” era capace di creare martelli benedetti, che prendevano il nome dal famoso manuale per cacciatori di streghe, da usare contro i nemici della Fede. Giuliana non riesce a pensare a qualcuno più qualificato di se stessa per portare un simile artefatto. Sfortunatamente l'Ufficio del Pontefice controlla l'accesso ai santi sepolcri e non permette all'Inquisizione di avvicinarsi.</p>\n<h4>(3) Rivelare le Figlie di Sofia all’interno del Casato Villanova.</h4>\n<p>La rete di informatori dell'Inquisitore Onesta ha scoperto che le Figlie di Sofia sono attive proprio sotto il naso di Giovanni Villanova. Riuscire a scovare queste amanti delle streghe in una delle più potenti famiglie di Vodacce porrebbe Giuliana al di sopra dei suoi pari e farebbe da trampolino per successi ancora maggiori. Chissà, un giorno potrebbe guidare lei l'Inquisizione.</p>\n<h4>(5) Trovare e attaccare il quartier generale delle Figlie di Sofia.</h4>\n<p>È già un male che le Streghe della Sorte siano diffuse in tutta Vodacce, ma almeno sono sotto controllo. La sola idea di Streghe fuori dal Paese, dove la loro eresia si spanderebbe senza controllo, è inconcepibile. È tempo che l'Inquisitore Onesta si occupi delle Figlie di Sofia in modo esemplare.</p>\n<h3>Redenzione</h3>\n<p>C’è un bruciante granello di compassione che sta crescendo nel cuore di Giuliana e la sta portando a dubitare della sua causa. Per convertirla in una forza del bene, però, saranno necessari gentilezza e compassione, non fermezza, anche se affettuosa.</p>"
+  },
+  "folder": "3db94b567d91bed6",
+  "items": [
+    {
+      "_id": "4f1c685948cae23e",
+      "flags": {},
+      "name": "Cecchino",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Mira con moschetto, arco lungo o balestra.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!196622872d870075.4f1c685948cae23e"
+    },
+    {
+      "_id": "01252cb2a3724ce6",
+      "flags": {},
+      "name": "Contatto: Inquisizione Vaticina",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ha un contatto in un ambiente scelto che fornisce informazioni comuni o piccoli aiuti; per richieste rischiose serve 1 Punto Eroe o un compenso.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!196622872d870075.01252cb2a3724ce6"
+    },
+    {
+      "_id": "d58793fe344d1e85",
+      "flags": {},
+      "name": "Mira Letale",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Mira con pistola, archibugio o armi da lancio.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!196622872d870075.d58793fe344d1e85"
+    },
+    {
+      "_id": "0e4f94d1b4dfae97",
+      "flags": {},
+      "name": "Scuola di Maniere",
+      "type": "advantage",
+      "system": {
+        "description": "<p>+1 al risultato di tutti i dadi nei Rischi di Convincere, Intimidire e Allettare.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!196622872d870075.0e4f94d1b4dfae97"
+    },
+    {
+      "_id": "f0c03011dc424b5b",
+      "flags": {},
+      "name": "Astuta",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Il Diavolo.</em> Il Malvagio può attivare questa Virtù dopo che un Eroe ha speso degli Incrementi per un’Azione. L’Azione fallirà automaticamente, ma gli Incrementi saranno spesi comunque.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!196622872d870075.f0c03011dc424b5b"
+    },
+    {
+      "_id": "3cc470fe697ab1c3",
+      "flags": {},
+      "name": "Arrogante",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>La Torre.</em> Il Malvagio riceve un Punto Pericolo quando mostra disprezzo o considera indegno di attenzione un Eroe o chi potrebbe causare danno ai suoi alleati.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!196622872d870075.3cc470fe697ab1c3"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!196622872d870075"
+}

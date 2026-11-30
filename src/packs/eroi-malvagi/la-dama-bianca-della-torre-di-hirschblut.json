@@ -1,0 +1,105 @@
+{
+  "_id": "f57ed906342c8784",
+  "name": "La Dama Bianca della Torre di Hirschblut",
+  "type": "villain",
+  "system": {
+    "nation": "eisen",
+    "traits": {
+      "strength": {
+        "value": 6
+      },
+      "influence": {
+        "value": 5
+      }
+    },
+    "servants": "I paesani sotto il controllo della Dama sono personaggi insignificanti che agiscono come normali Sgherri. Di solito evitano gli scontri e si limitano a mettere in giro false voci su Schlammann o a cercare pezzi di Groll per essere ricompensati. Groll era il più potente servitore della Dama. Se riuscisse a recuperarne tutti i pezzi e a ridargli vita ritornerebbe a essere una creatura terrificante che risponde solo a lei.",
+    "concept": "<blockquote><p>“Entrate e sedetevi. Riposate i vostri piedi dolenti. Raccontatemi delle terre lontane che avete visitato e delle genti che avete incontrato. Sto morendo dalla voglia di udire il vostro racconto, devo assolutamente avervi qui per cena.”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Folli</p>\n<h3>Storia</h3>\n<p>Molti anni fa la Dama Bianca della Torre di Hirschblut era solo Anne, la figlia del fornaio. Un inverno il cibo divenne tanto scarso che neppure la sua famiglia aveva più nulla da mangiare. Disperato, il padre mandò Anne a raccogliere la legna per il fuoco e, al suo ritorno, scoprì che il padre aveva ucciso il suo amato cane, Arno, per arrostirlo.</p>\n<p>La furia di Anne fu travolgente. Afferrò un coltello e tagliò la gola del padre, poi prese la carcassa di Arno e corse nella foresta. Si fermò solo quando i suoi piedi furono scorticati e i polmoni le bruciavano. Prese a pugni il terreno diverse volte, finché la follia non si impossessò del suo cuore alla vista della neve sciolta che si mescolava al sangue attorno al corpo del cane.</p>\n<p>In un momento di illuminazione, Anne comprese cosa doveva fare. Per giorni uccise piccoli animali e li cucì al cadavere, per donargli una nuova vita sacrilega. Cantò canzoni di fronte alla carcassa e la baciò delicatamente. Al settimo giorno, la creatura si rialzò dalla neve.</p>\n<p>Questo essere prese il nome di Groll e offrì la sua devozione ad Anne. Trascorsero l'inverno insieme, massacrando chiunque incontravano. A ogni uccisione Anne divenne sempre più bella e Groll sempre più deforme. Più potere lei dava al mostro, più la sua magia si rafforzava insieme al loro legame.</p>\n<p>Quando tornarono al paese, Anne era irriconoscibile. Un gruppo di banditi stava tormentando la popolazione e i due li uccisero, non per bontà d'animo ma per nutrirsi. Quando gli abitanti vennero a conoscenza degli sforzi di Anne, nella mente della giovane balenò un'idea.</p>\n<p>Compì altre azioni eroiche, usando le sue arti oscure solo durante la notte e, ben presto, gli abitanti la nominarono Signora della Torre di Hirschblut. Fu allora che Anne lanciò un incantesimo sul paese: ogni notte cancellava i ricordi di tutta la popolazione. Hirschblut divenne il terreno di caccia di Groll.</p>\n<p>Un giorno, apparve in paese un uomo coperto di fango, che sosteneva che la Dama non fosse la salvatrice di Hirschblut, ma una strega. La Dama e Groll affrontarono Schlammann nella piazza e combatterono sino all'alba del giorno successivo.</p>\n<p>L'Eroe uccise Groll, ma non riuscì a dare il colpo di grazia a una donna tanto bella e se ne andò per seppellire i resti del mostro ai quattro angoli di Eisen. La Dama si ritirò nella torre, guarì e pianse il suo amore in solitudine. La stessa furia che aveva provato anni prima a causa delle azioni del padre divampò: la morte sarebbe stata una punizione troppo blanda per Schlammann; lanciò invece un incantesimo per cancellare la sua identità e lo maledisse, costringendolo a vagare per Théah ignorante della sua vera natura, fino a quando Groll non sarà ricostruito affinché possano divorarlo insieme.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Diffondere bugie sugli orribili atti di Schlammann.</h4>\n<p>Ludwig Schlammann si crede un Eroe di Eisen, ma aver perso la memoria lo ha portato a basarsi sui racconti popolari per decidere come agire. La Dama non riesce a pensare a una punizione più appropriata del trasformarlo in un Malvagio. Quando recupererà la memoria vedrà il mostro che è divenuto.</p>\n<h4>(3) Divorare uomini per restare giovane.</h4>\n<p>La giovinezza della Dama è legata alla forza vitale altrui. Nonostante sia ancora timorosa di un nuovo attacco da parte di Schlammann, deve divorare una persona alla settimana per mantenersi giovane e potente. La popolazione di Hirschblut non potrà sostentarla per sempre e inoltre il paese è una copertura troppo importante. Deve trovare i suoi pasti altrove.</p>\n<h4>(5) Resuscitare il suo grande amore, Groll, riunendo il suo scheletro.</h4>\n<p>Lo scheletro di Groll venne disperso ai quattro angoli di Eisen da Schlammann e la magia della Dama non è stata abbastanza potente da fermarlo. Ora sta inviando i suoi migliori cavalieri a ritrovare queste ossa per far risorgere il suo amore. Sente che questi resti la chiamano e il più vicino si trova nella Wälder.</p>\n<h3>Qualità Mostruose</h3>\n<p>Di solito la Dama appare come una donna Eiseniana molto bella e pallida, autentica incarnazione di grazia e fascino. Quando si trova in pericolo, però, manifesta le Qualità Elementale (ghiaccio), Rigenerante e Terrificante.</p>\n<h3>Redenzione</h3>\n<p>Non c’è più alcun calore umano nel cuore della Dama, eccetto per Groll, né alcuna possibilità di redenzione. Forse è ben più mostruosa della sua creatura e la sua unica fine sarà la morte.</p>"
+  },
+  "folder": "b51cd12705b5c65f",
+  "items": [
+    {
+      "_id": "5852362f4abec7e6",
+      "flags": {},
+      "name": "Compagno Fidato: Groll",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Un alleato devoto (persona, gruppo o animale): 1 Dado Bonus quando aiuta direttamente, tira 5 dadi se agisce da solo e regge 5 Ferite prima di diventare Inerme.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!f57ed906342c8784.5852362f4abec7e6"
+    },
+    {
+      "_id": "ed2c509f95cb5f2c",
+      "flags": {},
+      "name": "Ricca",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Inizia ogni sessione con Ricchezza 3.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!f57ed906342c8784.ed2c509f95cb5f2c"
+    },
+    {
+      "_id": "74fb4cb5e3e5ea9e",
+      "flags": {},
+      "name": "Scuola di Maniere",
+      "type": "advantage",
+      "system": {
+        "description": "<p>+1 al risultato di tutti i dadi nei Rischi di Convincere, Intimidire e Allettare.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!f57ed906342c8784.74fb4cb5e3e5ea9e"
+    },
+    {
+      "_id": "51276d4739719276",
+      "flags": {},
+      "name": "Amichevole",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>La Strada.</em> Attivando questa Virtù quando il Malvagio incontra un personaggio per la prima volta, anche un Eroe, questi lo tratterà amichevolmente per una Scena.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!f57ed906342c8784.51276d4739719276"
+    },
+    {
+      "_id": "d01015c7b3d03a68",
+      "flags": {},
+      "name": "Leale",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>La Guerra.</em> Il Malvagio riceve un Punto Pericolo quando torna indietro per aiutare un compagno caduto o si rifiuta di abbandonare un ferito.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!f57ed906342c8784.d01015c7b3d03a68"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!f57ed906342c8784"
+}

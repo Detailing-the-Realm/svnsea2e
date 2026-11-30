@@ -1,0 +1,269 @@
+{
+  "_id": "a8e8c0cb21bb4a04",
+  "name": "Kassidy Minihan",
+  "type": "hero",
+  "system": {
+    "nation": "inismore",
+    "traits": {
+      "brawn": {
+        "value": 2
+      },
+      "finesse": {
+        "value": 3
+      },
+      "resolve": {
+        "value": 2
+      },
+      "wits": {
+        "value": 2
+      },
+      "panache": {
+        "value": 4
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 0
+      },
+      "intimidate": {
+        "value": 0
+      },
+      "warfare": {
+        "value": 0
+      },
+      "scholarship": {
+        "value": 0
+      },
+      "athletics": {
+        "value": 2
+      },
+      "aim": {
+        "value": 1
+      },
+      "ride": {
+        "value": 2
+      },
+      "weaponry": {
+        "value": 0
+      },
+      "convince": {
+        "value": 3
+      },
+      "hide": {
+        "value": 2
+      },
+      "empathy": {
+        "value": 3
+      },
+      "sailing": {
+        "value": 0
+      },
+      "perform": {
+        "value": 2
+      },
+      "notice": {
+        "value": 3
+      },
+      "theft": {
+        "value": 2
+      },
+      "brawl": {
+        "value": 0
+      }
+    },
+    "concept": "<blockquote><p>“Tutti possono essere eroi, specialmente ad Avalon!”</p></blockquote>\n<p><strong>Tipologia:</strong> Eroi Ingannatori</p>\n<h3>Obiettivi</h3>\n<h3>Storia</h3>\n<p>Calmare le fate dopo l’incidente con gli eiseniani.</p>\n<p>Da quando ha memoria, a Kassidy Minihan non è mai stato permesso di lasciare la propria casa, per paura che si perdesse inseguendo una persona che non esisteva. Sua madre, una semplice sarta nel piccolo paese di Collen, era terribilmente spaventata all'idea che il figlio fosse matto e facesse del male a se stesso o agli altri.</p>\n<p>Kassidy è giunto a Hallibury appena in tempo per impedire una guerra totale tra fate e umani. Tuttavia, con i mercenari eiseniani che ancora depredano la regione e molestano il piccolo popolo per ottenere denaro con cui riparare le loro imbarcazioni, è solo questione di tempo prima che i Sidhe rispondano. Impedirlo dipende solo da lui.</p>\n<p>Kassidy non era matto, stava solo conversando con i suoi amici fatati. Era stato toccato, sin dalla nascita, dalle potenti creature che vivono accanto alla popolazione di Avalon. Tentò di calmare sua madre e spiegarle che i suoi amici non volevano far male a nessuno, ma lei insistette a tenerlo rinchiuso e lontano da ogni contatto umano. Perciò Kassidy trascorreva le sue giornate a parlare con i suoi amici “immaginari”, ascoltando i loro racconti di eroi e creature fantastiche. Desiderava, sopra ogni altra cosa, essere l'eroe di una di queste storie.</p>\n<h3>Scoprire dove si era diretto il padre prima che lui nascesse.</h3>\n<p>Kassidy non ha mai conosciuto suo padre e si è sempre chiesto cosa gli fosse accaduto. L'unico indizio lasciatogli in eredità è un anello d'argento con una pietra blu. Oggi Kassidy è alla ricerca del padre, nella speranza che l'uomo sappia qualcosa sul suo misterioso legame con le fate.</p>\n<p>Quando Kassidy aveva 16 anni, la madre si ammalò. Lo fece avvicinare al suo capezzale, gli chiese perdono per averlo rinchiuso e gli fece promettere che, dopo la sua morte, sarebbe partito per vedere il mondo e cercare la felicità. Kassidy glielo promise e le rimase accanto fino all'ultimo, poi fece fagotto e partì. Un'anima innocente pronta a esplorare orizzonti gloriosi.</p>\n<h3>Seguire le fate fino alla perduta corona di Inismore.</h3>\n<p>L'aiuto prestato alle fate presso Hallibury ha dato a Kassidy il primo indizio sul luogo dove riposa la corona perduta di Inismore: una scia di farfalle blu lo condurrà laggiù. Kassidy sa che la corona è più che un semplice tesoro e non si fermerà finché non l'avrà ritrovata per il bene del regno.</p>\n<p>Ovviamente, appena fu sulla strada Kassidy scoprì che non tutto ad Avalon era bello e maestoso. In molti luoghi le fate, un tempo venerate, venivano derise, erano oggetto di malignità e maltrattamenti. C'erano persone bisognose di aiuto e altre che abusavano degli indifesi. Con lo sguardo ancora puro, Kassidy si diresse dove poteva fare del bene.</p>\n<h3>Giocare Kassidy Minihan</h3>\n<p>Kassidy Minihan è un'anima davvero innocente, un bel giovane con gli occhi pieni di meraviglia, il sorriso facile e nessuna presunzione. Ama tutto ciò che è nuovo e si butta in ogni esperienza inedita con passione, che sia una lunga camminata o un duro lavoro. Prova ogni emozione con enorme intensità ed esprime i suoi sentimenti apertamente, senza alcun velo. Ama parlare e lo fa con fervore, gesticolando e con un sorriso da un orecchio all'altro. Quando tratta con le fate, Kassidy si comporta in modo trascendente e quasi inumano, ma ritorna con facilità al suo umore normale. Sembra confuso da quanto le persone siano intimorite delle fate e, durante i confronti, è altruista, coraggioso e più sicuro di sé di quanto dovrebbe essere.</p>\n<p>Giunse alla cittadina di Hallibury, nel nord di Inismore, sotto assedio da parte di mercenari eiseniani. Rimasti bloccati sulle isole senza un soldo, questi soldati avevano deciso di sfruttare le fate per guadagnare il denaro necessario per tornare in patria. Per tutta risposta, le fate avevano minacciato di far ricadere la loro vendetta su tutta la popolazione di Hallibury. Kassidy si fece avanti per negoziare una tregua. Durante le trattative, le fate si lasciarono sfuggire un segreto: sapevano della corona perduta di Inismore. Per Kassidy è tempo di diventare l'eroe che ha sempre sognato.</p>"
+  },
+  "folder": "7c44a7e2eaa53f71",
+  "items": [
+    {
+      "_id": "af505056e284370d",
+      "flags": {},
+      "name": "Bevitore Emerito",
+      "type": "advantage",
+      "system": {
+        "description": "<p>L'alcol non penalizza mai l'Eroe, qualunque quantità ne beva.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!a8e8c0cb21bb4a04.af505056e284370d"
+    },
+    {
+      "_id": "040fdbf40ac83379",
+      "flags": {},
+      "name": "Cameratismo",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Quando spende un Punto Eroe per aiutare un alleato, questi riceve 4 dadi invece di 3. Costa 2 per i Montaigne.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": 2,
+          "reducedFor": [
+            "montaigne"
+          ]
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!a8e8c0cb21bb4a04.040fdbf40ac83379"
+    },
+    {
+      "_id": "3371073a60db1eea",
+      "flags": {},
+      "name": "Lavorare sui Tetti",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trova un accesso a un edificio o area sorvegliata, portando con sé al massimo un altro personaggio.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!a8e8c0cb21bb4a04.3371073a60db1eea"
+    },
+    {
+      "_id": "e8c3f7cf4bb2ac23",
+      "flags": {},
+      "name": "Mercanteggiare",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe ottiene un affare, uno sconto ragionevole o la fiducia di un interlocutore. Costa 1 per chi proviene dalle Isole Incantate.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": 1,
+          "reducedFor": [
+            "avalon",
+            "inismore",
+            "highland"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!a8e8c0cb21bb4a04.e8c3f7cf4bb2ac23"
+    },
+    {
+      "_id": "57caf2a08e46405f",
+      "flags": {},
+      "name": "Riflessi Rapidi: Notare",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelta un'Abilità, quando la usa calcola l'iniziativa come se avesse un Incremento in più. Acquistabile più volte per Abilità diverse.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!a8e8c0cb21bb4a04.57caf2a08e46405f"
+    },
+    {
+      "_id": "696e8148d8730a20",
+      "flags": {},
+      "name": "Stregoneria: Cavaliere di Avalon 1",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Dà accesso alla Stregoneria della propria Nazione (vedi cap. 5). Può essere preso più volte per ottenere o potenziare capacità; dopo la creazione si acquisisce solo tramite una Storia. Molti Background lo elencano due volte di proposito.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!a8e8c0cb21bb4a04.696e8148d8730a20"
+    },
+    {
+      "_id": "32e615200889467d",
+      "flags": {},
+      "name": "Virtuoso: Flauto di pan",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelta una forma d'arte, ottiene 1 Dado Bonus nei Rischi di Esibirsi che la riguardano.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!a8e8c0cb21bb4a04.32e615200889467d"
+    },
+    {
+      "_id": "ad8dfcd4fc82e6d4",
+      "flags": {},
+      "name": "Amichevole",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>La Strada.</em> Attivando questa Virtù quando l’Eroe incontra un personaggio per la prima volta, anche un Malvagio, questi lo tratterà amichevolmente per una Scena.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!a8e8c0cb21bb4a04.ad8dfcd4fc82e6d4"
+    },
+    {
+      "_id": "c0c0e886b22a2f8b",
+      "flags": {},
+      "name": "Fiducioso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Diavolo.</em> L’Eroe riceve un Punto Eroe quando accetta incondizionatamente una menzogna o un accordo palesemente truccato.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!a8e8c0cb21bb4a04.c0c0e886b22a2f8b"
+    },
+    {
+      "_id": "0445851b78756e70",
+      "flags": {},
+      "name": "Bardo",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che risolve un problema seguendo l’esempio di una Leggenda.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!a8e8c0cb21bb4a04.0445851b78756e70"
+    },
+    {
+      "_id": "99e8c1e98395ab47",
+      "flags": {},
+      "name": "Esploratore",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che posa lo sguardo su una vista che pochi o nessuno a Théah hanno mai potuto godere.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!a8e8c0cb21bb4a04.99e8c1e98395ab47"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!a8e8c0cb21bb4a04"
+}

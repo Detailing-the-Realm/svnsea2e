@@ -8,7 +8,7 @@ import { test, expect } from '@playwright/test';
 
 const MANIFEST = 'packs-private/system.private.json';
 const APPROVED = {
-  Actor: ['hero', 'monster', 'villain'], // villain: the Eroi & Malvagi pack (tools/import-eroi-malvagi.mjs)
+  Actor: ['hero', 'monster'],
   Item: ['advantage', 'background', 'duelstyle', 'secretsociety'],
 };
 const TEMP_FLAG = { svnsea2e: { e2e: true } };

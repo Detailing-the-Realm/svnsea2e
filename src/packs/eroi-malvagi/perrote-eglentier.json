@@ -1,0 +1,124 @@
+{
+  "_id": "fde22510ec86edad",
+  "name": "Perrote Églentier",
+  "type": "villain",
+  "system": {
+    "nation": "montaigne",
+    "traits": {
+      "strength": {
+        "value": 8
+      },
+      "influence": {
+        "value": 2
+      }
+    },
+    "servants": "Lo spettro all’interno di Perrote lo costringe a vivere isolato da tutti.",
+    "concept": "<blockquote><p>“Troppe schegge per contarle e troppo tardi per tornare indietro…”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Furie Inarrestabili</p>\n<h3>Storia</h3>\n<p>Perrote è figlio di Damien e Phillipa Églentier, intrattenitori che viaggiavano per Montaigne esibendosi di fronte alla più alta nobiltà. Gli Églentier erano grandi esperti nel creare fantasmi degli specchi, intrappolando le anime dei defunti nel momento del trapasso mediante la magia Porté.</p>\n<p>Questo serraglio veniva poi esposto durante le feste della nobiltà. Per anni Perrote non capì davvero quale fosse la professione dei genitori, finché il suo potere magico non si manifestò e venne introdotto all'azienda di famiglia.</p>\n<p>Perrote era un ragazzo discreto ed educato, che non desiderava altro che diventare pittore. Cadde in una depressione tanto profonda che Phillipa, preoccupata per la sua salute, convinse il marito a inviarlo dallo zio per un po'. Perrote crebbe nel piccolo appartamento sopra la sartoria di zio Bertrane a Prevoye e vi sarebbe rimasto se sua madre non si fosse ammalata quando lui aveva appena 20 anni. Corse a Charouse</p>\n<p>per aiutare il padre al capezzale. Tentò persino di usare le sue deboli facoltà Porté per aiutare la madre, marchiando tutti i parenti, nella speranza di poter trasferirle un po' della loro salute.</p>\n<p>Damien, bisognoso di soldi per le medicine, accettò di affittare i suoi specchi per una festa, nonostante la moglie fosse indisposta. Durante l'evento Perrote, esausto, sentì una voce provenire da un angolo della lussuosa sala e trovò uno specchio decorato d'argento. Al suo interno vi era lo spettro di un uomo con un abito da medico della peste, completo di maschera, e con la gola squarciata. Il fantasma disse a Perrote che poteva aiutare Phillipa, se lo avesse liberato.</p>\n<p>Il giovane cercò di resistere, ma la preoccupazione per madre ebbe la meglio. Damien e gli ospiti udirono un terribile fracasso e, corsi nella sala, trovarono Perrote in piedi di fronte allo specchio infranto, con il corpo che si muoveva come un burattino. Afferrata una scheggia di vetro, Perrote aggredì il padre. Il vecchio usò la sua magia per difendersi dal figlio posseduto e alla fine Perrote fuggi invocando aiuto.</p>\n<p>Oggi il corpo posseduto di Perrote è ancora libero e continua a uccidere per tutta la capitale, intrappolando le anime delle vittime all'interno di un unico specchio. Sulla scena di ogni brutale omicidio scrive con il sangue “J'accuse”, un indizio sulla sua vera identità. Il reale significato di queste parole è ignoto persino a Perrote. Quando si trova alle strette, Perrote tenta di implorare aiuto, mentre il suo corpo attacca chiunque stia per scoprire questo segreto. Lo spettro controlla il corpo, ma non la bocca, perciò l'ha cucita.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Rubare il sangue di uno stregone Eroico per conservare la sua forza.</h4>\n<p>Lo spettro ha bisogno di molta magia per sopravvivere. Il sangue di un Eroe potrebbe fortificare la sua presa sul corpo di Perrote. Lo spirito vuole più tempo tra i mortali e se questo significa che un Eroe debba morire dissanguato, così sarà.</p>\n<h4>(3) Uccidere tutti i famigliari di Perrote e poi tagliargli le corde vocali.</h4>\n<p>La famiglia Églentier è alla ricerca di Perrote e lo spettro sa che, se non sarà cauto, lo troveranno e lo libereranno. È il loro legame tramite i Marchi del Porté che mantiene il giovane cosciente e capace di parlare. Lo spirito pianifica di ucciderli tutti e, infine, tagliare le corde vocali di Perrote.</p>\n<h4>(5) Intrappolare le anime delle sue vittime in uno specchio.</h4>\n<p>Uno specchio è stato la prigione dello spettro per decine e decine di anni. Ora vuole mietere quante più anime possibile e intrappolarle allo stesso modo, per creare un coro silente che solo lui possa udire.</p>\n<h3>Qualità Mostruose</h3>\n<p>Perrote ha le Qualità Rapido e Terrificante.</p>\n<h3>Redenzione</h3>\n<p>Perrote è uno schiavo intrappolato nel suo stesso corpo. Non è davvero un Malvagio, ma è posseduto da uno spirito crudele, vendicativo e assetato di sangue. Per salvarlo sarà necessario esorcizzarlo.</p>"
+  },
+  "folder": "7916155f9c5eacf2",
+  "items": [
+    {
+      "_id": "6fda6ea7155cfd5e",
+      "flags": {},
+      "name": "Oggetto Distintivo: Schegge di specchi",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Un oggetto caro all'Eroe. Con Punti Eroe può: recuperarlo dopo averlo perso; ottenere 2 Dadi Bonus quando è coinvolto; usarlo per infliggere o evitare Ferite pari agli Incrementi spesi più il Tratto più alto.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!fde22510ec86edad.6fda6ea7155cfd5e"
+    },
+    {
+      "_id": "2b493ecfb8df9bc1",
+      "flags": {},
+      "name": "Rissoso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Rissa con armi improvvisate.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!fde22510ec86edad.2b493ecfb8df9bc1"
+    },
+    {
+      "_id": "a6e8189af61e9047",
+      "flags": {},
+      "name": "Stregoneria: Porté 1",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Dà accesso alla Stregoneria della propria Nazione (vedi cap. 5). Può essere preso più volte per ottenere o potenziare capacità; dopo la creazione si acquisisce solo tramite una Storia. Molti Background lo elencano due volte di proposito.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!fde22510ec86edad.a6e8189af61e9047"
+    },
+    {
+      "_id": "63d4d0220e888950",
+      "flags": {},
+      "name": "Tratto Leggendario: Grazia",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelto un Tratto, nei Rischi che lo usano tira un dado in meno che conta come un 10 automatico (esplode se i suoi 10 esplodono).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!fde22510ec86edad.63d4d0220e888950"
+    },
+    {
+      "_id": "bfe143b49b30a910",
+      "flags": {},
+      "name": "Scaltro",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Il Matto.</em> Attivando questa Virtù, il Malvagio può sfuggire al pericolo nella Scena in corso. Potrà salvare solo se stesso.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!fde22510ec86edad.bfe143b49b30a910"
+    },
+    {
+      "_id": "92ce3169a6cd2580",
+      "flags": {},
+      "name": "Rancoroso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Ritrovo.</em> Il Malvagio riceve un Punto Pericolo quando si mette nei guai rimanendo ancorato a vecchi rancori e cattivi sentimenti.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!fde22510ec86edad.92ce3169a6cd2580"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!fde22510ec86edad"
+}
