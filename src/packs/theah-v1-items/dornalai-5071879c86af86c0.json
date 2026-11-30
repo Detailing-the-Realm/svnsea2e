@@ -1,0 +1,27 @@
+{
+  "_id": "5071879c86af86c0",
+  "name": "Dornálaí",
+  "type": "background",
+  "folder": "db09b686631ec704",
+  "system": {
+    "description": "<p>“Ehi, sei un bestione. Scommetto che sai fare a pugni, vero?”</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "inismore",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che, dopo uno scontro vinto o perso, si scorda il passato e diventa amico del suo avversario.</p>",
+    "skills": [
+      "athletics",
+      "convince",
+      "intimidate",
+      "notice",
+      "brawl"
+    ],
+    "advantages": [
+      "Bevitore Emerito",
+      "Gancio",
+      "Pugilatore"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!5071879c86af86c0"
+}

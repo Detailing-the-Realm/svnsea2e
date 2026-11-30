@@ -1,0 +1,26 @@
+{
+  "_id": "e4a1aec16a4eb8bc",
+  "name": "Pankkiiri",
+  "type": "background",
+  "folder": "1bb80402fd6988ce",
+  "system": {
+    "description": "<p>Il denaro è un linguaggio e possiede un vasto registro linguistico.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "vesten",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che sfrutta la propria posizione o il proprio denaro per costringere un altro personaggio ad agire in un certo modo e ciò lo mette nei guai.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "scholarship",
+      "aim",
+      "sailing"
+    ],
+    "advantages": [
+      "Mecenate",
+      "Indorare la Pillola"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!e4a1aec16a4eb8bc"
+}

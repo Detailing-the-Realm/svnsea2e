@@ -1,0 +1,26 @@
+{
+  "_id": "42b30eab9383c994",
+  "name": "Evaso dal Passaggio",
+  "type": "background",
+  "folder": "a5677ef5d9954d0d",
+  "system": {
+    "description": "<p>Per un tempo incalcolabile è stato intrappolato nel Passaggio, ma è riuscito a scappare… non che se ne ricordi. In effetti non ricorda nulla della propria vita prima di quel momento… per ora.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "montaigne",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che il suo passato torna a perseguitarlo e ciò gli causa problemi.</p>",
+    "skills": [
+      "tempt",
+      "convince",
+      "empathy",
+      "intimidate",
+      "notice"
+    ],
+    "advantages": [
+      "Approccio Dinamico",
+      "Spirito Valoroso"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!42b30eab9383c994"
+}

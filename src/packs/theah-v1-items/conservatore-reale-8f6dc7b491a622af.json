@@ -1,0 +1,26 @@
+{
+  "_id": "8f6dc7b491a622af",
+  "name": "Conservatore Reale",
+  "type": "background",
+  "folder": "ac40f84b78ec3064",
+  "system": {
+    "description": "<p>Avalon è una terra meravigliosa. La Regina lo ha incaricato di fare in modo che resti tale.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che per preservare una meraviglia naturale si mette nei guai.</p>",
+    "skills": [
+      "athletics",
+      "empathy",
+      "scholarship",
+      "aim",
+      "notice"
+    ],
+    "advantages": [
+      "Cecchino",
+      "Disciplina di Fuoco",
+      "Senso dell'Orientamento"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!8f6dc7b491a622af"
+}

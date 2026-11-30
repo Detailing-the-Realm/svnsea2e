@@ -1,0 +1,22 @@
+{
+  "_id": "fa5ff19c613ea023",
+  "name": "Hrungnir",
+  "type": "background",
+  "folder": "1bb80402fd6988ce",
+  "system": {
+    "description": "<p>Non occorre una spada per essere pericolosi.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "vesten",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che qualcuno lo sottovaluta per la mancanza di un’arma e questo pregiudizio viene trasformato in un vantaggio.</p>",
+    "skills": [
+      "athletics",
+      "intimidate",
+      "hide",
+      "notice",
+      "brawl"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!fa5ff19c613ea023"
+}

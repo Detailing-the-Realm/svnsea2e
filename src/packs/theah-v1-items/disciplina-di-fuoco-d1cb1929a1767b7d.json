@@ -1,0 +1,16 @@
+{
+  "_id": "d1cb1929a1767b7d",
+  "name": "Disciplina di Fuoco",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>L’Eroe deve avere il Vantaggio Cecchino. Quando compie un Rischio di Mira usando un moschetto, un arco lungo o una balestra, la prima volta che spende Incrementi per infliggere Ferite può spendere anche un Punto Eroe per causare una Ferita Drammatica aggiuntiva. La vittima dovrà essere inconsapevole della presenza dell’Eroe. L’Eroe non può utilizzare nuovamente questo Vantaggio prima della fine della Scena.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 1
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!d1cb1929a1767b7d"
+}

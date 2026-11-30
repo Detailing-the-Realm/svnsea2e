@@ -1,0 +1,16 @@
+{
+  "_id": "e2957f6820af515c",
+  "name": "Turbine d’Acciaio",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>L’Eroe deve avere il Vantaggio Schermidore. Quando compie un Rischio di Mischia usando una spada da scherma, una daga, una sciabola o un’altra arma a una mano, può decidere di non lanciare i dadi all’Inizio del Round e, invece, dimezzare (arrotondando per difetto) la Forza di tutte le Squadre di Sgherri presenti in Scena.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 1
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!e2957f6820af515c"
+}

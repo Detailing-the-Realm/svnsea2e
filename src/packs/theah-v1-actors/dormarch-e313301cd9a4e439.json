@@ -1,0 +1,33 @@
+{
+  "_id": "e313301cd9a4e439",
+  "name": "Dormarch",
+  "type": "monster",
+  "folder": "e1ab600e6d80946d",
+  "system": {
+    "nation": "avalon",
+    "concept": "<p>Ogni cacciatore ha bisogno di un buon cane: la combinazione di fiuto canino e astuzia umana è essenziale per la caccia. Un Dormarch incarna, letteralmente, questa combinazione in un corpo canino e terrificante: possiede un intelletto umano unito all’agilità di un cane.</p>\n<p>Tutti i loro sensi sono sorprendentemente sviluppati e trascendono i limiti mortali. Sono capaci di seguire le tracce magiche residue dei fæ, proprio come seguirebbero la traccia olfattiva di una preda. Forse è per questo motivo che i Dormach non obbediscono ai mortali: sanno per istinto che i mortali non padroneggiano il potere e si considerano superiori a qualsiasi creatura non magica.</p>\n<p>I Dormach sono creature immensamente potenti. Persino il più piccolo fra loro è alto metà di un cavallo una volta adulto. Hanno musi squadrati con due file di denti (una per strappare, l’altra per masticare), torace ampio e muscoloso e zampe anteriori poderose. La parte posteriore è più snella, con ventre piatto e zampe magre e scattanti. Infine, hanno tre code, simili a serpenti, che sferzano come fruste.</p>\n<h4>La Caccia Selvaggia</h4>\n<p>Occasionalmente, tutti i Dormach lasciano i propri padroni per unirsi alla Caccia Selvaggia, loro sacro diritto e dovere. Secondo le leggende dei fæ tutti i Dormach erano, un tempo, parte della Caccia, ma un autunno, il Cacciatore si innamorò di una bellissima principessa Sidhe. Quando, la primavera successiva, il suo Dormach partorì dei cuccioli, il Cacciatore gliene donò uno come pegno d’amore.</p>\n<p>Da allora è diventato di moda tra i nobili fæ avere un Dormach al proprio fianco come guardiano e protettore. I Dormach sono assolutamente leali al proprio padrone ma, saltuariamente, svaniscono nel cuore della notte per tornare alle proprie radici e cacciare con i loro confraterni. All’alba, il Dormach starà dormendo a casa del suo padrone, come se non se ne fosse mai andato.</p>\n<p>I Dormach variano molto in dimensioni e potenza, ma un tipico esemplare ha Forza 5 e possiede la Qualità Possente.</p>",
+    "traits": {
+      "strength": {
+        "value": 5
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!e313301cd9a4e439",
+  "items": [
+    {
+      "_id": "c851c47b253e474c",
+      "name": "Possente",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo raddoppia le Ferite di un colpo andato a segno.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "mighty"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!e313301cd9a4e439.c851c47b253e474c"
+    }
+  ]
+}

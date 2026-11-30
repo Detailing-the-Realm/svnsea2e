@@ -1,0 +1,33 @@
+{
+  "_id": "ba681b0b2e70e0ec",
+  "name": "Sylkie",
+  "type": "monster",
+  "folder": "e1ab600e6d80946d",
+  "system": {
+    "nation": "avalon",
+    "concept": "<p>Sin dai primordi di Inismore esistono leggende di uomini e donne che vivono in mare sotto forma di foche, capaci di tramutarsi in esseri umani e camminare sulla terra. Molte sono tragedie romantiche: una donna-foca viene presa nelle reti di un pescatore che desidera una moglie, lei lo sposa, ma continua a desiderare il mare; una dama si innamora di un pescatore, solo per scoprire che il primo amore di lui sarà sempre l’oceano. Non esisteva alcuna prova che questi racconti fossero veri, fino al ritorno dei Sidhe. Erano solo vecchie ballate da cantare attorno ad un falò o nelle taverne del porto. Tuttavia, ogni famiglia che vive sul mare, conosce un racconto un po’ troppo particolareggiato per essere solo una leggenda. Con il ritorno delle fate, anche i Sylkie hanno iniziato ad apparire con maggiore frequenza. Ora che buona parte del paese ha accettato i fæ e la magia il rischio di essere perseguitati sembra più remoto, alcuni Sylkie hanno lentamente iniziato a rivelare la propria natura ai loro amati. Altri invece osano spingersi a terra più spesso. Oggi i Sylkie sono una delle razze di fate più conosciute e amate dopo i Sidhe.</p>\n<h4>La Verità</h4>\n<p>Esiste un ampio dibattito su quali siano i reali poteri dei Sylkie. In verità non ne hanno alcuno, eccetto quello di trasformarsi da umano a foca e viceversa. Di solito i Sylkie nascono da un genitore umano e uno fatato. Hanno un’infanzia normale, eccetto una grande curiosità per l’oceano. Non appena fa abbastanza caldo per fare il bagno, un piccolo Sylkie sarà sempre il primo in acqua e l’ultimo a uscirne la sera.</p>\n<p>Prima o poi, il genitore Sylkie deciderà di rinunciare al mare. Consegnerà al figlio il proprio manto da foca, permettendogli di reclamare la sua eredità. Quando non viene indossato, il manto somiglia a una grossa conchiglia. Nella mani di un Sylkie si dispiega e cresce sino a ricoprire il giovane da capo a piedi, tramutandolo in una foca.</p>\n<p>Il genitore insegnerà al figlio come usare il manto e, di solito, occorrono un paio di tentativi perché il procedimento divenga spontaneo. Una volta che questo accade diventa praticamente impossibile allontanare il giovane dal mare e comincerà a creare la propria leggenda, continuando quella del genitore.</p>\n<p>Il potere di un Sylkie dipende completamente dal manto. Per questo viene custodito gelosamente; se fosse rubato, il proprietario non potrebbe più trasformarsi. Il governo di sua maestà sta considerando l’idea di rendere il furto dei manti un crimine, dato che sono essenziali per la sopravvivenza dei Sylkie.</p>\n<p>È raro che i Sylkie si rivelino pericolosi, ma difendono la propria famiglia, vita e manto, quando minacciati. Finché rimane in possesso del proprio manto, un Sylkie è un Mostro con Forza 4 e possiede la Qualità Mutaforma.</p>",
+    "traits": {
+      "strength": {
+        "value": 4
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!ba681b0b2e70e0ec",
+  "items": [
+    {
+      "_id": "e17773f1be7df88b",
+      "name": "Mutaforma",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo assume una forma indistinguibile dall'originale, tranne un dettaglio rivelatore scelto dal GM.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "shapeshifter"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!ba681b0b2e70e0ec.e17773f1be7df88b"
+    }
+  ]
+}

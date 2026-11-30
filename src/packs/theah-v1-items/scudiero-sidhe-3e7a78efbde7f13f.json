@@ -1,0 +1,25 @@
+{
+  "_id": "3e7a78efbde7f13f",
+  "name": "Scudiero Sidhe",
+  "type": "background",
+  "folder": "ac40f84b78ec3064",
+  "system": {
+    "description": "<p>I Sidhe sono tornati ad Avalon. Il suo compito è fare in modo che la transizione sia la più pacifica possibile.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "quirk": "<p>Ottiene un Punto Eroe quando si mette in pericolo per mediare tra umani e Sidhe, imparando, nel processo, a comprendere meglio entrambi.</p>",
+    "skills": [
+      "ride",
+      "convince",
+      "empathy",
+      "scholarship",
+      "weaponry"
+    ],
+    "advantages": [
+      "Un Semplice Malinteso",
+      "Stregoneria"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!3e7a78efbde7f13f"
+}

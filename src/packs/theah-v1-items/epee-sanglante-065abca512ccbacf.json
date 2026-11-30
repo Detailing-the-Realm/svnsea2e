@@ -1,0 +1,26 @@
+{
+  "_id": "065abca512ccbacf",
+  "name": "Épée Sanglante",
+  "type": "background",
+  "folder": "a5677ef5d9954d0d",
+  "system": {
+    "description": "<p>Apprendere l’arte della spada e del sangue conferisce il titolo di <em>épée sanglante</em>, oltre all’ammirazione a al terrore dei propri pari.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "montaigne",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che sfrutta il timore che gli altri hanno delle sue capacità per evitare uno scontro, a prescindere che questi pregiudizi siano corretti o no.</p>",
+    "skills": [
+      "athletics",
+      "intimidate",
+      "scholarship",
+      "weaponry",
+      "notice"
+    ],
+    "advantages": [
+      "Sala d'Armi",
+      "Stregoneria"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!065abca512ccbacf"
+}

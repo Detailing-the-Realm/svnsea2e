@@ -1,0 +1,26 @@
+{
+  "_id": "094ad92e956fd571",
+  "name": "La Souris du Marché",
+  "type": "background",
+  "folder": "a5677ef5d9954d0d",
+  "system": {
+    "description": "<p>Conosce le strade come il palmo della sua mano.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "montaigne",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che decide di condividere i frutti delle proprie malefatte con chi ne ha più bisogno di lui.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "scholarship",
+      "hide",
+      "notice"
+    ],
+    "advantages": [
+      "Mano Lesta",
+      "Questa È la Mia Città"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!094ad92e956fd571"
+}

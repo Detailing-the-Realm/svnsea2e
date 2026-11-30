@@ -368,8 +368,8 @@ export function toSources(pack, docType, entries) {
   return [...folders.values(), ...out];
 }
 
-function writePack(pack, docs) {
-  const dir = path.join(SRC, pack);
+function writePack(pack, docs, root = SRC) {
+  const dir = path.join(root, pack);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const seen = new Set();
@@ -384,8 +384,8 @@ function writePack(pack, docs) {
 /** The non-text fields of a system object, for the report (HTML fields hold book text: never printed). */
 const mechanics = (sys) => Object.fromEntries(Object.entries(sys).filter(([, v]) => !(typeof v === 'string' && v.includes('<'))));
 
-function generate(bookDir, id, label, sample) {
-  if (!bookDir || !id || !label) throw new Error('usage: generate <bookDir> --id <volume-id> --label "<label>" [--sample]');
+function generate(bookDir, id, label, sample, publish) {
+  if (!bookDir || !id || !label) throw new Error('usage: generate <bookDir> --id <volume-id> --label "<label>" [--sample] [--public]');
   const { docs, skipped } = extract(bookDir, label);
   if (sample) {
     docs.actors = docs.actors.filter((d) => d.folder === 'Avalon').slice(0, 1);
@@ -396,16 +396,21 @@ function generate(bookDir, id, label, sample) {
     { name: `${id}-items`, label: `${label} — Oggetti`, type: 'Item', docs: docs.items },
   ];
 
-  fs.mkdirSync(ROOT, { recursive: true });
-  const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : { packs: [], packFolders: [] };
-  for (const p of packs) {
-    writePack(p.name, toSources(p.name, p.type, p.docs));
-    manifest.packs = manifest.packs.filter((x) => x.name !== p.name);
-    manifest.packs.push({ name: p.name, label: p.label, path: `packs-private/${p.name}`, type: p.type, system: 'svnsea2e', ownership: { PLAYER: 'NONE', ASSISTANT: 'OWNER' } });
+  if (publish) {
+    // Published packs: sources in src/packs (versioned, compiled by tools/packs.mjs), declared in public/system.json.
+    for (const p of packs) writePack(p.name, toSources(p.name, p.type, p.docs), 'src/packs');
+  } else {
+    fs.mkdirSync(ROOT, { recursive: true });
+    const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : { packs: [], packFolders: [] };
+    for (const p of packs) {
+      writePack(p.name, toSources(p.name, p.type, p.docs));
+      manifest.packs = manifest.packs.filter((x) => x.name !== p.name);
+      manifest.packs.push({ name: p.name, label: p.label, path: `packs-private/${p.name}`, type: p.type, system: 'svnsea2e', ownership: { PLAYER: 'NONE', ASSISTANT: 'OWNER' } });
+    }
+    manifest.packFolders = manifest.packFolders.filter((f) => f.name !== label);
+    manifest.packFolders.push({ name: label, sorting: 'm', packs: packs.map((p) => p.name) });
+    fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
   }
-  manifest.packFolders = manifest.packFolders.filter((f) => f.name !== label);
-  manifest.packFolders.push({ name: label, sorting: 'm', packs: packs.map((p) => p.name) });
-  fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
 
   // Names, types and numbers only: no book text in the console.
   for (const p of packs) {
@@ -449,7 +454,7 @@ async function build() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, bookDir] = process.argv.slice(2);
   const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
-  if (mode === 'generate') generate(bookDir, arg('--id'), arg('--label'), process.argv.includes('--sample'));
+  if (mode === 'generate') generate(bookDir, arg('--id'), arg('--label'), process.argv.includes('--sample'), process.argv.includes('--public'));
   else if (mode === 'build') await build();
   else throw new Error('usage: node tools/private-packs.mjs generate|build');
 }

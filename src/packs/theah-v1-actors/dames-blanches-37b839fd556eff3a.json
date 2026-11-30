@@ -1,0 +1,33 @@
+{
+  "_id": "37b839fd556eff3a",
+  "name": "Dames Blanches",
+  "type": "monster",
+  "folder": "8bc32a87bd104aa2",
+  "system": {
+    "nation": "montaigne",
+    "concept": "<p>Attraversare le montagne è già molto arduo, ma i racconti di strani avvistamenti rendono ancora più terrificanti i picchi di Les Sommets Blancs e di Monte Doré: quando le tempeste di neve colpiscono sembra che i fiocchi di neve si riuniscano a formare le figure delle Dames Blanches, le Dame Bianche. Queste silhouette cantano e ballano, invitando i viaggiatori a unirsi alla festa. Può sembrare una trappola ma, in realtà, ballare con una delle Dame è un modo sicuro per sopravvivere alla tempesta, mentre negarsi vorrà dire perdere la via nella neve fresca.</p>\n<p>Le descrizioni delle Dames Blanches variano molto. Secondo alcuni appaiono come donne umane con abiti candidi come la neve, secondo altri sono ombre appena percepibili delineate dal turbinio dei fiocchi di neve. Le loro voci, però, sono sempre descritte come un sussurro nel vento, che pare arrivare da ogni direzione, invitando viaggiatori a danzare.</p>\n<p>Anche quando il tempo è bello un viaggiatore può invocare l’aiuto delle Dame offrendo un oggetto in dono prima di addormentarsi. Di solito queste offerte sono fazzoletti di seta o lino, ventagli di pizzo, guanti e nastri per capelli. Dopo una notte nella neve, l’oggetto svanirà e all’alba una serie di impronte indicherà la via per il sentiero perduto.</p>\n<p>A volte, i viaggiatori non riescono a superare i monti e, si dice, che si siano uniti alle Dames Blanches nell’eterna danza gioiosa nel cuore della tempesta.</p>\n<h4>La Verità</h4>\n<p>C’è una grande magia nel picco di Monte Doré e le Dames Blanches sono nate dall’unione della neve e di questo potere. Prendono vita grazie all’energia presente nelle tempeste, formandosi dai vortici di fiocchi causati dal vento. La magia delle montagne fluisce naturalmente lungo i sentieri più trafficati, permettendo alle Dame di condurre i viaggiatori alla salvezza.</p>\n<p>Le Dames Blanches aiutano solo chi piace loro, solitamente chi ha lasciato un bel dono o ha dimostrato di essere d’animo sincero. Gettare un regalo oltre il ciglio di un precipizio è un potente richiamo e le Dame accettano queste offerte conducendo il donatore al sicuro oltre i passi montani. Lasciare invece un</p>\n<p>tributo lungo un sentiero durante la notte potrebbe spingerle a ripulirlo dalla neve, ma si tratta di una pratica meno sicura e consolidata.</p>\n<p>Le Dames Blanches sono molto varie in termini di potere ma, di solito, sono Mostri con Forza 4 e la Qualità Elementale.</p>",
+    "traits": {
+      "strength": {
+        "value": 4
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!37b839fd556eff3a",
+  "items": [
+    {
+      "_id": "360eb7098e60f7ed",
+      "name": "Elementale",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Il GM sceglie un elemento: usandolo o esposto a esso il Malvagio tira 5 Dadi Bonus, la Squadra infligge Ferite doppie. Ignora le Ferite causate dal proprio elemento.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "elemental"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!37b839fd556eff3a.360eb7098e60f7ed"
+    }
+  ]
+}

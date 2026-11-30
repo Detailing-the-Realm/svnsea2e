@@ -1,0 +1,26 @@
+{
+  "_id": "7ade341be1632af5",
+  "name": "La Voix des Sans-Voix",
+  "type": "background",
+  "folder": "a5677ef5d9954d0d",
+  "system": {
+    "description": "<p>Parla per coloro che non hanno voce, perché troppo deboli o spaventati.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "montaigne",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che rifiuta una soluzione che gli darebbe un vantaggio personale, ma risulterebbe dannosa per coloro che rappresenta.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "intimidate",
+      "scholarship",
+      "notice"
+    ],
+    "advantages": [
+      "Fama",
+      "Requisitoria Feroce"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!7ade341be1632af5"
+}

@@ -1,0 +1,14 @@
+{
+  "_id": "857608456b53b052",
+  "name": "Siqueira",
+  "type": "duelstyle",
+  "folder": "aec9c276edcff3cb",
+  "system": {
+    "description": "<p>Un torero addestrato alla Siqueira è abile nel controllare con delicatezza l’animale durante la danza. Alcuni sostengono che lo stile sia nato dalle tecniche usate dai pastori per difendersi da lupi e banditi. Usando una <em>vara</em>, il duellante controlla il proprio avversario: prima tenta di farlo infuriare, dandogli colpetti o insultandolo; una volta provocato, lo spingerà a caricare. In risposta a questo attacco il duellante si sposterà di lato, colpendo il fianco dell’avversario, allontanandosi rapidamente. Lo scopo è tenere l’avversario il più lontano possibile e spingerlo a fare la prima mossa per controllare l’esito del duello.</p>",
+    "bonus": "<p><strong>Tomar al Toro Por las Astas</strong></p>\n<p>Quando il personaggio impugna un bastone o un randello può eseguire una Manovra speciale chiamata Tomar al Toro Por las Astas (Prendere il Toro per le Corna). Questa permette di Mettere Pressione al proprio avversario, che dovrà spendere 2 Incrementi invece di 1 per compiere qualsiasi Azione diversa dall’attaccare (ossia causare Ferite con ogni mezzo disponibile). Se l’avversario attacca, il duellante infligge un numero di Ferite pari al proprio grado di Grazia. Questa Manovra può essere eseguita solo una volta per Round.</p>",
+    "infosource": "Nazioni di Théah vol. 1"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!857608456b53b052"
+}

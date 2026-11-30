@@ -1,0 +1,62 @@
+{
+  "_id": "673c441ea5c35bc3",
+  "name": "Il Cacciatore",
+  "type": "monster",
+  "folder": "344d2812cc97931d",
+  "system": {
+    "nation": "vesten",
+    "concept": "<p>Il Cacciatore appare solo tra mezzogiorno e mezzanotte in condizioni di scarsa visibilità. Come i suoi cani e il suo cavallo, nessuno lo vede mai, ma sente solo il suono del suo passaggio mentre cavalca verso ovest… sempre verso ovest.</p>\n<h4>Leggenda</h4>\n<p>Nessuno conosce la vicenda del Cacciatore, ma tutti sanno che appare cavalcando come un fulmine attraverso la landa, seguito da una muta di cani, mentre fa risuonare il corno. È, paradossalmente, tanto indimenticabile quanto misterioso. L’unico “fatto” su cui il folklore concorda è che dia la caccia al sole, ma le ragioni sono diverse quanto le descrizioni del Cacciatore stesso. Dicono che sia alla ricerca di un amore perduto, della sua famiglia, della vita, della ricchezza, di chi intende far del male al prossimo, di coloro che si trovano nei guai o di coloro che non mostrano il giusto rispetto agli Jotun. Alcuni sostengono che sia un lupo, altri un uomo, altri ancora una donna. Nessuno ha alcuna certezza, ma ogni città della Nazione ha la propria versione di questa leggenda.</p>\n<h4>Apparizione</h4>\n<p>C’è sempre qualcosa che nasconde il Cacciatore, il suo cavallo e i suoi cani: che sia nebbia, neve o l’oscurità della notte. La Caccia è fiuto e suono, brivido per l’imminente azione. Prima si ode l’ululato di un segugio solitario, a cui fa eco un coro di zoccoli tonanti, quindi un soffocante senso di terrore e il desiderio irrefrenabile di fuggire, man mano che la Caccia si avvicina. I Vesten sostengono che chi ode il Cacciatore non debba fuggire, altrimenti scomparirà per sempre e le sue urla riecheggeranno nel cielo. È necessario restare immobili e silenziosi finché la Caccia non sarà passata come una folata di vento gelido che scompiglia i capelli.</p>\n<p>Il Cacciatore è un Malvagio Mostruoso con Forza 5, Influenza 6 e le Qualità Terrificante, Rapido ed Evanescente. Comanda numerose Squadre di Mostri con Forza 4 e le Qualità Inarrestabile ed Evanescente.</p>",
+    "traits": {
+      "strength": {
+        "value": 5
+      },
+      "influence": {
+        "value": 6
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!673c441ea5c35bc3",
+  "items": [
+    {
+      "_id": "71e58c426cae0185",
+      "name": "Terrificante",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Ha Paura 1, più 1 ogni 5 punti di Forza; con 1 Punto Pericolo la Paura raddoppia per un Round. Ogni Rischio contro di lui perde 1 dado per Grado di Paura.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "terrifying"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!673c441ea5c35bc3.71e58c426cae0185"
+    },
+    {
+      "_id": "2b46dc36d8e0f6d3",
+      "name": "Rapido",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo agisce subito, ignorando l'ordine di iniziativa.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "swift"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!673c441ea5c35bc3.2b46dc36d8e0f6d3"
+    },
+    {
+      "_id": "04bb30bfef45035c",
+      "name": "Evanescente",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Seguirne le tracce costa 2 Incrementi invece di 1.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "ethereal"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!673c441ea5c35bc3.04bb30bfef45035c"
+    }
+  ]
+}

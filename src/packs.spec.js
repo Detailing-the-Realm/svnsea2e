@@ -43,6 +43,7 @@ const MODELS = {
   Actor: {
     brute: require('./actor/models/bruteModel').BruteModel,
     hero: require('./actor/models/heroModel').HeroModel,
+    monster: require('./actor/models/monsterModel').MonsterModel,
     villain: require('./actor/models/villainModel').VillainModel,
   },
   // Cards packs hold core Cards documents (deck, pile, hand); their cards carry the system subtypes.

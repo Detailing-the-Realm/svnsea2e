@@ -1,0 +1,16 @@
+{
+  "_id": "93d87a21e0ec3c45",
+  "name": "Duellante Adattabile",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>L’Eroe deve conoscere almeno 2 Stili di Duello. L’Eroe può spendere un Punto Eroe per cambiare lo Stile prescelto nel corso di un Round, purché rispetti i requisiti del nuovo Stile (come le armi). Questo Vantaggio può essere usato una volta per Round.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 2
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!93d87a21e0ec3c45"
+}

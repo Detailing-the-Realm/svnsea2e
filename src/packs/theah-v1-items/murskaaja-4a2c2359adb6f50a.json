@@ -1,0 +1,27 @@
+{
+  "_id": "4a2c2359adb6f50a",
+  "name": "Murskaaja",
+  "type": "background",
+  "folder": "1bb80402fd6988ce",
+  "system": {
+    "description": "<p>Una linea di difesa è forte solo quanto l’anello più debole. È un esperto nel trovarlo e distruggerlo.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "vesten",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che si getta a testa bassa in una situazione pericolosa per cogliere di sorpresa i propri avversari.</p>",
+    "skills": [
+      "warfare",
+      "athletics",
+      "ride",
+      "weaponry",
+      "hide"
+    ],
+    "advantages": [
+      "Mano Pesante",
+      "Senso dell'Orientamento",
+      "Sulla Breccia"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!4a2c2359adb6f50a"
+}

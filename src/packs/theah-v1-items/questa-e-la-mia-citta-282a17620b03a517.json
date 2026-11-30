@@ -1,0 +1,16 @@
+{
+  "_id": "282a17620b03a517",
+  "name": "Questa È la Mia Città",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>Quando si trova in un luogo familiare, l’Eroe può spendere un Punto Eroe per seminare un pedinatore, individuare uno straniero, capire se qualcuno lo segue o trovare una scorciatoia.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 2
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!282a17620b03a517"
+}

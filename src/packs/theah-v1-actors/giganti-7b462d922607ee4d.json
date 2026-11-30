@@ -1,0 +1,33 @@
+{
+  "_id": "7b462d922607ee4d",
+  "name": "Giganti",
+  "type": "monster",
+  "folder": "344d2812cc97931d",
+  "system": {
+    "nation": "vesten",
+    "concept": "<p>I Giganti – detti anche Jotun, da non confondere però con i miti viventi che si manifestano in tutta</p>\n<p>Vestenmennavenjar – sono creature umanoidi che superano da 3 a 6 m il più alto Vesten e divorano le persone come passatempo. Questi antichi figli del Padre di Tutti vivono tra i picchi innevati nutrendosi della carne e delle ossa degli umani. I giganti devono restare in queste regioni gelide, per evitare che i loro corpi di ghiaccio si squaglino. Possono sopravvivere per anni senza mangiare, ma questo li rende violenti e imprevedibili. Chi riesce a convincere un gigante a nutrirsi di altra carne e a concedergli udienza potrà apprendere antichi rituali, ma si tratta di un azzardo. Un viaggiatore che attraversi le montagne in inverno farà bene portare con sé molta carne e a lasciarla fuori dal campo di notte, affinché i giganti possano nutrirsene. I più sfortunati vengono divorati con tutto l’equipaggiamento e di loro non resta alcuna traccia.</p>\n<h4>La Verità</h4>\n<p>La confusione sui nomi nasce da alcuni racconti su questi leggendari cannibali. “Jotun” è una parola che indica tutto ciò che è incredibile e dunque gli spiriti leggendari rientrano in tale descrizione. Non a caso nelle remote regioni montuose gli spiriti sono detti “Vættir”, per non confonderli con i giganti. Come per molti altri miti Vesten, i giganti sono sia realtà che leggenda. L’idea che siano figli del Padre di Tutti è pura fantasia, i giganti sono un tipo di Vættir, un mito vivente nato dalla magia di Vestenmennavenjar e dalle superstizioni degli abitanti.</p>\n<p>Viaggiare d’inverno è pericoloso, persino per i più esperti, e accade che alcuni scompaiano sui monti. Quando arriva il disgelo, gli abitanti della zona troveranno i resti, parzialmente divorati, di un grosso animale e, convinti si tratti di una persona, danno la colpa ai giganti. Con il passare del tempo, la leggenda si è arricchita: sono state inventate storie sulle origini degli Jotun e il mito ha preso forma. Il più alto picco vicino alla Banchisa del Padre di Tutti è chiamato Jotun Fjell ed è qui che dimorano i giganti. Non sono onnipotenti come sostengono i racconti, ma sono violenti e nati dalla paura e, dunque, agiscono di conseguenza. I resoconti sui loro poteri sono esagerati e solo la magia intrinseca di Vestenmennavenjar è loro alleata.</p>\n<p>Un gigante ha Forza 7 e le Qualità Elementale (ghiaccio) e Poderoso.</p>",
+    "traits": {
+      "strength": {
+        "value": 7
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!7b462d922607ee4d",
+  "items": [
+    {
+      "_id": "8467969fa3d4f5f7",
+      "name": "Elementale",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Il GM sceglie un elemento: usandolo o esposto a esso il Malvagio tira 5 Dadi Bonus, la Squadra infligge Ferite doppie. Ignora le Ferite causate dal proprio elemento.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "elemental"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!7b462d922607ee4d.8467969fa3d4f5f7"
+    }
+  ]
+}

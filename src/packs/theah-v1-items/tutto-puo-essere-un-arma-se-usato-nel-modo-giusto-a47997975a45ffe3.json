@@ -1,0 +1,16 @@
+{
+  "_id": "a47997975a45ffe3",
+  "name": "Tutto Puo’ Essere un’Arma se Usato nel Modo Giusto",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>L’Eroe deve avere il Vantaggio Rissoso. Quando compie un Rischio di Rissa per combattere con un’arma improvvisata (un tavolo, uno sgabello, un’asse di legno, un bastone da passeggio, ecc.) e spende un Incremento per causare Ferite può decidere che l’arma si rompa. In questo modo le Ferite inflitte non possono essere prevenute in alcun modo. L’Eroe non può utilizzare nuovamente questo Vantaggio prima della fine della Scena, a meno di spendere un Punto Eroe per procurarsi una nuova arma.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 1
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!a47997975a45ffe3"
+}

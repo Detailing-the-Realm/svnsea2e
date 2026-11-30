@@ -1,0 +1,25 @@
+{
+  "_id": "8301bb6e8790a302",
+  "name": "Sabueso Real",
+  "type": "background",
+  "folder": "ac40f84b78ec3064",
+  "system": {
+    "description": "<p>I nemici degli Investigatori Reali possono credere sia solo un altro dei “cani da caccia” del re, ma parlano da dietro le sbarre.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "quirk": "<p>Ottiene un Punto Eroe quando si rifiuta di agire finché non ha raccolto ulteriori informazioni, anche se ciò gli causa ancora più problemi.</p>",
+    "skills": [
+      "empathy",
+      "theft",
+      "aim",
+      "hide",
+      "notice"
+    ],
+    "advantages": [
+      "Opportunista",
+      "Scafato"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!8301bb6e8790a302"
+}

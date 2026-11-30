@@ -1,0 +1,16 @@
+{
+  "_id": "4449a71903449680",
+  "name": "Come Pesci in un Barile",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>L’Eroe deve avere il Vantaggio Mira Letale. Quando compie un Rischio di Mira per usare una pistola, un archibugio o un’arma da lancio contro una Squadra di Sgherri può spendere un Incremento per ridurne la Forza di un valore pari alla suo Grado di Grazia.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 1
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!4449a71903449680"
+}

@@ -1,0 +1,16 @@
+{
+  "_id": "01076dc3a787993f",
+  "name": "Prendere il Vento",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>Mentre conduce una nave, l’Eroe può spendere un Punto Eroe per raggiungere la propria destinazione più in fretta. Se lo fa, la Nave subisce un Colpo Critico, ma il tempo di viaggio viene ridotto di un quarto. Se qualcuno lo insegue via mare è possibile usare questo Vantaggio (al normale costo) per seminarlo accelerando in modo straordinario.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 3
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!01076dc3a787993f"
+}
