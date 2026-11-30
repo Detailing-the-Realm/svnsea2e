@@ -44,6 +44,7 @@ describe('hero rolls', () => {
     async (wounds, expected) => {
       const sheet = new ActorSheetSS2e();
       sheet.actor = {
+        uuid: 'Actor.hero',
         system: {
           skills: { aim: { value: 2 } },
           traits: { wits: { value: 2 } },
@@ -53,6 +54,10 @@ describe('hero rolls', () => {
       };
       sheet._onHeroRoll({ preventDefault() {} }, { dataset: { label: 'aim' } });
       const dialog = await dialogReady;
+      expect(foundry.applications.handlebars.renderTemplate).toHaveBeenCalledWith(
+        'systems/svnsea2e/templates/chats/skill-roll-dialog.hbs',
+        expect.objectContaining({ actorUuid: 'Actor.hero' }),
+      );
       const form = { trait: { selectedIndex: 0, 0: { text: 'Wits' } } };
       dialog.buttons[0].callback({}, { form });
       expect(dialog.buttons).toHaveLength(1); // no heropts, no "I fail"

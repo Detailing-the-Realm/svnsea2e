@@ -50,6 +50,28 @@ async function openSidebar(tab = 'chat') {
   await page.waitForFunction(() => ui.sidebar.expanded);
 }
 
+async function rollApproach(actorId) {
+  await page.evaluate((id) => game.actors.get(id).sheet.render({ force: true }), actorId);
+  const sheet = page.locator(`[id$="${actorId}"].sheet`).first();
+  await expect(sheet).toBeVisible();
+  await sheet.locator('[data-action="heroRoll"][data-label="aim"]').click();
+
+  const dialogs = page.locator('.application.dialog');
+  const approach = dialogs.last();
+  await expect(approach.locator('select[name="trait"]')).toBeVisible();
+  await expect(approach.locator('[data-roll-kind="approach"]')).toHaveAttribute(
+    'data-actor-uuid',
+    `Actor.${actorId}`,
+  );
+  await dialogs.last().locator('select[name="trait"]').selectOption('5');
+  await dialogs.last().locator('button[data-action="roll"]').click();
+
+  const keep = dialogs.last().locator('button[data-action="keep"]');
+  if (await keep.count()) await keep.click();
+  await expect(dialogs.last().locator('input[name="groups"]')).toBeVisible();
+  await dialogs.last().locator('button[data-action="confirm"]').click();
+}
+
 test.beforeAll(async ({ browser }) => {
   page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
@@ -86,8 +108,13 @@ test.afterAll(async () => {
   await page?.close();
 });
 
-test('world loads and the svnsea2e system is active', async () => {
-  expect(await page.evaluate(() => game.system.id)).toBe('svnsea2e');
+test('world loads on Foundry 14.370 with the svnsea2e system active', async () => {
+  const runtime = await page.evaluate(() => ({
+    foundry: game.version,
+    system: game.system.id,
+  }));
+  expect(runtime.foundry).toBe('14.370');
+  expect(runtime.system).toBe('svnsea2e');
 });
 
 test('setup: scene, two ships with origin and crew, captain, tokens and combat', async () => {
@@ -103,21 +130,50 @@ test('setup: scene, two ships with origin and crew, captain, tokens and combat',
     const vendetta = await Actor.create({
       name: `${prefix} Vendetta del Mare`,
       type: 'ship',
-      system: { origin: 'eisen', crewMax: 15, crews: [{ name: 'Cannonieri', strength: 7 }, { name: 'Marinai', strength: 8 }] },
+      system: {
+        origin: 'eisen',
+        crewMax: 15,
+        crews: [{ name: 'Cannonieri', strength: 7 }, { name: 'Marinai', strength: 8 }],
+        wounds: { value: 18 },
+        dwounds: { value: 3 },
+      },
     });
-    const captain = await Actor.create({ name: `${prefix} Capitano`, type: 'playercharacter' });
-    await isabella.update({ 'flags.svnsea2e.shipsCrew': { members: [captain.id] } });
-    await captain.setCrewMemberRole(isabella.id, 'captain');
+    const makeCaptain = (name) => Actor.create({
+      name: `${prefix} ${name}`,
+      type: 'playercharacter',
+      system: {
+        traits: {
+          brawn: { value: 5 },
+          finesse: { value: 5 },
+          resolve: { value: 5 },
+          wits: { value: 5 },
+          panache: { value: 5 },
+        },
+        skills: { aim: { value: 5 } },
+      },
+    });
+    const [captainA, captainB] = await Promise.all([
+      makeCaptain('Capitano Isabella'),
+      makeCaptain('Capitano Vendetta'),
+    ]);
+    await isabella.update({ 'flags.svnsea2e.shipsCrew': { members: [captainA.id] } });
+    await vendetta.update({ 'flags.svnsea2e.shipsCrew': { members: [captainB.id] } });
+    await captainA.setCrewMemberRole(isabella.id, 'captain');
+    await captainB.setCrewMemberRole(vendetta.id, 'captain');
 
-    const [tokenA, tokenB] = await scene.createEmbeddedDocuments('Token', [
+    const [tokenA, tokenB, captainTokenA, captainTokenB] = await scene.createEmbeddedDocuments('Token', [
       { name: isabella.name, actorId: isabella.id, x: 400, y: 400, actorLink: true },
       { name: vendetta.name, actorId: vendetta.id, x: 1000, y: 400, actorLink: true },
+      { name: captainA.name, actorId: captainA.id, x: 550, y: 550, actorLink: true },
+      { name: captainB.name, actorId: captainB.id, x: 1150, y: 550, actorLink: true },
     ]);
 
     const combat = await Combat.create({ scene: scene.id, active: true, flags: { svnsea2e: { e2e: true } } });
     await combat.createEmbeddedDocuments('Combatant', [
       { tokenId: tokenA.id, actorId: isabella.id, sceneId: scene.id },
       { tokenId: tokenB.id, actorId: vendetta.id, sceneId: scene.id },
+      { tokenId: captainTokenA.id, actorId: captainA.id, sceneId: scene.id },
+      { tokenId: captainTokenB.id, actorId: captainB.id, sceneId: scene.id },
     ]);
   }, TEMP);
 
@@ -131,34 +187,81 @@ test('setup: scene, two ships with origin and crew, captain, tokens and combat',
     };
   }, TEMP);
   expect(state.scene, 'the temporary scene is active').toBe(`${TEMP} Naval Battle`);
-  expect(state.combatants, 'both ships are in the Combat Tracker').toBe(2);
+  expect(state.combatants, 'both ships and their captains are in the Combat Tracker').toBe(4);
   expect(state.origins).toEqual(['castille', 'eisen']);
   // Castille: 6 Hits per Critical, 4 Criticals = 24 Hits. Other origins: 5 x 4 = 20.
   expect(state.track.sort((a, b) => a - b)).toEqual([20, 24]);
   expect(errors, errors.join('\n')).toEqual([]);
 });
 
-test('initiative: the Combat Tracker orders by Raises, not by a d20', async () => {
-  const rollsBefore = await page.evaluate(() => game.messages.contents.filter((m) => m.isRoll).length);
+test('initiative: both captains roll an Approach and the Combat Tracker orders their Raises', async () => {
+  const beforeMessageIds = await page.evaluate(() => game.messages.contents.map((m) => m.id));
+  const captains = await page.evaluate((prefix) =>
+    game.actors
+      .filter((a) => a.type === 'playercharacter' && a.name.startsWith(`${prefix} Capitano`))
+      .map((a) => a.id),
+  TEMP);
+  expect(captains).toHaveLength(2);
 
-  // Each ship's Raises: its actor's `initiative` and its combatant's, as updateInitiative writes them.
-  const order = await page.evaluate(async (prefix) => {
-    const combat = game.combat;
-    const raises = { [`${prefix} La Isabella`]: 2, [`${prefix} Vendetta del Mare`]: 5 };
-    for (const c of combat.combatants) {
-      const r = raises[c.actor.name];
-      await c.update({ initiative: r });
-      await c.actor.update({ system: { initiative: r } });
-    }
-    return combat.setupTurns().map((c) => ({ name: c.actor.name, initiative: c.initiative }));
-  }, TEMP);
+  await rollApproach(captains[0]);
+  await rollApproach(captains[1]);
+  await page.waitForFunction(
+    (ids) =>
+      ids.every((id) => {
+        const combatant = game.combat.combatants.find((c) => c.actorId === id);
+        const actor = game.actors.get(id);
+        return (
+          combatant &&
+          actor &&
+          combatant.initiative != null &&
+          actor.system.initiative === combatant.initiative
+        );
+      }),
+    captains,
+    { timeout: 20_000 },
+  );
 
-  // Vendetta has 5 Raises, La Isabella 2: the higher Raise count acts first.
-  expect(order.map((o) => o.name)).toEqual([`${TEMP} Vendetta del Mare`, `${TEMP} La Isabella`]);
-  expect(order.map((o) => o.initiative)).toEqual([5, 2]);
-  // No d20 roll was posted for the approach: Raises are the only initiative source.
-  const rollsAfter = await page.evaluate(() => game.messages.contents.filter((m) => m.isRoll).length);
-  expect(rollsAfter, 'no initiative roll is posted').toBe(rollsBefore);
+  const result = await page.evaluate(
+    ({ captainIds, previousMessageIds }) => {
+      const combat = game.combat;
+      const combatants = captainIds.map((id) =>
+        combat.combatants.find((c) => c.actorId === id),
+      );
+      const order = combat.setupTurns()
+        .filter((c) => captainIds.includes(c.actorId))
+        .map((c) => ({ actorId: c.actorId, initiative: c.initiative }));
+      const rolls = game.messages.contents.filter(
+        (m) =>
+          !previousMessageIds.includes(m.id) &&
+          captainIds.includes(m.speaker?.actor) &&
+          m.content.includes('svnsea2e-roll'),
+      );
+      return {
+        order,
+        raises: combatants.map((c) => c.initiative),
+        actorRaises: captainIds.map((id) => game.actors.get(id).system.initiative),
+        rollMessageIds: rolls.map((message) => message.id),
+      };
+    },
+    { captainIds: captains, previousMessageIds: beforeMessageIds },
+  );
+
+  expect(result.order).toHaveLength(2);
+  expect(result.order.map((entry) => entry.initiative)).toEqual(
+    [...result.raises].sort((a, b) => b - a),
+  );
+  expect(result.raises.every(Number.isInteger)).toBe(true);
+  expect(result.actorRaises).toEqual(result.raises);
+  expect(result.order.map((entry) => entry.actorId).sort()).toEqual([...captains].sort());
+  expect(result.rollMessageIds).toHaveLength(2);
+  await openSidebar();
+  for (const messageId of result.rollMessageIds) {
+    const card = chatMessage(messageId);
+    const d10 = card.locator('.svnsea2e-roll .dice-rolls .roll.d10');
+    await expect(d10.first()).toBeVisible();
+    expect(await d10.count()).toBeGreaterThanOrEqual(10);
+    await expect(card.locator('.svnsea2e-roll .dice-rolls .roll.d20')).toHaveCount(0);
+  }
   expect(errors, errors.join('\n')).toEqual([]);
 });
 
@@ -187,6 +290,7 @@ test('HUD: the naval combat HUD opens with no overlapping controls', async () =>
 
   await cleanScreen();
   await hud.screenshot({ path: `${SHOTS}/naval-combat-hud.png` });
+  await page.screenshot({ path: `${SHOTS}/naval-combat-scene.png` });
   expect(errors, errors.join('\n')).toEqual([]);
 });
 
@@ -197,8 +301,13 @@ test('broadside: crew act posts a Chat Card; taking the Hits updates the target 
   }), TEMP);
   const before = await page.evaluate((id) => {
     const s = game.actors.get(id).system;
-    return { hits: s.wounds.value, crews: s.crews.map((c) => c.strength) };
+    return {
+      hits: s.wounds.value,
+      criticals: s.dwounds.value,
+      crews: s.crews.map((c) => c.strength),
+    };
   }, vendetta);
+  expect(before).toMatchObject({ hits: 18, criticals: 3 });
 
   // Target Vendetta, then the first crew of La Isabella acts from the ship's own sheet.
   await page.evaluate((id) => {
@@ -208,51 +317,85 @@ test('broadside: crew act posts a Chat Card; taking the Hits updates the target 
   await page.evaluate((id) => game.actors.get(id).sheet.render({ force: true }), isabella);
   const sheet = page.locator(`[id$="${isabella}"].sheet`).first();
   await expect(sheet).toBeVisible();
-  await sheet.locator('[data-action="crewAct"][data-index="0"]').click();
 
-  // The Adventure bonus prompt: none for this check.
-  const dialog = page.locator('.application.dialog');
-  await expect(dialog).toBeVisible();
-  await dialog.locator('button[data-action="ok"]').click();
+  const attack = async (apply) => {
+    await sheet.locator('[data-action="crewAct"][data-index="0"]').click();
+    const dialog = page.locator('.application.dialog');
+    await expect(dialog).toBeVisible();
+    if (apply !== 'hull') await dialog.locator('select[name="apply"]').selectOption(apply);
+    await dialog.locator('input[name="bonus"]').check();
+    await dialog.locator('button[data-action="ok"]').click();
 
-  // The card is posted by the GM's client and carries the dice rolled and the Raises spent.
-  let msgId;
-  await expect(async () => {
-    msgId = await page.evaluate(() => game.messages.contents.findLast((m) => m.getFlag('svnsea2e', 'wounds'))?.id);
-    expect(msgId).toBeTruthy();
-  }).toPass({ timeout: 20_000 });
-  const flag = await page.evaluate((id) => game.messages.get(id).getFlag('svnsea2e', 'wounds'), msgId);
-  expect(flag.crew).toBe('Cannonieri');
-  expect(flag.dice, 'one die per point of Strength').toHaveLength(6);
-  expect(flag.wounds).toBeGreaterThanOrEqual(0);
-  expect(flag.target).toBe(`Actor.${vendetta}`);
+    let messageId;
+    await expect(async () => {
+      messageId = await page.evaluate(() =>
+        game.messages.contents.findLast((m) => m.getFlag('svnsea2e', 'wounds'))?.id,
+      );
+      expect(messageId).toBeTruthy();
+    }).toPass({ timeout: 20_000 });
+    const flag = await page.evaluate(
+      (id) => game.messages.get(id).getFlag('svnsea2e', 'wounds'),
+      messageId,
+    );
+    expect(flag.crew).toBe('Cannonieri');
+    expect(flag.dice, 'one die per point of Strength').toHaveLength(6);
+    expect(flag.wounds, 'the selected Adventure bonus guarantees one Hit/Wound').toBeGreaterThanOrEqual(1);
+    expect(flag.target).toBe(`Actor.${vendetta}`);
 
-  await openSidebar();
-  const card = chatMessage(msgId);
-  await expect(card.locator('.wounds-crew')).toBeVisible();
-  await expect(card.locator('.wounds-die')).toHaveCount(6);
+    await openSidebar();
+    const card = chatMessage(messageId);
+    await expect(card.locator('.wounds-crew')).toBeVisible();
+    await expect(card.locator('.wounds-die')).toHaveCount(6);
+    await expect(card.locator('.svnsea2e-wounds h4')).toContainText(String(flag.wounds));
+    await card.locator('[data-wounds-action="take"]').click();
+    await expect(card.locator('.svnsea2e-wounds strong')).toBeVisible();
+    return { card, flag };
+  };
 
-  // Taking the Hits applies them to Vendetta's hull (Apply: Hull by default).
-  await card.locator('[data-wounds-action="take"]').click();
-  await expect(card.locator('.svnsea2e-wounds strong')).toBeVisible();
+  // Apply Wounds to an enemy Crew first, verifying that each Wound removes one Strength.
+  const crewStrike = await attack('0');
+  expect(crewStrike.flag.apply).toBe('0');
+  const afterCrewStrike = await page.evaluate(
+    (id) => game.actors.get(id).system.crews.map((c) => c.strength),
+    vendetta,
+  );
+  expect(afterCrewStrike).toEqual([
+    Math.max(before.crews[0] - crewStrike.flag.wounds, 0),
+    before.crews[1],
+  ]);
+
+  // Then fire on the hull from 18 Hits: the next Critical makes Vendetta Damaged.
+  const broadside = await attack('hull');
+  expect(broadside.flag.apply).toBe('hull');
 
   const after = await page.evaluate(
     (id) => {
       const s = game.actors.get(id).system;
-      return { hits: s.wounds.value, crews: s.crews.map((c) => c.strength), damaged: s.damaged };
+      return {
+        hits: s.wounds.value,
+        criticals: s.dwounds.value,
+        crews: s.crews.map((c) => c.strength),
+        damaged: s.damaged,
+        sunk: s.sunk,
+      };
     },
     vendetta,
   );
-  const expectedHits = Math.min(before.hits + flag.wounds, 20);
+  const expectedHits = Math.min(before.hits + broadside.flag.wounds, 20);
   expect(after.hits, 'hull Hits on the target').toBe(expectedHits);
-  expect(after.crews, 'Vendetta crews keep their Strength (Hits go to the hull)').toEqual(before.crews);
+  expect(after.criticals, 'the Critical Hit track advances with hull Hits').toBe(4);
+  expect(after.damaged, 'four Critical Hits leave Vendetta Damaged').toBe(true);
+  expect(after.sunk, 'a Hit after reaching the final Critical Hit sinks the ship').toBe(
+    before.hits + broadside.flag.wounds > 20,
+  );
+  expect(after.crews, 'hull Hits do not affect crew Strength').toEqual(afterCrewStrike);
 
   const attackerCrews = await page.evaluate((id) => game.actors.get(id).system.crews.map((c) => c.strength), isabella);
   expect(attackerCrews, 'the attacking crew keeps its Strength').toEqual([6, 4]);
 
-  await card.scrollIntoViewIfNeeded();
+  await broadside.card.scrollIntoViewIfNeeded();
   await cleanScreen();
-  await card.screenshot({ path: `${SHOTS}/naval-combat-chat.png` });
+  await broadside.card.screenshot({ path: `${SHOTS}/naval-combat-chat.png` });
   expect(errors, errors.join('\n')).toEqual([]);
 });
 

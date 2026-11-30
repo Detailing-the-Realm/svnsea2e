@@ -805,7 +805,13 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
 
     // Render modal dialog
     const template = 'systems/svnsea2e/templates/chats/skill-roll-dialog.hbs';
-    const dialogData = { data, traits, initialBonusDice, fear };
+    const dialogData = {
+      data,
+      traits,
+      initialBonusDice,
+      fear,
+      actorUuid: actor.uuid,
+    };
 
     const html = await foundry.applications.handlebars.renderTemplate(
       template,

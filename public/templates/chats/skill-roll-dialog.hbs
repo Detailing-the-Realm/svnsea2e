@@ -1,4 +1,4 @@
-<div class="roll-dialog">
+<div class="roll-dialog" {{#if actorUuid}}data-roll-kind="approach" data-actor-uuid="{{actorUuid}}"{{/if}}>
   <div class="form-group">
     <label for="trait">{{ localize "SVNSEA2E.Trait" }}</label>
     <select id="trait" name="trait">
