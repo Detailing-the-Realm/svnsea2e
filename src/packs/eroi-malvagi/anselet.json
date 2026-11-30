@@ -1,0 +1,162 @@
+{
+  "_id": "91667b1d71c86630",
+  "name": "Anselet",
+  "type": "villain",
+  "system": {
+    "nation": "castille",
+    "traits": {
+      "strength": {
+        "value": 9
+      },
+      "influence": {
+        "value": 1
+      }
+    },
+    "servants": "Anselet lavora da sola, ma potrebbe usare la paura per costringere altri ad aiutarla temporaneamente.",
+    "concept": "<blockquote><p>“Sono rimasta sola per dieci anni. Voi non siete venuti a salvarmi e ora nessuno potrà salvare voi.”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Furie Inarrestabili</p>\n<h3>Storia</h3>\n<p>Muri e pavimenti di pietra, nessuna speranza né via di fuga: questa era la vita di Anselet, la sua realtà, ma ora è libera. Figlia di ricchi mercanti Castilliani, Anselet fu battezzata con il nome di Anna-Lucia Esperanza, ma ormai non risponde più a questo appellativo. Le guardie della torre in cui era prigioniera la chiamavano Anselet e intende incidere questo nome sulle tombe dei suoi nemici.</p>\n<p>Durante la prigionia ha rivissuto così tante volte i ricordi della gioventù da cristallizzarli in immagini perfette. Rammenta il giorno in cui giunsero i Montaigne. Suo padre Eduardo era un mercante che spesso commerciava con l'esercito e, in segreto, portava messaggi attraverso il paese sconvolto dalla guerra. Le sue attività spionistiche, però, attirarono l'attenzione del nemico. I soldati giunti a Corasone avevano l'ordine di farlo passare dalla loro parte come agente doppiogiochista. Il Capitano François LeRoux, che comandava l'attacco, prese Anselet in ostaggio promettendo a Eduardo che, se avesse agito da loro agente, avrebbe rivisto la figlia.</p>\n<p>Il padre accettò e promise ad Anselet che sarebbe tornata presto a casa. L'ultimo ricordo che Anslet ha di casa sua sono i genitori che la salutano sulla porta, mentre lei si allontana legata sul cavallo di LeRoux.</p>\n<p>Seguirono gli anni di prigionia. La torre si trovava nel nordest di Castille, in territorio occupato, era vecchia e con una stanza perfetta per mantenere isolata la ragazzina. Per anni Anselet visse in questa cella, con il minimo indispensabile per sopravvivere. Nonostante tutto ci riuscì e, nelle notti più fredde, sognava di essere al sicuro nella sua vecchia casa.</p>\n<p>Un giorno, Anselet si svegliò e trovò la porta spalancata. Confusa e indebolita, la giovane si trascinò fino al villaggio più vicino e scoprì che la guerra era finita. Piena di gioia, trovò un carrettiere che l'accompagnò a casa. Qui vide dalla finestra che tutti i suoi parenti erano vivi e in salute, persino la sorellina Jeannate, ormai cresciuta. Anselet si chiese perché non fossero venuti a cercarla e, mentre li osservava cenare, la paura e la disperazione di tanti anni divennero un odio cocente.</p>\n<p>Entrò in casa, silenziosa come uno spettro, e affrontò la famiglia. Spaventati dalla sua apparizione, i genitori tentarono di spiegarsi, senza successo. Furiosa e sentendosi tradita, Anselet afferrò un coltello da cucina e tagliò la gola della madre. Gli altri fuggirono terrorizzati dal mostro che un tempo era Anna-Lucia e sono tutt'ora in fuga.</p>\n<p>Anselet giurò sul cadavere di sua madre che avrebbe trovato ogni persona responsabile degli anni d'inferno da lei passati e che gliela avrebbe fatta pagare.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Scoprire dove si trova Jeannate.</h4>\n<p>Dopo la prima aggressione, la famiglia di Anselet si è nascosta. Lei ha intenzione di scoprire dove hanno mandato Jeannate e farla soffrire perché è stata tenuta in salvo in quanto figlia minore.</p>\n<h4>(3) Punire gli abitanti di Corasone per averla lasciata rapire.</h4>\n<p>Gli abitanti di Corasone sapevano che Anselet era stata rapita e non mossero un dito per aiutarla. L'intero paese deve perciò essere giudicato e punito per la sua vigliaccheria. Quale miglior vendetta di accanirsi sulle loro pupille, le belle figlie degli abitanti. Se Anselet non ha potuto vivere una vita serena, nessun altro avrà tale privilegio.</p>\n<h4>(5) Distruggere la famiglia LeRoux, compresi servi e animali.</h4>\n<p>Anselet ha intenzione di trovare e distruggere ogni membro della famiglia del Capitano François LeRoux, il suo rapitore, e di raderne al suolo le proprietà. Ci vorrà tempo, ma intende portare la propria vendetta sino alle estreme conseguenze.</p>\n<h3>Redenzione</h3>\n<p>Non c’è redenzione per Anselet. Il suo dolore è troppo profondo. Solo la morte potrà fermarla.</p>"
+  },
+  "folder": "7916155f9c5eacf2",
+  "items": [
+    {
+      "_id": "ab94f91e9ee1c422",
+      "flags": {},
+      "name": "Equilibrio Perfetto",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe esegue acrobazie, salti o passaggi su appigli stretti con equilibrio impeccabile.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!91667b1d71c86630.ab94f91e9ee1c422"
+    },
+    {
+      "_id": "06caf5f1e9bc5104",
+      "flags": {},
+      "name": "Lavorare sui Tetti",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trova un accesso a un edificio o area sorvegliata, portando con sé al massimo un altro personaggio.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!91667b1d71c86630.06caf5f1e9bc5104"
+    },
+    {
+      "_id": "257b5b8df592578c",
+      "flags": {},
+      "name": "Minuta",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi facilitati dalla piccola taglia. Non cumulabile con Colosso.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!91667b1d71c86630.257b5b8df592578c"
+    },
+    {
+      "_id": "f7b727ccb1cf074d",
+      "flags": {},
+      "name": "Riflessi Rapidi: Mischia",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelta un'Abilità, quando la usa calcola l'iniziativa come se avesse un Incremento in più. Acquistabile più volte per Abilità diverse.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!91667b1d71c86630.f7b727ccb1cf074d"
+    },
+    {
+      "_id": "79276ea9190afaf4",
+      "flags": {},
+      "name": "Tratto Leggendario: Grazia",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelto un Tratto, nei Rischi che lo usano tira un dado in meno che conta come un 10 automatico (esplode se i suoi 10 esplodono).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!91667b1d71c86630.79276ea9190afaf4"
+    },
+    {
+      "_id": "97e1592cebda7a37",
+      "flags": {},
+      "name": "Volontà Indomabile",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe resiste automaticamente a chi tenta di intimidirlo, sedurlo o manipolarlo.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!91667b1d71c86630.97e1592cebda7a37"
+    },
+    {
+      "_id": "7681bc7261487d03",
+      "flags": {},
+      "name": "Discreta",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>La Notte Senza Luna.</em> Quando agisce dietro le quinte o attraverso un intermediario il Malvagio può attivare questa Virtù. Per il prossimo Rischio ogni dado conterà come un Incremento senza bisogno di tirare.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!91667b1d71c86630.7681bc7261487d03"
+    },
+    {
+      "_id": "2b465a239ec7cdad",
+      "flags": {},
+      "name": "Confusa",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>La Notte Senza Luna.</em> Il Malvagio riceve un Punto Pericolo quando non riesce a capire o a cogliere un elemento importante della vicenda e ciò mette in pericolo lui o altri.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!91667b1d71c86630.2b465a239ec7cdad"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!91667b1d71c86630"
+}

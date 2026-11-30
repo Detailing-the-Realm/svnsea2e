@@ -1,0 +1,158 @@
+{
+  "_id": "f47cc560fd3acc7b",
+  "name": "Isentrud der Chegir",
+  "type": "villain",
+  "system": {
+    "nation": "eisen",
+    "traits": {
+      "strength": {
+        "value": 7
+      },
+      "influence": {
+        "value": 6
+      }
+    },
+    "servants": "La banda di folli di Isentrud è formata quasi solo da Duellanti, ma include anche un gruppetto di Guardie.",
+    "concept": "<blockquote><p>“Non mi inchinerò mai a un essere piccolo e debole come voi. Io sono la mano dell’oscurità. La distrutta e la ricreata. Io sono Eisen.”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Furie Inarrestabili</p>\n<h3>Storia</h3>\n<p>Isentrud è una donna dalla volontà implacabile. Figlia di un povero minatore di Unterhaid, un villaggio devastato dalla guerra, fu costretta ad aiutare il padre nelle miniere di ferro dopo che il conflitto si era preso la madre e tutti i fratelli.</p>\n<p>Isentrud doveva spesso nascondersi nelle miniere per evitare le periodiche razzie da parte degli uomini di Pösen, ma l'amore di suo padre la mantenne forte di fronte alle avversità. Con il passare del tempo cominciò a parlare con l'oscurità… e questa le rispose, divenne sua amica, mentore e confidente nei momenti difficili.</p>\n<p>Un giorno tutto cambiò. I mercenari di Pösen giunsero in risposta a un attacco partito da Unterhaid. Mentre Isentrud fuggiva, il padre fu colpito alle spalle e morì lentamente tra le braccia della figlia. In lacrime, lei corse alla miniera per nascondersi e pregò l'oscurità di renderla forte… e così fu. Emerse dal tunnel rinata. I suoi oscuri discorsi di vendetta provocarono</p>\n<p>un'insurrezione generale contro Pösen a Unterhaid e nei villaggi vicini. Ben presto la folla fu alle porte di Insel, l'imprendibile capitale del Königreich. Con lo sguardo fisso sull'odiata fortezza, Isentrud guidò l'assalto attraverso il terreno paludoso. Fu un colossale disastro: i cannoni di Insel massacrarono la folla</p>\n<p>una bordata dopo l'altra, ma Isentrud non si fermò, né rallentò, finché non si trovò faccia a faccia con Elsa Pösen in armatura completa. Non sentì neppure il proiettile che la fece cadere, né ricorda le ore che le occorsero per strisciare fuori dall'acquitrino lordo di sangue attorno a Insel, fino a raggiungere Salzsumpf.</p>\n<p>Mentre ciò che restava del suo sangue si riversava nella Salzsumpf, Isentrud sprofondò nelle tenebre. In quel luogo oscuro, tra rovine infestate di ombre e con il lontano lamento delle sirene, abbracciò il gelo, il fango e le acque fredde che la sommergevano. Fece suo tutto il dolore, il sangue, l'odio e la disperazione che erano penetrati nella terra fangosa di Eisen per trent'anni e rinacque ancora una volta.</p>\n<p>Passarono i mesi e Isentrud reclutò uomini tra i suoi compatrioti che non avevano più alcuna speranza. Predoni, mercenari, criminali e uomini senza io erano attratti dal suo scopo e dalla possibilità di divenire immortali.</p>\n<p>La chiamavano “Eterna” e lei ribattezzò i suoi seguaci “Il Circolo Eterno”, trasformandoli in una banda di suicidi fanatici.</p>\n<p>Isentrud vuole liberare se stessa e i propri seguaci da ogni debolezza e quale metodo migliore se non quello di affrontare Elsa Pösen, l'unica persona che l'abbia mai davvero ferita? Al momento la banda sta eliminando pattuglia dopo pattuglia, nella speranza di attirare Pösen nella Salzsumpf. Se questo metodo non dovesse funzionare, Isentrud dovrà semplicemente fare visita alla Eisenfurst di persona. Isentrud non vuole più essere debole un'altra volta.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Costringere un funzionario di città a entrare nel Circolo Eterno.</h4>\n<p>Di recente, il capitano della guardie di Insel ha perso la moglie, nel corso di uno dei raid comandati da Isentrud. Lei intende sedurre l'inconsolabile vedovo e convincerlo a unirsi al Circolo Eterno, usando dimostrazioni di potere e la promessa di far risorgere la moglie in cambio delle chiavi di Insel.</p>\n<h4>(3) Attirare i membri della famiglia Pösen nel suo “terreno di prova”.</h4>\n<p>Nessuno tra i membri del Circolo Eterno è risorto come Isentrud. Irriducibile, la sua attuale speranza è sfidare l'unica persona che considera sua pari: Elsa Pösen. Ha in mente di attirare i parenti di Elsa nella Salzsumpf e costringerli a subire delle “prove” finché la Eisenfurst non andrà in loro soccorso. Isentrud potrà allora affrontarla, ucciderla e vederla rinascere come una sua pari.</p>\n<h4>(5) Assaltare frontalmente i bastioni di Insel ed espugnare la città.</h4>\n<p>Nonostante i numerosi successi contro le pattuglie, i membri del Circolo Eterno sono ancora troppo deboli e schiavi della mortalità. Quando avrà forze adeguate, Isentrud finirà ciò che ha cominciato: assalterà Insel e prenderà la città a qualsiasi costo. Solo i puri sopravvivranno all'ordalia.</p>\n<h3>Qualità Mostruose</h3>\n<p>Isentrud ha la Qualità Chitinoso, che rappresenta la resistenza superumana conferitale dall’oscurità nella miniera. Tuttavia, non ha un guscio indurito e sembra un normale essere umano.</p>\n<h3>Redenzione</h3>\n<p>Non c’è modo di rimuovere l’oscurità da Isentrud, per fermarla bisogna ucciderla.</p>"
+  },
+  "folder": "7916155f9c5eacf2",
+  "items": [
+    {
+      "_id": "9d86ca774be302e6",
+      "flags": {},
+      "name": "Dura da Uccidere",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ha un livello di Ferite in più: diventa Inerme solo alla quinta Ferita Drammatica; dalla quarta i Malvagi ottengono 3 Dadi Bonus contro di lui.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [
+        {
+          "_id": "7643f1bd3b462a3b",
+          "name": "Duro da Uccidere",
+          "img": "icons/svg/regen.svg",
+          "type": "base",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "system.hardToKill",
+                "type": "override",
+                "value": true,
+                "phase": "initial"
+              },
+              {
+                "key": "system.dwounds.max",
+                "type": "add",
+                "value": 1,
+                "phase": "initial"
+              },
+              {
+                "key": "system.wounds.max",
+                "type": "add",
+                "value": 5,
+                "phase": "initial"
+              }
+            ]
+          },
+          "_key": "!actors.items.effects!f47cc560fd3acc7b.9d86ca774be302e6.7643f1bd3b462a3b"
+        }
+      ],
+      "_key": "!actors.items!f47cc560fd3acc7b.9d86ca774be302e6"
+    },
+    {
+      "_id": "fef686bf76c18051",
+      "flags": {},
+      "name": "Mano Pesante",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Mischia con armi a due mani (claymore, zweihander, ascia, alabarda…).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!f47cc560fd3acc7b.fef686bf76c18051"
+    },
+    {
+      "_id": "02524b7eedaa5983",
+      "flags": {},
+      "name": "Non Morirò Qui",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe ignora per un Round gli effetti negativi delle Ferite Drammatiche. Costa 3 per gli Eiseniani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 5,
+          "reducecost": 3,
+          "reducedFor": [
+            "eisen"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!f47cc560fd3acc7b.02524b7eedaa5983"
+    },
+    {
+      "_id": "5c67c7c60d31937f",
+      "flags": {},
+      "name": "Volontà Indomabile",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe resiste automaticamente a chi tenta di intimidirlo, sedurlo o manipolarlo.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!f47cc560fd3acc7b.5c67c7c60d31937f"
+    },
+    {
+      "_id": "019c22dd924c4d54",
+      "flags": {},
+      "name": "Maestosa",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>L’Imperatore.</em> Attivando questa Virtù, il GM otterrà un Punto Pericolo per ogni Malvagio o Squadra di Sgherri presente nella Scena.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!f47cc560fd3acc7b.019c22dd924c4d54"
+    },
+    {
+      "_id": "6c8430d8cab7d716",
+      "flags": {},
+      "name": "Fanatica",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Profeta.</em> Il Malvagio riceve un Punto Pericolo quando difende vigorosamente le sue idee nel posto o nel momento sbagliato.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!f47cc560fd3acc7b.6c8430d8cab7d716"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!f47cc560fd3acc7b"
+}

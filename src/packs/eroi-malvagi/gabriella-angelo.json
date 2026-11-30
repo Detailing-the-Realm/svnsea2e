@@ -1,0 +1,147 @@
+{
+  "_id": "a54338edc7812fea",
+  "name": "Gabriella Angelo",
+  "type": "villain",
+  "system": {
+    "nation": "eisen",
+    "traits": {
+      "strength": {
+        "value": 7
+      },
+      "influence": {
+        "value": 2
+      }
+    },
+    "servants": "Gli agenti di Gabriella sono Duellanti e Ladri.",
+    "concept": "<blockquote><p>“Nulla da scommettere? Non essere sciocca, carina. Tutti hanno qualcosa da mettere sul piatto.”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Geni del Male</p>\n<h3>Storia</h3>\n<p>Gabriella Angelo imparò a giocare a carte per soldi quando aveva 6 anni, un vero prodigio. A 10 era considerata tanto straordinaria che sua madre riuscì a uscire dall'indigenza noleggiando a ore la figlia per partite contro, i cosiddetti, migliori giocatori di Vodacce, ansiosi di misurarsi con questo genio pre-adolescente.</p>\n<p>Gabriella ha bei ricordi di quel periodo. Ogni partita e ogni avversario erano una sfida; il denaro di sua madre – e il suo – dipendevano dall'esito di queste giocate. Essere un genio non voleva dire che vincesse sempre, ma i clienti pagavano e la madre mise in banca parecchi soldi, si sposò con un fioraio e smise di appoggiarsi alla figlia.</p>\n<p>Gabriella però continuò a giocare. A 16 anni era ormai assuefatta al brivido del gioco, ma con la tranquillità economica questa sensazione veniva a mancare. Così giocò e perse ogni risparmio, lasciando la madre e il patrigno nell'assoluta povertà, e partì alla ricerca dei peggiori inferni del gioco clandestino, luoghi dove si scommetteva tanto la vita quanto il denaro.</p>\n<p>Gabriella perse entrambe le dita medie durante la sua prima notte in una di queste bolge, ma nei suoi ricordi c'è spazio solo per il brivido che provò, nonostante la paura. La notte successiva scommise e perse la sua vita su un semplice lancio di dadi, ma il suo creditore non si presentò, anzi venne trovato morto in un canale. Apparentemente aveva fatto la medesima scommessa la sera precedente ed era fuggito senza pagare. Quando capì cos'era accaduto, Gabriella rise a più non posso. Per i sei giorni seguenti scommise la vita su quegli stessi dadi e non perse mai.</p>\n<p>Dopo un po', persino queste scommesse sanguinose cominciarono a perdere il loro fascino. Molti avversari potevano cavarsela benissimo senza un dito e le scommesse sulla vita stavano diventando sempre più rare. Gabriella ritrovò il brivido del gioco nel togliere agli avversari ciò che avevano di più caro: si rifiutava di scommettere per una posta inferiore alla loro assoluta rovina.</p>\n<p>Ha vinto coniugi, genitori, bambini, vaste proprietà e flotte mercantili, ma è pronta a rimettere tutto sul piatto, purché l'avversario sia disposto a fare altrettanto. Per molti questa si è rivelata una tentazione troppo grande e quindi Gabriella continua a giocare.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Ottenere il veleno perfetto per le proprie carte.</h4>\n<p>Gabriella ha cominciato a fare esperimenti con le pozioni usate contro di lei da avversari disperati, ma ogni veleno che ha usato sulle sue carte si è rivelato troppo evidente. Si rifiuta di usare una mistura che sia individuabile dopo l'applicazione. Sembra che la famigerata cortigiana Giulia Tofana abbia creato un veleno impossibile da individuare una volta applicato sulla carta e Gabriella è pronta a giocarsi molto per ottenerlo.</p>\n<h4>(3) Ricattare il capo delle Guardie, vincendo tutto ciò che possiede.</h4>\n<p>Francesco Sforza, capo delle Guardie locali, è una rarità: un uomo di Vodacce prudente. Gioca poco e non scommette mai più di quanto possa permettersi di perdere. Gabriella è ossessionata da lui: se riuscisse a fargli gettare al vento la prudenza e a vincere tutto ciò che possiede distruggendo la sua reputazione, potrebbe ottenere un alleato potente.</p>\n<h4>(5) Prendere il controllo di una casa da gioco e continuare a giocare per sempre.</h4>\n<p>Il più grande sogno di Gabriella è creare una bisca, dove i clienti possano scommettere solo cose che, una volta perse, conducano alla rovina loro o di altri. La Luna Dorata – la più pericolosa bolgia di giocatori a Vodacce – sarebbe il luogo perfetto. Se non dovesse funzionare, Gabriella ha sentito dire di un vero inferno aperto ad Eisen.</p>\n<h3>Redenzione</h3>\n<p>La Malvagità di Gabriella sembra nascere solo dal brivido che le dà giocare d’azzardo con poste altissime. Mostrarle che esiste un modo per ottenere lo stesso servendo una causa Eroica potrebbe cambiarla.</p>"
+  },
+  "folder": "fc1db7f99420de10",
+  "items": [
+    {
+      "_id": "cc78c6a51fd52a40",
+      "flags": {},
+      "name": "Affascinare",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe monopolizza l'attenzione di un personaggio fino a fine Scena o finché smette di interagire con lui.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!a54338edc7812fea.cc78c6a51fd52a40"
+    },
+    {
+      "_id": "92c588e63c467cfc",
+      "flags": {},
+      "name": "Mano Lesta",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe sottrae o infila un oggetto addosso a un personaggio senza essere notato.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!a54338edc7812fea.92c588e63c467cfc"
+    },
+    {
+      "_id": "aa34e6efa346df3a",
+      "flags": {},
+      "name": "Mercanteggiare",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe ottiene un affare, uno sconto ragionevole o la fiducia di un interlocutore. Costa 1 per chi proviene dalle Isole Incantate.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": 1,
+          "reducedFor": [
+            "avalon",
+            "inismore",
+            "highland"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!a54338edc7812fea.aa34e6efa346df3a"
+    },
+    {
+      "_id": "467f52b7476da95d",
+      "flags": {},
+      "name": "Riflessi Rapidi: Nascondersi",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelta un'Abilità, quando la usa calcola l'iniziativa come se avesse un Incremento in più. Acquistabile più volte per Abilità diverse.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!a54338edc7812fea.467f52b7476da95d"
+    },
+    {
+      "_id": "81ef6c2c4d343d61",
+      "flags": {},
+      "name": "Sorriso Disarmante",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe impedisce a un personaggio di dare inizio alla violenza: potrà difendersi ma non attaccherà per primo.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!a54338edc7812fea.81ef6c2c4d343d61"
+    },
+    {
+      "_id": "e019b71e32845b5c",
+      "flags": {},
+      "name": "Gloriosa",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Il Sole.</em> Il Malvagio può attivare questa Virtù quando si trova al centro dell’attenzione. Per il prossimo Rischio ogni dado conterà come un Incremento senza bisogno di tirare.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!a54338edc7812fea.e019b71e32845b5c"
+    },
+    {
+      "_id": "584ddca0849f8eae",
+      "flags": {},
+      "name": "Avventato",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>L’Eroe.</em> Il Malvagio riceve un Punto Pericolo quando la sua eccessiva sicurezza nell’agire mette nei guai lui e un altro.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!a54338edc7812fea.584ddca0849f8eae"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!a54338edc7812fea"
+}

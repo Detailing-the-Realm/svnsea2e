@@ -179,7 +179,7 @@ export const HARD_TO_KILL_CHANGES = [
   { key: 'system.dwounds.max', type: 'add', value: 1, phase: 'initial' },
   { key: 'system.wounds.max', type: 'add', value: 5, phase: 'initial' },
 ];
-const HARD_TO_KILL_NAMES = ['duro da uccidere', 'hard to kill'];
+const HARD_TO_KILL_NAMES = ['duro da uccidere', 'dura da uccidere', 'hard to kill'];
 
 /**
  * Effect data for a Hard to Kill advantage created before 5.1.0 (no Active Effect yet), else null.

@@ -1,0 +1,246 @@
+{
+  "_id": "722f5d838b7b03c4",
+  "name": "Osterhilde Hummel",
+  "type": "hero",
+  "system": {
+    "nation": "eisen",
+    "traits": {
+      "brawn": {
+        "value": 2
+      },
+      "finesse": {
+        "value": 2
+      },
+      "resolve": {
+        "value": 3
+      },
+      "wits": {
+        "value": 4
+      },
+      "panache": {
+        "value": 2
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 2
+      },
+      "intimidate": {
+        "value": 0
+      },
+      "warfare": {
+        "value": 0
+      },
+      "scholarship": {
+        "value": 3
+      },
+      "athletics": {
+        "value": 1
+      },
+      "aim": {
+        "value": 0
+      },
+      "ride": {
+        "value": 2
+      },
+      "weaponry": {
+        "value": 1
+      },
+      "convince": {
+        "value": 3
+      },
+      "hide": {
+        "value": 0
+      },
+      "empathy": {
+        "value": 2
+      },
+      "sailing": {
+        "value": 0
+      },
+      "perform": {
+        "value": 3
+      },
+      "notice": {
+        "value": 3
+      },
+      "theft": {
+        "value": 0
+      },
+      "brawl": {
+        "value": 0
+      }
+    },
+    "concept": "<p><strong>Tipologia:</strong> Eroi Strateghi</p>\n<p><strong>Affiliazione:</strong> Accademia Invisibile</p>\n<h3>Storia</h3>\n<p>Osterhilde era una bambina curiosa. Cresciuta in una famiglia di mugnai, sommergeva di domande i parenti. Aveva una mente vorace che voleva sapere tutto, dalla natura alla politica, dalla vita del villaggio ai pettegolezzi. La famiglia era molto devota e, sin da piccola, Osterhilde era convinta che la Chiesa Vaticina fosse la più grande forza del bene al mondo. A 13 anni, lasciò la casa paterna e cominciò a studiare per diventare parte della gerarchia ecclesiastica.</p>\n<p>In breve tempo divenne l'astro nascente della chiesa locale, famosa per la dedizione alle opere buone e per aiutare i bisognosi, ma questo non le bastava. Vedeva le difficoltà in cui versava la sua amata Eisen e l'oscurità che si faceva avanti da ogni angolo. La Guerra della Croce aveva lasciato dietro di sé un paese in frantumi, che faticava a rimettersi in piedi, ed erano in molti ad avere bisogno di ispirazione e supporto.</p>\n<p>Osterhilde cominciò a credere che nulla potesse salvare Eisen dall'autodistruzione. Durante un dibattito su determinismo e libero arbitrio venne colpita dalla forza con cui il relatore presentava l'idea che chiunque ha la possibilità di determinare le proprie azioni. Il libero arbitrio, sosteneva l'insegnante, consisteva nel fatto che tutti agissero secondo la volontà individuale e che questo desse senso alle loro vite e alle loro azioni. La giovane abbracciò subito questa idea e cominciò a predicare il libero arbitrio come modo per ridare speranza.</p>\n<p>Sfortunatamente, queste idee non sono sempre ben accolte e molti nella Chiesa sono restii ad abbandonare il determinismo. Osterhilde continua a spostarsi lungo le pericolose strade di Eisen, per diffondere il suo messaggio. I suoi ultimi vagabondaggi la stanno portando verso il Königreich di Hainzl. Questo angolo del Paese, normalmente placido, è in subbuglio a causa di alcuni mercenari locali, accusati di diserzione durante la Guerra della Croce.</p>\n<p>Osterhilde non può fare a meno di chiedersi se non ci sia dell'altro sotto, perché nessuna voce si è levata in difesa di questi soldati, condannandoli implicitamente. Ci sono troppe domande senza risposta in questa vicenda e Osterhilde crede di essere la donna giusta per scoprire la verità.</p>\n<h3>Obiettivi</h3>\n<h3>Convincere i suoi correligionari del potere del libero arbitrio.</h3>\n<p>L'idea di libero arbitrio è tanto incompresa tra i seguaci della Chiesa Vaticina che molti calunniano i suoi sostenitori. Osterhilde deve riuscire a persuadere i suoi pari del potere intrinseco della libertà di scelta o rischiare di vedere questa grande idea sepolta dalla fede cieca nel fato e nella predestinazione.</p>\n<h3>Tenere una conferenza nel Königreich di Hainzl.</h3>\n<p>Hainzl è un punto caldo nel dibattito sulla responsabilità e libertà individuale. Per fare in modo che le sue idee siano ascoltate e forse recepite in quest'angolo sonnolento di Eisen, Osterhilde, che è in viaggio da molto tempo, dovrà percorrere ancora strade assai pericolose.</p>\n<h3>Rappresentare Hans Eirleicht al suo processo per diserzione.</h3>\n<p>Poche cose smuovono gli animi quanto la Guerra della Croce e il recente caso presentato alla corte di Hainzl sta facendo stracciare le vesti a tutti. Un'unità di mercenari, comandata da Hans Eirleicht, pare abbia disertato durante il conflitto. Ora sono tutti sotto processo per questo. L'opinione pubblica è contro di loro e nessuno sembra disposto a difendere il comandante. Mettersi in mezzo non renderà Osterhilde popolare, ma lei crede che sia la cosa giusta da fare.</p>\n<h3>Giocare Osterhilde Hummel</h3>\n<p>Osterhilde Hummel è una donna Eisen piuttosto caparbia. Si muove piano, ma sempre a testa alta, persino quando guarda in basso. Parla lentamente, con un tono gentile ma fermo. Qualunque sia l'argomento della conversazione, Osterhilde rimane sempre calma e controllata e, pur difendendo le proprie convinzioni con passione, non sminuisce mai le opinioni altrui. Ha sempre un sorriso pronto e gentile, ma tra amici sa essere decisamente tagliente e sarcastica.</p>"
+  },
+  "folder": "6aa599e3aaeafd8e",
+  "items": [
+    {
+      "_id": "7739e6ee5c29aa02",
+      "flags": {},
+      "name": "Amicizie Altolocate",
+      "type": "advantage",
+      "system": {
+        "description": "<p>A un evento mondano, con 1 Punto Eroe rivela che un suo amico intimo è tra i presenti.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!722f5d838b7b03c4.7739e6ee5c29aa02"
+    },
+    {
+      "_id": "e1dee6bf3b8a6d1c",
+      "flags": {},
+      "name": "Consacrata",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ha preso i voti: ospitalità e accesso alle biblioteche in ogni chiesa, 2 Dadi Bonus nei Rischi sociali verso fedeli della sua stessa fede. Costa 2 per i Castilliani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": 2,
+          "reducedFor": [
+            "castille"
+          ]
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!722f5d838b7b03c4.e1dee6bf3b8a6d1c"
+    },
+    {
+      "_id": "71b848a8be720d55",
+      "flags": {},
+      "name": "Ispirare Generosità",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe convince un personaggio a regalargli un oggetto, già posseduto o da procurare.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!722f5d838b7b03c4.71b848a8be720d55"
+    },
+    {
+      "_id": "61b8e7d2a9201487",
+      "flags": {},
+      "name": "Senso dell'Orientamento",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con almeno un punto di riferimento non si perde mai, anche se non sa necessariamente dove si trovi.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!722f5d838b7b03c4.61b8e7d2a9201487"
+    },
+    {
+      "_id": "2939bead06d33245",
+      "flags": {},
+      "name": "Un Semplice Malinteso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trasforma una frase appena detta (sua o altrui) in un complimento sincero.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!722f5d838b7b03c4.2939bead06d33245"
+    },
+    {
+      "_id": "8f50e89fd6eadcbf",
+      "flags": {},
+      "name": "Università",
+      "type": "advantage",
+      "system": {
+        "description": "<p>+1 al risultato di tutti i dadi nei Rischi di Istruzione, Empatia e Notare.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!722f5d838b7b03c4.8f50e89fd6eadcbf"
+    },
+    {
+      "_id": "8ec03dd22a49db6d",
+      "flags": {},
+      "name": "Illuminata",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Il Profeta.</em> Attivando questa Virtù, per tutta la durata della scena l’Eroe si accorge automaticamente quando qualsiasi altro personaggio mente.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!722f5d838b7b03c4.8ec03dd22a49db6d"
+    },
+    {
+      "_id": "f2fb5bfc48f83d72",
+      "flags": {},
+      "name": "Fiduciosa",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Diavolo.</em> L’Eroe riceve un Punto Eroe quando accetta incondizionatamente una menzogna o un accordo palesemente truccato.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!722f5d838b7b03c4.f2fb5bfc48f83d72"
+    },
+    {
+      "_id": "7e971ab2258cde2d",
+      "flags": {},
+      "name": "Cortigiana",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che, con il suo fascino e il suo stile, impedisce un’esplosione di violenza.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!722f5d838b7b03c4.7e971ab2258cde2d"
+    },
+    {
+      "_id": "745bba2e196ec4b2",
+      "flags": {},
+      "name": "Sacerdote",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che lascia da parte la retorica e mette in pratica le virtù che professa.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!722f5d838b7b03c4.745bba2e196ec4b2"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!722f5d838b7b03c4"
+}

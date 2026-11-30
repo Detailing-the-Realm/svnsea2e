@@ -1,0 +1,105 @@
+{
+  "_id": "3324c4b7f74a5ec0",
+  "name": "Fritjof Larsen",
+  "type": "villain",
+  "system": {
+    "nation": "vesten",
+    "traits": {
+      "strength": {
+        "value": 3
+      },
+      "influence": {
+        "value": 3
+      }
+    },
+    "servants": "Guardie e Ladri costituiscono il grosso degli agenti di Fritjof, ma ha anche alcuni Pirati ai suoi ordini.",
+    "concept": "<blockquote><p>“Venite a casa mia… convinti di poter fare affari, senza mostrarmi il dovuto rispetto? Forse una nuotata nelle gelide acque della baia vi schiarirà le idee.”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Geni del Male</p>\n<h3>Storia</h3>\n<p>Anita Larsen era di umili origini. La sua famiglia era formata da <em>huscarl</em> – guardie della casa – di nobili minori nella regione di Kirk, ma finì in rovina quando i loro signori vennero uccisi o mandati allo sbando dopo aver tentato di depredare la città sbagliata nelle Highland. I genitori divennero manovali e raramente facevano lo stesso lavoro per più di due settimane, ma lei voleva di meglio per tutti loro. Era tenace, affidabile, gradevole e riuscì a farsi strada nella gilda dei carrozzai, fino a diventarne rappresentante presso la Lega Vendel.</p>\n<p>Il fratello minore, Fritjof, condivideva le sue ambizioni, ma non le stesse qualità. Aveva passato l'infanzia a cercare di essere migliore della sorella, alla ricerca di maggiore attenzione da parte dei genitori o di chiunque altro, senza successo. Peggio ancora, la sorella gli dimostrava un'infinita pazienza e comprensione. Si sentiva non amato, un gremlin di cui tutti semplicemente accettavano l'esistenza.</p>\n<p>Con il passare degli anni, Fritjof divenne sempre più chiuso e cerebrale e Anita più socievole. Lui si iscrisse all'università, ricevendo una costosa educazione, mentre lei faticava come conducente di carri, il primo passo della sua carriera politica. Fritjof si immerse nei testi di teoria politica, per capire cosa avesse sua sorella in più di lui, cosa le dava quei successi a cui lui ambiva.</p>\n<p>Lesse per intero <em>Fini e Mezzi</em> di Cristoforo Scarovese, senza comprendere che si trattava di una satira sui cattivi regnanti e ignorò completamente <em>Le Discipline</em> dello stesso autore. Decise quindi di applicare i metodi dei peggiori regnanti della storia di Vodacce: qualsiasi potere desiderasse se lo sarebbe preso e avrebbe ucciso tutti i suoi nemici.</p>\n<p>Ebbe dei notevoli successi iniziali: convinse Arvid Holt, il suo miglior amico dell'università, a sponsorizzare il suo ingresso nella flotta commerciale della Lega Vendel. Quindi organizzò una serie di incidenti, avvelenamenti e altri tradimenti per indebolire o eliminare i suoi rivali. La violenza spesso si risolve a favore dell'aggressore e Fritjof era già in lizza per divenire carl di un importante distretto commerciale, senza che nessuno sospettasse nulla.</p>\n<p>Quando Anita cominciò a fare campagna elettorale contro di lui, lo colse completamente di sorpresa. Tentò di parlarle, ma lei fu fredda e distante: non era disposta</p>\n<p>a ritirarsi se lui non si fosse pentito di ciò che aveva fatto. Fritjof sfruttò la fiducia della sorella e la avvelenò, rimuovendo l'unico vero ostacolo alla sua elezione.</p>\n<p>Da allora Fritjof è diventato sempre meno cauto. Organizza feste lussuose e si intrattiene con esponenti tanto della politica quanto del crimine. La Lega Vendel vorrebbe farlo cadere, ma si è circondato di numerose protezioni, fisiche e politiche. Non è la prima volta che accade e la Lega non permetterà che si ripetano gli eventi della Compagnia Commerciale Atabeana.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Incendiare la casa della sorella per eliminare le prove dei suoi crimini.</h4>\n<p>Il piano di Fritjof per uccidere Anita fu astuto: nel corso di numerose visite, grazie all'aiuto di servitori corrotti, le riempì la casa di cibo e bevande contenenti piccole quantità di veleno. Questo la fece ammalare e poi morire in alcune settimane. Purtroppo le vivande avvelenate sono ancora in casa, in attesa degli investigatori.</p>\n<h4>(3) Prendere il comando dell’organizzazione criminale “Esercito degli Orsi Mannari” di Kirk.</h4>\n<p>Neppure la Lega Vendel sa come comportarsi nei confronti degli Orsi, che hanno le loro grinfie in ogni affare losco di Kirk, dal contrabbando, al traffico di esseri umani, alla falsificazione. Fritjof apprezza come gli Orsi fanno affari e spera che un patto clandestino con loro gli dia una leva sufficiente a perfezionare tutti i suoi piani nefandi.</p>\n<h4>(5) Avvelenare il suo miglior amico, Arvid Holt, e rubarne la compagnia di navigazione.</h4>\n<p>Arvid e Fritjof erano compagni di stanza all'università e sono rimasti ottimi amici dopo la laurea, ma gli enormi successi di Arvid come magnate lo hanno reso compiacente. Il tono sempre più sollecito e moralizzatore delle lettere di Arvid fa temere a Fritjof che il suo amico possa avere scoperto qualcosa. Il veleno ha già funzionato una volta… quindi, perché non riprovarci?</p>\n<h3>Redenzione</h3>\n<p>Fritjof è oltre ogni redenzione, c’è ben poco che possa fermarlo oltre al carcere o alla morte.</p>"
+  },
+  "folder": "fc1db7f99420de10",
+  "items": [
+    {
+      "_id": "77ce18ebb6595070",
+      "flags": {},
+      "name": "Ispirare Generosità",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe convince un personaggio a regalargli un oggetto, già posseduto o da procurare.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!3324c4b7f74a5ec0.77ce18ebb6595070"
+    },
+    {
+      "_id": "185156402f4b61b2",
+      "flags": {},
+      "name": "Ricco",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Inizia ogni sessione con Ricchezza 3.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!3324c4b7f74a5ec0.185156402f4b61b2"
+    },
+    {
+      "_id": "1b7cb340548ffa10",
+      "flags": {},
+      "name": "Un Semplice Malinteso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trasforma una frase appena detta (sua o altrui) in un complimento sincero.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!3324c4b7f74a5ec0.1b7cb340548ffa10"
+    },
+    {
+      "_id": "0d140229b53785ea",
+      "flags": {},
+      "name": "Amichevole",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>The Road.</em> Attivando questa Virtù quando il Malvagio incontra un personaggio per la prima volta, anche un Eroe, questi lo tratterà amichevolmente per una Scena.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!3324c4b7f74a5ec0.0d140229b53785ea"
+    },
+    {
+      "_id": "b4c310addfb70488",
+      "flags": {},
+      "name": "Indeciso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>L’Impiccato.</em> Il Malvagio riceve un Punto Pericolo quando spreca un’Azione esitando in preda al dubbio o all’incertezza.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!3324c4b7f74a5ec0.b4c310addfb70488"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!3324c4b7f74a5ec0"
+}

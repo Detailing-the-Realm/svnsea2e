@@ -1,0 +1,278 @@
+{
+  "_id": "14d5ae4ec1d271ad",
+  "name": "Elpis Moraitis",
+  "type": "hero",
+  "system": {
+    "nation": "numa",
+    "traits": {
+      "brawn": {
+        "value": 2
+      },
+      "finesse": {
+        "value": 2
+      },
+      "resolve": {
+        "value": 3
+      },
+      "wits": {
+        "value": 4
+      },
+      "panache": {
+        "value": 2
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 0
+      },
+      "intimidate": {
+        "value": 1
+      },
+      "warfare": {
+        "value": 3
+      },
+      "scholarship": {
+        "value": 3
+      },
+      "athletics": {
+        "value": 2
+      },
+      "aim": {
+        "value": 3
+      },
+      "ride": {
+        "value": 0
+      },
+      "weaponry": {
+        "value": 1
+      },
+      "convince": {
+        "value": 2
+      },
+      "hide": {
+        "value": 0
+      },
+      "empathy": {
+        "value": 2
+      },
+      "sailing": {
+        "value": 0
+      },
+      "perform": {
+        "value": 0
+      },
+      "notice": {
+        "value": 2
+      },
+      "theft": {
+        "value": 0
+      },
+      "brawl": {
+        "value": 1
+      }
+    },
+    "concept": "<p><strong>Tipologia:</strong> Eroi Strateghi</p>\n<h3>Storia</h3>\n<p>“Che ci fa qui? Non è troppo giovane?” Queste erano le domande che uomini e donne potenti si facevano sempre quando incontravano Elpis. Eppure, dopo un incontro anche brevissimo, tutti concordavano che non era solo affascinante, ma anche intelligente oltre ogni aspettativa. Se solo avessero intuito cosa si nascondeva sotto la superficie…</p>\n<p>Elpis nacque a Numa e, come la maggior parte dei bambini, frequentò l' <em>agoge</em> sin dalla tenera età di 5 anni. Nonostante fosse la più giovane della sua classe, dimostrò che una mente brillante era una risorsa migliore di piedi veloci o braccia robuste. La sua astuzia la rese superiore a tutti i suoi compagni e dopo cinque anni di addestramenti massacranti fu l'unica del corso a diplomarsi.</p>\n<p>Tutti erano convinti che gli Oracoli avrebbero avuto vita facile con lei: era chiaramente nata per essere parte della casta degli haimon, i più disciplinati guerrieri di Théah. Anche Elpis lo credeva, finché Theonoa Dianoia, dea delle Arti e della Conoscenza, non le apparve in sogno. Nel sogno, Elpis andava a incontrare gli Oracoli, ma il suo arrivo provocava una grande catastrofe, un'onda nera che spazzava il mondo intero. Disperata, si rivolse alla dea per sapere se c'era un modo di evitare tale distruzione.</p>\n<p>“Esiste un modo.” rispose Theonoa, “Ma dovrai lasciare Numa oggi stesso, non incontrare mai gli Oracoli e trovare un <em>haimon</em> da addestrare che sia davvero degno della tua conoscenza.”</p>\n<p>Ciò che la dea non disse era che la mancata visita agli Oracoli implicava il disonore eterno per Elpis e tutta la sua famiglia. Una macchia sul suo <em>kleos</em> – la sua fama – che solo un atto di incredibile coraggio avrebbe potuto lavare.</p>\n<p>Elpis voleva saperne di più, fare altre domande ma, come spesso accade con gli dei, si svegliò prima di poter aprire bocca. Questa terribile decisione pesava sulla piccola di appena 10 anni, che restò sveglia fino all'alba a meditare. Quando i primi raggi del sole apparvero era già in viaggio per lasciare Numa.</p>\n<p>Oggi Elpis è più vecchia e saggia, ha viaggiato per tutta Théah alla ricerca dell' <em>haimon</em> che dovrà istruire. Nei suoi vagabondaggi ha dato consiglio a uomini e donne di potere – specie se coinvolti in conflitti</p>\n<p>lunghi e sanguinosi – a politici, a personaggi di stato e a chiunque le abbia prestato orecchio.</p>\n<p>Pochi conoscono le sue imprese, ma Elpis è stata una delle menti dietro la fine degli scontri tra Montaigne e Castille e fu il suo consiglio a permettere alla Jarl Hlodversson di diventare un capo amato e rispettato dalla sua gente. Questi sono solo alcuni degli incredibili risultati conseguiti da Elpis da quando ha lasciato la patria.</p>\n<h3>Obiettivi</h3>\n<h3>Addestrare un <em>haimon</em> al</h3>\n<h3>sentiero dell’onore.</h3>\n<p>Elpis ha addestrato molte persone, ma non ha ancora trovate quell'uno “degno” della sua saggezza. È sempre alla ricerca di opportunità per mettere alla prova potenziali candidati, attraverso duelli di spada, di parole o <em>poleis</em> (un classico gioco strategico di Numa).</p>\n<h3>Trovare un idolo della Dea delle Arti e della Conoscenza che le dia una visione.</h3>\n<p>Sin da quella notte che cambiò la vita di Elpis, Theonoa è stata dolorosamente silenziosa, nonostante tutti i tentativi di comunicare con lei. Elpis ha sentito parlare di una statua a Vodacce che potrebbe aiutarla ed è pronta a dirigersi là.</p>\n<h3>Cancellare la macchia sul suo <em>kleos</em>.</h3>\n<p>Nonostante sia fuggita per un buon motivo – forse il più importante possibile – Elpis spera di poter lavare la macchia sul suo <em>kleos</em>. Per questo motivo aiuta tutti coloro che incontra, persino i più odiosi.</p>\n<h3>Giocare Elpis Moraitis</h3>\n<p>Elpis è una giovane donna che ha la saggezza di un veterano. Chiede un compenso minimo per i suoi servigi e si rifiuta di prestare aiuto a chi ha obiettivi per lei disonorevoli. Può apparire arrogante ma, in realtà, è una persona umile e premurosa.</p>\n<p>Chi la conosce bene sa che il suo comportarsi da ragazzina spensierata è solo una maschera di cui può liberarsi in un attimo. Sotto l'apparenza fanciullesca e rumorosa c'è una guerriera che non conosce rivali.</p>"
+  },
+  "folder": "6aa599e3aaeafd8e",
+  "items": [
+    {
+      "_id": "f7c72d29e2ca286a",
+      "flags": {},
+      "name": "Cameratismo",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Quando spende un Punto Eroe per aiutare un alleato, questi riceve 4 dadi invece di 3. Costa 2 per i Montaigne.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": 2,
+          "reducedFor": [
+            "montaigne"
+          ]
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!14d5ae4ec1d271ad.f7c72d29e2ca286a"
+    },
+    {
+      "_id": "a30c89d9b466a921",
+      "flags": {},
+      "name": "Dura da Uccidere",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ha un livello di Ferite in più: diventa Inerme solo alla quinta Ferita Drammatica; dalla quarta i Malvagi ottengono 3 Dadi Bonus contro di lui.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [
+        {
+          "_id": "b04521d996d3359e",
+          "name": "Duro da Uccidere",
+          "img": "icons/svg/regen.svg",
+          "type": "base",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "system.hardToKill",
+                "type": "override",
+                "value": true,
+                "phase": "initial"
+              },
+              {
+                "key": "system.dwounds.max",
+                "type": "add",
+                "value": 1,
+                "phase": "initial"
+              },
+              {
+                "key": "system.wounds.max",
+                "type": "add",
+                "value": 5,
+                "phase": "initial"
+              }
+            ]
+          },
+          "_key": "!actors.items.effects!14d5ae4ec1d271ad.a30c89d9b466a921.b04521d996d3359e"
+        }
+      ],
+      "_key": "!actors.items!14d5ae4ec1d271ad.a30c89d9b466a921"
+    },
+    {
+      "_id": "7a12c78d45e6a8e2",
+      "flags": {},
+      "name": "Gioco di Squadra",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Quando crea un'Opportunità può spendere un secondo Incremento per attivarla a favore di un altro Eroe consenziente.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!14d5ae4ec1d271ad.7a12c78d45e6a8e2"
+    },
+    {
+      "_id": "7738e97bd77fc03a",
+      "flags": {},
+      "name": "Sala d'Armi: Lakedaimon Agoge",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ottiene uno Stile di Duello (vedi cap. 6); ogni acquisto successivo ne aggiunge un altro.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 5,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!14d5ae4ec1d271ad.7738e97bd77fc03a"
+    },
+    {
+      "_id": "80ca1d7e8ab805a0",
+      "flags": {},
+      "name": "Stomaco di Ferro",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Può nutrirsi di cibo crudo o avariato senza conseguenze.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!14d5ae4ec1d271ad.80ca1d7e8ab805a0"
+    },
+    {
+      "_id": "93b8d466bca337d1",
+      "flags": {},
+      "name": "Vista d'Aquila",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Vede nitidamente fino a circa due chilometri (con un cannocchiale coglie dettagli minimi) e ottiene 1 Dado Bonus quando la vista acuta conta.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!14d5ae4ec1d271ad.93b8d466bca337d1"
+    },
+    {
+      "_id": "77f79372fe9a7c29",
+      "flags": {},
+      "name": "Gloriosa",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Il Sole.</em> L’Eroe può attivare questa Virtù quando si trova al centro dell’attenzione. Per il prossimo Rischio ogni dado conterà come un Incremento senza bisogno di tirare.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!14d5ae4ec1d271ad.77f79372fe9a7c29"
+    },
+    {
+      "_id": "1f775fa11e867449",
+      "flags": {},
+      "name": "Curiosa",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Matto.</em> L’Eroe riceve un Punto Eroe quando investiga su qualcosa di inusuale, specialmente se pericoloso.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!14d5ae4ec1d271ad.1f775fa11e867449"
+    },
+    {
+      "_id": "7fb48ba09617c92d",
+      "flags": {},
+      "name": "Precettore",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che spinge un altro personaggio a mostrare il suo vero potenziale, anche se questo causa dei guai o complica la situazione.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!14d5ae4ec1d271ad.7fb48ba09617c92d"
+    },
+    {
+      "_id": "f1e364aec73e23f5",
+      "flags": {},
+      "name": "Mercenario",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che sceglie di seguire una ragione più nobile del vile denaro.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!14d5ae4ec1d271ad.f1e364aec73e23f5"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!14d5ae4ec1d271ad"
+}

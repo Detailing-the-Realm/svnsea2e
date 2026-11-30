@@ -1,0 +1,265 @@
+{
+  "_id": "aa3b85f9503f1418",
+  "name": "Bietrix de Veau",
+  "type": "hero",
+  "system": {
+    "nation": "montaigne",
+    "traits": {
+      "brawn": {
+        "value": 2
+      },
+      "finesse": {
+        "value": 3
+      },
+      "resolve": {
+        "value": 3
+      },
+      "wits": {
+        "value": 3
+      },
+      "panache": {
+        "value": 2
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 0
+      },
+      "intimidate": {
+        "value": 0
+      },
+      "warfare": {
+        "value": 0
+      },
+      "scholarship": {
+        "value": 2
+      },
+      "athletics": {
+        "value": 3
+      },
+      "aim": {
+        "value": 0
+      },
+      "ride": {
+        "value": 1
+      },
+      "weaponry": {
+        "value": 2
+      },
+      "convince": {
+        "value": 2
+      },
+      "hide": {
+        "value": 2
+      },
+      "empathy": {
+        "value": 2
+      },
+      "sailing": {
+        "value": 1
+      },
+      "perform": {
+        "value": 0
+      },
+      "notice": {
+        "value": 1
+      },
+      "theft": {
+        "value": 3
+      },
+      "brawl": {
+        "value": 1
+      }
+    },
+    "concept": "<blockquote><p>“Credo sia meglio iniziare con delle scuse. Sinceramente, non avevamo alcuna intenzione di scoprire accidentalmente (e simultaneamente) l’ingresso alla biblioteca segreta, risvegliando lo spettro guardiano nella vostra cantina. È stata solo una scoperta fortunata.”</p></blockquote>\n<p><strong>Tipologia:</strong> Eroi Lesti</p>\n<h3>Storia</h3>\n<p>Il primo ricordo di Bietrix è un letto d'ospedale. Fu malata per buona parte dell'infanzia, passando il tempo tra visite mediche e il tentativo di occupare la mente, non desiderando altro che poter uscire. Bietrix, la più giovane di due sorelle, non avrebbe mai ereditato la fortuna di famiglia e per questo motivo i genitori si preoccupavano per lei solo fino a un certo punto.</p>\n<p>Il giorno del suo 13° compleanno, la famiglia era tanto occupata con le prossime nozze della sorella da dimenticarsi di lei. Fu una sorpresa per tutti quando Bietrix scese per il tè del pomeriggio e annunciò: “Sto meglio”, prese un panino al burro dal tavolo e se ne andò. Non aveva idea di dove sarebbe andata, ma era sicura che sarebbe stata un'avventura.</p>\n<p>Da quel momento la famiglia fu felice di dimenticarsi nuovamente di lei e anche Bietrix non desiderava altro. Divenne una sorta di spettro di casa de Veau: tornava dalle sue esplorazioni dei tunnel sotto Charouse sporca di fango e coperta di tagli e di lividi, lasciando dietro di sé una scia di sporcizia e artefatti. Nonostante i molti incidenti in cui sembrava incappare, il risultato di queste esplorazioni furono alcune scoperte miracolose: una misteriosa scatola rompicapo, una collana di gemme e, persino, uno scrigno ricolmo di monete.</p>\n<p>Una svolta nella vita di Bietrix giunse quando, a 18 anni, prese in prestito la giacca di suo padre per uscire. Troppo pigra per salire le scale e prendere la sua, Bietrix era certa che non sarebbe accaduto nulla di male nel prendere in prestito l'abito paterno per qualche ora. Un crollo e due scontri dopo, rientrò completamente sporca e con un'enorme squarcio nella giacca.</p>\n<p>Il giorno seguente, Bietrix passò davanti allo studio del padre e lo vide picchiare uno dei servi. Quando chiese cosa stesse accadendo, il padre le disse che la sua giacca da cavallo preferita era stata rovinata. Sconvolta, raccontò l'accaduto, ma il padre le rise in faccia, affermando che la giacca non doveva essere lasciata fuori.</p>\n<p>Bietrix lasciò lo studio del padre infuriata. Ora era chiaro cosa doveva fare di tutti i tesori che aveva dissotterrato. Il giorno seguente vendette il suo primo artefatto e donò il ricavato alla famiglia del servo</p>\n<p>affinché potessero essere liberi da suo padre. Da allora Bietrix ha usato il suo denaro e le sue imprese per aiutare la gente di Montaigne.</p>\n<h3>Obiettivi</h3>\n<h3>Risolvere la scatola rompicapo Syrneth che ha ritrovato.</h3>\n<p>Il primo e più prezioso tesoro ritrovato da Bietrix è una scatola rompicapo Syrneth. È l'unico oggetto che conserva per sé, ma non è ancora riuscita ad aprirlo.</p>\n<h3>Unirsi alla Società degli Esploratori.</h3>\n<p>Bietrix sogna di diventare membro di questa fantastica organizzazione. Purtroppo potrebbe avere accidentalmente causato alcuni problemi agli agenti della Società. Questi incidenti fortuiti hanno reso molto difficili i suoi rapporti con l'organizzazione stessa.</p>\n<h3>Fare ammenda per aver intrappolato Leonore Favre sottoterra.</h3>\n<p>Mentre stava restituendo un'antica chiave “presa in prestito” da casa Tanguy, Bietrix incontrò la loro domestica, Leonore Favre. Le due divennero subito amiche e Bietrix convinse Leonore ad accompagnarla in una spedizione. Nelle profondità delle catacombe di Charouse, Bietrix provocò accidentalmente un crollo, che intrappolò Leonore. Quando finalmente Bietrix tornò con gli aiuti, Leonore era già stata salvata dalla guardia cittadina ed era nei guai coi suoi padroni. Da allora Leonore non ha più rivolto a Bietrix la parola.</p>\n<h3>Giocare Bietrix de Veau</h3>\n<p>Bietrix è assolutamente onesta e tende a blaterare di continuo, come se non si rendesse conto di cosa (o chi) la circonda. Se si accorge di avere ferito i sentimenti altrui, farà tutto il possibile per rimediare, spesso esagerando nel senso opposto. Bietrix ha passato buona parte della sua infanzia bloccata a letto e ora trascorre l'età adulta all'interno di polverose catacombe. A differenza di molti suoi colleghi più induriti, Bietrix è sempre eccitata per l'avventura e adora i misteri. È una donna che vuole assaporare in pieno la vita e tutto ciò che questa ha da offrire.</p>"
+  },
+  "folder": "8a2988860afb8e5e",
+  "items": [
+    {
+      "_id": "67f025a947a8a4cd",
+      "flags": {},
+      "name": "Cameratismo",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Quando spende un Punto Eroe per aiutare un alleato, questi riceve 4 dadi invece di 3. Costa 2 per i Montaigne.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": 2,
+          "reducedFor": [
+            "montaigne"
+          ]
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!aa3b85f9503f1418.67f025a947a8a4cd"
+    },
+    {
+      "_id": "5fe37df5d01dce62",
+      "flags": {},
+      "name": "Fatto!",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe apre una serratura o una cassaforte, o disinnesca una trappola, all'istante.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!aa3b85f9503f1418.5fe37df5d01dce62"
+    },
+    {
+      "_id": "eb6fcd0497e3cf57",
+      "flags": {},
+      "name": "Lavorare sui Tetti",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trova un accesso a un edificio o area sorvegliata, portando con sé al massimo un altro personaggio.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!aa3b85f9503f1418.eb6fcd0497e3cf57"
+    },
+    {
+      "_id": "322d2c6107aad119",
+      "flags": {},
+      "name": "Linguista",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Parla, legge e scrive ogni lingua di Théah, comprese quelle estinte.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!aa3b85f9503f1418.322d2c6107aad119"
+    },
+    {
+      "_id": "f74cab78de053c1e",
+      "flags": {},
+      "name": "Oggetto Distintivo: Scatola Rompicapo Syrneth",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Un oggetto caro all'Eroe. Con Punti Eroe può: recuperarlo dopo averlo perso; ottenere 2 Dadi Bonus quando è coinvolto; usarlo per infliggere o evitare Ferite pari agli Incrementi spesi più il Tratto più alto.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!aa3b85f9503f1418.f74cab78de053c1e"
+    },
+    {
+      "_id": "a4e960bfdfab1b1c",
+      "flags": {},
+      "name": "Riflessi Rapidi: Atletica",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelta un'Abilità, quando la usa calcola l'iniziativa come se avesse un Incremento in più. Acquistabile più volte per Abilità diverse.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!aa3b85f9503f1418.a4e960bfdfab1b1c"
+    },
+    {
+      "_id": "436eb12299809764",
+      "flags": {},
+      "name": "Vista d'Aquila",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Vede nitidamente fino a circa due chilometri (con un cannocchiale coglie dettagli minimi) e ottiene 1 Dado Bonus quando la vista acuta conta.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!aa3b85f9503f1418.436eb12299809764"
+    },
+    {
+      "_id": "462341579e43f7f9",
+      "flags": {},
+      "name": "Altruista",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>L’Impiccato.</em> Attivando questa Virtù, l’Eroe può subire le Conseguenze di un Rischio al posto di un altro.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!aa3b85f9503f1418.462341579e43f7f9"
+    },
+    {
+      "_id": "93269a8ba2785b87",
+      "flags": {},
+      "name": "Curioso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Matto.</em> L’Eroe riceve un Punto Eroe quando investiga su qualcosa di inusuale, specialmente se pericoloso.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!aa3b85f9503f1418.93269a8ba2785b87"
+    },
+    {
+      "_id": "0dfa0a4eaac0dd0a",
+      "flags": {},
+      "name": "Archeologa",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che consegna un artefatto di valore a un museo, università o altra istituzione pubblica.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!aa3b85f9503f1418.0dfa0a4eaac0dd0a"
+    },
+    {
+      "_id": "729bebc430baaa82",
+      "flags": {},
+      "name": "Esploratrice",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che posa lo sguardo su una vista che pochi o nessuno a Théah hanno mai potuto godere.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!aa3b85f9503f1418.729bebc430baaa82"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!aa3b85f9503f1418"
+}

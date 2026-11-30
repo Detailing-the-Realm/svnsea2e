@@ -1,0 +1,265 @@
+{
+  "_id": "c46aa56ba6355165",
+  "name": "Gudrun Hass",
+  "type": "hero",
+  "system": {
+    "nation": "eisen",
+    "traits": {
+      "brawn": {
+        "value": 2
+      },
+      "finesse": {
+        "value": 2
+      },
+      "resolve": {
+        "value": 3
+      },
+      "wits": {
+        "value": 3
+      },
+      "panache": {
+        "value": 3
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 1
+      },
+      "intimidate": {
+        "value": 1
+      },
+      "warfare": {
+        "value": 0
+      },
+      "scholarship": {
+        "value": 3
+      },
+      "athletics": {
+        "value": 1
+      },
+      "aim": {
+        "value": 0
+      },
+      "ride": {
+        "value": 2
+      },
+      "weaponry": {
+        "value": 0
+      },
+      "convince": {
+        "value": 3
+      },
+      "hide": {
+        "value": 0
+      },
+      "empathy": {
+        "value": 2
+      },
+      "sailing": {
+        "value": 0
+      },
+      "perform": {
+        "value": 3
+      },
+      "notice": {
+        "value": 2
+      },
+      "theft": {
+        "value": 0
+      },
+      "brawl": {
+        "value": 2
+      }
+    },
+    "concept": "<blockquote><p>“Un brindisi! Alla sposa! Alla sposa, allo sposo e a tutti voi qui riuniti! Provate la seconda spina, provatele tutte! Siate felici stanotte e pagate domani!”</p></blockquote>\n<p><strong>Tipologia:</strong> Eroi Baluardo</p>\n<h3>Storia</h3>\n<p>Gudrun Hass nacque nella città di Berlitz, a nord di Freiburg, nell'ora più buia della storia di Eisen. Persino dopo la fine della guerra, la Nazione faticava a rimettersi in piedi: la povertà, i terreni devastati e i mostri vagabondi rendevano il paese un luogo difficile in cui crescere. Per fortuna, Berlitz era stata risparmiata dagli scontri peggiori e questo permise alla piccola Gudrun di concentrarsi sulla bellezza del mondo e sulla sua grande passione: produrre birra.</p>\n<p>Gudrun crebbe all'ombra del celebre Braumeister Adel Nachtman Berlitz, a cui la città doveva il nome. Ascoltò ogni storia sul suo leggendario talento, molte tanto fantastiche da non essere credibili. Sognava di ritrovare il suo favoleggiato ricettario e diventare la migliore Braumeister mai esistita. Le birre di Adel erano tanto buone e avevano reso felice tanta gente che gli era stata dedicata una città. Gudrun voleva superarlo.</p>\n<p>Molti di coloro che incontrano Gudrun pensano che abbia un chiodo fisso perché non parla d'altro che di birre, ricette e ingredienti. Gudrun ha i suoi motivi, oltre alla passione per l'alcol: essendo cresciuta durante i lunghi inverni e le dure primavere della guerra, ha visto Eisen impazzire sotto i suoi occhi e i mostri strisciare fuori dalle tenebre. Era presente quando riportarono il cadavere di suo padre, uno tra le molte vittime del conflitto. La madre e i fratelli sarebbero morti di fame se lei non avesse iniziato a lavorare come apprendista al birrificio locale. Gudrun crede che l'alcol sollevi lo spirito nei momenti più bui e considera il suo lavoro come un'opera santa e importante.</p>\n<p>Gudrun ha imparato tutto ciò che poteva dai birrai locali ed è diventata la migliore della città dai tempi di Berlitz. Quando cominciò a diventare irrequieta per la mancanza di stimoli, il Braumeister la mandò a Freiburg per imparare e per tentare la fortuna nell'annuale competizione tra Braumeister. Gudrun ha studiato un anno intero per questa gara ed è convinta che non ci sia in gioco solo il suo orgoglio, ma anche la possibilità di riportare alla luce un frammento della tradizione di Eisen.</p>\n<h3>Obiettivi</h3>\n<h3>Ottenere i rari fiori di Aidelweiz per perfezionare la sua Birra al Malto Dorato.</h3>\n<p>Ci sono poche persone, tra cui Gudrun, capaci di produrre la Birra al Malto Dorato secondo la ricetta originale, poiché i fiori di Aidelweiz crescono solo sulle cime più alte all'inizio della primavera e sono difficili da conservare. Questa è un'avventura per un birraio.</p>\n<h3>Vincere la gara di Braumeister a Freiburg.</h3>\n<p>La fiera di Freiburg ospita una delle più prestigiose competizioni di Braumeister del mondo. Persone da tutta Théah vi giungono per assaggiare e gareggiare. È il luogo perfetto perché Gudrun dimostri la sua maestria.</p>\n<h3>Riscoprire il ricettario perduto di Adel Nachtman Berlitz.</h3>\n<p>Tempo fa, Adel Nachtman Berlitz creò alcune delle ricette più rivoluzionarie conosciute e si vocifera che esista una copia del ricettario, creduto distrutto in un incendio dopo la sua morte. Ovviamente Gudrun vuole ritrovarlo!</p>\n<h3>Giocare Gudrun Hass</h3>\n<p>Gudrun Hass è una Braumeister molto impudente e vanitosa, ma ha davvero una grande abilità. Sa quanto è brava e spesso scherza e ride sul suo talento. Sebbene alcuni trovino la sua continua ricerca della perfezione e la tendenza ad auto-congratularsi difficili da sopportare, il suo talento e il buon cuore le fanno guadagnare più amici di quanti ne perda per la sua arroganza. Le feste che organizza sono incredibili e la si può sempre trovare nel mezzo della folla, mentre distribuisce bevande e chiede opinioni sulla birra. Gudrun è pronta a scalare qualsiasi montagna, guadare ogni torrente per realizzare il sogno di diventare la migliore Braumeister del mondo.</p>"
+  },
+  "folder": "afd7f8d619547c64",
+  "items": [
+    {
+      "_id": "6e7b0ebc1403f03b",
+      "flags": {},
+      "name": "Bevitrice Emerita",
+      "type": "advantage",
+      "system": {
+        "description": "<p>L'alcol non penalizza mai l'Eroe, qualunque quantità ne beva.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c46aa56ba6355165.6e7b0ebc1403f03b"
+    },
+    {
+      "_id": "c2da5feacd4174ad",
+      "flags": {},
+      "name": "Manualità",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe ripara alla meglio un oggetto, che funziona fino a fine Scena; se si danneggia di nuovo diventa inutilizzabile fino a vere riparazioni.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c46aa56ba6355165.c2da5feacd4174ad"
+    },
+    {
+      "_id": "2a55ff1bc8b2ff33",
+      "flags": {},
+      "name": "Mastro Artigiano: Birraia",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Sceglie una categoria di manufatti: impiegando più tempo ne migliora la qualità e, con materiali eccezionali, può creare un Oggetto Distintivo. Costa 2 per i Vesten.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": 2,
+          "reducedFor": [
+            "vesten"
+          ]
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c46aa56ba6355165.2a55ff1bc8b2ff33"
+    },
+    {
+      "_id": "ae20e3011b300360",
+      "flags": {},
+      "name": "Orologio Biologico",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Conosce sempre l'ora e sa stimare alba e tramonto al minuto.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c46aa56ba6355165.ae20e3011b300360"
+    },
+    {
+      "_id": "9b40f9841c2e7770",
+      "flags": {},
+      "name": "Rissosa",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Rissa con armi improvvisate.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c46aa56ba6355165.9b40f9841c2e7770"
+    },
+    {
+      "_id": "d58ffc66b23ff264",
+      "flags": {},
+      "name": "Scuola di Maniere",
+      "type": "advantage",
+      "system": {
+        "description": "<p>+1 al risultato di tutti i dadi nei Rischi di Convincere, Intimidire e Allettare.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c46aa56ba6355165.d58ffc66b23ff264"
+    },
+    {
+      "_id": "75319bf575399297",
+      "flags": {},
+      "name": "Stomaco di Ferro",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Può nutrirsi di cibo crudo o avariato senza conseguenze.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!c46aa56ba6355165.75319bf575399297"
+    },
+    {
+      "_id": "06f116ba0492733c",
+      "flags": {},
+      "name": "Amichevole",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>La Strada.</em> Attivando questa Virtù quando l’Eroe incontra un personaggio per la prima volta, anche un Malvagio, questi lo tratterà amichevolmente per una Scena.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!c46aa56ba6355165.06f116ba0492733c"
+    },
+    {
+      "_id": "8c51627d0fde569e",
+      "flags": {},
+      "name": "Arrogante",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>La Torre.</em> L’Eroe riceve un Punto Eroe quando mostra disprezzo o considera indegno di attenzione un Malvagio o chi potrebbe causare danno ai suoi amici.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!c46aa56ba6355165.8c51627d0fde569e"
+    },
+    {
+      "_id": "5e4f6b6a12eca494",
+      "flags": {},
+      "name": "Artigiana",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che sfrutta le modeste abilità artigiane per risolvere problemi considerati troppo complessi per avere una soluzione semplice.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!c46aa56ba6355165.5e4f6b6a12eca494"
+    },
+    {
+      "_id": "098a178adeb0482b",
+      "flags": {},
+      "name": "Mercante",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che vende un oggetto per molto meno del suo reale valore a chi ne ha un disperato bisogno.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!c46aa56ba6355165.098a178adeb0482b"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!c46aa56ba6355165"
+}

@@ -129,6 +129,7 @@
     { "name": "ship-adventures", "label": "Avventure della Nave", "path": "packs/ship-adventures", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "monster-qualities", "label": "Qualità Mostruose", "path": "packs/monster-qualities", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
     { "name": "brutes", "label": "Squadre di Sgherri", "path": "packs/brutes", "type": "Actor", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
+    { "name": "eroi-malvagi", "label": "7th Sea — Eroi & Malvagi", "path": "packs/eroi-malvagi", "type": "Actor", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
     { "name": "combat-guide", "label": "Guida al Combattimento & Battaglie Navali", "path": "packs/combat-guide", "type": "JournalEntry", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
   ],
   "packFolders": [
@@ -136,7 +137,7 @@
       "name": "7th Sea 2e",
       "sorting": "m",
       "color": "#1d3557",
-      "packs": ["advantages", "backgrounds", "arcana", "sorcery", "duel-styles", "secret-societies", "ship-backgrounds", "ship-adventures", "monster-qualities", "brutes", "combat-guide"]
+      "packs": ["advantages", "backgrounds", "arcana", "sorcery", "duel-styles", "secret-societies", "ship-backgrounds", "ship-adventures", "monster-qualities", "brutes", "eroi-malvagi", "combat-guide"]
     }
   ],
   "gridDistance": 5,

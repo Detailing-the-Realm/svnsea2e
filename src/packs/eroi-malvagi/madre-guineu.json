@@ -1,0 +1,124 @@
+{
+  "_id": "da608818e03f5a67",
+  "name": "Madre Guineu",
+  "type": "villain",
+  "system": {
+    "nation": "castille",
+    "traits": {
+      "strength": {
+        "value": 4
+      },
+      "influence": {
+        "value": 4
+      }
+    },
+    "servants": "Nonostante sia ricca a sufficienza da garantirsi la lealtà di Guardie e altri adulti, il grosso degli agenti di Madre Guineu sono bambini. Si tratta quasi sempre di Ladri che evitano il combattimento a ogni costo.",
+    "concept": "<blockquote><p>“È un fatto ben noto che gli innocenti sono coloro che soffrono di più. Farò in modo che non sia invano.”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Camaleontici</p>\n<h3>Storia</h3>\n<p>Le strade di Castille sono piene di bambini che nessuno vuole e bisognosi di aiuto, bocche affamate prive di genitori che badino a loro. È un bene che Madre Guineu sia lì per nutrire e vestire questi cuccioli perduti. Tutto ciò che chiede in cambio è la loro eterna devozione e che siano i suoi occhi e orecchie in ogni angolo della società Castilliana.</p>\n<p>Eloise Sibyleigne è l'ottava figlia di una famiglia della piccola nobiltà, che non riuscì a organizzare ben otto matrimoni confacenti. Mentre le sorelle maggiori erano sposate con aristocratici e ricchi mercanti, Eloise sapeva che non le sarebbe rimasta né una dote né alcuna speranza per un fidanzamento decente. Decise perciò di dedicarsi alla Chiesa, convinta di poter divenire una delle donne più potenti nella gerarchia di San Cristobal.</p>\n<p>Nonostante fosse spietata nella sue manipolazioni e abilissima negli inganni, le macchinazioni di Eloise furono presto scoperte da Clara Santoval, recentemente nominata Superiora nella cappella di La Esperanza. La pia donna non credeva alla santità delle intenzioni di Eloise e, indagando, ben presto scoprì che questa pianificava di ricattare alcuni nobili affinché la appoggiassero. Ne nacque un piccolo scandalo ed Eloise venne espulsa dalla Chiesa.</p>\n<p>Purtroppo, era già diventata un discreto animale politico: usò le sue conoscenze in città per insabbiare la cosa. Ufficialmente, aveva lasciato la vocazione per sposare il Conte Bernardo de Balbo. Dopo la prematura scomparsa del nobiluomo, la moglie ereditò il titolo e la Contessa Eloise de Balbo si adattò a una vita tranquilla nella buona società. Dietro le quinte, però, le sue macchinazioni continuavano e i suoi nemici non riuscivano a capire da dove prendesse informazioni.</p>\n<p>Il segreto era nelle opere di carità: Eloise ha creato infatti un sistema per nutrire, vestire ed educare bambini orfani, che chiama i suoi “cuccioli”. Ogni bambino che è stato accolto sotto la sua ala protettrice si è trovato in una posizione migliore e tutto ciò che gli è stato chiesto in cambio è solo di fare la spia ogni tanto. Questi bambini le riportano informazioni da tutta Castille, permettendole di influenzare l'intero paese e, persino, eventi politici nel resto di Théah. In tutti questi rapporti usa l'alias di Madre Guineu.</p>\n<p>Oggi, Madre Guineu è una potenza dietro a molte manovre politiche a San Cristobal, ma c'è ancora chi le si oppone. Il Conte Didacus de Roja, marito di sua sorella maggiore Marjorie, si è rivelato un nemico formidabile. Marjorie ed Eloise non si sono mai piaciute, neppure da piccole, e quest'ultima ha provato a distruggere la felicità della sorella.</p>\n<p>Quando il Conte ha compreso che Eloise voleva distruggere sua moglie, ha lanciato una campagna volta a scoprire tutti i suoi segreti e portarli alla luce. È molto vicino a comprendere il vero legame tra le caritatevole Contessa de Balbo e la diabolica Madre Guineu. Da parte sua, Eloise ha messo in guardia i suoi cuccioli contro il malvagio Conte de Roja, che potrebbe tentare di portarli via. Sono tutti convinti e pronti fare qualsiasi cosa per la loro Madre.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Reclutare un bambino con la magia come arma segreta.</h4>\n<p>Poche cose potrebbero far pendere la bilancia a favore di Madre Guineu quanto un bambino con poteri magici. Dato l'odio diffuso verso gli stregoni a Castille si tratta di qualcosa che dovrà essere tenuto segreto, ma la donna sa che le occorre un asso nella manica.</p>\n<h4>(3) Espandere la sua rete di spie nella casa di Didacus de Roja.</h4>\n<p>I cuccioli di Madre Guineu sono in tutta Castille, ma nessuno è finora riuscito a infiltrarsi nella casa del Conte de Roja. Eloise deve trovare un modo per scoprire i suoi segreti.</p>\n<h4>(5) Ricattare Padre Monserrat per ottenere una posizione di potere nella Chiesa.</h4>\n<p>Tutti hanno una debolezza che può essere sfruttata. Padre Daniel Monserrat ha sinora bloccato ogni tentativo di Madre Guineu di influenzare la Chiesa. Se riuscisse a scoprire un modo per ricattarlo e toglierlo di mezzo, potrebbe ottenere molto prestigio e autorità.</p>\n<h3>Redenzione</h3>\n<p>Madre Guineu non ha alcun interesse a essere redenta. Anche se venisse incarcerata troverebbe individui da manipolare e da controllare in prigione. Solo la sua morte potrà liberare le sue vittime.</p>"
+  },
+  "folder": "614fa36d23f11d47",
+  "items": [
+    {
+      "_id": "0f90268fac2f36f0",
+      "flags": {},
+      "name": "Contatto: Aristocrazia di San Cristobal",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ha un contatto in un ambiente scelto che fornisce informazioni comuni o piccoli aiuti; per richieste rischiose serve 1 Punto Eroe o un compenso.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!da608818e03f5a67.0f90268fac2f36f0"
+    },
+    {
+      "_id": "e8d5348009bbe128",
+      "flags": {},
+      "name": "Orologio Biologico",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Conosce sempre l'ora e sa stimare alba e tramonto al minuto.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!da608818e03f5a67.e8d5348009bbe128"
+    },
+    {
+      "_id": "05e600a8fb000420",
+      "flags": {},
+      "name": "Scuola di Maniere",
+      "type": "advantage",
+      "system": {
+        "description": "<p>+1 al risultato di tutti i dadi nei Rischi di Convincere, Intimidire e Allettare.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!da608818e03f5a67.05e600a8fb000420"
+    },
+    {
+      "_id": "ba504b7d50de8139",
+      "flags": {},
+      "name": "Sorriso Disarmante",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe impedisce a un personaggio di dare inizio alla violenza: potrà difendersi ma non attaccherà per primo.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!da608818e03f5a67.ba504b7d50de8139"
+    },
+    {
+      "_id": "db6b4802f8e5ddba",
+      "flags": {},
+      "name": "Discreta",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>La Notte Senza Luna.</em> Quando agisce dietro le quinte o attraverso un intermediario il Malvagio può attivare questa Virtù. Per il prossimo Rischio ogni dado conterà come un Incremento senza bisogno di tirare.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!da608818e03f5a67.db6b4802f8e5ddba"
+    },
+    {
+      "_id": "6957fb634c120b8f",
+      "flags": {},
+      "name": "Manipolatrice",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>La Strega.</em> Il Malvagio riceve un Punto Pericolo quando tenta di sfruttare qualcun altro per fare il suo lavoro sporco e la cosa si rivolta contro di lui.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!da608818e03f5a67.6957fb634c120b8f"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!da608818e03f5a67"
+}

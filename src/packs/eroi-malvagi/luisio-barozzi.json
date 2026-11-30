@@ -1,0 +1,145 @@
+{
+  "_id": "9901df4c47eec501",
+  "name": "Luisio Barozzi",
+  "type": "villain",
+  "system": {
+    "nation": "vodacce",
+    "traits": {
+      "strength": {
+        "value": 7
+      },
+      "influence": {
+        "value": 9
+      }
+    },
+    "servants": "In quanto capo di un’influente impresa criminale, Luisio ha un gran numero di uomini pronti a eseguire i suoi ordini. Il suo miglior agente è Enzo Calabrese, consigliere e sicario personale. Luisio ha assoluta fiducia in lui e con buone ragioni: la lealtà di Enzo è rivolta solo ed esclusivamente a lui.",
+    "concept": "<blockquote><p>“Se conosceste la sua reputazione, vi rendereste conto che implorare non farà alcuna differenza. È tempo di pagare il vostro debito con il sangue” — Roberto Donati, intermediario della famiglia Barozzi</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Belva</p>\n<h3>Storia</h3>\n<p>Luisio era un ragazzo robusto che viveva tra i picchi di una terra che non ricorda più. Un giorno, da lontano, giunsero alcuni barbari dagli strani abiti che uccisero la sua famiglia. Avrebbero ucciso anche lui, ma la sua forza fu sufficiente a respingerli. Coperto di sangue e circondato da nemici, era confuso e, quando stava per essere infilzato da un tirapiedi, il capo degli invasori intervenne ordinando di stordirlo. Quando si riprese, era in un luogo straniero e non ricordava più nulla. Luisio decise di sopravvivere con ogni mezzo e così fece.</p>\n<p>Cristiano Barozzi, l'uomo che lo aveva “salvato”, divenne suo padre. Si rese conto subito dell'utilità della forza di Luisio e decise di metterlo alla prova affidandogli i compiti più infami, che persino uomini e donne adulti erano riluttanti a eseguire. Che si trattasse di rompere le dita a una vecchietta che non aveva ripagato in tempo i suoi debiti o di uccidere degli innocenti che avevano visto troppo, tutto veniva fatto ancora prima che <em>don</em> Barozzi avesse finito di dare l'ordine.</p>\n<p>Luisio era semplicemente <em>troppo</em> bravo nel suo lavoro e Cristiano si insospettì. Offrì a Luisio, ormai adulto, tutte le possibili tentazioni. Cortigiane? Luisio le rimandò indietro educatamente. Ricchezze? Accettò solo il minimo. Cibi raffinati? Replicò che seguiva una dieta frugale. Infine, a Cristiano rimase un'ultima carta: gli ordinò di uccidere il fratello minore Piero, suo unico rivale all'eredità.</p>\n<p>Luisio, convinto di condividere lo stesso sangue di Piero, rifiutò e offrì la sua vita in pegno per tale fallimento. Invece di accettare il sacrificio, Cristiano lo abbracciò in lacrime: “Tu sei mio figlio e sarai capofamiglia quando sarò morto, nonostante tu non sia del mio stesso sangue.” Fu così che Luisio scoprì di essere stato adottato e che Piero venne defraudato della sua eredità.</p>\n<p>Luisio non fece alcun commento, né chiese dettagli sulle sue origini. Secondo la tradizione baciò la mano al padre, mantenendo la sua espressione imperscrutabile. Con il tempo, tutti nella famiglia cominciarono a rispettarlo e temerlo. Era una figura sempre presente al fianco del</p>\n<p>padre e ogni tanto mormorava qualcosa all'orecchio di <em>don</em> Barozzi.</p>\n<p>Quando Cristiano morì, avvelenato da Piero, Luisio divenne <em>don</em>, il capo della famiglia. Prima che potesse ricevere la punizione Piero fuggì e, poche settimane dopo, l'intera casa fu svegliata dalle urla terrorizzate di Luisio. Nessuno lo aveva mai sentito gridare e nessuno voleva ripetere l'esperienza. Le guardie che entrarono nella sua stanza raccontarono che era solo, madido di sudore, e blaterava di una terra lontana e di una vita che doveva ritrovare. <em>Don</em> Barozzi non ha più parlato della cosa.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Trovare e uccidere l’uomo che lo ha rapito da Aztlan.</h4>\n<p>Luisio ha un incubo ricorrente, una visione di una terra lontana circondata dalle montagne, indossa abiti lordi del sangue della sua famiglia. Viene afferrato e gettato su una nave per non rivedere mai più la sua patria. Luisio sposterà mari e monti alla ricerca dell'uomo che gli ha fatto questo.</p>\n<h4>(3) Uccidere il fratello Piero per il suo tradimento.</h4>\n<p>Dopo quanto ha fatto, Piero deve morire. Il problema è che molti degli scagnozzi sono riluttanti ad alzare le mani su uno dei Barozzi. Al momento Luisio non è in condizione di occuparsi personalmente della faccenda e sta cercando qualcuno disposto a catturare Piero vivo. La sua morte sarà un dovere, e un piacere, riservato a lui.</p>\n<h4>(5) Distruggere l’impero dei suoi rivali, gli Antonini.</h4>\n<p>Non appena si sono diffuse voci sullo stato di salute di Luisio, la famiglia Antonini ha tentato di trarne un vantaggio. Ora che sono stati tanto sciocchi da rivelare pubblicamente le loro mire, Luisio è pronto ad annichilirli. Ha intenzione di non lasciare neppure il ricordo degli Antonini.</p>\n<h3>Redenzione</h3>\n<p>Allontanare Luisio dalla Malvagità vuol dire risolvere il problema dei suoi incubi. Non si sa se questi siano il prodotto di una psiche distrutta o di qualche stregoneria della sua patria.</p>"
+  },
+  "folder": "3db94b567d91bed6",
+  "items": [
+    {
+      "_id": "1dde916d7cdc0f88",
+      "flags": {},
+      "name": "Compagno Fidato: Enzo Calabrese",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Un alleato devoto (persona, gruppo o animale): 1 Dado Bonus quando aiuta direttamente, tira 5 dadi se agisce da solo e regge 5 Ferite prima di diventare Inerme.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!9901df4c47eec501.1dde916d7cdc0f88"
+    },
+    {
+      "_id": "6ff5148e9195beaf",
+      "flags": {},
+      "name": "Contatto: Criminalità di Vodacce",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ha un contatto in un ambiente scelto che fornisce informazioni comuni o piccoli aiuti; per richieste rischiose serve 1 Punto Eroe o un compenso.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!9901df4c47eec501.6ff5148e9195beaf"
+    },
+    {
+      "_id": "7a80955624caed9a",
+      "flags": {},
+      "name": "Fama: Spietato",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Si sceglie un aggettivo che definisce la reputazione: 1 Dado Bonus nei Rischi sociali in cui la sfrutta. Acquistabile più volte (più dadi o nuova Fama).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!9901df4c47eec501.7a80955624caed9a"
+    },
+    {
+      "_id": "8158d1a4506b42a3",
+      "flags": {},
+      "name": "Non Siamo Poi Tanto Diversi…",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe convince un Malvagio di essere un alleato fidato, finché non rifiuta un Atto Malvagio o compie un Gesto Eroico; una volta per Malvagio. Costa 3 per i Vodacce.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 5,
+          "reducecost": 3,
+          "reducedFor": [
+            "vodacce"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!9901df4c47eec501.8158d1a4506b42a3"
+    },
+    {
+      "_id": "296efd0839d8b85a",
+      "flags": {},
+      "name": "Orologio Biologico",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Conosce sempre l'ora e sa stimare alba e tramonto al minuto.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!9901df4c47eec501.296efd0839d8b85a"
+    },
+    {
+      "_id": "d71fb2d5198711ed",
+      "flags": {},
+      "name": "Glorioso",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Il Sole.</em> Il Malvagio può attivare questa Virtù quando si trova al centro dell’attenzione. Per il prossimo Rischio ogni dado conterà come un Incremento senza bisogno di tirare.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!9901df4c47eec501.d71fb2d5198711ed"
+    },
+    {
+      "_id": "4cba93c347ad5fe4",
+      "flags": {},
+      "name": "Testa Calda",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>L’Imperatore.</em> Il Malvagio riceve un Punto Pericolo quando perde le staffe o provoca guai.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!9901df4c47eec501.4cba93c347ad5fe4"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!9901df4c47eec501"
+}

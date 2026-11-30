@@ -1,0 +1,265 @@
+{
+  "_id": "d878695ae5b9c3a5",
+  "name": "Milo de Villenc",
+  "type": "hero",
+  "system": {
+    "nation": "montaigne",
+    "traits": {
+      "brawn": {
+        "value": 2
+      },
+      "finesse": {
+        "value": 3
+      },
+      "resolve": {
+        "value": 2
+      },
+      "wits": {
+        "value": 2
+      },
+      "panache": {
+        "value": 4
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 0
+      },
+      "intimidate": {
+        "value": 1
+      },
+      "warfare": {
+        "value": 2
+      },
+      "scholarship": {
+        "value": 0
+      },
+      "athletics": {
+        "value": 1
+      },
+      "aim": {
+        "value": 1
+      },
+      "ride": {
+        "value": 1
+      },
+      "weaponry": {
+        "value": 2
+      },
+      "convince": {
+        "value": 3
+      },
+      "hide": {
+        "value": 2
+      },
+      "empathy": {
+        "value": 3
+      },
+      "sailing": {
+        "value": 1
+      },
+      "perform": {
+        "value": 0
+      },
+      "notice": {
+        "value": 3
+      },
+      "theft": {
+        "value": 0
+      },
+      "brawl": {
+        "value": 0
+      }
+    },
+    "concept": "<blockquote><p>“Abbiamo poche opzioni per procedere, ma vorrei incoraggiare i miei superiori a scegliere quella che porterà alla minor perdita di vite innocenti. Dubito che i nostri soldati siano pronti a disertare, ma seppellire dei bambini potrebbe spingerli a farlo.”</p></blockquote>\n<p><strong>Tipologia:</strong> Eroi Lesti</p>\n<p><strong>Affiliazione:</strong> Società degli Esploratori</p>\n<h3>Storia</h3>\n<p>Milo era certo che in guerra non vi fosse posto per qualcuno come lui. Sin da piccolo, la famiglia e gli insegnanti applaudivano la sua natura gentile e compassionevole. Solo suo padre, un cavaliere ritiratosi dopo una ferita al ginocchio, non sembrava apprezzarlo davvero. Dove il padre era forte e sfacciato, Milo era astuto e subdolo.</p>\n<p>Quando gli ufficiali dell'Empereur giunsero al loro villaggio per una coscrizione, il padre praticamente gettò Milo tra le braccia dei reclutatori. La guerra, pensava, avrebbe indurito quel suo figlio troppo mollaccione. Milo ubbidì, perché era suo padre, ma accettò anche l'idea di non sopravvivere.</p>\n<p>La morte lo sfiorò quando afferrò una granata Castilliana, caduta nella sua trincea, e la gettò via appena un attimo in ritardo. Perse una mano, ma questo non infranse il suo spirito. Era ancora l'uomo più amato della sua squadra, fisicamente deboluccio, ma pronto ad aiutare tutti quelli che lo circondavano. Si fece un nome come personaggio innocuo, ma retto, che non voleva sparare ai Castilliani, ma aiutava i compagni d'armi con tutto il cuore e tutta l'anima. L'unico a disapprovarlo era il comandante, Lord Bodin. Quando Milo perse la mano non batté ciglio e lo rispedì in trincea il giorno seguente, nonostante il rischio di cancrena.</p>\n<p>Questa fase oscura della vita militare di Milo, causata da Bodin, venne interrotta da Celeste de Villenc, una donna straordinaria che lo affascinò. Milo incontrò questa geniale stratega per caso una notte e la aiutò a gestire un'emicrania. Era una dura e un'idealista, proprio il suo opposto, ma entrambi si resero conto di completarsi. Si sposarono in segreto e non rivelarono la loro relazione fino alla fine delle ostilità.</p>\n<p>Oggi Milo e Celeste fanno parte della Società degli Esploratori. La loro “luna di miele lavorativa” li ha condotti in una dozzina dei porti più importanti del meridione di Théah dove Milo aiuta negli scavi e Celeste organizza la sicurezza. Il loro lavoro li conduce verso terre lontane, ma Milo ha intenzione di tornare nel luogo dove si sono conosciuti. Ha dei conti in sospeso laggiù.</p>\n<h3>Obiettivi</h3>\n<p>Mettere al sicuro l’orfano che ha salvato.</p>\n<p>Milo e Celeste trovarono Pancho disperato sul campo di una enorme battaglia. Il bambino parlava a malapena, ma si affezionò a loro come se fossero i suoi genitori. Pancho è terrorizzato da quello che ha visto e ha detto che tornare a Castille sarebbe per lui una condanna a morte. Milo e Celeste devono trovare qualcuno che si occupi di lui senza rivelare che hanno tenuto con loro il piccolo Castilliano, un atto che potrebbe essere considerato tradimento.</p>\n<h3>Far congedare il suo sanguinario ex-comandate, Lord Bodin.</h3>\n<p>Jean-Charles Bodin era tutto ciò che Milo temeva in un ufficiale Montaigne: avido e sanguinario, uccideva anche chi si era già arreso e vendeva in segreto come schiavi i prigionieri alla Compagnia Commerciale Atabeana. Durante la guerra, Celeste riuscì a far trasferire il marito sotto il proprio comando e perciò Milo non ha ancora le prove dei crimini di Bodin. Deve ottenerle senza che il Lord sappia di avere un nemico.</p>\n<h3>Mettere al sicuro lo scavo di Tarago.</h3>\n<p>La Società degli Esploratori ha messo gli occhi su una miniera a nord di Tarago, una città devastata dalla guerra, dove, decenni or sono, furono trovati artefatti Syrneth. La miniera incredibilmente non è ancora crollata, ma pattuglie Montaigne e Castille continuano a scontrarsi nella regione.</p>\n<h3>Giocare Milo de Villenc</h3>\n<p>Milo è ritroso, ma si illumina come il sole che emerge dalle nuvole quando è vicino a Celeste. Ha un carattere straordinario, ma non desidera la gloria. Quando affronta un bullo non è perché ama gli scontri, ma perché la sua coscienza non gli permetterebbe di fare altrimenti. Celeste sostiene che è questo a renderlo un eroe.</p>\n<p>Milo ha quell'attenzione verso il prossimo che rende possibile fare grandi cose: è sempre il primo a chiedere se tutti hanno ricevuto abbastanza acqua, a chi serva un'altra coperta o se qualcuno si è ripreso da un incidente. È attento a tutte quelle piccole necessità che gli altri ignorano quando sono concentrati su un obiettivo lontanissimo, ma che in realtà aiutano a raggiungerlo.</p>"
+  },
+  "folder": "8a2988860afb8e5e",
+  "items": [
+    {
+      "_id": "621d1776751abe31",
+      "flags": {},
+      "name": "Bevitore Emerito",
+      "type": "advantage",
+      "system": {
+        "description": "<p>L'alcol non penalizza mai l'Eroe, qualunque quantità ne beva.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!d878695ae5b9c3a5.621d1776751abe31"
+    },
+    {
+      "_id": "a63c1ef83d55496f",
+      "flags": {},
+      "name": "Cameratismo",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Quando spende un Punto Eroe per aiutare un alleato, questi riceve 4 dadi invece di 3. Costa 2 per i Montaigne.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": 2,
+          "reducedFor": [
+            "montaigne"
+          ]
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!d878695ae5b9c3a5.a63c1ef83d55496f"
+    },
+    {
+      "_id": "7dffb08fc5cc2575",
+      "flags": {},
+      "name": "Divincolarsi",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe si libera da manette, corde o altri vincoli.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!d878695ae5b9c3a5.7dffb08fc5cc2575"
+    },
+    {
+      "_id": "a853f4293d79adfc",
+      "flags": {},
+      "name": "Gambe da Marinaio",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus in tutti i Rischi fisici svolti a bordo di una nave.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!d878695ae5b9c3a5.a853f4293d79adfc"
+    },
+    {
+      "_id": "72e0a9aa02ee4e17",
+      "flags": {},
+      "name": "Lavorare sui Tetti",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trova un accesso a un edificio o area sorvegliata, portando con sé al massimo un altro personaggio.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!d878695ae5b9c3a5.72e0a9aa02ee4e17"
+    },
+    {
+      "_id": "9742a62a203af4c3",
+      "flags": {},
+      "name": "Riflessi Rapidi: Notare",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelta un'Abilità, quando la usa calcola l'iniziativa come se avesse un Incremento in più. Acquistabile più volte per Abilità diverse.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!d878695ae5b9c3a5.9742a62a203af4c3"
+    },
+    {
+      "_id": "3abc276e63b07be8",
+      "flags": {},
+      "name": "Solo Contro Tutti",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Quando subisce Ferite da una Squadra di Sgherri le riduce della propria Risolutezza (minimo 1).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!d878695ae5b9c3a5.3abc276e63b07be8"
+    },
+    {
+      "_id": "1bee43b9c7588c50",
+      "flags": {},
+      "name": "Appassionato",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Gli Amanti.</em> L’Eroe può attivare questa Virtù per negare le Ferite subite da un altro Eroe nel momento in cui vengono inflitte. Chi attiva la Virtù subisce invece una Ferita Drammatica automatica.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!d878695ae5b9c3a5.1bee43b9c7588c50"
+    },
+    {
+      "_id": "5ff0a4421034ab54",
+      "flags": {},
+      "name": "Fiducioso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Diavolo.</em> L’Eroe riceve un Punto Eroe quando accetta incondizionatamente una menzogna o un accordo palesemente truccato.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!d878695ae5b9c3a5.5ff0a4421034ab54"
+    },
+    {
+      "_id": "1b1bc8845f6996bd",
+      "flags": {},
+      "name": "Esploratore",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che posa lo sguardo su una vista che pochi o nessuno a Théah hanno mai potuto godere.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!d878695ae5b9c3a5.1b1bc8845f6996bd"
+    },
+    {
+      "_id": "f6303b521bbcfa38",
+      "flags": {},
+      "name": "Soldato",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che segue il piano a prescindere dai rischi personali.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!d878695ae5b9c3a5.f6303b521bbcfa38"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!d878695ae5b9c3a5"
+}

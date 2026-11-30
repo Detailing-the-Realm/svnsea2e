@@ -1,0 +1,246 @@
+{
+  "_id": "044f836456723be6",
+  "name": "Stanimir Buscov",
+  "type": "hero",
+  "system": {
+    "nation": "ussura",
+    "traits": {
+      "brawn": {
+        "value": 2
+      },
+      "finesse": {
+        "value": 3
+      },
+      "resolve": {
+        "value": 3
+      },
+      "wits": {
+        "value": 2
+      },
+      "panache": {
+        "value": 3
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 1
+      },
+      "intimidate": {
+        "value": 0
+      },
+      "warfare": {
+        "value": 0
+      },
+      "scholarship": {
+        "value": 1
+      },
+      "athletics": {
+        "value": 3
+      },
+      "aim": {
+        "value": 0
+      },
+      "ride": {
+        "value": 1
+      },
+      "weaponry": {
+        "value": 0
+      },
+      "convince": {
+        "value": 2
+      },
+      "hide": {
+        "value": 0
+      },
+      "empathy": {
+        "value": 3
+      },
+      "sailing": {
+        "value": 0
+      },
+      "perform": {
+        "value": 3
+      },
+      "notice": {
+        "value": 2
+      },
+      "theft": {
+        "value": 1
+      },
+      "brawl": {
+        "value": 3
+      }
+    },
+    "concept": "<blockquote><p>“Ebbene, vedete, è una storiella divertente. C’erano tre guardie, non una, e non le ho prese a pugni, sono cadute tutte di faccia quando le ho fatte inciampare con un pezzo di corda. Chiunque può battere un avversario goffo con un po’ di astuzia.”</p></blockquote>\n<p><strong>Tipologia:</strong> Eroi Lesti</p>\n<h3>Storia</h3>\n<p>Il freddo inverno ussurano scorre nelle vene di Stanimir. Ciò che farebbe morire congelati altri lo spinge a muoversi, lo rende agile e lo riscalda. Stanimir è un artista <em>par excellence</em>, come proclamava un manifesto di Montaigne, che ogni sera si esibisce per stupire e impressionare il pubblico del circo itinerante ereditato da sua madre Darya.</p>\n<p>La sua casa e il suo cuore sono sempre stati il circo, una banda mal assortita di personaggi riuniti dal talento e dalle circostanze. Non avendo altri parenti che sua madre, questi artisti sono divenuti la sua famiglia a cui mancava un solo ruolo: il padre.</p>\n<p>I racconti che Darya faceva del padre di Stanimir sembravano più favole che realtà. Si erano incontrati mentre viaggiavano per Ussura, lui aveva chiesto di entrare nel circo e, data la sua abilità, era stato accolto. Il loro amore era stato immediato, elettrizzante, del genere che afferra un cuore e non lo lascia più andare. Quando lui annunciò che sarebbe tornato ad Ifri per chiedere alla famiglia il permesso di sposare Darya, lei ne fu felicissima. Se ne andò in una notte nevosa e non tornò mai più. Tutto ciò che rimase a Darya del suo amore fu un tatuaggio a forma di cuore, identico a quello di lui, e il bambino nel suo ventre.</p>\n<p>Ancora oggi, Darya insiste che lui tornerà e si rifiuta di pronunciare il suo nome finché non l'avrà rivisto. Il loro amore era reale e l'unico motivo per il mancato ritorno è che gli sia accaduto qualcosa di terribile. La madre di Stanimir è una donna saggia e il figlio non è tipo da contraddirla, per cui ha fatto in modo di diventare un uomo di cui suo padre possa essere fiero.</p>\n<p>Oltre ad avere preso il posto del padre nel numero della lotta con gli orsi, ha cominciato a compiere azioni da eroe. Tutto ebbe inizio quando lui e il suo orso, Mishka, impedirono a un gruppo di banditi di rapinare una famiglia lungo la strada. Alla vista del padre minacciato, Stanimir si gettò nella mischia per evitare che i due bambini crescessero come lui. Poche settimane dopo impedì una seconda rapina.</p>\n<h3>Obiettivi</h3>\n<h3>Trovare un totem che gli permetta di parlare con gli animali.</h3>\n<p>Stanimir è ora direttore del circo, ma ogni sera si presenta sulla pista per affrontare Mishka. A volte vince, a volte no, ma è ormai una tradizione. Spesso, mentre la folla applaude, Stanimir vede un certo sguardo, un'intelligenza negli occhi dell'orso. Trovare un totem che gli permetta di parlare con gli animali non solo migliorerebbe il suo numero, ma gli consentirebbe di comunicare con il suo vecchio amico.</p>\n<h3>Lottare con l’uomo più forte di Théah.</h3>\n<p>Molti uomini lottano solo con la pura forza bruta, ma Stanimir sa che è soprattutto una questione di rapidità e gioco di gambe. Ha sentito parlare di un avaloniano tanto forte da aver trascinato una nave fuori dall'acqua. Stanimir vuole affrontarlo per vedere se la rapidità può battere la forza.</p>\n<h3>Esibirsi davanti allo Zar.</h3>\n<p>Il circo di Stanimir sta guadagnando notorietà, ma per lui non è ancora abbastanza. Esibirsi di fronte allo Zar (o Zarina) sarebbe un grande onore e un sogno che vorrebbe veder realizzato prima che sua madre muoia.</p>\n<h3>Giocare Stanimir Buscov</h3>\n<p>Stanimir è un gigante dai piedi lesti. Ha una figura atletica e riflessi fulminei, che ne fanno un ussurano molto affascinante. È consapevole del suo bell'aspetto e non si fa problemi a togliersi d'impaccio con un sorriso, un comportamento che irriterebbe molti, se non fosse per il suo buon cuore. Nonostante il suo ego, a volte, abbia la meglio, Stanimir ha sempre le migliori intenzioni. È profondamente sensibile e mette sempre i bisogni degli altri prima dei propri.</p>\n<p>Dopo questi due episodi, il circo di Stanimir divenne il luogo dove la gente non andava solo per divertirsi, ma anche per chiedere l'aiuto del direttore e del suo orso.</p>"
+  },
+  "folder": "8a2988860afb8e5e",
+  "items": [
+    {
+      "_id": "94361c340a707300",
+      "flags": {},
+      "name": "Colosso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi in cui la grande stazza aiuta. Non cumulabile con Minuto.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!044f836456723be6.94361c340a707300"
+    },
+    {
+      "_id": "3f776e123f8c1304",
+      "flags": {},
+      "name": "Compagno Fidato: Mishka",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Un alleato devoto (persona, gruppo o animale): 1 Dado Bonus quando aiuta direttamente, tira 5 dadi se agisce da solo e regge 5 Ferite prima di diventare Inerme.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!044f836456723be6.3f776e123f8c1304"
+    },
+    {
+      "_id": "cd3a3088b3e15350",
+      "flags": {},
+      "name": "Ispirare Generosità",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe convince un personaggio a regalargli un oggetto, già posseduto o da procurare.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!044f836456723be6.cd3a3088b3e15350"
+    },
+    {
+      "_id": "f8e7282ae6cd7615",
+      "flags": {},
+      "name": "Pugilatore",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Rissa a mani nude.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!044f836456723be6.f8e7282ae6cd7615"
+    },
+    {
+      "_id": "0836c8ed812f93a6",
+      "flags": {},
+      "name": "Sguardo di Ghiaccio",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe intimidisce un personaggio per farlo desistere, ottenere un accesso o farlo allontanare. Costa 1 per gli Eiseniani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": 1,
+          "reducedFor": [
+            "eisen"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!044f836456723be6.0836c8ed812f93a6"
+    },
+    {
+      "_id": "a6c96ab2665caa0a",
+      "flags": {},
+      "name": "Virtuoso: Lotta Libera",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelta una forma d'arte, ottiene 1 Dado Bonus nei Rischi di Esibirsi che la riguardano.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!044f836456723be6.a6c96ab2665caa0a"
+    },
+    {
+      "_id": "3f00941e5129a555",
+      "flags": {},
+      "name": "Fortunato",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>La Ruota.</em> L’Eroe può attivare questa Virtù per ritardare un’Opportunità o una Conseguenza di 1 Azione.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!044f836456723be6.3f00941e5129a555"
+    },
+    {
+      "_id": "ef73329cc46b9460",
+      "flags": {},
+      "name": "Leale",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>La Guerra.</em> L’Eroe riceve un Punto Eroe quando torna indietro per aiutare un compagno caduto o si rifiuta di abbandonare un ferito.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!044f836456723be6.ef73329cc46b9460"
+    },
+    {
+      "_id": "4cc9055fdd51a055",
+      "flags": {},
+      "name": "Intrattenitore",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che usa le sue abilità per qualcosa di più del semplice guadagno.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!044f836456723be6.4cc9055fdd51a055"
+    },
+    {
+      "_id": "36c2b9debe9208af",
+      "flags": {},
+      "name": "Pugile",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che getta le armi e si affida ai pugni, a prescindere dall’armamento dell’avversario.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!044f836456723be6.36c2b9debe9208af"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!044f836456723be6"
+}

@@ -1,0 +1,145 @@
+{
+  "_id": "efbf3db447f3b767",
+  "name": "Dana Gwozdek",
+  "type": "villain",
+  "system": {
+    "nation": "sarmatia",
+    "traits": {
+      "strength": {
+        "value": 6
+      },
+      "influence": {
+        "value": 3
+      }
+    },
+    "servants": "L’equipaggio di Dana è formato da Mostri, tutti dotati delle Qualità Non Morto e Notturno, che gli ubbidiscono senza discutere.",
+    "concept": "<blockquote><p>“Amo il mio Paese sopra ogni altra cosa. I campi verdeggianti della Confederazione, le città brulicanti, le montagne, i fiumi… sapete che vi dico: non intendo dirvi di più. Sulla passerella!”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Camaleontici</p>\n<h3>Storia</h3>\n<p>Quando tre <em>dievai</em> incontrarono Dana Gwozdek si chiesero se non fossero le vittime di un elaborato scherzo. Di fronte a loro, nel mezzo di un crocevia ai margini della città, giaceva un nobile Sarmatiano ubriaco fradicio dopo una nottata passata con gli amici, che si disperava per la scomparsa delle differenze tra nobili e plebei nella Confederazione. Lo svegliarono con un calcio e lui bofonchiò qualcosa in merito a certi gatti di porcellana, dicendo loro di lasciarlo solo.</p>\n<p>“Ti lasceremo solo se prometterai di non tornare più nella tua patria finché non avrai sacrificato cento anime davvero nobili per saziarmi.” Rispose uno dei <em>dievas</em>, provocando una risata da parte dei suoi compagni.</p>\n<p>Furono tutti sorpresi quando Gwozdek biascicò: “Va bene, va bene, qualsiasi cosa tu voglia.”</p>\n<p>Il fatto che questo patto fosse misticamente vincolante dovrebbe servire da avvertimento: i <em>dievai</em>, gli incroci e il troppo liquore Curoniano sono combinazioni pericolose.</p>\n<p>I <em>dievai</em> non lasciarono Dana Gwozdek completamente solo. Il mattino dopo si risvegliò ben riposato sul molo del porto di Memel. Si alzò, spazzolò i vestiti e si diresse verso la terraferma, solo per rimbalzare contro un muro invisibile prima di poter toccare il suolo di Curonia. Dopo alcuni attimi di panico Dana venne avvicinato da un monello di strada, che aveva ricevuto uno <em>zloty</em> da una donna inquietante per consegnargli una lettera. Questa ripeteva, nero su bianco, i termini del patto e annunciava che i <em>dievai</em> gli avrebbero fornito una nave e un equipaggio per facilitargli il compito. Dana, furioso e ormai diventato un <em>losejas</em>, battezzò la fregata: <em>Errore Fatale</em>.</p>\n<p>L' <em>Errore Fatale</em> è una nave impressionante, specie grazie al fatto di essere invisibile. L'equipaggio è formato da anime dannate e Dana sospetta che i <em>dievai</em> lo stiano usando per liberarsi di tutte le cose inutili che sono passate tra le loro mani.</p>\n<p>La fregata eccelle nell'arrivare non vista addosso ad altri vascelli, specie se ha le stive vuote. Dana e la sua ciurma di dannati, abbigliati con indumenti</p>\n<p>color vinaccia, sono oltre la murata prima che qualcuno riesca a capire cos'è accaduto. Spesso i difensori restano tanto a bocca aperta di fronte agli aggressori fluttuanti da dimenticarsi di prendere le armi.</p>\n<p>Ormai Dana ha preso l'abitudine di trascorrere i giorni sulle navi che ha catturato, indossando gli abiti dei capitani, bevendo la loro birra e mandando lettere alle loro amanti. Nessuno di questi giochetti sembra lenire la banalità del suo compito, ma lo mettono di buon umore. Vedere altre famiglie fatte a pezzi dalla scoperta che i loro cari sono morti lo fa sentire meglio per aver perso la sua. A Dana importa molto poco della vita altrui e vuole solo togliersi dalle spalle il proprio oneroso fardello.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Inviare le più grandi ricchezze alla sua amata Róża.</h4>\n<p>Povera, dolce Róża. Se Dana fosse rimasto a casa con la moglie a sistemare la sua collezione di gatti di porcellana non sarebbe in questo pasticcio. Lei non fu affatto felice, per usare un eufemismo, di scoprire che era diventato un <em>losejas</em>. Forse qualche barca carica di ricchezze la manterrà fedele, mentre Dana depreda i mari.</p>\n<h4>(3) Prendere il comando della flotta pirata nella Baia di Stróż.</h4>\n<p>Dana è abituato a vedere i suoi ordini eseguiti. La sua ciurma è formata da poco più che morti viventi che non discutono e fanno quanto gli ordina, ma non trova questo spettacolo particolarmente gratificante. Avere il comando di un'intera flotta pirata, invece, gli darebbe un vero senso di potere.</p>\n<h4>(5) Uccidere il proprio dievas con il Pugnale d’Osso dei Sette Santi.</h4>\n<p>Quell'assurdo demone crede di essere stato tanto astuto nel convincere un ubriaco a rinunciare per sempre alla sua libertà? Ebbene, Dana ha sentito parlare di alcune armi che potrebbero pareggiare i conti. Il Pugnale d'Osso dei Sette Santi, creato dai martiri, farebbe al caso suo, se solo potesse strapparlo dai reliquiari della Chiesa del Vaticinio.</p>\n<h3>Redenzione</h3>\n<p>In pratica, Dana è diventato un Malvagio a causa di un imbroglio. Di certo recita bene la parte, ma non l’ha scelta. Ha fatto un errore e lo ha pagato caro. Spezzare la maledizione che grava su di lui è il primo passo per scongiurare il suo fato oscuro.</p>"
+  },
+  "folder": "614fa36d23f11d47",
+  "items": [
+    {
+      "_id": "75a18dba66def10f",
+      "flags": {},
+      "name": "Comando",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe dà ordini ragionevoli a un gruppo neutrale o amichevole che lo sente, e il gruppo obbedisce. Costa 1 per i Sarmatiani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": 1,
+          "reducedFor": [
+            "sarmatia"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!efbf3db447f3b767.75a18dba66def10f"
+    },
+    {
+      "_id": "e4ecc4d567590777",
+      "flags": {},
+      "name": "Schermidore",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Mischia con stocco, daga, sciabola o armi simili.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!efbf3db447f3b767.e4ecc4d567590777"
+    },
+    {
+      "_id": "28510a072209f527",
+      "flags": {},
+      "name": "Sposato al Mare",
+      "type": "advantage",
+      "system": {
+        "description": "<p>L'Eroe possiede una Nave; se il gruppo ne ha già una, questa ottiene un Background aggiuntivo (vedi cap. 7).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!efbf3db447f3b767.28510a072209f527"
+    },
+    {
+      "_id": "2b094c7b4f1d62e1",
+      "flags": {},
+      "name": "Stregoneria: Sanderis 1",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Dà accesso alla Stregoneria della propria Nazione (vedi cap. 5). Può essere preso più volte per ottenere o potenziare capacità; dopo la creazione si acquisisce solo tramite una Storia. Molti Background lo elencano due volte di proposito.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!efbf3db447f3b767.2b094c7b4f1d62e1"
+    },
+    {
+      "_id": "f23e32161cd1e206",
+      "flags": {},
+      "name": "Tratto Leggendario: Acume",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Scelto un Tratto, nei Rischi che lo usano tira un dado in meno che conta come un 10 automatico (esplode se i suoi 10 esplodono).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!efbf3db447f3b767.f23e32161cd1e206"
+    },
+    {
+      "_id": "ce680ac0b23acfd6",
+      "flags": {},
+      "name": "Scaltro",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Il Matto.</em> Attivando questa Virtù, il Malvagio può sfuggire al pericolo nella Scena in corso. Potrà salvare solo se stesso.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!efbf3db447f3b767.ce680ac0b23acfd6"
+    },
+    {
+      "_id": "093e54dc01fce9c9",
+      "flags": {},
+      "name": "Fiducioso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Diavolo.</em> Il Malvagio riceve un Punto Pericolo quando accetta incondizionatamente una menzogna o un accordo palesemente truccato.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!efbf3db447f3b767.093e54dc01fce9c9"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!efbf3db447f3b767"
+}

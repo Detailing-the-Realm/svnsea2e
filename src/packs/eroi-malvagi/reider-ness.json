@@ -1,0 +1,244 @@
+{
+  "_id": "8b1171cb5172f135",
+  "name": "Reider Ness",
+  "type": "hero",
+  "system": {
+    "nation": "vesten",
+    "traits": {
+      "brawn": {
+        "value": 3
+      },
+      "finesse": {
+        "value": 3
+      },
+      "resolve": {
+        "value": 3
+      },
+      "wits": {
+        "value": 2
+      },
+      "panache": {
+        "value": 2
+      }
+    },
+    "skills": {
+      "tempt": {
+        "value": 1
+      },
+      "intimidate": {
+        "value": 3
+      },
+      "warfare": {
+        "value": 0
+      },
+      "scholarship": {
+        "value": 1
+      },
+      "athletics": {
+        "value": 2
+      },
+      "aim": {
+        "value": 0
+      },
+      "ride": {
+        "value": 0
+      },
+      "weaponry": {
+        "value": 2
+      },
+      "convince": {
+        "value": 1
+      },
+      "hide": {
+        "value": 0
+      },
+      "empathy": {
+        "value": 0
+      },
+      "sailing": {
+        "value": 2
+      },
+      "perform": {
+        "value": 3
+      },
+      "notice": {
+        "value": 2
+      },
+      "theft": {
+        "value": 0
+      },
+      "brawl": {
+        "value": 3
+      }
+    },
+    "concept": "<blockquote><p>“Non aver paura, ma ascolta gli dei! Il canto del fulmine e del tuono! Il canto del vento e dell’onda! Questo non è semplicemente il tempo, ma una preghiera! Gioiamo e uniamoci a questo coro!”</p></blockquote>\n<p><strong>Tipologia:</strong> Eroi Lesti</p>\n<h3>Storia</h3>\n<p>Reider Ness nacque a Kinsvarik, sulla costa settentrionale di Vestenmennavenjar. Affascinato da sempre dalle leggende sugli dei, Reider strisciava fuori di casa nelle notti di tempesta per comunicare con il Padre di Tutti. Il vento e le onde, il fulmine e il tuono incendiarono il suo cuore e definirono la sua personalità. Una notte, mentre stava comunicando con una tempesta particolarmente violenta, venne colpito da un fulmine. Si risvegliò con una visione del Padre di Tutti, mentre il suo destino lo chiamava. Reider si alzò e felice come non mai iniziò la sua carriera di profeta, predicando in versi poetici.</p>\n<p>Il suo miglior amico era Gunnar Haftson. I due erano inseparabili sin da piccoli, avevano esplorato insieme i fiordi di Kinsvarik senza alcuna preoccupazione. Quando divennero adulti i loro destini li spinsero a unirsi alla flotta mercantile Vendel.</p>\n<p>Lavoravano duro e bevevano moltissimo, mentre Reider urlava le sue preghiere agli dei durante le tempeste per ottenere un passaggio sicuro. Divenne ben presto una specie di portafortuna per molti mercanti e la sua fede era pari solo al suo eroismo. Reider affrontava ogni sfida con allegria spavalda, che si trattasse di tuffarsi nel mezzo di una tempesta per salvare un compagno o affrontare da solo una dozzina di pirati.</p>\n<p>Le cose cominciarono a cambiare quando Gunnar incontrò Ilse, una ricca eiseniana fuggita dalla Guerra della Croce. Il cambiamento fu graduale, ma la fede Obiezionista di Ilse cominciò a intaccare quella di Gunnar. I due amici si scambiarono parole dure e pugni quando Gunnar tornò a Kinsvarik per sposare Ilse.</p>\n<p>Trascorsero gli anni e Reider incontrò un misterioso skald moribondo, che cantava di Aslaug e della Grande Tempesta del Padre di Tutti. Quando spirò, un fulmine cadde a Nord e Reider seppe che le sue parole erano vere.</p>\n<p>Reider tornò a Kinsvarik guidato dal canto dello skald per mostrare a Gunnar il potere del Padre di Tutti, ma venne a sapere che il suo amico si era convertito all'Obiezionismo e aveva in mente di costruire una cappella. Reider si diresse alla taverna più vicina, deciso a mettere le cose in chiaro con la sua gente prima di partire per il Nord.</p>\n<h3>Obiettivi</h3>\n<h3>Usare le canzoni per fare coraggio al codardo Harlad.</h3>\n<p>Il fratello di Reider, Harlad, è tutto il contrario di lui: un vigliacco spaventato dalla sua stessa ombra. Reider ha in mente di insegnargli cos'è il coraggio sul posto di vedetta di una nave Vendel in una tempesta. Harlad sa che suo fratello lo sta cercando, ma è rapido a scappare.</p>\n<h3>Scoprire le canzoni perdute degli dei.</h3>\n<p>Aslaug è una skjaldmær (una fanciulla guerriera) dell'epoca delle leggende che si innamorò di un dio minore, che le insegnò una canzone di desiderio tanto potente da far svenire chiunque la udisse. Un giorno, l'amato di Aslaug navigò oltre l'orizzonte per non tornare mai più. Lei cantò la canzone finché la neve non la seppellì completamente. Gli dei ne ebbero pietà e la rinchiusero in un blocco di ghiaccio purissimo. La leggenda dice che chi la libererà con un canto di gioia e speranza otterrà la sua canzone, ma chi fallirà dovrà unirsi alla sua corte di ghiaccio. Reider è alla ricerca di una nave robusta e di un equipaggio coraggioso per ottenere questo premio.</p>\n<h3>Osservare la miracolosa tempesta degli dei.</h3>\n<p>Reider è alla ricerca della madre di tutte le tempeste, la tempesta del Padre di Tutti. Si dice che questa comunione assoluta si trovi in cima al tetto del mondo e che incendi il cielo con strisce di fuoco. Si racconta che il luogo sia difeso da giganti di ghiaccio, serpenti con scaglie di ferro e fanciulle guerriere in armature d'argento, ma Reider non si farà fermare.</p>\n<h3>Giocare Reider Ness</h3>\n<p>Reider Ness detesta la sottigliezza e il silenzio in egual misura. È sempre orgoglioso, rumoroso e non sopporta gli sciocchi. Il suo arrivo è come un fulmine, la sua presenza come un tuono. Ha un appetito vorace nei confronti della vita che si riflette in tutto ciò che fa: affronta ogni viaggio come se fosse il primo, ogni boccale come se fosse l'ultimo e dedica ogni canzone al Padre di Tutti. Reider Ness vive rumorosamente come se non ci fosse un domani.</p>"
+  },
+  "folder": "8a2988860afb8e5e",
+  "items": [
+    {
+      "_id": "69c55e207d81546e",
+      "flags": {},
+      "name": "Fama: Selvaggio",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Si sceglie un aggettivo che definisce la reputazione: 1 Dado Bonus nei Rischi sociali in cui la sfrutta. Acquistabile più volte (più dadi o nuova Fama).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!8b1171cb5172f135.69c55e207d81546e"
+    },
+    {
+      "_id": "c9345668322116e2",
+      "flags": {},
+      "name": "Gambe da Marinaio",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus in tutti i Rischi fisici svolti a bordo di una nave.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!8b1171cb5172f135.c9345668322116e2"
+    },
+    {
+      "_id": "c67f0e1d4ac94f4a",
+      "flags": {},
+      "name": "Oggetto Distintivo: Amuleto Runico Skald",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Un oggetto caro all'Eroe. Con Punti Eroe può: recuperarlo dopo averlo perso; ottenere 2 Dadi Bonus quando è coinvolto; usarlo per infliggere o evitare Ferite pari agli Incrementi spesi più il Tratto più alto.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!8b1171cb5172f135.c67f0e1d4ac94f4a"
+    },
+    {
+      "_id": "ff9381e4eb1511e5",
+      "flags": {},
+      "name": "Rissoso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Rissa con armi improvvisate.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!8b1171cb5172f135.ff9381e4eb1511e5"
+    },
+    {
+      "_id": "9cab2b1fbfa33ab0",
+      "flags": {},
+      "name": "Seidr",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Solo Vesten. Con 1 Punto Eroe: conferisce un Grado di Fama a un personaggio con un discorso, pone al GM una domanda sì/no sul futuro, oppure scopre il vero nome di una persona e la riconosce per la Scena.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 4,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!8b1171cb5172f135.9cab2b1fbfa33ab0"
+    },
+    {
+      "_id": "980b54d6375a9f06",
+      "flags": {},
+      "name": "Vista d'Aquila",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Vede nitidamente fino a circa due chilometri (con un cannocchiale coglie dettagli minimi) e ottiene 1 Dado Bonus quando la vista acuta conta.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!8b1171cb5172f135.980b54d6375a9f06"
+    },
+    {
+      "_id": "2f2701250209c5f8",
+      "flags": {},
+      "name": "Intuitivo",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>La Strega.</em> Attivando questa Virtù, l’Eroe può porre al GM una domanda con risposta sì/no riguardante un PNG. Il GM dovrà rispondere onestamente e, se possibile, aggiungere dettagli.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!8b1171cb5172f135.2f2701250209c5f8"
+    },
+    {
+      "_id": "a757c14d2da92601",
+      "flags": {},
+      "name": "Avventato",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>L’Eroe.</em> L’Eroe riceve un Punto Eroe quando la sua eccessiva sicurezza nell’agire mette nei guai lui e un altro.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!8b1171cb5172f135.a757c14d2da92601"
+    },
+    {
+      "_id": "4e9535f74cf638b4",
+      "flags": {},
+      "name": "Marinaio",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che mette da parte i suoi desideri per garantire la sicurezza o la comodità dei suoi compagni.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!8b1171cb5172f135.4e9535f74cf638b4"
+    },
+    {
+      "_id": "40b05e92b113ec51",
+      "flags": {},
+      "name": "Skald",
+      "type": "background",
+      "system": {
+        "quirk": "<p>Ottiene un Punto Eroe ogni volta che sfrutta la propria abilità di Seidr per aiutare un altro Eroe a risolvere un problema o sconfiggere un Malvagio.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!8b1171cb5172f135.40b05e92b113ec51"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!8b1171cb5172f135"
+}

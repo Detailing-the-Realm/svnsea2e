@@ -1,0 +1,164 @@
+{
+  "_id": "2a7769bac04b7707",
+  "name": "Mary Galloway",
+  "type": "villain",
+  "system": {
+    "nation": "highland",
+    "traits": {
+      "strength": {
+        "value": 10
+      },
+      "influence": {
+        "value": 4
+      }
+    },
+    "servants": "Mary comanda la Pandolce, una Nave originaria di Avalon con il Background Cacciatrice di Pirati. La Nave ha un Equipaggio con Forza 10 che segue le normali regole per le Ciurme, oltre agli Sgherri che Mary può assoldare con la sua Influenza. La maggior parte di questi uomini sono Pirati.",
+    "concept": "<blockquote><p>“Credi di poterci sconfiggere? Abbiamo mangiato i nostri per continuare a vivere! Quando la tua nave sarà a pezzi e la tua ciurma in catene allora faremo festa.”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Belva</p>\n<h3>Storia</h3>\n<p>Fu al tempo stesso triste e divertente come, persino quando giunse la primavera, l'equipaggio di Mary continuò a nutrirsi di carne umana. Era ormai ciò che li definiva, la loro leggenda, ciò che li univa e li rendeva diversi dal resto del mondo. Scherzavano su come raccogliere le cervella e litigavano per i pezzi migliori durante i festini.</p>\n<p>Chi conosce la vicenda di Mary Galloway, detta “La Macellaia”, sa che suo marito, Teague, in una sera d'autunno la vendette ai predoni della costa insieme alla figlia per salvarsi la pelle. Johanna Galloway era una bellissima ragazza, agile, aggraziata e con un bel viso. Fu lei ad aiutare sua madre a sopportare i primi durissimi mesi di schiavitù, a farsi amici gli altri prigionieri e a costituire una informale società di rapiti.</p>\n<p>L'equipaggio è ormai preda di un'isteria collettiva e Mary è la più folle di tutti. Si credono mostri invincibili legati da un tabù, dalla disperazione e dalle loro mani lorde di sangue.</p>\n<p>Poi la nave viaggiò verso Nord fino a restare intrappolata tra i ghiacci sul tetto del mondo, proprio alla fine dell'anno, quando le tempeste di neve possono uccidere. Il freddo cominciò a coprire ponte e sartiame di cristalli di ghiaccio. I giorni duravano appena poche ore e le notti erano lunghe e silenziose. Tutto il mondo sembrava tremare e sussurrare.</p>\n<p>L'equipaggio cominciò a ricevere mezze razioni e poi ancora meno. La fame cominciò a fare smagrire le dita e tremare le mani; i pirati si nascosero nelle loro brande e ordinarono agli schiavi di occuparsi della nave. Nessuno si stupì quando il vecchio cordaio morì.</p>\n<p>Il capitano era un uomo pratico. “Fatelo a pezzi e lo mangeremo,” disse e così Mary lo macellò. Dopo settimane di gallette gelate, la carne aveva un sapore delizioso. I pirati, però, avevano ancora fame e Johanna aveva contratto una grave tosse.</p>\n<p>Alcuni giorni dopo il capitano arrivò sul ponte e chiamò: “Johanna.” La ragazza malata gli si avvicinò e lui le spezzò il collo. Quando Mary vide il corpo della sua bambina steso per la macellazione i suoi occhi si spensero e rivolse al capitano uno strano sguardo.</p>\n<p>“Su questa nave c'è carne migliore della mia Johanna.” disse prima di tagliare la gola al capitano.</p>\n<p>Nell'oscurità, quando non c'è più cibo, ogni uomo è pronto a mangiare il proprio fratello. Durante i lunghi inverni, le Marche delle Highland ricevono il grosso dei rifornimenti tramite le importazioni, quindi una carestia è un pericolo reale. Mary e i suoi uomini vogliono effettuare un blocco navale in pieno inverno e osservare mentre l'intera popolazione si dà al cannibalismo. Tuttavia, per farlo dovrà prima aumentare il suo clan di cannibali, trasformandolo in una vera flotta.</p>\n<p>La fame è una padrona severa e la carne umana è dolce. L'inverno non era ancora finito e la nave era ancora intrappolata nei ghiacci. Anche i cacciatori di pirati avevano la cambusa quasi vuota. Alcuni membri della ciurma di cannibali si dissero che non avevano scelta, altri erano più realisti.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Attaccare il suo vecchio villaggio e uccidere il marito.</h4>\n<p>Teague, il macellaio, può avere venduto moglie e figlia ai predoni, ma tutti gli abitanti furono complici. Mary vuole vendetta. Calerà coi suoi uomini sul villaggio, farà tutti prigionieri, ne mangeranno fino a scoppiare e lasceranno gli altri affinché raccontino l'accaduto alle autorità.</p>\n<h4>(3) Inviare a Re MacDuff i migliori pezzi dei suoi cacciatori di pirati.</h4>\n<p>Mary e il suo equipaggio hanno incontrato i cacciatori di pirati e non li considerano una minaccia. Un ufficiale della flotta delle Highland ha ritrovato la nave dei cacciatori cannibalizzati e la notizia ha fatto scalpore. Re MacDuff ha inviato diverse navi al solo scopo di identificare e fermare questi cannibali. Mary vuole alzare la posta catturando queste navi, macellando gli equipaggi e spedendo i pezzi migliori al sovrano.</p>\n<h4>(5) Realizzare un blocco navale delle Marche con una flotta di spietati tagliagole.</h4>\n<p>Seguì un ammutinamento, con gli schiavi che massacravano i pirati. La morte di Johanna aveva spezzato qualcosa in tutti loro. Quando il massacro fu concluso, gli schiavi macellarono i corpi e mangiarono a sazietà. Solo quello di Johanna fu risparmiato e consegnato alle acque. Si ingozzarono per giorni e settimane e, quando furono ridotti alle mezze razioni, avvistarono una nave a caccia di pirati.</p>\n<h3>Redenzione</h3>\n<p>Mary è un’assassina a sangue freddo, priva di alcun rimorso.</p>"
+  },
+  "folder": "3db94b567d91bed6",
+  "items": [
+    {
+      "_id": "52f96d38a42dfa4b",
+      "flags": {},
+      "name": "Comando",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe dà ordini ragionevoli a un gruppo neutrale o amichevole che lo sente, e il gruppo obbedisce. Costa 1 per i Sarmatiani.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": 1,
+          "reducedFor": [
+            "sarmatia"
+          ]
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a7769bac04b7707.52f96d38a42dfa4b"
+    },
+    {
+      "_id": "83e736dc56a7cbc5",
+      "flags": {},
+      "name": "Gioco di Squadra",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Quando crea un'Opportunità può spendere un secondo Incremento per attivarla a favore di un altro Eroe consenziente.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a7769bac04b7707.83e736dc56a7cbc5"
+    },
+    {
+      "_id": "190efa7f2dee3c23",
+      "flags": {},
+      "name": "Sala d'Armi: Boucher",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ottiene uno Stile di Duello (vedi cap. 6); ogni acquisto successivo ne aggiunge un altro.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 5,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a7769bac04b7707.190efa7f2dee3c23"
+    },
+    {
+      "_id": "615a0c8a52c1e7be",
+      "flags": {},
+      "name": "Schermidore",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi di Mischia con stocco, daga, sciabola o armi simili.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a7769bac04b7707.615a0c8a52c1e7be"
+    },
+    {
+      "_id": "9264a409519d75a8",
+      "flags": {},
+      "name": "Sposata al Mare",
+      "type": "advantage",
+      "system": {
+        "description": "<p>L'Eroe possiede una Nave; se il gruppo ne ha già una, questa ottiene un Background aggiuntivo (vedi cap. 7).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a7769bac04b7707.9264a409519d75a8"
+    },
+    {
+      "_id": "39ee0274819eca11",
+      "flags": {},
+      "name": "Stomaco di Ferro",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Può nutrirsi di cibo crudo o avariato senza conseguenze.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!2a7769bac04b7707.39ee0274819eca11"
+    },
+    {
+      "_id": "0063d35db1a1c22b",
+      "flags": {},
+      "name": "Vittoriosa",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>La Guerra.</em> Quando il Malvagio ferisce per la prima volta un Eroe in combattimento può attivare questa Virtù per infliggere una Ferita Drammatica aggiuntiva oltre al normale danno.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!2a7769bac04b7707.0063d35db1a1c22b"
+    },
+    {
+      "_id": "66a6002dfb2bf4c3",
+      "flags": {},
+      "name": "Avventata",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>L’Eroe.</em> Il Malvagio riceve un Punto Pericolo quando la sua eccessiva sicurezza nell’agire mette nei guai lui e un altro.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!2a7769bac04b7707.66a6002dfb2bf4c3"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!2a7769bac04b7707"
+}

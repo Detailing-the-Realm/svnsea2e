@@ -1,0 +1,181 @@
+{
+  "_id": "19edb5872f6e899e",
+  "name": "Einar Ibsen",
+  "type": "villain",
+  "system": {
+    "nation": "vesten",
+    "traits": {
+      "strength": {
+        "value": 5
+      },
+      "influence": {
+        "value": 10
+      }
+    },
+    "servants": "Einar considera estremamente utili Assassini, Duellanti e Guardie. Si fida dei Ladri solo se è assolutamente certo di averli sotto il suo controllo.",
+    "concept": "<blockquote><p>“Non esistono ricchezze oltre la mia immaginazione e le avrò tutte. Potete contarci.”</p></blockquote>\n<p><strong>Tipologia:</strong> Malvagi Camaleontici</p>\n<h3>Storia</h3>\n<p>A Vestenmennavenjar è il denaro a sostenere il dominio della spada, perciò chi controlla i soldi ha il vero potere. Questo è ciò che Einar Ibsen continua a dirsi. Discendente di una lunga linea di jarl, Einar era destinato a continuare la tradizione di famiglia, non appena avesse ricevuto la sua eredità. Purtroppo questa era già misera quando suo padre la ricevette e nel momento in cui arrivò a lui era praticamente inesistente.</p>\n<p>Amici e parenti cercarono di aiutarlo. Gli ricordarono del Destino, della volontà delle <em>nornir</em> e dell'immutabile visione del Padre di Tutti all'alba dei tempi. Era suo Destino nascere in una famiglia potente, ma anche il dover portare sulle spalle il peso di un ufficio gravoso senza alcun denaro. Einar era tuttavia inconsolabile.</p>\n<p>Rinnegò il proprio titolo, stirpe e destino, scegliendo una nuova vita e un nuovo nome: Ibsen. Chi lo conosceva lo mise in guardia sui pericoli di una simile impresa, ma si rifiutò di ascoltare. Il suo cuore desiderava denaro e potere. Un potere assoluto. E chi ha il potere assoluto? Dio.</p>\n<p>Gli dei che avevano negato a Einar la sua eredità decisero di punire questo sacrilegio facendo scomparire la sua barba. Dopo una serie di sogni febbricitanti, Einar si svegliò senza più un pelo sul mento, ora liscio come quello di un neonato. Per un uomo vanitoso come lui fu la peggior punizione possibile. I suoi amici rinnovarono i loro avvertimenti, dicendogli che c'era ancora tempo per redimersi. Tuttavia, Einar era ormai concentrato sul potere che lo attendeva al termine del sentiero che aveva scelto.</p>\n<p>Abbandonò la spada per la moneta e l'onore di un duello per un pugnale nella schiena. In fondo, che valore avevano leggi e regole per un uomo intento a forgiare il proprio destino? Mentì, imbrogliò e rubò, diventando in breve tempo il principale azionista della Compagnia Commerciale Atabeana. Chiunque cercò di fermarlo fu eliminato con ogni mezzo.</p>\n<p>Poi accadde un miracolo. Una notte, gli apparve uno spirito, che si complimentò per la sua determinazione e gli disse di non aver mai incontrato un uomo tanto inarrestabile e meritevole di un bel aspetto. La creatura si disperò per la perdita di quella barba un tempo</p>\n<p>tanto maestosa. Chi era più degno di un tale segno di distinzione, se non Einar?</p>\n<p>Sedotto, Einar implorò lo spirito di aiutarlo a riavere la barba. Ridendo, Blodskjeg la Vanitosa, come disse di chiamarsi, gli offrì la possibilità di esaudire questo desiderio che tutto l'oro del mondo non avrebbe potuto comprare. Il prezzo? Ben poca cosa: solo la vita e l'anima dello jarl Hlodversson.</p>\n<h3>Macchinazioni</h3>\n<h4>(1) Ingannare un Eroe e costringerlo a servirlo.</h4>\n<p>Einar ha bisogno di un buono schiavo, uno che sia pronto a morire al suo posto se necessario. È particolarmente interessato a valutare la forza di un Eroe, orchestrando attacchi apparentemente causali. Se un Eroe dovesse cogliere la sua attenzione, cercherà di stabilirne il prezzo e non lascerà nulla d'intentato finché non lo avrà fatto suo.</p>\n<h4>(3) Sacrificare lo jarl Hlodversson a Blodskjeg la Vanitosa in cambio di una magnifica barba.</h4>\n<p>Per compiere questa impresa nefanda, Einar sta contemplando numerose alternative. Il problema principale è che lo spirito richiede un vero e proprio sacrificio, perciò mandare un gruppo di agenti a eliminare Hlodversson non è sufficiente. Einar sta sfruttando ogni leva politica e sociale per disonorare lo jarl e poterlo poi comprare, anima e corpo.</p>\n<h4>(5) Trovare la leggendaria Città di Zaffiro nel Nuovo Mondo.</h4>\n<p>Sin da quando ha sentito parlare di questa meraviglia, Einar non è più soddisfatto della ricchezza che ottiene normalmente. Ha investito le vaste risorse della Compagnia Commerciale Atabeana, ben oltre quelle che può controllare normalmente, per trovare informazioni affidabili sulla città. Einar è determinato a usare ogni strumento a sua disposizione per trovarla e conquistarla, non importa se dovrà passare attraverso l'Inferno.</p>\n<h3>Redenzione</h3>\n<p>Einar è oltre ogni possibile redenzione, ma è un codardo. Non è un Malvagio pronto a combattere sino alla morte e sarebbe felice di venire rinchiuso in prigione se questo servisse a salvargli la pelle.</p>"
+  },
+  "folder": "614fa36d23f11d47",
+  "items": [
+    {
+      "_id": "7f2c05bd84de0615",
+      "flags": {},
+      "name": "Colosso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>1 Dado Bonus nei Rischi in cui la grande stazza aiuta. Non cumulabile con Minuto.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 1,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": true
+      },
+      "effects": [],
+      "_key": "!actors.items!19edb5872f6e899e.7f2c05bd84de0615"
+    },
+    {
+      "_id": "83ca118b6623fb82",
+      "flags": {},
+      "name": "Contatto: Funzionari Vesten corrotti",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Ha un contatto in un ambiente scelto che fornisce informazioni comuni o piccoli aiuti; per richieste rischiose serve 1 Punto Eroe o un compenso.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!19edb5872f6e899e.83ca118b6623fb82"
+    },
+    {
+      "_id": "66a90511040b3387",
+      "flags": {},
+      "name": "Fama: Scaltro",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Si sceglie un aggettivo che definisce la reputazione: 1 Dado Bonus nei Rischi sociali in cui la sfrutta. Acquistabile più volte (più dadi o nuova Fama).</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!19edb5872f6e899e.66a90511040b3387"
+    },
+    {
+      "_id": "f319dfa1ceb85b45",
+      "flags": {},
+      "name": "Ricco",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Inizia ogni sessione con Ricchezza 3.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": false,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!19edb5872f6e899e.f319dfa1ceb85b45"
+    },
+    {
+      "_id": "97ff7ec034014437",
+      "flags": {},
+      "name": "Scafato",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trova un ricettatore, un informatore o un altro contatto della malavita.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!19edb5872f6e899e.97ff7ec034014437"
+    },
+    {
+      "_id": "d0da56032e2cc2ab",
+      "flags": {},
+      "name": "Sorriso Disarmante",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe impedisce a un personaggio di dare inizio alla violenza: potrà difendersi ma non attaccherà per primo.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 2,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!19edb5872f6e899e.d0da56032e2cc2ab"
+    },
+    {
+      "_id": "3c259059a73447e9",
+      "flags": {},
+      "name": "Un Semplice Malinteso",
+      "type": "advantage",
+      "system": {
+        "description": "<p>Con 1 Punto Eroe trasforma una frase appena detta (sua o altrui) in un complimento sincero.</p>",
+        "infosource": "Manuale Base, cap. 3",
+        "cost": {
+          "normal": 3,
+          "reducecost": null,
+          "reducedFor": []
+        },
+        "knack": true,
+        "innate": false
+      },
+      "effects": [],
+      "_key": "!actors.items!19edb5872f6e899e.3c259059a73447e9"
+    },
+    {
+      "_id": "53923295c4dddfad",
+      "flags": {},
+      "name": "Perspicace",
+      "type": "virtue",
+      "system": {
+        "description": "<p><em>Il Mendicante.</em> Attivando questa Virtù, l’Eroe può scoprire il Grado di un Eroe in un qualsiasi Tratto o Abilità, oppure il suo Hubris.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!19edb5872f6e899e.53923295c4dddfad"
+    },
+    {
+      "_id": "323b16b421f0e5ab",
+      "flags": {},
+      "name": "Rancoroso",
+      "type": "hubris",
+      "system": {
+        "description": "<p><em>Il Ritrovo.</em> Il Malvagio riceve un Punto Pericolo quando si mette nei guai rimanendo ancorato a vecchi rancori e cattivi sentimenti.</p>",
+        "infosource": "Eroi & Malvagi"
+      },
+      "effects": [],
+      "_key": "!actors.items!19edb5872f6e899e.323b16b421f0e5ab"
+    }
+  ],
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!19edb5872f6e899e"
+}
