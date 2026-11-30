@@ -50,10 +50,13 @@ const MODELS = {
     sorte: require('./card/card-sorte-model').SorteCardModel,
   },
 };
-const COLLECTION = { Item: 'items', Actor: 'actors', Cards: 'cards', JournalEntry: 'journal' };
+const COLLECTION = { Item: 'items', Actor: 'actors', Cards: 'cards', JournalEntry: 'journal', Scene: 'scenes' };
 const TOP_LEVEL = new Set([
   '_id', '_key', 'name', 'type', 'img', 'system', 'effects', 'flags', 'folder', 'sort', 'ownership', '_stats',
   'items', 'prototypeToken', 'cards', 'description', 'pages',
+  // Scene
+  'navigation', 'navName', 'width', 'height', 'padding', 'initial', 'grid', 'tokenVision', 'levels', 'initialLevel',
+  'environment', 'notes', 'drawings',
 ]);
 
 /** Collect schema violations of `value` against `field` into `errors`. */
@@ -162,6 +165,12 @@ describe('compendium documents', () => {
           errors.push(`page "${page.name}" is not an HTML text page`);
       }
       if (!doc.pages?.length) errors.push('no pages');
+    } else if (pack.type === 'Scene') {
+      // 7th Sea does not count squares: every scene is gridless, with its v14 Level and keyed embedded docs
+      if (doc.grid?.type !== 0) errors.push('scene is not gridless');
+      if (!doc.levels?.some((l) => l._id === doc.initialLevel)) errors.push('initialLevel missing from levels');
+      for (const [coll, list] of [['levels', doc.levels], ['notes', doc.notes], ['drawings', doc.drawings]])
+        for (const e of list ?? []) if (e._key !== `!scenes.${coll}!${doc._id}.${e._id}`) errors.push(`${coll} ${e._id} _key mismatch`);
     } else {
       if (!(doc.type in manifest.documentTypes[pack.type])) errors.push(`type "${doc.type}" not in documentTypes`);
       const model = MODELS[pack.type][doc.type];

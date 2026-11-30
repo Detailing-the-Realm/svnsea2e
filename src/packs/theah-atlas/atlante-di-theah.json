@@ -1,0 +1,566 @@
+{
+  "_id": "jIM5fHtYbLg1NY4c",
+  "name": "Atlante di Théah",
+  "pages": [
+    {
+      "_id": "ojYxY5Pu57TSOFtD",
+      "name": "Come usare l’Atlante",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>L’Atlante accompagna la scena <strong>Théah</strong>: ogni segnaposto della scena apre la pagina del luogo.</p><p>La mappa non è inclusa nel sistema. Scarica la <em>Map of Théah</em> gratuita dal sito di Chaosium (pagina del Manuale Base 2e, sezione download), convertila in immagine con <code>tools/convert-map.py</code> e sceglila nella finestra <strong>Importa Mappa</strong> prima di installare l’Atlante.</p><p>I giocatori vedono i segnaposti solo se hanno almeno il permesso di Osservatore su questo diario: il GM decide cosa rivelare.</p><p><em>Map of Théah © Chaosium Inc.</em> 7th Sea è un marchio di Chaosium Inc. Questo sistema non è pubblicato né approvato da Chaosium Inc.</p>"
+      },
+      "sort": 0,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.ojYxY5Pu57TSOFtD"
+    },
+    {
+      "_id": "L2Hdvqy1DNHDOMpr",
+      "name": "Carleon",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Carleon</strong> — capitale.</p><p>Segnata come capitale (simbolo ⊙) sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Avalon».</p>"
+      },
+      "sort": 1000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.L2Hdvqy1DNHDOMpr"
+    },
+    {
+      "_id": "30aj5s1QxBA7Ya8Y",
+      "name": "Kirkwall",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Kirkwall</strong> — capitale.</p><p>Segnata come capitale (simbolo ⊙) sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Avalon».</p>"
+      },
+      "sort": 2000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.30aj5s1QxBA7Ya8Y"
+    },
+    {
+      "_id": "E8Ks7ZzNfYj01iU8",
+      "name": "Donega",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Donega</strong> — capitale.</p><p>Segnata come capitale (simbolo ⊙) sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Avalon».</p>"
+      },
+      "sort": 3000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.E8Ks7ZzNfYj01iU8"
+    },
+    {
+      "_id": "k74DWZbKGOZpBCg4",
+      "name": "Charouse",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Charouse</strong> — capitale.</p><p>Segnata come capitale (simbolo ⊙) sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Montaigne».</p>"
+      },
+      "sort": 4000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.k74DWZbKGOZpBCg4"
+    },
+    {
+      "_id": "xSdnOfZ79T5OZppG",
+      "name": "San Cristóbal",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>San Cristóbal</strong> — capitale.</p><p>Segnata come capitale (simbolo ⊙) sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Castille».</p>"
+      },
+      "sort": 5000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.xSdnOfZ79T5OZppG"
+    },
+    {
+      "_id": "JMl37YaQzudlsX1q",
+      "name": "Vaticine City",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Vaticine City</strong> — capitale.</p><p>Segnata come capitale (simbolo ⊙) sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Castille».</p>"
+      },
+      "sort": 6000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.JMl37YaQzudlsX1q"
+    },
+    {
+      "_id": "afQLceWlYhz44xA5",
+      "name": "Kirk",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Kirk</strong> — capitale.</p><p>Segnata come capitale (simbolo ⊙) sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Vestenmennavenjar».</p>"
+      },
+      "sort": 7000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.afQLceWlYhz44xA5"
+    },
+    {
+      "_id": "YxwRhgjBGimNHMKe",
+      "name": "Pavtlow",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Pavtlow</strong> — capitale.</p><p>Segnata come capitale (simbolo ⊙) sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Ussura».</p>"
+      },
+      "sort": 8000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.YxwRhgjBGimNHMKe"
+    },
+    {
+      "_id": "293gSlXA4SkCbito",
+      "name": "Budorigum",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Budorigum</strong> — capitale.</p><p>Segnata come capitale (simbolo ⊙) sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «La Confederazione Sarmatiana».</p>"
+      },
+      "sort": 9000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.293gSlXA4SkCbito"
+    },
+    {
+      "_id": "hMGofICQt0wKKOrT",
+      "name": "Bashanta",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Bashanta</strong> — capitale.</p><p>Segnata come capitale (simbolo ⊙) sulla <em>Map of Théah</em> ufficiale.</p><p>Vedi Manuale Base, cap. 2 «Théah».</p>"
+      },
+      "sort": 10000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.hMGofICQt0wKKOrT"
+    },
+    {
+      "_id": "8ao5A3sXArl9lMNj",
+      "name": "Vestini",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Vestini</strong> — capitale.</p><p>Segnata come capitale (simbolo ⊙) sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Vodacce».</p>"
+      },
+      "sort": 11000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.8ao5A3sXArl9lMNj"
+    },
+    {
+      "_id": "oWAF7lIBJLPTvOwh",
+      "name": "Wandesborrow",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Wandesborrow</strong> — città.</p><p>Segnata come insediamento maggiore sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Avalon».</p>"
+      },
+      "sort": 12000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.oWAF7lIBJLPTvOwh"
+    },
+    {
+      "_id": "cPTaCJCiTwUzsxLF",
+      "name": "Freiburg",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Freiburg</strong> — città.</p><p>Segnata come insediamento maggiore sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Eisen».</p>"
+      },
+      "sort": 13000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.cPTaCJCiTwUzsxLF"
+    },
+    {
+      "_id": "AQkdojC8X40vTHWj",
+      "name": "Sieger",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Sieger</strong> — città.</p><p>Segnata come insediamento maggiore sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Eisen».</p>"
+      },
+      "sort": 14000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.AQkdojC8X40vTHWj"
+    },
+    {
+      "_id": "7azpwWp5F7rSGzzk",
+      "name": "Heilgrund",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Heilgrund</strong> — città.</p><p>Segnata come insediamento maggiore sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Eisen».</p>"
+      },
+      "sort": 15000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.7azpwWp5F7rSGzzk"
+    },
+    {
+      "_id": "J4dd5QzBKBpfeRqU",
+      "name": "Soldano",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Soldano</strong> — città.</p><p>Segnata come insediamento maggiore sulla <em>Map of Théah</em> ufficiale.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Castille».</p>"
+      },
+      "sort": 16000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.J4dd5QzBKBpfeRqU"
+    },
+    {
+      "_id": "VpjB6Rd1xMgFbQSQ",
+      "name": "Five Sails",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Five Sails</strong> — città.</p><p>Segnata come insediamento maggiore sulla <em>Map of Théah</em> ufficiale.</p><p>Vedi Manuale Base, cap. 2 «Théah».</p>"
+      },
+      "sort": 17000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.VpjB6Rd1xMgFbQSQ"
+    },
+    {
+      "_id": "CALnXbmYLRugouj6",
+      "name": "Arisent",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Arisent</strong> — porto.</p><p>Insediamento maggiore sulla costa: un approdo naturale per le navi degli Eroi.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Montaigne».</p>"
+      },
+      "sort": 18000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.CALnXbmYLRugouj6"
+    },
+    {
+      "_id": "bi8aFcD1t4o5ztag",
+      "name": "Muguet",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Muguet</strong> — porto.</p><p>Insediamento maggiore sulla costa: un approdo naturale per le navi degli Eroi.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Montaigne».</p>"
+      },
+      "sort": 19000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.bi8aFcD1t4o5ztag"
+    },
+    {
+      "_id": "EsfbvfLfk6pHp5eB",
+      "name": "Vendel",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Vendel</strong> — porto.</p><p>Insediamento maggiore sulla costa: un approdo naturale per le navi degli Eroi.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Vestenmennavenjar».</p>"
+      },
+      "sort": 20000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.EsfbvfLfk6pHp5eB"
+    },
+    {
+      "_id": "F3ZMwIbZkNrv1EKW",
+      "name": "Pösen",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Pösen</strong> — porto.</p><p>Insediamento maggiore sulla costa: un approdo naturale per le navi degli Eroi.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Eisen».</p>"
+      },
+      "sort": 21000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.F3ZMwIbZkNrv1EKW"
+    },
+    {
+      "_id": "nBY6vldqcSa78N0s",
+      "name": "Rioja",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Rioja</strong> — porto.</p><p>Insediamento maggiore sulla costa: un approdo naturale per le navi degli Eroi.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Castille».</p>"
+      },
+      "sort": 22000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.nBY6vldqcSa78N0s"
+    },
+    {
+      "_id": "aq4WsDuzlEq09RDj",
+      "name": "Puerto del Sur",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Puerto del Sur</strong> — porto.</p><p>Insediamento maggiore sulla costa: un approdo naturale per le navi degli Eroi.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Castille».</p>"
+      },
+      "sort": 23000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.aq4WsDuzlEq09RDj"
+    },
+    {
+      "_id": "kpR1AZacq3580SFq",
+      "name": "San Felipe",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>San Felipe</strong> — porto.</p><p>Insediamento maggiore sulla costa: un approdo naturale per le navi degli Eroi.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Castille».</p>"
+      },
+      "sort": 24000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.kpR1AZacq3580SFq"
+    },
+    {
+      "_id": "iCke4UJvV6ngrN82",
+      "name": "Porto Spatia",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Porto Spatia</strong> — porto.</p><p>Insediamento maggiore sulla costa: un approdo naturale per le navi degli Eroi.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «Vodacce».</p>"
+      },
+      "sort": 25000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.iCke4UJvV6ngrN82"
+    },
+    {
+      "_id": "AbfAQqCuWKNLeNk2",
+      "name": "Memel",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Memel</strong> — porto.</p><p>Insediamento maggiore sulla costa: un approdo naturale per le navi degli Eroi.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «La Confederazione Sarmatiana».</p>"
+      },
+      "sort": 26000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.AbfAQqCuWKNLeNk2"
+    },
+    {
+      "_id": "Xhj8qesJrUXOZ1rW",
+      "name": "Piòro",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Piòro</strong> — porto.</p><p>Insediamento maggiore sulla costa: un approdo naturale per le navi degli Eroi.</p><p>Per cultura, governo e luoghi vedi Manuale Base, cap. 2 «Théah», sezione «La Confederazione Sarmatiana».</p>"
+      },
+      "sort": 27000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.Xhj8qesJrUXOZ1rW"
+    },
+    {
+      "_id": "WTuE6LaanR3bsLCe",
+      "name": "The Trade Sea",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>The Trade Sea</strong> — mare.</p><p>Specchio d’acqua indicato sulla <em>Map of Théah</em> ufficiale.</p><p>Vedi Manuale Base, cap. 2 «Théah».</p>"
+      },
+      "sort": 28000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.WTuE6LaanR3bsLCe"
+    },
+    {
+      "_id": "GukfNBY7wVK8CDyB",
+      "name": "The Maw",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>The Maw</strong> — mare.</p><p>Specchio d’acqua indicato sulla <em>Map of Théah</em> ufficiale.</p><p>Vedi Manuale Base, cap. 2 «Théah».</p>"
+      },
+      "sort": 29000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.GukfNBY7wVK8CDyB"
+    },
+    {
+      "_id": "fYe8yTMUR7MTRk6O",
+      "name": "Grumfather Bay",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Grumfather Bay</strong> — mare.</p><p>Specchio d’acqua indicato sulla <em>Map of Théah</em> ufficiale.</p><p>Vedi Manuale Base, cap. 2 «Théah».</p>"
+      },
+      "sort": 30000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.fYe8yTMUR7MTRk6O"
+    },
+    {
+      "_id": "c5iat6AVyK3mivpF",
+      "name": "Montaigne / Avalon Strait",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Montaigne / Avalon Strait</strong> — mare.</p><p>Specchio d’acqua indicato sulla <em>Map of Théah</em> ufficiale.</p><p>Vedi Manuale Base, cap. 2 «Théah».</p>"
+      },
+      "sort": 31000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.c5iat6AVyK3mivpF"
+    },
+    {
+      "_id": "BxHlfTTdDfms8E1U",
+      "name": "Widow's Sea",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Widow's Sea</strong> — mare.</p><p>Specchio d’acqua indicato sulla <em>Map of Théah</em> ufficiale.</p><p>Vedi Manuale Base, cap. 2 «Théah».</p>"
+      },
+      "sort": 32000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.BxHlfTTdDfms8E1U"
+    },
+    {
+      "_id": "GGtIv4z3tAi0mBFe",
+      "name": "Frothing Bay",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Frothing Bay</strong> — mare.</p><p>Specchio d’acqua indicato sulla <em>Map of Théah</em> ufficiale.</p><p>Vedi Manuale Base, cap. 2 «Théah».</p>"
+      },
+      "sort": 33000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.GGtIv4z3tAi0mBFe"
+    },
+    {
+      "_id": "hqUpq2tyUpUvIbSo",
+      "name": "Vaticine Gulf",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Vaticine Gulf</strong> — mare.</p><p>Specchio d’acqua indicato sulla <em>Map of Théah</em> ufficiale.</p><p>Vedi Manuale Base, cap. 2 «Théah».</p>"
+      },
+      "sort": 34000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.hqUpq2tyUpUvIbSo"
+    },
+    {
+      "_id": "QrpUxnMdcZXXpS4r",
+      "name": "Numanari Approach",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Numanari Approach</strong> — mare.</p><p>Specchio d’acqua indicato sulla <em>Map of Théah</em> ufficiale.</p><p>Vedi Manuale Base, cap. 2 «Théah».</p>"
+      },
+      "sort": 35000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.QrpUxnMdcZXXpS4r"
+    },
+    {
+      "_id": "BpvswJQ9fvAObjLY",
+      "name": "Stróż Bay",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Stróż Bay</strong> — mare.</p><p>Specchio d’acqua indicato sulla <em>Map of Théah</em> ufficiale.</p><p>Vedi Manuale Base, cap. 2 «Théah».</p>"
+      },
+      "sort": 36000,
+      "_key": "!journal.pages!jIM5fHtYbLg1NY4c.BpvswJQ9fvAObjLY"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_key": "!journal!jIM5fHtYbLg1NY4c"
+}

@@ -1,0 +1,48 @@
+<section class="map-import">
+  <form class="map-import__form" autocomplete="off">
+    <div class="form-group">
+      <label for="map-import-src">{{localize "SVNSEA2E.Maps.Image"}}</label>
+      <div class="form-fields">
+        <input id="map-import-src" type="text" name="src" readonly>
+        <button type="button" data-action="pick" aria-label="{{localize "SVNSEA2E.Maps.Pick"}}"><i class="fa-solid fa-file-image" inert></i></button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="map-import-name">{{localize "SVNSEA2E.Maps.Name"}}</label>
+      <div class="form-fields"><input id="map-import-name" type="text" name="name"></div>
+    </div>
+    <div class="form-group">
+      <label for="map-import-preset">{{localize "SVNSEA2E.Maps.Environment"}}</label>
+      <div class="form-fields">
+        <select id="map-import-preset" name="preset">
+          {{#each presets}}<option value="{{value}}">{{label}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="map-import-attribution">{{localize "SVNSEA2E.Maps.Attribution"}}</label>
+      <div class="form-fields"><input id="map-import-attribution" type="text" name="attribution" placeholder="Map by 2-Minute Tabletop"></div>
+    </div>
+    <div class="form-group">
+      <label for="map-import-license">{{localize "SVNSEA2E.Maps.LicenseLabel"}}</label>
+      <div class="form-fields">
+        <select id="map-import-license" name="license">
+          <option value=""></option>
+          {{#each licenses}}<option value="{{value}}">{{label}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="map-import-source">{{localize "SVNSEA2E.Maps.Source"}}</label>
+      <div class="form-fields"><input id="map-import-source" type="url" name="sourceUrl"></div>
+    </div>
+    <p class="map-import__hint">{{localize "SVNSEA2E.Maps.LicenseHint"}}</p>
+    <button type="button" data-action="create"><i class="fa-solid fa-map-location-dot" inert></i> {{localize "SVNSEA2E.Maps.Create"}}</button>
+  </form>
+
+  <section class="map-import__atlas">
+    <h3>{{localize "SVNSEA2E.Maps.AtlasTitle"}}</h3>
+    <p>{{localize "SVNSEA2E.Maps.AtlasHint"}} <a href="{{mapUrl}}" target="_blank" rel="noopener noreferrer">Map of Théah (PDF, Chaosium)</a></p>
+    <button type="button" data-action="installAtlas"><i class="fa-solid fa-compass" inert></i> {{localize "SVNSEA2E.Maps.InstallAtlas"}}</button>
+  </section>
+</section>

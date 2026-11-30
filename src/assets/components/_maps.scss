@@ -1,0 +1,20 @@
+.map-import {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.map-import__hint {
+  font-size: var(--ss-fs-sm);
+  color: var(--ss-ink);
+}
+
+.map-import__atlas {
+  border-top: 1px solid var(--ss-line);
+  padding-top: 0.5rem;
+
+  a {
+    color: var(--ss-ocean);
+    text-decoration: underline;
+  }
+}

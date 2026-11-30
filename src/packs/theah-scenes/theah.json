@@ -1,0 +1,729 @@
+{
+  "_id": "yxB8yIvIj74n6Ybc",
+  "name": "Théah",
+  "navigation": true,
+  "navName": "Théah",
+  "width": 2453,
+  "height": 1589,
+  "padding": 0.1,
+  "initial": {
+    "x": 1226,
+    "y": 794,
+    "scale": 0.5
+  },
+  "grid": {
+    "type": 0
+  },
+  "tokenVision": false,
+  "levels": [
+    {
+      "_id": "defaultLevel0000",
+      "name": "Théah",
+      "background": {
+        "src": null,
+        "color": "#1B365D"
+      },
+      "_key": "!scenes.levels!yxB8yIvIj74n6Ybc.defaultLevel0000"
+    }
+  ],
+  "initialLevel": "defaultLevel0000",
+  "environment": {
+    "darknessLevel": 0,
+    "globalLight": {
+      "enabled": true
+    }
+  },
+  "notes": [
+    {
+      "_id": "DCNFQoFiCrcsGmj9",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "L2Hdvqy1DNHDOMpr",
+      "x": 590,
+      "y": 733,
+      "texture": {
+        "src": "icons/svg/castle.svg"
+      },
+      "iconSize": 40,
+      "text": "Carleon",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "capital"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.DCNFQoFiCrcsGmj9"
+    },
+    {
+      "_id": "Kvyzxn66sGKFnKtZ",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "30aj5s1QxBA7Ya8Y",
+      "x": 452,
+      "y": 497,
+      "texture": {
+        "src": "icons/svg/castle.svg"
+      },
+      "iconSize": 40,
+      "text": "Kirkwall",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "capital"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.Kvyzxn66sGKFnKtZ"
+    },
+    {
+      "_id": "zjDfVWCw6AmS4Y9d",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "E8Ks7ZzNfYj01iU8",
+      "x": 440,
+      "y": 702,
+      "texture": {
+        "src": "icons/svg/castle.svg"
+      },
+      "iconSize": 40,
+      "text": "Donega",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "capital"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.zjDfVWCw6AmS4Y9d"
+    },
+    {
+      "_id": "YpNeiLhGNXPyJacY",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "k74DWZbKGOZpBCg4",
+      "x": 637,
+      "y": 1068,
+      "texture": {
+        "src": "icons/svg/castle.svg"
+      },
+      "iconSize": 40,
+      "text": "Charouse",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "capital"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.YpNeiLhGNXPyJacY"
+    },
+    {
+      "_id": "yyot5aOmoQCkLFyy",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "xSdnOfZ79T5OZppG",
+      "x": 917,
+      "y": 1247,
+      "texture": {
+        "src": "icons/svg/castle.svg"
+      },
+      "iconSize": 40,
+      "text": "San Cristóbal",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "capital"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.yyot5aOmoQCkLFyy"
+    },
+    {
+      "_id": "oPuJjwsxt24606LO",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "JMl37YaQzudlsX1q",
+      "x": 1304,
+      "y": 1339,
+      "texture": {
+        "src": "icons/svg/castle.svg"
+      },
+      "iconSize": 40,
+      "text": "Vaticine City",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "capital"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.oPuJjwsxt24606LO"
+    },
+    {
+      "_id": "vt1ky76eYTsK8nO8",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "afQLceWlYhz44xA5",
+      "x": 1297,
+      "y": 262,
+      "texture": {
+        "src": "icons/svg/castle.svg"
+      },
+      "iconSize": 40,
+      "text": "Kirk",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "capital"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.vt1ky76eYTsK8nO8"
+    },
+    {
+      "_id": "LMdGdIk0ay6cTiog",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "YxwRhgjBGimNHMKe",
+      "x": 1703,
+      "y": 480,
+      "texture": {
+        "src": "icons/svg/castle.svg"
+      },
+      "iconSize": 40,
+      "text": "Pavtlow",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "capital"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.LMdGdIk0ay6cTiog"
+    },
+    {
+      "_id": "xLUceMU0R5w81VE7",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "293gSlXA4SkCbito",
+      "x": 1767,
+      "y": 962,
+      "texture": {
+        "src": "icons/svg/castle.svg"
+      },
+      "iconSize": 40,
+      "text": "Budorigum",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "capital"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.xLUceMU0R5w81VE7"
+    },
+    {
+      "_id": "AvtfhWO1jr30DwMT",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "hMGofICQt0wKKOrT",
+      "x": 1494,
+      "y": 903,
+      "texture": {
+        "src": "icons/svg/castle.svg"
+      },
+      "iconSize": 40,
+      "text": "Bashanta",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "capital"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.AvtfhWO1jr30DwMT"
+    },
+    {
+      "_id": "JbItiHEPteCK0ZFW",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "8ao5A3sXArl9lMNj",
+      "x": 1485,
+      "y": 1221,
+      "texture": {
+        "src": "icons/svg/castle.svg"
+      },
+      "iconSize": 40,
+      "text": "Vestini",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "capital"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.JbItiHEPteCK0ZFW"
+    },
+    {
+      "_id": "1NK1TX9CXO6VpdDb",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "oWAF7lIBJLPTvOwh",
+      "x": 548,
+      "y": 646,
+      "texture": {
+        "src": "icons/svg/city.svg"
+      },
+      "iconSize": 40,
+      "text": "Wandesborrow",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "city"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.1NK1TX9CXO6VpdDb"
+    },
+    {
+      "_id": "YMhIWBuRMQ6NSr0q",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "cPTaCJCiTwUzsxLF",
+      "x": 1321,
+      "y": 792,
+      "texture": {
+        "src": "icons/svg/city.svg"
+      },
+      "iconSize": 40,
+      "text": "Freiburg",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "city"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.YMhIWBuRMQ6NSr0q"
+    },
+    {
+      "_id": "zBBMoM86YnUq6K2L",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "AQkdojC8X40vTHWj",
+      "x": 1208,
+      "y": 722,
+      "texture": {
+        "src": "icons/svg/city.svg"
+      },
+      "iconSize": 40,
+      "text": "Sieger",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "city"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.zBBMoM86YnUq6K2L"
+    },
+    {
+      "_id": "SYUmSzhFz8tcaUgu",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "7azpwWp5F7rSGzzk",
+      "x": 1320,
+      "y": 865,
+      "texture": {
+        "src": "icons/svg/city.svg"
+      },
+      "iconSize": 40,
+      "text": "Heilgrund",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "city"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.SYUmSzhFz8tcaUgu"
+    },
+    {
+      "_id": "OFkE43ZhL5Ixlg4y",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "J4dd5QzBKBpfeRqU",
+      "x": 1195,
+      "y": 1012,
+      "texture": {
+        "src": "icons/svg/city.svg"
+      },
+      "iconSize": 40,
+      "text": "Soldano",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "city"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.OFkE43ZhL5Ixlg4y"
+    },
+    {
+      "_id": "tSAytJHjZCO4ENGE",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "VpjB6Rd1xMgFbQSQ",
+      "x": 1426,
+      "y": 1027,
+      "texture": {
+        "src": "icons/svg/city.svg"
+      },
+      "iconSize": 40,
+      "text": "Five Sails",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "city"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.tSAytJHjZCO4ENGE"
+    },
+    {
+      "_id": "ntASjAXnZAlwZNYm",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "CALnXbmYLRugouj6",
+      "x": 428,
+      "y": 982,
+      "texture": {
+        "src": "icons/svg/anchor.svg"
+      },
+      "iconSize": 40,
+      "text": "Arisent",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "port"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.ntASjAXnZAlwZNYm"
+    },
+    {
+      "_id": "GIwKhFxlJE1loWBA",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "bi8aFcD1t4o5ztag",
+      "x": 565,
+      "y": 879,
+      "texture": {
+        "src": "icons/svg/anchor.svg"
+      },
+      "iconSize": 40,
+      "text": "Muguet",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "port"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.GIwKhFxlJE1loWBA"
+    },
+    {
+      "_id": "484JhOJx8CojBdzx",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "EsfbvfLfk6pHp5eB",
+      "x": 1284,
+      "y": 478,
+      "texture": {
+        "src": "icons/svg/anchor.svg"
+      },
+      "iconSize": 40,
+      "text": "Vendel",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "port"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.484JhOJx8CojBdzx"
+    },
+    {
+      "_id": "Z9GyP7KK00Kp9skW",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "F3ZMwIbZkNrv1EKW",
+      "x": 1325,
+      "y": 604,
+      "texture": {
+        "src": "icons/svg/anchor.svg"
+      },
+      "iconSize": 40,
+      "text": "Pösen",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "port"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.Z9GyP7KK00Kp9skW"
+    },
+    {
+      "_id": "fUBuqVaIT7qAcunx",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "nBY6vldqcSa78N0s",
+      "x": 1339,
+      "y": 1229,
+      "texture": {
+        "src": "icons/svg/anchor.svg"
+      },
+      "iconSize": 40,
+      "text": "Rioja",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "port"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.fUBuqVaIT7qAcunx"
+    },
+    {
+      "_id": "d8SJr0ZghoN6M5Tl",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "aq4WsDuzlEq09RDj",
+      "x": 1250,
+      "y": 1402,
+      "texture": {
+        "src": "icons/svg/anchor.svg"
+      },
+      "iconSize": 40,
+      "text": "Puerto del Sur",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "port"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.d8SJr0ZghoN6M5Tl"
+    },
+    {
+      "_id": "e1HbUAP6qsjIuJOK",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "kpR1AZacq3580SFq",
+      "x": 989,
+      "y": 1484,
+      "texture": {
+        "src": "icons/svg/anchor.svg"
+      },
+      "iconSize": 40,
+      "text": "San Felipe",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "port"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.e1HbUAP6qsjIuJOK"
+    },
+    {
+      "_id": "fuWDeNkhCVTQq14r",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "iCke4UJvV6ngrN82",
+      "x": 1695,
+      "y": 1314,
+      "texture": {
+        "src": "icons/svg/anchor.svg"
+      },
+      "iconSize": 40,
+      "text": "Porto Spatia",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "port"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.fuWDeNkhCVTQq14r"
+    },
+    {
+      "_id": "yOgYVLWJs7R2utdF",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "AbfAQqCuWKNLeNk2",
+      "x": 2191,
+      "y": 869,
+      "texture": {
+        "src": "icons/svg/anchor.svg"
+      },
+      "iconSize": 40,
+      "text": "Memel",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "port"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.yOgYVLWJs7R2utdF"
+    },
+    {
+      "_id": "vjyTEYlayegjys51",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "Xhj8qesJrUXOZ1rW",
+      "x": 2035,
+      "y": 1246,
+      "texture": {
+        "src": "icons/svg/anchor.svg"
+      },
+      "iconSize": 40,
+      "text": "Piòro",
+      "fontSize": 24,
+      "flags": {
+        "svnsea2e": {
+          "kind": "port"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.vjyTEYlayegjys51"
+    },
+    {
+      "_id": "duq3kgtHgHuG8Rds",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "WTuE6LaanR3bsLCe",
+      "x": 740,
+      "y": 280,
+      "texture": {
+        "src": "icons/svg/circle.svg"
+      },
+      "iconSize": 32,
+      "text": "The Trade Sea",
+      "fontSize": 20,
+      "flags": {
+        "svnsea2e": {
+          "kind": "sea"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.duq3kgtHgHuG8Rds"
+    },
+    {
+      "_id": "qPgLmzPh7BPhSFvp",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "GukfNBY7wVK8CDyB",
+      "x": 1107,
+      "y": 480,
+      "texture": {
+        "src": "icons/svg/circle.svg"
+      },
+      "iconSize": 32,
+      "text": "The Maw",
+      "fontSize": 20,
+      "flags": {
+        "svnsea2e": {
+          "kind": "sea"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.qPgLmzPh7BPhSFvp"
+    },
+    {
+      "_id": "lBArcfg4aaqWtHoi",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "fYe8yTMUR7MTRk6O",
+      "x": 1437,
+      "y": 465,
+      "texture": {
+        "src": "icons/svg/circle.svg"
+      },
+      "iconSize": 32,
+      "text": "Grumfather Bay",
+      "fontSize": 20,
+      "flags": {
+        "svnsea2e": {
+          "kind": "sea"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.lBArcfg4aaqWtHoi"
+    },
+    {
+      "_id": "9cLVghDpNLHrskGN",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "c5iat6AVyK3mivpF",
+      "x": 580,
+      "y": 820,
+      "texture": {
+        "src": "icons/svg/circle.svg"
+      },
+      "iconSize": 32,
+      "text": "Montaigne / Avalon Strait",
+      "fontSize": 20,
+      "flags": {
+        "svnsea2e": {
+          "kind": "sea"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.9cLVghDpNLHrskGN"
+    },
+    {
+      "_id": "Kuvv6u1w8Z6eFpx9",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "BxHlfTTdDfms8E1U",
+      "x": 600,
+      "y": 1440,
+      "texture": {
+        "src": "icons/svg/circle.svg"
+      },
+      "iconSize": 32,
+      "text": "Widow's Sea",
+      "fontSize": 20,
+      "flags": {
+        "svnsea2e": {
+          "kind": "sea"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.Kuvv6u1w8Z6eFpx9"
+    },
+    {
+      "_id": "Vj5jscmzk88GLmVz",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "GGtIv4z3tAi0mBFe",
+      "x": 907,
+      "y": 1134,
+      "texture": {
+        "src": "icons/svg/circle.svg"
+      },
+      "iconSize": 32,
+      "text": "Frothing Bay",
+      "fontSize": 20,
+      "flags": {
+        "svnsea2e": {
+          "kind": "sea"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.Vj5jscmzk88GLmVz"
+    },
+    {
+      "_id": "rh3vB217dV2xesJu",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "hqUpq2tyUpUvIbSo",
+      "x": 1417,
+      "y": 1314,
+      "texture": {
+        "src": "icons/svg/circle.svg"
+      },
+      "iconSize": 32,
+      "text": "Vaticine Gulf",
+      "fontSize": 20,
+      "flags": {
+        "svnsea2e": {
+          "kind": "sea"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.rh3vB217dV2xesJu"
+    },
+    {
+      "_id": "BTcubiCkyCuJTYLO",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "QrpUxnMdcZXXpS4r",
+      "x": 2010,
+      "y": 1400,
+      "texture": {
+        "src": "icons/svg/circle.svg"
+      },
+      "iconSize": 32,
+      "text": "Numanari Approach",
+      "fontSize": 20,
+      "flags": {
+        "svnsea2e": {
+          "kind": "sea"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.BTcubiCkyCuJTYLO"
+    },
+    {
+      "_id": "hhC7XtfFlJUVD50F",
+      "entryId": "jIM5fHtYbLg1NY4c",
+      "pageId": "BpvswJQ9fvAObjLY",
+      "x": 2205,
+      "y": 1009,
+      "texture": {
+        "src": "icons/svg/circle.svg"
+      },
+      "iconSize": 32,
+      "text": "Stróż Bay",
+      "fontSize": 20,
+      "flags": {
+        "svnsea2e": {
+          "kind": "sea"
+        }
+      },
+      "_key": "!scenes.notes!yxB8yIvIj74n6Ybc.hhC7XtfFlJUVD50F"
+    }
+  ],
+  "flags": {
+    "svnsea2e": {
+      "atlas": true,
+      "attribution": "Map of Théah © Chaosium Inc."
+    }
+  },
+  "_key": "!scenes!yxB8yIvIj74n6Ybc"
+}

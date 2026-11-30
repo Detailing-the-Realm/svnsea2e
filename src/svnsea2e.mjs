@@ -64,6 +64,7 @@ import * as migrations from './migration.js';
 import { Toolbox } from './toolbox/toolbox.js';
 import { CombatHud } from './combat-hud.js';
 import CharacterCreatorApp from './apps/character-creator/creator-app.js';
+import { MapImportApp } from './apps/map-import.js';
 
 
 Hooks.once('init', async function () {
@@ -458,10 +459,17 @@ Hooks.on('renderActorDirectory', (app, html) => {
     buttons.push(['SVNSEA2E.Creator.Open', () => new CharacterCreatorApp().render({ force: true })]);
   if (game.user.isGM)
     buttons.push(['SVNSEA2E.OpenToolbox', () => game.svnsea2e.toolbox.render(true)]);
+  addDirectoryButtons(html, buttons);
+});
+
+Hooks.on('renderSceneDirectory', (app, html) => {
+  if (game.user.isGM) addDirectoryButtons(html, [['SVNSEA2E.Maps.Open', () => new MapImportApp().render({ force: true })]]);
+});
+
+/** Full width buttons between the default header actions and the directory search box. */
+function addDirectoryButtons(html, buttons) {
   const el = html?.querySelector('.directory-header');
   if (!buttons.length || !el) return;
-
-  // Full width buttons between the default header actions and the directory search box.
   const div = document.createElement('div');
   div.className = 'header-actions action-buttons flexrow';
   for (const [label, onClick] of buttons) {
@@ -472,7 +480,7 @@ Hooks.on('renderActorDirectory', (app, html) => {
     div.appendChild(button);
   }
   el.insertBefore(div, el.querySelector('search'));
-});
+}
 
 /* -------------------------------------------- */
 /*  Hotbar Macros                               */

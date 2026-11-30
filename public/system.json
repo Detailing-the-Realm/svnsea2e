@@ -130,18 +130,24 @@
     { "name": "monster-qualities", "label": "Qualità Mostruose", "path": "packs/monster-qualities", "type": "Item", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
     { "name": "brutes", "label": "Squadre di Sgherri", "path": "packs/brutes", "type": "Actor", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
     { "name": "eroi-malvagi", "label": "7th Sea — Eroi & Malvagi", "path": "packs/eroi-malvagi", "type": "Actor", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
-    { "name": "combat-guide", "label": "Guida al Combattimento & Battaglie Navali", "path": "packs/combat-guide", "type": "JournalEntry", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
+    { "name": "combat-guide", "label": "Guida al Combattimento & Battaglie Navali", "path": "packs/combat-guide", "type": "JournalEntry", "system": "svnsea2e", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "theah-atlas", "label": "Atlante di Théah", "path": "packs/theah-atlas", "type": "JournalEntry", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
+    { "name": "theah-scenes", "label": "Scene di Théah", "path": "packs/theah-scenes", "type": "Scene", "system": "svnsea2e", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } }
   ],
   "packFolders": [
     {
       "name": "7th Sea 2e",
       "sorting": "m",
       "color": "#1d3557",
-      "packs": ["advantages", "backgrounds", "arcana", "sorcery", "duel-styles", "secret-societies", "ship-backgrounds", "ship-adventures", "monster-qualities", "brutes", "eroi-malvagi", "combat-guide"]
+      "packs": ["advantages", "backgrounds", "arcana", "sorcery", "duel-styles", "secret-societies", "ship-backgrounds", "ship-adventures", "monster-qualities", "brutes", "eroi-malvagi", "combat-guide", "theah-atlas", "theah-scenes"]
     }
   ],
-  "gridDistance": 5,
-  "gridUnits": "ft",
+  "grid": { "type": 0, "distance": 5, "units": "ft" },
+  "relationships": {
+    "recommends": [
+      { "id": "mad-freecontent", "type": "module", "reason": "Free battle maps (Dockside Tavern, Whirlpool, Warehouse…) usable as ready scenes; optional." }
+    ]
+  },
   "primaryTokenAttribute": "wounds",
   "secondaryTokenAttribute": "dwounds",
   "url": "THIS IS GENERATED",
