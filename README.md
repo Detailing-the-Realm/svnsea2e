@@ -7,7 +7,7 @@ Players take on the roles of heroes thrown into global conspiracies and sinister
 
 ## Usage
 
-Because 7th Sea Second Edition doesn't have an SRD or anything other than the quick start the system lacks compendiums. GMs will need to create all of the advantages, backgrounds and other items they want to use for character creation.
+The system ships compendiums of advantages, backgrounds, Arcana, sorcery, duel styles, secret societies, ship items, monster qualities and brutes. GMs can create any other item they want to use for character creation.
 
 ### Rolling
 
@@ -36,7 +36,7 @@ Backgrounds are more complex because they have skills and advantages associated 
 
 ![background advantage selector](https://user-images.githubusercontent.com/1393032/97647999-0765e900-1a2a-11eb-8b2f-084999403cda.png)
 
-The advantage list is based on the advantages created in the item directory or in compendiums. I recommend taking the time and adding as many advantages as you have in your books before creating backgrounds. When associating advantages to backgrounds I use the advantages name to look up its id. The id to the global advantage is what is stored. Problems may occur if an advantage is checked in the list and then deleted from the directory or compendium. If an advantage is deleted and recreated the background will need to be modified before being assigned to the character. If a background has already been assigned it may not deleted.
+The advantage list is based on the advantages created in the item directory or in compendiums. I recommend taking the time and adding as many advantages as you have in your books before creating backgrounds. A background stores the **names** of its advantages. When the background is dropped on a hero, each name is looked up in the item directory first, then in the compendiums, ignoring upper and lower case. Renaming or deleting an advantage therefore unlinks it from every background that gives it: update those backgrounds too. If a background has already been assigned it may not deleted.
 
 When a background is dragged to a character (player, hero, or villain) all associated advantages are looked up and copied to the character. All skills selected with the background are also increased by 1. If a background is removed then the system attempts to remove the associated advantages and decrease all skills associated with the background by 1.
 

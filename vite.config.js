@@ -17,7 +17,10 @@ const config = {
   },
   build: {
     outDir: path.resolve(__dirname, 'dist'),
-    emptyOutDir: true,
+    // Not emptied: Foundry locks dist/packs while running, and vite would delete the rest of the live
+    // system before failing on them. tools/packs.mjs empties each pack it rebuilds.
+    // shortcut: a file removed from public/ stays in dist/ until deleted by hand.
+    emptyOutDir: false,
     sourcemap: true,
     lib: {
       name: 'svnsea2e',

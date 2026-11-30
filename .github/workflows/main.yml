@@ -82,6 +82,13 @@ jobs:
           cp LICENSE dist/
           (cd dist && zip -rq ../system.zip .)
 
+      - name: Private packs must not ship
+        run: |
+          if unzip -l system.zip | grep -q 'packs-private' || grep -q 'packs-private' dist/system.json; then
+            echo "::error::packs-private found in the release archive or manifest"
+            exit 1
+          fi
+
       - name: Upload release assets
         env:
           GH_TOKEN: ${{ github.token }}

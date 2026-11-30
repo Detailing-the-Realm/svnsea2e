@@ -42,4 +42,5 @@ async function main(mode) {
   }
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv[2]);
+// argv[1] is missing under `node -e` or a REPL import
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv[2]);

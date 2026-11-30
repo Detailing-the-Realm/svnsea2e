@@ -1,8 +1,10 @@
-import { generateTrait, template_schema_base, template_schema_vtraits } from "./shared";
+import { generateTrait, template_schema_base, template_schema_details, template_schema_vtraits } from "./shared";
 import { terrifyingFear, villainDerived } from "../rules";
 
 const monsterSchema = {
   ...template_schema_base(),
+  // the sheet's Concept tab (nation, age, religion, reputation, concept) saves into these
+  ...template_schema_details(),
   ...template_schema_vtraits(),
   fear: generateTrait(),
 }

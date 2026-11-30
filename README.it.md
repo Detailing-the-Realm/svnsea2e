@@ -10,7 +10,7 @@ I giocatori interpretano eroi coinvolti in cospirazioni globali e trame sinistre
 
 ## Utilizzo
 
-Poiché 7th Sea Seconda Edizione non ha un SRD né altro oltre alla guida rapida, il sistema non include compendi. I GM devono creare tutti i vantaggi, i background e gli altri oggetti che vogliono usare nella creazione dei personaggi.
+Il sistema include compendi di vantaggi, background, Arcani, stregonerie, stili di duello, società segrete, oggetti della nave, qualità mostruose e sgherri. I GM possono creare qualsiasi altro oggetto da usare nella creazione dei personaggi.
 
 ### Tiri
 
@@ -39,7 +39,7 @@ I background sono più complessi perché hanno abilità e vantaggi associati. Le
 
 ![selettore dei vantaggi del background](https://user-images.githubusercontent.com/1393032/97647999-0765e900-1a2a-11eb-8b2f-084999403cda.png)
 
-L'elenco dei vantaggi si basa sui vantaggi creati nella directory degli oggetti o nei compendi. Consiglio di creare tutti i vantaggi del proprio manuale prima dei background. Quando si associano vantaggi ai background, il sistema usa il nome del vantaggio per trovarne l'id: viene memorizzato l'id del vantaggio globale. Possono sorgere problemi se un vantaggio selezionato nell'elenco viene poi eliminato dalla directory o dal compendio. Se un vantaggio viene eliminato e ricreato, il background va modificato prima di essere assegnato al personaggio. Un background già assegnato non può essere eliminato.
+L'elenco dei vantaggi si basa sui vantaggi creati nella directory degli oggetti o nei compendi. Consiglio di creare tutti i vantaggi del proprio manuale prima dei background. Un background memorizza i **nomi** dei suoi vantaggi. Quando il background viene trascinato su un eroe, ogni nome viene cercato prima nella directory degli oggetti e poi nei compendi, senza distinguere maiuscole e minuscole. Rinominare o eliminare un vantaggio lo scollega quindi da tutti i background che lo danno: vanno aggiornati anche quelli. Un background già assegnato non può essere eliminato.
 
 Quando un background viene trascinato su un personaggio (giocatore, eroe o cattivo), tutti i vantaggi associati vengono cercati e copiati sul personaggio. Tutte le abilità selezionate con il background aumentano di 1. Se il background viene rimosso, il sistema tenta di rimuovere i vantaggi associati e di diminuire di 1 le abilità collegate.
 
