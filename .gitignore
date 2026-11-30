@@ -18,10 +18,6 @@ foundryconfig.json
 src/card/*.pdf
 src/card/*.png
 
-# Private compendiums built from the user's own books: sources, compiled packs and their manifest
-# (packs-private/system.private.json) never leave this machine. See tools/private-packs.mjs.
-packs-private/
-
 # Playwright run artifacts
 playwright-report/
 test-results/

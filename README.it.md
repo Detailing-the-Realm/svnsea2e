@@ -10,7 +10,7 @@ I giocatori interpretano eroi coinvolti in cospirazioni globali e trame sinistre
 
 ## Utilizzo
 
-Il sistema include compendi di vantaggi, background, Arcani, stregonerie, stili di duello, società segrete, oggetti della nave, qualità mostruose e sgherri. I GM possono creare qualsiasi altro oggetto da usare nella creazione dei personaggi.
+Il sistema include compendi di vantaggi, background, Arcani, stregonerie, stili di duello, società segrete, oggetti della nave, qualità mostruose e sgherri, più i PNG, i mostri e gli oggetti di *Eroi & Malvagi* e di *Nazioni di Théah vol. 1*. I GM possono creare qualsiasi altro oggetto da usare nella creazione dei personaggi.
 
 ### Tiri
 

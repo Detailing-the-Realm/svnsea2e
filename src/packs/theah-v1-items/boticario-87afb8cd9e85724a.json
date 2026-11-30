@@ -2,10 +2,24 @@
   "_id": "87afb8cd9e85724a",
   "name": "Boticario",
   "type": "background",
-  "folder": "ac40f84b78ec3064",
+  "folder": "af79af8220551ed8",
   "system": {
     "description": "<p>La scienza è meravigliosa.</p>",
-    "infosource": "Nazioni di Théah vol. 1, Appendice"
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "castille",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che persegue con determinazione la ricerca di un segreto alchemico e questa insistenza lo mette nei guai.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "scholarship",
+      "hide",
+      "notice"
+    ],
+    "advantages": [
+      "Stomaco di Ferro",
+      "Stregoneria",
+      "Stregoneria"
+    ]
   },
   "effects": [],
   "flags": {},

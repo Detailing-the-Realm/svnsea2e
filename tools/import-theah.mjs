@@ -1,19 +1,15 @@
-// Private compendiums built at runtime from the user's own Markdown conversion of a 7th Sea book.
-// Everything this script writes lives in packs-private/ (git-ignored); the script holds no book text.
-//   node tools/private-packs.mjs generate <bookDir> --id theah-v1 --label "Nazioni di Théah vol. 1" [--sample]
-//   node tools/private-packs.mjs build     → compile packs-private/_source → packs-private, copy into dist/
+// Compendium sources (src/packs/<id>-actors, <id>-items) built at runtime from the user's Markdown conversion of a
+// 7th Sea "Nazioni di Théah" volume; the book text is read from the .md files, never stored in this script.
+//   node tools/import-theah.mjs <bookDir> --id theah-v1 --label "Nazioni di Théah vol. 1" [--sample]
+//   then declare the two packs in public/system.json (once) and run `npm run build`.
 // Mechanical fields are filled only where the book states them; everything else keeps the data model default.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { compilePack } from '@foundryvtt/foundryvtt-cli';
 import { slugify } from './packs.mjs';
 
-const ROOT = 'packs-private';
-const SRC = path.join(ROOT, '_source');
-const MANIFEST = path.join(ROOT, 'system.private.json');
-const DIST = 'dist';
+const SRC = 'src/packs';
 
 // Chapter file → nation key of SVNSEA2E.nations.
 const NATION_FILES = { Avalon: 'avalon', Castille: 'castille', Montaigne: 'montaigne', Vestenmennavenjar: 'vesten' };
@@ -103,8 +99,23 @@ const SKILLS = {
   Mira: 'aim', Mischia: 'weaponry', Nascondersi: 'hide', Navigazione: 'sailing', Notare: 'notice', Rissa: 'brawl',
 };
 const NATION_WORDS = { avalon: 'avalon', inismore: 'inismore', highland: 'highland', castille: 'castille', montaigne: 'montaigne', vesten: 'vesten' };
-const FOLDER_OF = { ...NATION_LABELS, inismore: 'Inismore', highland: 'Marche delle Highland' };
+const FOLDER_OF = { ...NATION_LABELS, inismore: 'Inismore', highland: 'Marche delle Highland', gisles: 'Isole Incantate' };
 const UNSURE = 'Nazione non certa';
+// Nazioni di Théah vol. 1: backgrounds the page conversion moved away from their "Background di X" heading, with
+// the nation their own text gives them. Names only.
+const BACKGROUND_NATIONS = {
+  BOTICARIO: 'castille', 'CONSERVATORE REALE': 'avalon', 'NAVIGATORE DELLE SHANNAGARY': 'highland',
+  'LA JOVEN PROMESA': 'castille', 'SABUESO REAL': 'castille', TERCIO: 'castille',
+};
+
+/** A leftover that is one known name written differently: each of its 4+ letter words is in exactly one name. */
+export function fuzzyName(rest, names) {
+  const words = (s) => norm(s).split(/[^\p{L}']+/u).filter((w) => w.length >= 4);
+  const want = words(rest);
+  if (!want.length) return null;
+  const hits = names.filter((n) => { const have = new Set(words(n)); return want.every((w) => have.has(w)); });
+  return hits.length === 1 ? hits[0] : null;
+}
 
 /**
  * Remove every known name from `text` (longest first, word-bounded, case-insensitive) and return
@@ -249,60 +260,75 @@ function duelStyles(files, bookDir, out, label) {
 
 /**
  * Appendix backgrounds. Every `####` is a sibling: "Background di X" opens a nation block, ALL-CAPS titles are
- * backgrounds, Peculiarità/Abilità/Vantaggi belong to the background before them. A block whose layout is broken
- * (a background without Peculiarità or with two) gets no nation: the page conversion may have mixed it up.
+ * backgrounds, Peculiarità opens a quirk of the background before it, and Abilità/Vantaggi belong to that quirk.
+ * The page conversion sometimes moves a background's quirk under another one: a background's second quirk goes,
+ * in order, to a background left without one. A block with such a mix-up gives its backgrounds no nation unless
+ * BACKGROUND_NATIONS names it; the Isole Incantate are the system's Glamour Isles region ("gisles").
  */
 function backgrounds(sections, out, label, knownAdvantages) {
   let inside = false;
-  const blocks = [];
+  const entries = [];
+  let block = null;
   for (const s of sections) {
     if (s.level === 2) { inside = /^Nuovi Background/.test(s.title); continue; }
     if (!inside || s.level !== 4) continue;
     const g = /^Background (?:di|delle|del|della)\s+(.+)$/.exec(s.title);
-    if (g) { blocks.push({ title: g[1], entries: [] }); continue; }
-    const block = blocks.at(-1);
+    if (g) { block = { title: g[1], entries: [] }; continue; }
     if (!block) continue;
-    if (isCaps(s.title) && !/^(PECULIARIT|ABILIT|VANTAGG)/.test(s.title)) block.entries.push({ title: s.title, intro: [...s.lines], quirks: [], tail: [] });
-    else if (block.entries.length) {
+    if (isCaps(s.title) && !/^(PECULIARIT|ABILIT|VANTAGG)/.test(s.title)) {
+      const e = { title: s.title, intro: [...s.lines], quirks: [], block };
+      block.entries.push(e);
+      entries.push(e);
+    } else if (block.entries.length) {
       const e = block.entries.at(-1);
-      if (/^Peculiarit/.test(s.title)) e.quirks.push([...s.lines]);
-      else e.tail.push(s.title, ...s.lines);
+      if (/^Peculiarit/.test(s.title)) e.quirks.push({ lines: [...s.lines], tail: [] });
+      else e.quirks.at(-1)?.tail.push(s.title, ...s.lines);
     }
   }
-  for (const block of blocks) {
-    const words = norm(block.title).split(/\s+/);
+  const nationOf = (b) => {
+    if (/isole incantate/.test(norm(b.title))) return 'gisles';
+    const words = norm(b.title).split(/\s+/);
     const nations = Object.keys(NATION_WORDS).filter((n) => words.some((w) => w.startsWith(n)));
-    const broken = block.entries.some((e) => e.quirks.length !== 1);
-    const nation = nations.length === 1 && !broken ? nations[0] : null;
-    for (const e of block.entries) {
-      const defaults = [];
-      const system = { description: mdToHtml(e.intro.filter((l) => !l.startsWith('|'))), infosource: `${label}, Appendice` };
-      if (nation) system.nation = nation; else defaults.push('nation');
-      // Only the first Peculiarità is this background's: a second one belongs to an entry the conversion moved.
-      const quirk = e.quirks[0] ?? [];
-      const prose = quirk.filter((l) => !l.startsWith('|')).join('\n').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
-      const table = [...quirk, ...e.intro].filter((l) => l.startsWith('|') && !/^\|[\s|:-]+\|$/.test(l) && !/^\|\s*Vantaggi/.test(l));
-      if (prose.length) system.quirk = mdToHtml([prose[0]]);
-      else defaults.push('quirk');
-      let adv = null;
-      let skills = null;
-      if (table.length) {
-        const cols = table.map((r) => r.replace(/^\||\|\s*$/g, '').split('|'));
-        adv = takeNames(cols.map((c) => c[0] ?? '').join(' '), knownAdvantages);
-        skills = takeNames(cols.map((c) => c[1] ?? '').join(' '), Object.keys(SKILLS));
-      } else if (e.quirks.length === 1) {
-        // No table: advantage and skill names run together after the quirk ("Vantaggi Abilità …").
-        const line = [...prose.slice(1), ...e.tail].join(' ').replace(/(^|\s)(Vantaggi|Abilità)(?=\s|$)/g, ' ');
-        const a = takeNames(line, knownAdvantages);
-        skills = takeNames(a.rest, Object.keys(SKILLS));
-        adv = { found: a.found, rest: skills.rest };
-      }
-      if (skills && !skills.rest && skills.found.length === 5 && new Set(skills.found).size === 5) system.skills = skills.found.map((s) => SKILLS[s]);
-      else defaults.push('skills');
-      if (adv && !adv.rest && adv.found.length) system.advantages = adv.found;
-      else defaults.push('advantages');
-      out.items.push({ folder: nation ? `Background — ${FOLDER_OF[nation]}` : `Background — ${UNSURE}`, name: displayName(e.title), type: 'background', system, defaults });
+    return nations.length === 1 && b.entries.every((e) => e.quirks.length === 1) ? nations[0] : null;
+  };
+  const blockNation = new Map(entries.map((e) => [e.block, nationOf(e.block)]));
+  const extras = entries.flatMap((e) => e.quirks.slice(1));
+  for (const e of entries) e.quirks = e.quirks.slice(0, 1);
+  for (const e of entries.filter((x) => !x.quirks.length)) if (extras.length) e.quirks = [extras.shift()];
+  if (extras.length) out.skipped.push(`backgrounds: ${extras.length} Peculiarità with no background to give it to`);
+
+  for (const e of entries) {
+    const defaults = [];
+    const nation = BACKGROUND_NATIONS[e.title] ?? blockNation.get(e.block);
+    const system = { description: mdToHtml(e.intro.filter((l) => !l.startsWith('|'))), infosource: `${label}, Appendice` };
+    if (nation) system.nation = nation; else defaults.push('nation');
+    const quirk = e.quirks[0];
+    const lines = quirk?.lines ?? [];
+    const prose = lines.filter((l) => !l.startsWith('|')).join('\n').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+    const table = [...lines, ...e.intro].filter((l) => l.startsWith('|') && !/^\|[\s|:-]+\|$/.test(l) && !/^\|\s*Vantaggi/.test(l));
+    if (prose.length) system.quirk = mdToHtml([prose[0]]);
+    else defaults.push('quirk');
+    let adv = null;
+    let skills = null;
+    if (table.length) {
+      const cols = table.map((r) => r.replace(/^\||\|\s*$/g, '').split('|'));
+      adv = takeNames(cols.map((c) => c[0] ?? '').join(' '), knownAdvantages);
+      skills = takeNames(cols.map((c) => c[1] ?? '').join(' '), Object.keys(SKILLS));
+    } else if (quirk) {
+      // No table: advantage and skill names run together after the quirk ("Vantaggi Abilità …").
+      const line = [...prose.slice(1), ...quirk.tail].join(' ').replace(/(^|\s)(Vantaggi|Abilità)(?=\s|$)/g, ' ');
+      const a = takeNames(line, knownAdvantages);
+      skills = takeNames(a.rest, Object.keys(SKILLS));
+      adv = { found: a.found, rest: skills.rest };
     }
+    // A name the book spells differently in the table ("Tutto è un'Arma…" for "Tutto Puo' Essere un'Arma…")
+    const alias = adv?.rest && fuzzyName(adv.rest, knownAdvantages);
+    if (alias) adv = { found: [...adv.found, alias], rest: '' };
+    if (skills && !skills.rest && skills.found.length === 5 && new Set(skills.found).size === 5) system.skills = skills.found.map((s) => SKILLS[s]);
+    else defaults.push('skills');
+    if (adv && !adv.rest && adv.found.length) system.advantages = adv.found;
+    else defaults.push('advantages');
+    out.items.push({ folder: nation ? `Background — ${FOLDER_OF[nation]}` : `Background — ${UNSURE}`, name: displayName(e.title), type: 'background', system, defaults });
   }
 }
 
@@ -368,8 +394,8 @@ export function toSources(pack, docType, entries) {
   return [...folders.values(), ...out];
 }
 
-function writePack(pack, docs, root = SRC) {
-  const dir = path.join(root, pack);
+function writePack(pack, docs) {
+  const dir = path.join(SRC, pack);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const seen = new Set();
@@ -384,33 +410,18 @@ function writePack(pack, docs, root = SRC) {
 /** The non-text fields of a system object, for the report (HTML fields hold book text: never printed). */
 const mechanics = (sys) => Object.fromEntries(Object.entries(sys).filter(([, v]) => !(typeof v === 'string' && v.includes('<'))));
 
-function generate(bookDir, id, label, sample, publish) {
-  if (!bookDir || !id || !label) throw new Error('usage: generate <bookDir> --id <volume-id> --label "<label>" [--sample] [--public]');
+function generate(bookDir, id, label, sample) {
+  if (!bookDir || !id || !label) throw new Error('usage: node tools/import-theah.mjs <bookDir> --id <volume-id> --label "<label>" [--sample]');
   const { docs, skipped } = extract(bookDir, label);
   if (sample) {
     docs.actors = docs.actors.filter((d) => d.folder === 'Avalon').slice(0, 1);
     docs.items = docs.items.slice(0, 1);
   }
   const packs = [
-    { name: `${id}-actors`, label: `${label} — PNG`, type: 'Actor', docs: docs.actors },
-    { name: `${id}-items`, label: `${label} — Oggetti`, type: 'Item', docs: docs.items },
+    { name: `${id}-actors`, type: 'Actor', docs: docs.actors },
+    { name: `${id}-items`, type: 'Item', docs: docs.items },
   ];
-
-  if (publish) {
-    // Published packs: sources in src/packs (versioned, compiled by tools/packs.mjs), declared in public/system.json.
-    for (const p of packs) writePack(p.name, toSources(p.name, p.type, p.docs), 'src/packs');
-  } else {
-    fs.mkdirSync(ROOT, { recursive: true });
-    const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : { packs: [], packFolders: [] };
-    for (const p of packs) {
-      writePack(p.name, toSources(p.name, p.type, p.docs));
-      manifest.packs = manifest.packs.filter((x) => x.name !== p.name);
-      manifest.packs.push({ name: p.name, label: p.label, path: `packs-private/${p.name}`, type: p.type, system: 'svnsea2e', ownership: { PLAYER: 'NONE', ASSISTANT: 'OWNER' } });
-    }
-    manifest.packFolders = manifest.packFolders.filter((f) => f.name !== label);
-    manifest.packFolders.push({ name: label, sorting: 'm', packs: packs.map((p) => p.name) });
-    fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
-  }
+  for (const p of packs) writePack(p.name, toSources(p.name, p.type, p.docs));
 
   // Names, types and numbers only: no book text in the console.
   for (const p of packs) {
@@ -424,37 +435,7 @@ function generate(bookDir, id, label, sample, publish) {
   for (const s of skipped) console.log(`skipped: ${s}`);
 }
 
-async function build() {
-  if (!fs.existsSync(MANIFEST)) throw new Error(`${MANIFEST} not found: run "generate" first`);
-  const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
-  for (const p of manifest.packs) {
-    const out = path.join(ROOT, p.name);
-    fs.rmSync(out, { recursive: true, force: true });
-    await compilePack(path.join(SRC, p.name), out);
-    console.log(`packed ${p.name}`);
-  }
-  // Foundry loads the system from dist/ (see link-package): copy the packs there and declare them
-  // in dist/system.json only. vite build empties dist/, so rerun this after every build.
-  const sysFile = path.join(DIST, 'system.json');
-  if (!fs.existsSync(sysFile)) { console.log('dist/system.json not found: run "npm run build" first, then this again'); return; }
-  const sys = JSON.parse(fs.readFileSync(sysFile, 'utf8'));
-  const names = new Set(manifest.packs.map((p) => p.name));
-  sys.packs = [...sys.packs.filter((p) => !names.has(p.name)), ...manifest.packs];
-  const labels = new Set(manifest.packFolders.map((f) => f.name));
-  sys.packFolders = [...(sys.packFolders ?? []).filter((f) => !labels.has(f.name)), ...manifest.packFolders];
-  for (const p of manifest.packs) {
-    const dest = path.join(DIST, p.path);
-    fs.rmSync(dest, { recursive: true, force: true });
-    fs.cpSync(path.join(ROOT, p.name), dest, { recursive: true });
-  }
-  fs.writeFileSync(sysFile, `${JSON.stringify(sys, null, 2)}\n`);
-  console.log(`dist/system.json: ${manifest.packs.length} private packs declared (restart Foundry to load them)`);
-}
-
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [mode, bookDir] = process.argv.slice(2);
   const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
-  if (mode === 'generate') generate(bookDir, arg('--id'), arg('--label'), process.argv.includes('--sample'), process.argv.includes('--public'));
-  else if (mode === 'build') await build();
-  else throw new Error('usage: node tools/private-packs.mjs generate|build');
+  generate(process.argv[2], arg('--id'), arg('--label'), process.argv.includes('--sample'));
 }

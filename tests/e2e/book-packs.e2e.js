@@ -1,29 +1,28 @@
-// E2E for the private compendiums of tools/private-packs.mjs on a live Foundry (default http://localhost:30000).
-// Skipped unless packs-private/system.private.json exists (it is git-ignored: only the author's machine has it).
-// Expected documents come from packs-private/_source at runtime; this file holds no book text.
+// E2E for the compendiums generated from the books (tools/import-eroi-malvagi.mjs, tools/import-theah.mjs) on a
+// live Foundry (default http://localhost:30000). Expected documents come from src/packs at runtime.
 // Needs the world launched with the dev system; logs in as the first Gamemaster (password from FOUNDRY_PASSWORD, if any).
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
 
-const MANIFEST = 'packs-private/system.private.json';
+const BOOK_PACKS = ['eroi-malvagi', 'theah-v1-actors', 'theah-v1-items'];
 const APPROVED = {
-  Actor: ['hero', 'monster'],
+  Actor: ['hero', 'monster', 'villain'],
   Item: ['advantage', 'background', 'duelstyle', 'secretsociety'],
 };
 const TEMP_FLAG = { svnsea2e: { e2e: true } };
 const errors = [];
 let page;
 
-const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : null;
-/** Source documents of one private pack (folders excluded). */
+const system = JSON.parse(fs.readFileSync('public/system.json', 'utf8'));
+const manifest = { packs: system.packs.filter((p) => BOOK_PACKS.includes(p.name)) };
+/** Source documents of one pack (folders excluded). */
 const sources = (pack) => {
-  const dir = path.join('packs-private/_source', pack);
+  const dir = path.join('src/packs', pack);
   return fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).filter((d) => !d._key.startsWith('!folders'));
 };
 
 test.describe.configure({ mode: 'serial' });
-test.skip(!manifest, `${MANIFEST} not found: no private packs on this machine`);
 
 test.beforeAll(async ({ browser }) => {
   page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
@@ -56,7 +55,7 @@ test.afterAll(async () => {
   await page?.close();
 });
 
-test('private packs load with the approved types and counts, no console errors', async () => {
+test('book packs load with the approved types and counts, no console errors', async () => {
   for (const p of manifest.packs) {
     const expected = sources(p.name);
     const info = await page.evaluate(async (id) => {
@@ -65,7 +64,7 @@ test('private packs load with the approved types and counts, no console errors',
       const index = await pack.getIndex({ fields: ['type'] });
       return { type: pack.documentName, count: index.size, types: [...new Set(index.map((e) => e.type))].sort(), folders: pack.folders.size };
     }, `svnsea2e.${p.name}`);
-    expect(info, `pack svnsea2e.${p.name} is not loaded (restart Foundry after npm run build:private)`).not.toBeNull();
+    expect(info, `pack svnsea2e.${p.name} is not loaded (restart Foundry after npm run build)`).not.toBeNull();
     console.log(`${p.name}: ${info.type}, ${info.count} documents, ${info.folders} folders, types ${info.types.join(', ')}`);
     expect(info.type).toBe(p.type);
     expect(info.count).toBe(expected.length);

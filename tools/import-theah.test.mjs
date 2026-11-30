@@ -1,10 +1,10 @@
-// node --test tools/private-packs.test.mjs — synthetic fixtures only (no book text).
+// node --test tools/import-theah.test.mjs — synthetic fixtures only (no book text).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { docId, displayName, entriesUnder, extract, mdToHtml, parseSections, takeNames, toSources } from './private-packs.mjs';
+import { docId, displayName, entriesUnder, extract, fuzzyName, mdToHtml, parseSections, takeNames, toSources } from './import-theah.mjs';
 
 const CHAPTER = `---
 fonte: "Libro Esempio"
@@ -103,6 +103,44 @@ Altra prova.
   assert.deepEqual(a.system.skills, ['aim', 'notice', 'brawl', 'theft', 'scholarship']);
   assert.deepEqual(a.system.advantages, ['Linguista', 'Stregoneria']);
   assert.ok(b.defaults.includes('skills') && b.defaults.includes('advantages'));
+});
+
+test('backgrounds: Glamour Isles region, a moved quirk goes back to the background left without one', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
+  fs.writeFileSync(path.join(dir, '09-Appendice.md'), `## Nuovi Background
+#### Background delle Isole Incantate
+#### SCUDIERO FINTO
+Intro.
+#### Peculiarità
+Prova.
+#### Background di Castille
+#### ORFANO FINTO
+Intro.
+#### PRIMO FINTO
+Intro.
+#### Peculiarità
+Prima.
+|Vantaggi|Abilità|
+|---|---|
+|Linguista|Mira Notare Rissa Furto Istruzione|
+#### Peculiarità
+Seconda.
+#### Vantaggi Abilità
+Linguista Mira Notare Rissa Furto Istruzione
+## Nuovi Vantaggi
+`);
+  const bg = Object.fromEntries(extract(dir, 'Libro Esempio').docs.items.filter((i) => i.type === 'background').map((i) => [i.name, i]));
+  assert.equal(bg['Scudiero Finto'].system.nation, 'gisles');
+  assert.match(bg['Primo Finto'].system.quirk, /Prima/);
+  assert.match(bg['Orfano Finto'].system.quirk, /Seconda/);
+  assert.deepEqual(bg['Orfano Finto'].system.skills, ['aim', 'notice', 'brawl', 'theft', 'scholarship']);
+  assert.deepEqual(bg['Orfano Finto'].system.advantages, ['Linguista']);
+  assert.equal(bg['Orfano Finto'].system.nation, undefined); // the Castille block was mixed up: no nation guessed
+});
+
+test('fuzzyName matches one name written differently, never two', () => {
+  assert.equal(fuzzyName('tutto è un’arma se usato', ['Tutto Puo’ Essere un’Arma se Usato', 'Altro Nome']), 'Tutto Puo’ Essere un’Arma se Usato');
+  assert.equal(fuzzyName('nome', ['Nome Uno', 'Nome Due']), null);
 });
 
 test('takeNames keeps parentheses with the name and reports leftovers', () => {

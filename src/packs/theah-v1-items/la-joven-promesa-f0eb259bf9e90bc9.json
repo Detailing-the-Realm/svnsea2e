@@ -2,10 +2,11 @@
   "_id": "f0eb259bf9e90bc9",
   "name": "La Joven Promesa",
   "type": "background",
-  "folder": "ac40f84b78ec3064",
+  "folder": "af79af8220551ed8",
   "system": {
     "description": "<p>Può non avere vinto il torneo a el Baile, ma è stato riconosciuto come un prodigio da tenere d’occhio.</p>",
     "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "castille",
     "quirk": "<p>Ottiene un Punto Eroe ogni volta che complica volontariamente una situazione per migliorare le proprie abilità di schermidore e la propria reputazione.</p>",
     "skills": [
       "athletics",

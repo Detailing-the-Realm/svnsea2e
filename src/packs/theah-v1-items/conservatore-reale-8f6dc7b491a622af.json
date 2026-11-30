@@ -2,10 +2,11 @@
   "_id": "8f6dc7b491a622af",
   "name": "Conservatore Reale",
   "type": "background",
-  "folder": "ac40f84b78ec3064",
+  "folder": "03caf1036ea06749",
   "system": {
     "description": "<p>Avalon è una terra meravigliosa. La Regina lo ha incaricato di fare in modo che resti tale.</p>",
     "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "avalon",
     "quirk": "<p>Ottiene un Punto Eroe ogni volta che per preservare una meraviglia naturale si mette nei guai.</p>",
     "skills": [
       "athletics",

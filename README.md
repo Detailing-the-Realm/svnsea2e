@@ -7,7 +7,7 @@ Players take on the roles of heroes thrown into global conspiracies and sinister
 
 ## Usage
 
-The system ships compendiums of advantages, backgrounds, Arcana, sorcery, duel styles, secret societies, ship items, monster qualities and brutes. GMs can create any other item they want to use for character creation.
+The system ships compendiums of advantages, backgrounds, Arcana, sorcery, duel styles, secret societies, ship items, monster qualities and brutes, plus the NPCs, monsters and items of *Eroi & Malvagi* and *Nazioni di Théah vol. 1*. GMs can create any other item they want to use for character creation.
 
 ### Rolling
 

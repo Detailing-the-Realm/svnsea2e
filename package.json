@@ -6,7 +6,6 @@
     "build": "vite build && node tools/packs.mjs build",
     "build:packs": "node tools/packs.mjs build",
     "extract:packs": "node tools/packs.mjs extract",
-    "build:private": "node tools/private-packs.mjs build",
     "serve": "vite serve",
     "prepare": "husky install",
     "format": "prettier --write \"**\"",

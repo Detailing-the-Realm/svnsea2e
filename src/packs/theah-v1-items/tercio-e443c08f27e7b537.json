@@ -2,10 +2,11 @@
   "_id": "e443c08f27e7b537",
   "name": "Tercio",
   "type": "background",
-  "folder": "ac40f84b78ec3064",
+  "folder": "af79af8220551ed8",
   "system": {
     "description": "<p>Ha firmato per arruolarsi e diventare un <em>hidalgo</em>. È andato tutto male, ma non ha ancora perso la speranza.</p>",
     "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "castille",
     "quirk": "<p>Ottiene un Punto Eroe ogni volta che sposa una causa in cerca di redenzione, del perdono per crimini passati o della possibilità di ottenere un titolo nobiliare.</p>",
     "skills": [
       "warfare",
