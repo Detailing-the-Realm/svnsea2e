@@ -2,7 +2,7 @@
 // Pass to and Reshuffle. Operations on the shared deck, the discard pile and other hands run on the GM's
 // client: a player's click becomes a query to the active GM, which checks who asked before it acts.
 import { isFreshReveal, serializeSorteDraw, sorteMeaningKeys } from './sorte-deck-logic.js';
-import { askGm, registerGmQuery } from '../gm-query.js';
+import { registerGmQuery, requestGm } from '../gm-query.js';
 import {
   discardSorteCard,
   drawSorteCards,
@@ -170,16 +170,12 @@ async function onSorteAction(event, button) {
 
 /** Runs on the requester's client. The GM runs the operation itself; a player asks the active GM. */
 async function request(data) {
-  const payload = { ...data, userId: game.user.id };
   if (!game.user.isGM && !game.users.activeGM) return ui.notifications.warn('SORTE.Permission.NoGM', { localize: true });
-  try {
-    return await askGm(QUERY, payload, queued);
-  } catch (err) {
-    console.error('SVNSEA2E | Sorte operation failed', err);
+  return requestGm(QUERY, data, queued, {
+    label: 'Sorte operation',
     // Errors meant for the user carry a translation key; anything else reads as a permission problem.
-    const key = game.i18n.has(err?.message) ? err.message : 'SORTE.Permission.Denied';
-    ui.notifications.warn(game.i18n.localize(key));
-  }
+    warn: (err) => game.i18n.localize(game.i18n.has(err?.message) ? err.message : 'SORTE.Permission.Denied'),
+  });
 }
 
 /** The operation, executed by the GM. Checks the requester before acting on the shared documents. Exported for tests. */
@@ -228,8 +224,14 @@ async function discard(message, state) {
   const card = hand?.cards.get(state.card);
   if (!card) throw new Error('card not in hand');
   const pile = await getDiscardPile(discardPileName());
-  await discardSorteCard(hand, pile, card);
-  return update(message, { ...state, discarded: true });
+  // The chat card is saved first. If the move fails, the old state comes back, so the buttons work again.
+  await update(message, { ...state, discarded: true });
+  try {
+    await discardSorteCard(hand, pile, card);
+  } catch (err) {
+    await update(message, state);
+    throw err;
+  }
 }
 
 async function pass(message, state, targetUserId) {
@@ -241,7 +243,13 @@ async function pass(message, state, targetUserId) {
   await hand.pass(target, [card.id]);
   // Foundry gives the moved card a new id: find it again by its sorteId flag.
   const moved = target.cards.filter((c) => flagOf(c, 'sorteId') === state.sorteId).at(-1);
-  return update(message, { ...state, hand: target.id, card: moved?.id ?? null });
+  try {
+    return await update(message, { ...state, hand: target.id, card: moved?.id ?? null });
+  } catch (err) {
+    // The chat card still points at the old hand: move the card back so the buttons match the table.
+    if (moved) await target.pass(hand, [moved.id]);
+    throw err;
+  }
 }
 
 /** A small dialog to choose the player who receives the card (shown on the requester's screen). */

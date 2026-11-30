@@ -74,7 +74,7 @@ describe('taking Hits on a ship', () => {
 
   beforeEach(() => {
     updateInitiative.mockClear();
-    hero = { id: 'h1', type: 'hero', system: { initiative: 2 } };
+    hero = { id: 'h1', type: 'hero', system: { initiative: 2 }, testUserPermission: (user) => user.id === 'owner' };
     ship = {
       id: 's1',
       type: 'ship',
@@ -107,6 +107,13 @@ describe('taking Hits on a ship', () => {
     await resolveWounds({ messageId: 'm1', prevent: 1, apply: 'hull', userId: 'owner' });
     expect(updateInitiative).toHaveBeenCalledWith(hero, 1);
     expect(ship.update).toHaveBeenCalledWith({ 'system.wounds.value': 2, 'system.dwounds.value': 0 });
+  });
+
+  it('does not spend the Raises of a Hero the requester does not own', async () => {
+    hero.testUserPermission = () => false;
+    await resolveWounds({ messageId: 'm1', prevent: 1, apply: 'hull', userId: 'owner' });
+    expect(updateInitiative).not.toHaveBeenCalledWith(hero, expect.anything());
+    expect(ship.update).toHaveBeenCalledWith({ 'system.wounds.value': 3, 'system.dwounds.value': 0 });
   });
 
   it('applies the Wounds to the chosen Crew', async () => {

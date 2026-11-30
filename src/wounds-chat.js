@@ -4,7 +4,7 @@
 // which checks the requester owns the target, like the Sorte cards.
 // At sea (cap. 7) the target can be a ship: Wounds become Hits on her, or Wounds on one of her Crews.
 import { actorFromRef, updateInitiative } from './combat.js';
-import { askGm, registerGmQuery } from './gm-query.js';
+import { registerGmQuery, requestGm } from './gm-query.js';
 import { ActorType } from './enums.js';
 import { crewWoundsUpdate, heroWoundsUpdate, shipHitsUpdate, takeWounds, woundsUpdate } from './actor/rules.js';
 import { findBestPartition } from './roll/partition.js';
@@ -147,22 +147,23 @@ export function registerWoundsQuery() {
   registerGmQuery(QUERY, resolveWounds);
 }
 
-async function request(data) {
-  const payload = { ...data, userId: game.user.id };
-  try {
-    return await askGm(QUERY, payload, resolveWounds);
-  } catch (err) {
-    console.error('SVNSEA2E | Taking Wounds failed', err);
-    ui.notifications.warn('SVNSEA2E.WoundCard.Failed', { localize: true });
-  }
-}
+const request = (data) =>
+  requestGm(QUERY, data, resolveWounds, {
+    label: 'Taking Wounds',
+    warn: () => game.i18n.localize('SVNSEA2E.WoundCard.Failed'),
+  });
 
 /**
  * Who spends Raises to prevent the Wounds: the target itself, or for a ship the requester's own Hero
  * (a ship has no Raises). Nobody for a Brute squad or a Damaged ship.
  */
 function preventerOf(target, requester) {
-  if (isShip(target)) return target.system.damaged ? null : requester.character ?? null;
+  if (isShip(target)) {
+    // The requester picks their own character, so check they own it before spending its Raises.
+    const hero = requester.character;
+    if (target.system.damaged || !hero?.testUserPermission(requester, 'OWNER')) return null;
+    return hero;
+  }
   return target.type === ActorType.BRUTE ? null : target;
 }
 

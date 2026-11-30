@@ -2,10 +2,8 @@
 //
 // SPDX-License-Identifier: MIT
 
-import fs from "fs-extra";
+import fs from "node:fs";
 import path from "node:path";
-import yargs from "yargs";
-import { hideBin } from "yargs/helpers";
 
 import { destinationDirectory, distDirectory, foundryconfigFile, name } from "./consts.mjs";
 
@@ -13,7 +11,7 @@ import { destinationDirectory, distDirectory, foundryconfigFile, name } from "./
  * Get the data path of Foundry VTT based on what is configured in the {@link foundryconfigFile}.
  */
 function getDataPath() {
-  const config = fs.readJSONSync(foundryconfigFile);
+  const config = JSON.parse(fs.readFileSync(foundryconfigFile, "utf8"));
 
   if (config?.dataPath) {
     if (!fs.existsSync(path.resolve(config.dataPath))) {
@@ -24,11 +22,12 @@ function getDataPath() {
     throw new Error(`No user data path defined in ${foundryconfigFile}`);
   }
 }
+
 /**
  * Link the built package to the user data folder.
  * @param {boolean} clean Whether to remove the link instead of creating it
  */
-async function linkPackage(clean) {
+function linkPackage(clean) {
   if (!fs.existsSync(path.resolve("dist", "system.json"))) {
     throw new Error("Could not find system.json");
   }
@@ -37,19 +36,14 @@ async function linkPackage(clean) {
 
   if (clean) {
     console.log(`Removing link to built package at ${linkDirectory}.`);
-    await fs.remove(linkDirectory);
+    fs.rmSync(linkDirectory, { recursive: true, force: true });
   } else if (!fs.existsSync(linkDirectory)) {
     console.log(`Linking built package to ${linkDirectory}.`);
-    await fs.ensureDir(path.resolve(linkDirectory, ".."));
-    await fs.symlink(path.resolve(".", distDirectory), linkDirectory);
+    fs.mkdirSync(path.resolve(linkDirectory, ".."), { recursive: true });
+    // A junction works on Windows without admin rights; other systems ignore the type.
+    fs.symlinkSync(path.resolve(".", distDirectory), linkDirectory, "junction");
   }
 }
 
-const argv = yargs(hideBin(process.argv)).usage("Usage: $0").option("clean", {
-  alias: "c",
-  type: "boolean",
-  default: false,
-  description: "Remove the link instead of creating it",
-}).argv;
-const clean = argv.c;
-await linkPackage(clean);
+const clean = process.argv.includes("--clean") || process.argv.includes("-c");
+linkPackage(clean);

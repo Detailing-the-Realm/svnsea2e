@@ -42,20 +42,23 @@ async function _onBuyDice(event, target) {
   const message = game.messages.get(target.closest('[data-message-id]')?.dataset.messageId);
   if (!message || message.getFlag('svnsea2e', 'diceBought') || buying.has(message.id)) return;
   const dice = Number(target.dataset.dice);
-  const hero = game.actors.get(target.dataset.actor);
+  const hero = actorFromRef(target.dataset.actor);
   const danger = game.actors.find((a) => a.type === ActorType.DANGERPOINTS);
   if (!hero) return;
   buying.add(message.id);
   const heroBefore = hero.system.heropts;
+  // The Hero's cap (4) limits the Points gained; the GM pays Danger Points only for those.
+  const heroAfter = Math.min(heroBefore + dice, 4);
+  const gained = heroAfter - heroBefore;
   let heroPaid = false;
   try {
     // Mark the card first. If a save fails, the card is reopened and the Hero's Points are given back,
     // so the retry pays exactly once.
     await message.setFlag('svnsea2e', 'diceBought', true);
     try {
-      await hero.update({ 'system.heropts': Math.min(heroBefore + dice, 4) });
+      await hero.update({ 'system.heropts': heroAfter });
       heroPaid = true;
-      if (danger) await danger.update({ 'system.points': danger.system.points + dice });
+      if (danger) await danger.update({ 'system.points': danger.system.points + gained });
       else ui.notifications.warn(game.i18n.localize('SVNSEA2E.NoDangerPointsActor'));
     } catch (err) {
       if (heroPaid) await hero.update({ 'system.heropts': heroBefore });

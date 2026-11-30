@@ -614,6 +614,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     }
 
     const data = item.toObject();
+    let drop = null;
     if (item.type === 'background') {
       if (!backgroundAllowedFor(item.system.nation, this.actor.system.nation)) {
         return ui.notifications.error(
@@ -630,11 +631,16 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       }
 
       // Remember which skills really went up and which advantages it really added, for a later removal.
-      const { raised, added } = await this._processBackgroundDrop(item);
-      foundry.utils.setProperty(data, 'flags.svnsea2e.raisedSkills', raised);
-      foundry.utils.setProperty(data, 'flags.svnsea2e.addedAdvantages', added);
+      drop = await this._processBackgroundDrop(item);
+      foundry.utils.setProperty(data, 'flags.svnsea2e.raisedSkills', drop.raised);
+      foundry.utils.setProperty(data, 'flags.svnsea2e.addedAdvantages', drop.added);
     }
-    return this.actor.createEmbeddedDocuments('Item', [data]);
+    try {
+      return await this.actor.createEmbeddedDocuments('Item', [data]);
+    } catch (err) {
+      if (drop) await this._undoBackgroundDrop(drop);
+      throw err;
+    }
   }
 
   /** Adds `adj` to each skill, kept in 0..5. Returns the skills that really changed. */
@@ -662,47 +668,59 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
    */
   async _processBackgroundDrop(item) {
     const added = [];
-    const backgroundData = item.system;
-    // Index only (names): the matching document is loaded below, one per advantage.
-    const packAdvantages = await getAllPackAdvantages();
-    const sameName = (a, b) => a.toLowerCase() === b.toLowerCase();
+    try {
+      const backgroundData = item.system;
+      // Index only (names): the matching document is loaded below, one per advantage.
+      const packAdvantages = await getAllPackAdvantages();
+      const sameName = (a, b) => a.toLowerCase() === b.toLowerCase();
 
-    // Go through all the advantages on the background and find the matching
-    // Advantage Item (world first, then compendiums) and add it to the actor.
-    for (const bAdvantage of backgroundData.advantages) {
-      const gameAdvantage = game.items.find((i) => i.type === 'advantage' && sameName(i.name, bAdvantage));
-      const packEntry = gameAdvantage ? null : packAdvantages.find((pa) => sameName(pa.name, bAdvantage));
-      const assignedAdvantage = gameAdvantage ?? (packEntry ? await fromUuid(packEntry.uuid) : null);
+      // Go through all the advantages on the background and find the matching
+      // Advantage Item (world first, then compendiums) and add it to the actor.
+      for (const bAdvantage of backgroundData.advantages) {
+        const gameAdvantage = game.items.find((i) => i.type === 'advantage' && sameName(i.name, bAdvantage));
+        const packEntry = gameAdvantage ? null : packAdvantages.find((pa) => sameName(pa.name, bAdvantage));
+        const assignedAdvantage = gameAdvantage ?? (packEntry ? await fromUuid(packEntry.uuid) : null);
 
-      // If no source advantage was found, send the user an alert.
-      if (!assignedAdvantage) {
-        ui.notifications.error(
-          game.i18n.localize('SVNSEA2E.ItemDoesntExist', {
-            name: bAdvantage,
-          }),
-        );
-        continue;
+        // If no source advantage was found, send the user an alert.
+        if (!assignedAdvantage) {
+          ui.notifications.error(
+            game.i18n.localize('SVNSEA2E.ItemDoesntExist', {
+              name: bAdvantage,
+            }),
+          );
+          continue;
+        }
+        // Only Sorcery items can be duplicated, if it is invalid, send the user an alert.
+        if (assignedAdvantage.type !== 'sorcery' && this._hasItem('advantage', assignedAdvantage.name)) {
+          ui.notifications.error(
+            game.i18n.localize('SVNSEA2E.ItemExists', {
+              type: assignedAdvantage.type,
+              name: assignedAdvantage.name,
+            }),
+          );
+          continue;
+        }
+
+        // Add the background's advantage to the actor.
+        const [created] = await this.actor.createEmbeddedDocuments('Item', [
+          foundry.utils.duplicate(assignedAdvantage),
+        ]);
+        if (created) added.push(created.id);
       }
-      // Only Sorcery items can be duplicated, if it is invalid, send the user an alert.
-      if (assignedAdvantage.type !== 'sorcery' && this._hasItem('advantage', assignedAdvantage.name)) {
-        ui.notifications.error(
-          game.i18n.localize('SVNSEA2E.ItemExists', {
-            type: assignedAdvantage.type,
-            name: assignedAdvantage.name,
-          }),
-        );
-        continue;
-      }
-
-      // Add the background's advantage to the actor.
-      const [created] = await this.actor.createEmbeddedDocuments('Item', [
-        foundry.utils.duplicate(assignedAdvantage),
-      ]);
-      if (created) added.push(created.id);
+      // Apply the skills.
+      const raised = await this._updateBackgroundSkills(backgroundData.skills, 1);
+      return { raised, added };
+    } catch (err) {
+      // A failed write must not leave half a Background on the hero: take back what this drop added.
+      await this._undoBackgroundDrop({ added });
+      throw err;
     }
-    // Apply the skills.
-    const raised = await this._updateBackgroundSkills(backgroundData.skills, 1);
-    return { raised, added };
+  }
+
+  /** Takes back what a Background drop changed: the advantages it created and the skills it raised. */
+  async _undoBackgroundDrop({ raised = [], added = [] }) {
+    if (added.length) await this.actor.deleteEmbeddedDocuments('Item', added);
+    await this._updateBackgroundSkills(raised, -1);
   }
 
   /* -------------------------------------------- */

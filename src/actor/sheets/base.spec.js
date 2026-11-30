@@ -233,6 +233,37 @@ describe('background advantages', () => {
     expect(actor.createEmbeddedDocuments).toHaveBeenCalledTimes(1);
   });
 
+  it('a drop that fails part way takes back the advantages it already added', async () => {
+    const ActorSheetSS2e = require('./base.js').default;
+    global.game = {
+      packs: [],
+      items: [
+        { type: 'advantage', name: 'Sesto Senso' },
+        { type: 'advantage', name: 'Linguista' },
+      ],
+      i18n: { localize: (k) => k },
+    };
+    global.foundry.utils = { ...global.foundry.utils, duplicate: (x) => ({ ...x }) };
+    global.ui = { notifications: { error: jest.fn() } };
+    const actor = {
+      items: itemsOf([]),
+      createEmbeddedDocuments: jest
+        .fn()
+        .mockResolvedValueOnce([{ id: 'new1' }])
+        .mockRejectedValueOnce(new Error('offline')),
+      deleteEmbeddedDocuments: jest.fn(async () => []),
+    };
+    const sheet = {
+      actor,
+      _hasItem: ActorSheetSS2e.prototype._hasItem,
+      _updateBackgroundSkills: jest.fn(async () => []),
+      _undoBackgroundDrop: ActorSheetSS2e.prototype._undoBackgroundDrop,
+    };
+    const background = { system: { skills: [], advantages: ['Sesto Senso', 'Linguista'] } };
+    await expect(ActorSheetSS2e.prototype._processBackgroundDrop.call(sheet, background)).rejects.toThrow('offline');
+    expect(actor.deleteEmbeddedDocuments).toHaveBeenCalledWith('Item', ['new1']);
+  });
+
   it('removing the background deletes only the advantages its drop created', async () => {
     const ActorSheetSS2e = require('./base.js').default;
     const actor = {

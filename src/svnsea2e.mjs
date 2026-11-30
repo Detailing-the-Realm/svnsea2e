@@ -457,8 +457,10 @@ Hooks.on('renderCombatTracker', (app, element) => {
 });
 
 // updateActor already fires on every client, so no socket is needed
+// Debounced: a migration or a combat round changes many actors at once
+const refreshToolbox = foundry.utils.debounce(() => game.svnsea2e.toolbox.refresh(), 50);
 Hooks.on('updateActor', function (actor, changes, options, userId) {
-  game.svnsea2e.toolbox.refresh();
+  refreshToolbox();
   // Only the client that made the change mirrors Helpless as a status, to avoid duplicate effects
   const helpless = actor.system.helpless;
   if (userId === game.user.id && helpless !== undefined && helpless !== actor.statuses.has('helpless'))

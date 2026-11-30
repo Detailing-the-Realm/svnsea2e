@@ -13,3 +13,16 @@ export function askGm(name, payload, runHere) {
   if (game.user.isGM) return runHere(payload);
   return game.users.activeGM.query(name, payload, { timeout: TIMEOUT });
 }
+
+/**
+ * askGm for a player's action: adds the requester's id, and on failure logs `label` and shows `warn(err)`
+ * (a localized text). Returns undefined when it failed.
+ */
+export async function requestGm(name, data, runHere, { label, warn }) {
+  try {
+    return await askGm(name, { ...data, userId: game.user.id }, runHere);
+  } catch (err) {
+    console.error(`SVNSEA2E | ${label} failed`, err);
+    ui.notifications.warn(warn(err));
+  }
+}

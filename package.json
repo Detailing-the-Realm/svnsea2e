@@ -30,10 +30,8 @@
     "@babel/preset-env": "^7.17.12",
     "@foundryvtt/foundryvtt-cli": "^3.0.5",
     "@playwright/test": "1.65.1",
-    "@types/jest": "^27.5.1",
     "cross-env": "^7.0.3",
     "eslint": "^8.41.0",
-    "fs-extra": "^11.1.1",
     "husky": "^7.0.0",
     "jest": "^28.1.0",
     "jest-junit": "^16.0.0",
@@ -41,8 +39,7 @@
     "prettier": "^2.4.1",
     "pretty-quick": "^3.1.2",
     "sass": "^1.69.5",
-    "vite": "^4.5.0",
-    "yargs": "^17.7.2"
+    "vite": "^4.5.0"
   },
   "jest-junit": {
     "outputDirectory": "reports",

@@ -60,11 +60,12 @@ describe('GM buys the unused dice', () => {
     expect(danger.update).toHaveBeenCalledTimes(1);
   });
 
-  it('caps hero points at 4', async () => {
+  it('caps hero points at 4 and pays Danger Points only for the points gained', async () => {
     hero.system.heropts = 3;
     click();
     await settle();
     expect(hero.update).toHaveBeenCalledWith({ 'system.heropts': 4 });
+    expect(danger.update).toHaveBeenCalledWith({ 'system.points': 1 });
   });
 
   it('gives the Hero Points back when a save fails, so a retry pays exactly once', async () => {
