@@ -1,4 +1,5 @@
 import { raiseAfterSpend } from './actor/rules.js';
+import { saveFailed } from './helpers.js';
 
 /**
  * The combatants that stand for `actor`: an unlinked token's actor is only its own combatant, a world actor
@@ -28,7 +29,8 @@ export function updateInitiative(actor, raise) {
  */
 export function setRaisesFromRoll(actor, raises) {
   const combatants = game.combats.filter((c) => c.active).flatMap((c) => c.combatants.filter(isCombatantOf(actor)));
-  if (combatants.length && combatants.every((c) => c.initiative == null)) updateInitiative(actor, raises);
+  if (combatants.length && combatants.every((c) => c.initiative == null))
+    updateInitiative(actor, raises).catch(saveFailed);
 }
 
 /**

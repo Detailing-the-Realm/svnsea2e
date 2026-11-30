@@ -60,12 +60,12 @@ describe('GM buys the unused dice', () => {
     expect(danger.update).toHaveBeenCalledTimes(1);
   });
 
-  it('caps hero points at 4 and pays Danger Points only for the points gained', async () => {
-    hero.system.heropts = 3;
+  it('has no Hero Point cap: each bought die gives 1 Hero Point and 1 Danger Point (cap. 4)', async () => {
+    hero.system.heropts = 4;
     click();
     await settle();
-    expect(hero.update).toHaveBeenCalledWith({ 'system.heropts': 4 });
-    expect(danger.update).toHaveBeenCalledWith({ 'system.points': 1 });
+    expect(hero.update).toHaveBeenCalledWith({ 'system.heropts': 6 });
+    expect(danger.update).toHaveBeenCalledWith({ 'system.points': 2 });
   });
 
   it('gives the Hero Points back when a save fails, so a retry pays exactly once', async () => {
@@ -123,7 +123,7 @@ describe('a Duelist maneuver', () => {
     global.game = {
       combats: [],
       actors: { get: () => actor },
-      i18n: { localize: (key) => key },
+      i18n: { localize: (key) => key, format: (key) => key },
     };
     chatEventHandler();
   });

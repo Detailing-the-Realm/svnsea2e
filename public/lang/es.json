@@ -372,6 +372,7 @@
   "SVNSEA2E.WoundCard.Take": "Recibir las Heridas",
   "SVNSEA2E.WoundCard.Result": "{target} previene {p} y recibe {w} Heridas",
   "SVNSEA2E.WoundCard.Took": "{target} recibe {w} Heridas",
+  "SVNSEA2E.NoGM": "Hace falta un DJ conectado para esto.",
   "SVNSEA2E.WoundCard.Failed": "No se pudieron aplicar las Heridas: debe haber un DJ conectado",
   "SVNSEA2E.ReducedCostFor": "Reduced cost for",
   "SVNSEA2E.Creator.Title": "Hero Creation",

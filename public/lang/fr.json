@@ -371,6 +371,7 @@
   "SVNSEA2E.WoundCard.Take": "Subir les Blessures",
   "SVNSEA2E.WoundCard.Result": "{target} évite {p} et subit {w} Blessures",
   "SVNSEA2E.WoundCard.Took": "{target} subit {w} Blessures",
+  "SVNSEA2E.NoGM": "Un MJ doit être connecté pour cela.",
   "SVNSEA2E.WoundCard.Failed": "Impossible d'appliquer les Blessures : un MJ doit être connecté",
   "SVNSEA2E.ReducedCostFor": "Reduced cost for",
   "SVNSEA2E.Creator.Title": "Hero Creation",

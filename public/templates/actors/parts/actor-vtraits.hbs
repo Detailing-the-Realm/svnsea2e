@@ -6,11 +6,11 @@
       </span>
       <span>
       {{#for 1 trait.max 1}}
-        {{#iff trait.value '>=' @index}}
+        {{#if (gte trait.value @index)}}
           <i data-name="system.traits.{{trait.name}}.value" data-value="{{@index}}" data-type="trait" data-key="{{trait.name}}" data-action="fillCircle" class="fillable fas fa-circle"></i>
         {{else}}
           <i data-name="system.traits.{{trait.name}}.value" data-value="{{@index}}" data-type="trait" data-key="{{trait.name}}" data-action="fillCircle" class="fillable far fa-circle"></i>
-        {{/iff}}
+        {{/if}}
       {{/for}}
       </span>
     </div>
@@ -22,11 +22,11 @@
     </span>
     <span>
     {{#for 1 fear.max 1}}
-      {{#iff fear.value '>=' @index}}
+      {{#if (gte fear.value @index)}}
         <i data-name="system.fear.value" data-value="{{@index}}" data-type="fear" data-key="fear" data-action="fillCircle" class="fillable fas fa-circle"></i>
       {{else}}
         <i data-name="system.fear.value" data-value="{{@index}}" data-type="fear" data-key="fear" data-action="fillCircle" class="fillable far fa-circle"></i>
-      {{/iff}}
+      {{/if}}
     {{/for}}
     </span>
   </div>

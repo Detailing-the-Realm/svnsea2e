@@ -9,11 +9,11 @@
       </div>
       <div class="resources flex-group-left wounds">
         {{#for 1 wounds.max 1}}
-          {{#iff wounds.value '>=' @index}}
+          {{#if (gte wounds.value @index)}}
             <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" data-action="bruteWound" class="fillable fas fa-heart fa-lg"></i>
           {{else}}
             <i data-name="system.wounds.value" data-value="{{@index}}" data-type="wounds" data-action="bruteWound" class="fillable far fa-heart fa-lg"></i>
-          {{/iff}}
+          {{/if}}
         {{/for}}
       </div>
     </div>
@@ -28,11 +28,11 @@
         <span class="trait-name">{{trait.label}}</span>
         <span>
         {{#for 1 trait.max 1}}
-          {{#iff trait.value '>=' @index}}
+          {{#if (gte trait.value @index)}}
             <i data-name="system.traits.{{trait.name}}.value" data-value="{{@index}}" data-type="trait" data-key="{{trait.name}}" data-action="fillCircle" class="fillable fas fa-circle"></i>
           {{else}}
             <i data-name="system.traits.{{trait.name}}.value" data-value="{{@index}}" data-type="trait" data-key="{{trait.name}}" data-action="fillCircle" class="fillable far fa-circle"></i>
-          {{/iff}}
+          {{/if}}
         {{/for}}
         </span>
       </div>

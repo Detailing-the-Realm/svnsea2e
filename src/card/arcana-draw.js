@@ -21,7 +21,7 @@ async function arcanaEntries() {
 /** Item data to embed, from a world item or a compendium index entry. */
 async function itemData(entry) {
   const doc = await fromUuid(entry.uuid);
-  if (!doc) throw new Error(game.i18n.localize('SVNSEA2E.ItemDoesntExist', { name: entry.name }));
+  if (!doc) throw new Error(game.i18n.format('SVNSEA2E.ItemDoesntExist', { name: entry.name }));
   const data = doc.pack ? game.items.fromCompendium(doc) : doc.toObject();
   delete data._id;
   return data;

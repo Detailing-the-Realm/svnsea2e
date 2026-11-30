@@ -640,7 +640,7 @@
   "SORTE.Reading.HouseRule": "Gli schemi sono configurabili: il manuale non ne fissa uno.",
   "SORTE.Sidebar.Open": "Lettura della Sorte",
   "SORTE.Permission.Denied": "Solo il GM o il proprietario della mano può farlo.",
-  "SORTE.Permission.NoGM": "Serve un GM connesso per usare il mazzo della Sorte.",
+  "SVNSEA2E.NoGM": "Serve un GM connesso per questa azione.",
   "SORTE.Deck.Empty": "Il mazzo è vuoto: il GM deve rimescolare gli scarti.",
   "SORTE.Pile.Discard": "Scarti della Sorte",
   "SORTE.Pass.Title": "Passa la carta a",

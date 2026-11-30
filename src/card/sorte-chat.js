@@ -170,7 +170,6 @@ async function onSorteAction(event, button) {
 
 /** Runs on the requester's client. The GM runs the operation itself; a player asks the active GM. */
 async function request(data) {
-  if (!game.user.isGM && !game.users.activeGM) return ui.notifications.warn('SORTE.Permission.NoGM', { localize: true });
   return requestGm(QUERY, data, queued, {
     label: 'Sorte operation',
     // Errors meant for the user carry a translation key; anything else reads as a permission problem.

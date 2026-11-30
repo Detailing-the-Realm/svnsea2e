@@ -640,7 +640,7 @@
   "SORTE.Reading.HouseRule": "Layouts are configurable: the rulebook does not fix them.",
   "SORTE.Sidebar.Open": "Reading of Fate",
   "SORTE.Permission.Denied": "Only the GM or the hand owner can do this.",
-  "SORTE.Permission.NoGM": "A GM must be connected to use the Sorte deck.",
+  "SVNSEA2E.NoGM": "A GM must be connected for this.",
   "SORTE.Deck.Empty": "The deck is empty: the GM must reshuffle the discards.",
   "SORTE.Pile.Discard": "Discards of Fate",
   "SORTE.Pass.Title": "Pass the card to",

@@ -30,7 +30,7 @@ import sorteManifest from '../../card/sorte-manifest.json';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const T = 'systems/svnsea2e/templates/apps/creator';
-const loc = (key, data) => game.i18n.localize(key, data);
+const loc = (key, data) => game.i18n.format(key, data);
 const questionIds = Array.from({ length: QUESTIONS }, (_, i) => `q${i + 1}`);
 // Catalog types a hero cannot be finished without, and the step that needs them. Secret societies are optional.
 const REQUIRED_CONTENT = { background: 'backgrounds', advantage: 'advantages', virtue: 'arcana', hubris: 'arcana' };

@@ -30,8 +30,8 @@ export class SvnSea2EItem extends Item {
     // Rich text description
     data.metadatahtml = '';
     data.description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.description, {
-      htmlOptions,
-      async: true,
+      secrets: htmlOptions?.secrets ?? false,
+      relativeTo: this,
     });
     const fn = this[`_${this.type}ChatData`];
     if (fn) fn.bind(this)(data, htmlOptions);
@@ -105,7 +105,7 @@ export class SvnSea2EItem extends Item {
   _schemeChatData(data, htmlOptions) {
     data.metadatahtml =
       '<p>' +
-      game.i18n.localize('SVNSEA2E.ChatInfluence', {
+      game.i18n.format('SVNSEA2E.ChatInfluence', {
         influence: data.influence.value,
       }) +
       '</p>';

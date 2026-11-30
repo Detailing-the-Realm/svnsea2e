@@ -18,7 +18,7 @@ test('navigation refreshes choices and Arcana draws update the draft', async () 
   };
   buildCatalog.mockResolvedValue(catalog);
   global.CONFIG = { SVNSEA2E };
-  global.game = { i18n: { localize: (key) => key } };
+  global.game = { i18n: { localize: (key) => key, format: (key) => key } };
   global.foundry = {
     applications: { api: {
       ApplicationV2: class {
@@ -58,7 +58,7 @@ test('navigation refreshes choices and Arcana draws update the draft', async () 
     global.CONFIG = { SVNSEA2E };
     global.game = { i18n: {
       localize: (key) => key,
-      format: (key, data) => `${key}: ${data.card} (${data.orientation}) ${data.type}: ${data.name}`,
+      format: (key, data) => !data ? key : `${key}: ${data.card} (${data.orientation}) ${data.type}: ${data.name}`,
     } };
     global.ui = { notifications: { warn: jest.fn() } };
     global.foundry = {

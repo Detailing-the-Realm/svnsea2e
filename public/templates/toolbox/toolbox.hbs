@@ -2,7 +2,7 @@
     {{#each object.showActors as |actor|}}
     <div class="actor-resume">
         <h3>{{actor.name}}</h3>
-        {{#iff actor.type '!=' 'dangerpts'}}
+        {{#if (ne actor.type 'dangerpts')}}
             <div class="score-container">
                 <div>
                     <label class="icon-label"><i class="fas fa-star-of-life" title="{{capitalize (localize "SVNSEA2E.Raises")}}"></i></label>
@@ -23,7 +23,7 @@
                     </span>
                 </div>
             </div>
-        {{/iff}}
+        {{/if}}
     </div>
     {{else}}
     <p>{{ localize 'SVNSEA2E.EmptyToolbox' }}</p>

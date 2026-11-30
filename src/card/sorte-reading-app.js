@@ -70,7 +70,7 @@ export class SorteReadingApp extends HandlebarsApplicationMixin(ApplicationV2) {
       selected,
       layouts: SORTE_READING_LAYOUTS.map((value) => ({
         value,
-        label: game.i18n.localize(value === 1 ? 'SORTE.Reading.PositionOne' : 'SORTE.Reading.Positions', { count: value }),
+        label: game.i18n.format(value === 1 ? 'SORTE.Reading.PositionOne' : 'SORTE.Reading.Positions', { count: value }),
         active: value === this.#layout,
       })),
       cards,

@@ -363,6 +363,7 @@
   "SVNSEA2E.WoundCard.Take": "Wunden nehmen",
   "SVNSEA2E.WoundCard.Result": "{target} verhindert {p} und nimmt {w} Wunden",
   "SVNSEA2E.WoundCard.Took": "{target} nimmt {w} Wunden",
+  "SVNSEA2E.NoGM": "Dafür muss ein Spielleiter verbunden sein.",
   "SVNSEA2E.WoundCard.Failed": "Wunden konnten nicht angewendet werden: ein SL muss verbunden sein",
   "SVNSEA2E.ReducedCostFor": "Reduced cost for",
   "SVNSEA2E.Creator.Title": "Hero Creation",

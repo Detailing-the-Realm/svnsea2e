@@ -71,7 +71,7 @@ export class MapImportApp extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     const licenseLabel = v.license ? game.i18n.localize(`SVNSEA2E.Maps.License.${v.license}`) : '';
     const scene = await Scene.create(sceneData({ ...v, ...size, licenseLabel }));
-    ui.notifications.info(game.i18n.localize('SVNSEA2E.Maps.Created', { name: scene.name }));
+    ui.notifications.info(game.i18n.format('SVNSEA2E.Maps.Created', { name: scene.name }));
     await scene.view();
   }
 

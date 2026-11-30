@@ -9,11 +9,11 @@
         </span>
         <span class="trait-values">
         {{#for 1 trait.max 1}}
-          {{#iff trait.value '>=' @index}}
+          {{#if (gte trait.value @index)}}
             <i data-name="system.traits.{{trait.name}}.value" data-value="{{@index}}" data-type="trait" data-key="{{trait.name}}" data-action="fillCircle" class="fillable fas fa-circle"></i>
           {{else}}
             <i data-name="system.traits.{{trait.name}}.value" data-value="{{@index}}" data-type="trait" data-key="{{trait.name}}" data-action="fillCircle" class="fillable far fa-circle"></i>
-          {{/iff}}
+          {{/if}}
         {{/for}}
         </span>
       </div>
@@ -29,11 +29,11 @@
           </span>
           <span class="skill-values">
           {{#for 1 skill.max 1}}
-            {{#iff skill.value '>=' @index}}
+            {{#if (gte skill.value @index)}}
               <i data-name="system.skills.{{skill.name}}.value" data-value="{{@index}}" data-type="skill" data-key="{{skill.name}}" data-action="fillCircle" class="fillable fas fa-circle"></i>
             {{else}}
               <i data-name="system.skills.{{skill.name}}.value" data-value="{{@index}}" data-type="skill" data-key="{{skill.name}}" data-action="fillCircle" class="fillable far fa-circle"></i>
-            {{/iff}}
+            {{/if}}
           {{/for}}
           </span>
         </div>
