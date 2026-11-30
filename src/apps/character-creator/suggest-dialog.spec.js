@@ -1,4 +1,4 @@
-jest.mock('./catalog.js', () => ({ buildCatalog: jest.fn() }));
+jest.mock('./catalog.js', () => ({ ...jest.requireActual('./catalog.js'), buildCatalog: jest.fn() }));
 
 import { buildCatalog } from './catalog.js';
 import { suggestBuild } from './suggest-dialog.js';

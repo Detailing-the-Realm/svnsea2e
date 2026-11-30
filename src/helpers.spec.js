@@ -13,6 +13,17 @@ describe('cleanRichText without a browser DOM (escapes everything)', () => {
   });
 });
 
+describe('cleanRichText in Foundry', () => {
+  afterEach(() => delete global.foundry);
+
+  it("uses the core allow-list cleaner, so a link like java&#9;script: can't get through", () => {
+    const cleanHTML = jest.fn(() => '<a>x</a>');
+    global.foundry = { utils: { cleanHTML } };
+    expect(cleanRichText('<a href="java&#9;script:alert(1)">x</a>')).toBe('<a>x</a>');
+    expect(cleanHTML).toHaveBeenCalledWith('<a href="java&#9;script:alert(1)">x</a>');
+  });
+});
+
 /** Box numbers that become Dramatic Wound stars, as the wound track template renders them. */
 const stars = (total, steps) =>
   Array.from({ length: total }, (_, k) => k + 1).filter((i) => woundBox(i, total, steps).remain === 0);

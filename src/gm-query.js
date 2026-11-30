@@ -8,9 +8,12 @@ export function registerGmQuery(name, handler) {
   CONFIG.queries[name] = (data, { user }) => handler({ ...data, userId: user.id });
 }
 
-/** Runs `payload` here when this user is the GM, otherwise asks the active GM to run it. */
+/**
+ * Runs `payload` here when this user is the active GM, otherwise asks the active GM to run it. Every request
+ * goes through that one client, so its locks and queues also hold when a second GM clicks.
+ */
 export function askGm(name, payload, runHere) {
-  if (game.user.isGM) return runHere(payload);
+  if (game.users.activeGM?.isSelf) return runHere(payload);
   return game.users.activeGM.query(name, payload, { timeout: TIMEOUT });
 }
 

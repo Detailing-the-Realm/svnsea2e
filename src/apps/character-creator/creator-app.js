@@ -23,7 +23,7 @@ import {
   isStackable,
   ownedAdvantageNames,
 } from './rules.js';
-import { buildCatalog } from './catalog.js';
+import { applyBuild, buildCatalog, buildItemData } from './catalog.js';
 import { storyRewardContext } from './story-rules.js';
 import { drawDistinct } from '../../card/sorte-deck-logic.js';
 import sorteManifest from '../../card/sorte-manifest.json';
@@ -428,15 +428,7 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
       this.#draft.story, traitTotals(this.#draft), skillTotals(this.#draft, this.#catalog), this.#catalog, this.#draft.nation,
       ownedAdvantageNames(this.#draft, this.#catalog),
     ).rewardLabel ?? '';
-    const itemData = await Promise.all(
-      items.map(async ({ uuid, changes }) => {
-        const doc = await fromUuid(uuid);
-        if (!doc) throw new Error(loc('SVNSEA2E.ItemDoesntExist', { name: uuid }));
-        const data = doc.pack ? game.items.fromCompendium(doc) : doc.toObject();
-        delete data._id;
-        return changes ? foundry.utils.mergeObject(data, changes) : data;
-      }),
-    );
+    const itemData = await buildItemData(items);
     itemData.push(story);
     const name = this.#draft.name.trim() || loc('SVNSEA2E.Creator.DefaultName');
     const systemData = foundry.utils.expandObject(system);
@@ -447,13 +439,7 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
       return Actor.create({ name, type: 'playercharacter', system: systemData, items: itemData });
 
     if (!isBlankHero(this.actor)) throw new Error(loc('SVNSEA2E.Creator.ErrNotBlank'));
-    const created = await this.actor.createEmbeddedDocuments('Item', itemData, { keepId: true });
-    try {
-      await this.actor.update({ name, system: systemData });
-    } catch (err) {
-      await this.actor.deleteEmbeddedDocuments('Item', created.map((i) => i.id));
-      throw err;
-    }
+    await applyBuild(this.actor, itemData, { name, system: systemData });
     return this.actor;
   }
 }

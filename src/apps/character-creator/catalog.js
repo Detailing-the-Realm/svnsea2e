@@ -46,3 +46,30 @@ export async function buildCatalog() {
   for (const list of Object.values(catalog)) list.sort((a, b) => a.name.localeCompare(b.name));
   return catalog;
 }
+
+/** Item data for each `{ uuid, changes }` of a build: a compendium copy or a world item's data, without its id. */
+export function buildItemData(items) {
+  return Promise.all(
+    items.map(async ({ uuid, changes }) => {
+      const doc = await fromUuid(uuid);
+      if (!doc) throw new Error(game.i18n.format('SVNSEA2E.ItemDoesntExist', { name: uuid }));
+      const data = doc.pack ? game.items.fromCompendium(doc) : doc.toObject();
+      delete data._id;
+      return changes ? foundry.utils.mergeObject(data, changes) : data;
+    }),
+  );
+}
+
+/**
+ * Adds the build's items to an existing actor, then writes `update`; if that write fails the items are
+ * taken back, so the actor is never left half built. keepId keeps the ids the backgrounds record.
+ */
+export async function applyBuild(actor, itemData, update) {
+  const created = itemData.length ? await actor.createEmbeddedDocuments('Item', itemData, { keepId: true }) : [];
+  try {
+    await actor.update(update);
+  } catch (err) {
+    if (created.length) await actor.deleteEmbeddedDocuments('Item', created.map((i) => i.id));
+    throw err;
+  }
+}
