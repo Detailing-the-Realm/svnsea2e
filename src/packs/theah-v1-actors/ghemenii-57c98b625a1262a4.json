@@ -1,0 +1,33 @@
+{
+  "_id": "57c98b625a1262a4",
+  "name": "Ghemenii",
+  "type": "monster",
+  "folder": "e1ab600e6d80946d",
+  "system": {
+    "nation": "avalon",
+    "concept": "<p>I Sidhe sono noti per essere un popolo magico, umorale, potente e spesso possessivo, per cui non sorprende che anche i loro animali domestici rispecchino queste caratteristiche. Come i Sidhe, i Ghemenii sono puri esseri fatati, ma in grado di esistere anche nel mondo umano. La loro peculiarità più famosa è quella di nascere sempre con un gemello identico.</p>\n<p>Il loro aspetto ha tratti felini, ma non simile ai gatti comuni. A seconda del pedigree possono essere piccoli quanto una tazza da tè o grandi come un cavallo. Tra i Sidhe è comune che i genitori o i parenti regalino una coppia di Ghemenii a un bambino poco dopo la nascita. È un grande onore riceverne uno, ma solo le famiglie più potenti possono permetterselo.</p>\n<p>I Ghemenii sono ferocemente leali al proprio padrone e spesso sono i guardiani dei bambini Sidhe. L’uso di porre statue di felini dinnanzi agli ingressi nasce dall’immagine dei Ghemenii a guardia della stanza di un piccolo Sidhe. Pochi di essi riuscirebbero a sopravvivere all’infanzia senza simili balie e guardiani. Ogni bambino sviluppa un proprio linguaggio con i suoi Ghemenii e, quando raggiunge l’adolescenza, è perfettamente in grado di utilizzare questo codice per comunicare.</p>\n<h4>Il Potere dei Ghemenii</h4>\n<p>Restare uno accanto all’altro non è nella natura dei Ghemenii. Il loro più grande potere è la capacità di comunicare istantaneamente tra loro attraverso lunghe distanze. Quando un Sidhe desidera restare in contatto con un amante lontano, corteggiare qualcuno o (a volte) spiare un nemico affiderà a questi uno dei suoi Ghemenii, tenendo l’altro al proprio fianco. Ciò gli permetterà di sapere facilmente cosa accade e se sta provando forti emozioni, che sia forte paura o grande eccitazione.</p>\n<p>Ovviamente, sin dal ritorno dei Sidhe, questa abilità è stata usata verso umani inconsapevoli. I Sidhe non parlano mai delle capacità dei Ghemenii con i mortali, ma spesso ne donano uno ai propri amanti. Questo dono è considerato un grande segno d’amore. È palese che questi animali non siano originari di Terra – hanno occhi troppo grandi, sono chiaramente più intelligenti dei comuni animali domestici e strane fortunate coincidenze avvengono in loro presenza – cosa che li rende ancora più ambiti come animali domestici.</p>\n<p>Gli umani sono all’oscuro del fatto che questi felini permettano ai Sidhe di tenerli sotto continua sorveglianza, sia per accertarsi della loro fedeltà che per tenerli al sicuro. Più di una volta l’allarme lanciato da un Ghemenii ha salvato la vita di un mortale. Come molti doni dei Sidhe, i Ghemenii sono una benedizione e una maledizione allo stesso tempo.</p>\n<p>Un Ghemenii è un Mostro con Forza 3 e la Qualità Rapido.</p>",
+    "traits": {
+      "strength": {
+        "value": 3
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!57c98b625a1262a4",
+  "items": [
+    {
+      "_id": "5d042ee7c00a9f80",
+      "name": "Rapido",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo agisce subito, ignorando l'ordine di iniziativa.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "swift"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!57c98b625a1262a4.5d042ee7c00a9f80"
+    }
+  ]
+}

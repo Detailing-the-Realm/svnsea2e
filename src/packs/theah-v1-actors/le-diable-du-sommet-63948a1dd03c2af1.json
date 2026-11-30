@@ -1,0 +1,33 @@
+{
+  "_id": "63948a1dd03c2af1",
+  "name": "Le Diable du Sommet",
+  "type": "monster",
+  "folder": "8bc32a87bd104aa2",
+  "system": {
+    "nation": "montaigne",
+    "concept": "<p>Le regioni montuose di Montaigne sono luoghi pericolosi: le Sommets Blancs sono innevate tutto l’anno, rendendo le traversate ardue, mentre Monte Doré è la tana di uno degli essere più letali della storia nazionale, le Diable du Sommet. Secondo la leggenda, questa creatura va a caccia sui picchi, nutrendosi di sangue umano, ma si accontenta di quello di capre e altro bestiame se non riesce a trovarne.</p>\n<p>Ai viaggiatori si raccomanda di restare sui sentieri battuti, evitare il più possibile i boschi e non viaggiare di notte. Il diavolo caccia dopo il tramonto e cerca prede facili, come un viandante solitario perduto nella boscaglia.</p>\n<p>Le Diable du Sommet è una creatura enorme, capace di muoversi a due o quattro zampe. Ha un corpo incredibilmente massiccio e muscoloso, coperto da una pelliccia folta, rossastra e arruffata. Ha corna e artigli ricurvi dall’aspetto maligno, mentre le zampe posteriori terminano con zoccoli fessi. Non è chiaro che genere di bestia sia ma, data la capacità di muoversi su due zampe, alcuni ipotizzano che sia un essere umano maledetto o mutato. Vi è anche chi sostiene sia una creatura della Legione, un incubo parte capra e parte mostro.</p>\n<h4>La Verità</h4>\n<p>Sebbene le belve della zona siano responsabili di alcuni attacchi, un comune lupo non sarebbe mai in grado di staccare la testa di un montone con un solo morso. Alcuni dei cacciatori più scettici sostengono che le Diable potrebbe essere un orso, che ha tanto la forza quanto la capacità di alzarsi sulle zampe posteriori.</p>\n<p>La stessa magia che crea le Dames Blanches è responsabile di molte delle illusioni che circondano le Diable. Con il tempo questo potere ha trasformato uno degli animali della montagna, rendendolo più grande, forte e longevo. Corna e zoccoli fessi sono esagerazioni degli abitanti per demonizzarlo.</p>\n<p>La bestia caccia tutto l’anno e non va mai in letargo come i suoi simili non mutati. Spesso attacca i villaggi in inverno quando la selvaggina scarseggia. Pochi l’hanno davvero incontrato e, sebbene abbia molte vecchie cicatrici, è in grado di guarire da ferite che sarebbero fatali ad altri animali. Questo, ovviamente, alimenta l’idea che sia un essere immortale o non-morto.</p>\n<p>Le Diable du Sommet è un Mostro con Forza 6 e le Qualità Poderoso e Terrificante.</p>\n<p>Da molto tempo la bestia tormenta gli insediamenti delle valli e, in particolare, gli allevamenti a Purisse. A causa di questi attacchi e delle perdite di bestiame, Pierre Flaubert de Doré invia regolarmente cacciatori sui monti nel tentativo di stanare questo essere diabolico.</p>\n<p>Nonostante molti siano tornati con le pelli di numerosi animali feroci, gli attacchi non si sono ancora fermati, al massimo si sono interrotti per pochi mesi. Sembra che non esista modo per eliminare una volta per tutte la creatura, né seppellendola né cremandola e spargendone le ceneri nella baia. Si vocifera che la bestia sia immortale e che semplicemente continuerà a risorgere per tormentare la popolazione in eterno.</p>",
+    "traits": {
+      "strength": {
+        "value": 6
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!63948a1dd03c2af1",
+  "items": [
+    {
+      "_id": "882d50f7271dce76",
+      "name": "Terrificante",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Ha Paura 1, più 1 ogni 5 punti di Forza; con 1 Punto Pericolo la Paura raddoppia per un Round. Ogni Rischio contro di lui perde 1 dado per Grado di Paura.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "terrifying"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!63948a1dd03c2af1.882d50f7271dce76"
+    }
+  ]
+}

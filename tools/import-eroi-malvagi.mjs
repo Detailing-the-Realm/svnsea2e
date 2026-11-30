@@ -1,7 +1,7 @@
-// Generate the "eroi-malvagi" Actor pack sources (src/packs/eroi-malvagi) from the
-// "7th Sea — Eroi & Malvagi" JSON, then `node tools/packs.mjs build` compiles them.
-//   node tools/import-eroi-malvagi.mjs "<path>/7th Sea - Eroi e Malvagi.json"
-// Re-runnable: ids are derived from names, so rebuilding updates the same documents.
+// Generate the "eroi-malvagi" Actor pack sources (src/packs/eroi-malvagi) from the user's
+// "7th Sea — Eroi & Malvagi" JSON and Markdown, then `node tools/packs.mjs build` compiles them.
+//   node tools/import-eroi-malvagi.mjs "<path>/7th Sea - Eroi e Malvagi.json" --book "<path>/Eroi e Malvagi.md"
+// Re-runnable: ids are derived from names, so rebuilding updates the same documents. The Appendix text comes from --book.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -29,13 +29,23 @@ const ADV_ALIAS = {
   'minuta': 'minuto', 'ricca': 'ricco', 'sola contro tutti': 'solo contro tutti', 'consacrata': 'consacrato',
   'esperta di sopravvivenza': 'esperto di sopravvivenza', 'rissosa': 'rissoso', 'scafata': 'scafato', 'virtuosa': 'virtuoso',
 };
-// New Advantages from the book's Appendix (not in the core compendium): [cost, text].
-const NEW_ADV = {
-  'esecuzione perfetta': [2, "L'Eroe deve avere la capacità di eseguire Manovre da Duellante. L'Eroe sceglie una Manovra che conosce e potrà spendere un Punto Eroe invece di un Incremento per eseguirla. Tutte le altre regole relative alle Manovre si applicano normalmente (non è possibile eseguire la stessa Manovra per due Azioni consecutive, ecc.). Se l'effetto di una Manovra si basa sul numero di Incrementi spesi (come Affondo), eseguirla con questo Vantaggio conta come se si fossero spesi 0 Incrementi. Un Eroe può usare questo Vantaggio solo una volta per Round."],
-  'duellante esperto': [3, "L'Eroe deve avere il Vantaggio Sala d'Armi. L'Eroe apprende un secondo Stile di Duello. Se acquisisce questo vantaggio di nuovo otterrà uno Stile di Duello aggiuntivo."],
-  'studioso di lotta': [3, "L'Eroe apprende le Manovre Fendente, Parata e una terza a sua scelta non appartenente a uno Stile e potrà eseguirle come se fosse un Duellante. Il vantaggio Sala d'Armi gli costa solo 3 Punti."],
-  'salvatore': [4, "Quando l'Eroe compie un Rischio volto direttamente a redimere un Malvagio potrà spendere un Punto Eroe invece di un Incremento per qualsiasi Azione. Se l'Azione dovesse richiedere Incrementi multipli occorrerà un solo Punto Eroe per compierla. Poiché non sta spendendo Incrementi, il turno rimarrà a lui, permettendogli di continuare ad agire finché gli restano Punti Eroe e le sue Azioni sono volte direttamente alla redenzione di un Malvagio."],
-};
+// New Advantages from the book's Appendix (not in the core compendium): cost only. Their text is read at
+// runtime from the --book Markdown (see appendixText).
+const NEW_ADV = { 'esecuzione perfetta': 2, 'duellante esperto': 3, 'studioso di lotta': 3, 'salvatore': 4 };
+
+/**
+ * Paragraphs under the heading whose whole text (bold and quotes removed) is `name`, up to the next heading.
+ * "SALVATORE" matches `###### **SALVATORE**`, not `###### **NUOVO VANTAGGIO, “SALVATORE”**`. Null if absent.
+ */
+export function appendixText(md, name) {
+  const lines = md.normalize('NFC').split(/\r?\n/);
+  const isHeading = (l) => /^#{1,6}\s/.test(l);
+  const at = lines.findIndex((l) => isHeading(l) && norm(l.replace(/^#+\s*/, '').replace(/[*“”"]/g, '')) === name);
+  if (at < 0) return null;
+  const end = lines.findIndex((l, i) => i > at && isHeading(l));
+  const paras = lines.slice(at + 1, end < 0 ? undefined : end).join('\n').split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  return paras.length ? paras.map((p) => `<p>${esc(p)}</p>`).join('') : null;
+}
 
 export const norm = (s) => s.normalize('NFC').replace(/[’‘]/g, "'").replace(/…/g, '').trim().toLowerCase();
 
@@ -98,7 +108,7 @@ function arcanaItem(type, a) {
   return { name, type, system: { description: `<p><em>${esc(a.arcano)}.</em> ${esc(text)}</p>`, infosource: SOURCE } };
 }
 
-function buildItems(c, advByKey, warnings) {
+function buildItems(c, advByKey, warnings, newAdvText) {
   const items = [];
   const notes = [];
   for (const v of c.vantaggi ?? []) {
@@ -110,10 +120,12 @@ function buildItems(c, advByKey, warnings) {
       // effects too: Duro da Uccidere's rule lives in its Active Effect
       items.push({ name, type: 'advantage', system: structuredClone(src.system), effects: structuredClone(src.effects ?? []) });
     } else {
-      const [cost, text] = NEW_ADV[key] ?? [1, ''];
+      const cost = NEW_ADV[key] ?? 1;
+      const text = newAdvText[key];
       if (!NEW_ADV[key]) warnings.push(`${c.nome}: Vantaggio "${v.nome}" non trovato nel compendium`);
+      else if (!text) warnings.push(`${c.nome}: testo del Vantaggio "${v.nome}" non trovato nel --book`);
       items.push({ name, type: 'advantage', system: {
-        description: text ? `<p>${esc(text)}</p>` : `<p>Manuale Base p. ${esc(v.pagina)}</p>`,
+        description: text ?? `<p>Manuale Base p. ${esc(v.pagina)}</p>`,
         infosource: SOURCE, cost: { normal: cost, reducecost: null, reducedFor: [] }, knack: false, innate: false,
       } });
     }
@@ -168,7 +180,7 @@ export function actorData(c, villain, warnings) {
 }
 
 /** Build every pack document: folders (Eroi/Malvagi → tipologia) and Actors with embedded Items. */
-export function buildPack(data, advantages) {
+export function buildPack(data, advantages, newAdvText = {}) {
   const advByKey = new Map(advantages.map((d) => [advKey(d.name), d]));
   const warnings = [];
   const folders = new Map();
@@ -184,7 +196,7 @@ export function buildPack(data, advantages) {
   for (const [c, villain] of all) {
     const _id = id('actor', c.nome);
     const actor = actorData(c, villain, warnings);
-    const { items, notes } = buildItems(c, advByKey, warnings);
+    const { items, notes } = buildItems(c, advByKey, warnings, newAdvText);
     actor.system.concept = concept(c, villain, notes);
     actors.push({
       _id, ...actor,
@@ -204,11 +216,13 @@ export function buildPack(data, advantages) {
   return { folders: [...folders.values()], actors, warnings: [...(data.note?.da_verificare ?? []), ...warnings] };
 }
 
-async function main(jsonPath) {
-  if (!jsonPath) throw new Error('usage: node tools/import-eroi-malvagi.mjs <eroi-e-malvagi.json>');
+async function main(jsonPath, bookPath) {
+  if (!jsonPath || !bookPath) throw new Error('usage: node tools/import-eroi-malvagi.mjs <eroi-e-malvagi.json> --book <eroi-e-malvagi.md>');
   const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
   const advantages = fs.readdirSync(ADV_DIR).map((f) => JSON.parse(fs.readFileSync(path.join(ADV_DIR, f), 'utf8')));
-  const { folders, actors, warnings } = buildPack(data, advantages);
+  const book = fs.readFileSync(bookPath, 'utf8');
+  const newAdvText = Object.fromEntries(Object.keys(NEW_ADV).map((k) => [k, appendixText(book, k)]).filter(([, t]) => t));
+  const { folders, actors, warnings } = buildPack(data, advantages, newAdvText);
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   for (const doc of [...folders, ...actors]) {
@@ -217,7 +231,11 @@ async function main(jsonPath) {
     fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
   }
   console.log(`${actors.length} Actor (${data.eroi.length} Eroi, ${data.malvagi.length} Malvagi), ${folders.length} cartelle → ${OUT}`);
+  console.log(`Appendix advantages with text: ${Object.keys(newAdvText).length}/${Object.keys(NEW_ADV).length}`);
   if (warnings.length) console.warn(`Da verificare:\n- ${warnings.join('\n- ')}`);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv[2]);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const i = process.argv.indexOf('--book');
+  await main(process.argv[2], i > 0 ? process.argv[i + 1] : undefined);
+}

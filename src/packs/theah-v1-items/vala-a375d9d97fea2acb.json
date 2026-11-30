@@ -1,0 +1,27 @@
+{
+  "_id": "a375d9d97fea2acb",
+  "name": "Vala",
+  "type": "background",
+  "folder": "1bb80402fd6988ce",
+  "system": {
+    "description": "<p>Scrivani e politici moderni credono che le parole abbiano potere. Non hanno idea di quanto abbiano ragione.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "vesten",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che si rifiuta di risolvere un problema ricorrendo alla magia – anche se sarebbe più semplice – perché lo considera insignificante.</p>",
+    "skills": [
+      "ride",
+      "convince",
+      "perform",
+      "intimidate",
+      "scholarship"
+    ],
+    "advantages": [
+      "Linguista",
+      "Stregoneria",
+      "Stregoneria"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!a375d9d97fea2acb"
+}

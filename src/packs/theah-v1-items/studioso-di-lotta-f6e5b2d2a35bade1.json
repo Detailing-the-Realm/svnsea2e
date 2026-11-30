@@ -1,0 +1,16 @@
+{
+  "_id": "f6e5b2d2a35bade1",
+  "name": "Studioso di Lotta",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>L’Eroe apprende le Manovre Fendente, Parata e una terza a sua scelta non appartenente a uno Stile e potrà eseguirle come se fosse un Duellante. Il vantaggio Sala d’Armi gli costa solo 3 Punti.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 3
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!f6e5b2d2a35bade1"
+}

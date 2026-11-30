@@ -1,0 +1,16 @@
+{
+  "_id": "909b9dbbe046b28c",
+  "name": "Sulla Breccia",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>L’Eroe deve avere il Vantaggio Mano Pesante. Quando compie un Rischio di Mischia usando una claymore, zweihander, ascia da battaglia, alabarda o altra arma a due mani, può decidere di non lanciare i dadi all’inizio del Round e, invece, eliminare automaticamente un’intera Squadra di Sgherri a prescindere dalla Forza.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 1
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!909b9dbbe046b28c"
+}

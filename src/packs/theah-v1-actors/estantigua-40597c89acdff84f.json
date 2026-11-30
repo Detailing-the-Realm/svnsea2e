@@ -1,0 +1,33 @@
+{
+  "_id": "40597c89acdff84f",
+  "name": "Estantigua",
+  "type": "monster",
+  "folder": "2ee566795a44ef6e",
+  "system": {
+    "nation": "castille",
+    "concept": "<p>Più che una leggenda, quella dell’ <em>Estantigua</em> (Antica Moltitudine) è una credenza diffusa nella maggior parte di Castille. L’ <em>Estantigua</em> ha caratteristiche diverse in ogni città o villaggio, ma alcuni tratti sono ricorrenti.</p>\n<p>Secondo le credenze popolari, l’Antica Moltitudine è una processione di anime defunte (alcuni dicono tormentate) che attraversa i villaggi a mezzanotte, guidata da un uomo o donna in vita vincolato da una maledizione. Secondo alcuni il suo scopo sarebbe assicurare l’eterno riposo alle anime dei morti, per altri la Moltitudine marchia le abitazioni di coloro che stanno per unirsi alla processione.</p>\n<p>Se interrogata, la guida vivente dell’ <em>Estantigua</em> non ha memoria delle proprie attività notturne. Alcuni sostengono che chi guida la processione troppo a lungo divenga più morto che vivo, dal pallore cadaverico e aspetto malaticcio, altri affermano che la maledizione si trasmetta a chi incontra la processione. Trovare un calderone nella camera da letto, è il segno che una nuova guida per la Moltitudine è stata scelta.</p>\n<h4>Oggi</h4>\n<p>Un effetto collaterale dell’ <em>Estantigua</em> è che pochi Castilliani escono dopo il tramonto e nessuno dopo la mezzanotte. Chiunque sia costretto a farlo ricorre a numerose scaramanzie per evitare la maledizione della Moltitudine. Tra queste si annovera lo sdraiarsi a faccia in giù al suo passaggio, disegnare un circolo di protezione con il gesso, gettare sale attorno a sé o compiere gesti apotropaici (il più celebre sono le corna).</p>\n<p>Il problema è che, oltre alla guida, il resto della Moltitudine è invisibile e il suo avvicinarsi è segnalato solo da un brivido inaspettato. Altri segni del suo passaggio possono essere il silenzio improvviso, una campana lontana o il disperato ululare dei cani. Per questo motivo, molti Castilliani che devono uscire di notte lo fanno in gruppo ed evitano accuratamente le figure solitarie, temendo di incappare accidentalmente nella maledizione.</p>\n<p>Le persone evitano le case marchiate dall’ <em>Estantigua</em> e considerano chi ci abita come segnato dalla sorte. Questo segno consiste nel passaggio della guida, seguita alla processione invisibile, intorno alla casa del condannato, per tre volte, da ovest verso est. Se uno degli abitanti muore, gli altri sono liberi e vengono riammessi nella comunità.</p>\n<p>L’ <em>Estantigua</em> opera come una Squadra di Mostri con Forza 10 e la Qualità Non-Morto. La guida è una persona normale, ma è dominata dalla Moltitudine ed esegue i suoi comandi. Fino all’alba o finché la Moltitudine non sarà distrutta, la guida non risponderà ad alcuno stimolo fisico o sociale.</p>",
+    "traits": {
+      "strength": {
+        "value": 10
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!40597c89acdff84f",
+  "items": [
+    {
+      "_id": "7836beaa3a9941d5",
+      "name": "Non Morto",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Solo per Squadre: con 1 Punto Pericolo a fine Round la Squadra torna a piena Forza.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "undead"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!40597c89acdff84f.7836beaa3a9941d5"
+    }
+  ]
+}

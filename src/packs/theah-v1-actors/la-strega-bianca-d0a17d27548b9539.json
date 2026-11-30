@@ -1,0 +1,46 @@
+{
+  "_id": "d0a17d27548b9539",
+  "name": "La Strega Bianca",
+  "type": "monster",
+  "folder": "344d2812cc97931d",
+  "system": {
+    "nation": "vesten",
+    "concept": "<p>La Strega Bianca può apparire ovunque vi sia neve o ghiaccio, ma raramente di fronte a più di una persona alla volta.</p>",
+    "traits": {
+      "strength": {
+        "value": 8
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!d0a17d27548b9539",
+  "items": [
+    {
+      "_id": "b32d902e4e3e2892",
+      "name": "Rigenerante",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Solo per Malvagi Mostruosi: con 1 Punto Pericolo cancella le Ferite della sezione attuale, con 2 una Ferita Drammatica.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "regenerating"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!d0a17d27548b9539.b32d902e4e3e2892"
+    },
+    {
+      "_id": "85a3f1797ff3b479",
+      "name": "Mutaforma",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo assume una forma indistinguibile dall'originale, tranne un dettaglio rivelatore scelto dal GM.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "shapeshifter"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!d0a17d27548b9539.85a3f1797ff3b479"
+    }
+  ]
+}

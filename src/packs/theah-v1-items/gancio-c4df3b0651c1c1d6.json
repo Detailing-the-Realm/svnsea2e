@@ -1,0 +1,16 @@
+{
+  "_id": "c4df3b0651c1c1d6",
+  "name": "Gancio",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>L’Eroe deve avere il Vantaggio Pugilatore. Quando compie un Rischio di Rissa per tirare un pugno, calcio, testata o danneggiare un altro usando solo le mani nude, può decidere di spendere tutti i propri Incrementi nella prima Azione. Il bersaglio subirà un numero di danni pari agli Incrementi spesi e perderà metà dei propri Incrementi, arrotondati per difetto.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 1
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!c4df3b0651c1c1d6"
+}

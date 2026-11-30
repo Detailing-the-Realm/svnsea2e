@@ -1,0 +1,16 @@
+{
+  "_id": "0de9434fd167bdb2",
+  "name": "Requisitoria Feroce",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>Quando compie un Rischio di Convincere o Intimidire, l’Eroe può spendere un Punto Eroe per dimezzare (arrotondando per difetto) la Forza di una singola Squadra di Sgherri presente in Scena.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 3
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!0de9434fd167bdb2"
+}

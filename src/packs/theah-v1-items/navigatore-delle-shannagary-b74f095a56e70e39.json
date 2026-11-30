@@ -1,0 +1,26 @@
+{
+  "_id": "b74f095a56e70e39",
+  "name": "Navigatore delle Shannagary",
+  "type": "background",
+  "folder": "2a5a891cff535a4d",
+  "system": {
+    "description": "<p>Un abile marinaio è capace di portare la propria nave attraverso le Shannagary in tre giorni, con qualche graffio è possibile farlo in due.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "highland",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che decide di sacrificare la sicurezza per la rapidità e ciò lo mette nei guai.</p>",
+    "skills": [
+      "warfare",
+      "athletics",
+      "sailing",
+      "notice",
+      "brawl"
+    ],
+    "advantages": [
+      "Prendere il Vento",
+      "Sposato al Mare"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!b74f095a56e70e39"
+}

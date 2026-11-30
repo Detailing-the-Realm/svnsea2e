@@ -1,0 +1,14 @@
+{
+  "_id": "8849738307710a38",
+  "name": "De Vore",
+  "type": "duelstyle",
+  "folder": "ee9bd160fdcd48e0",
+  "system": {
+    "description": "<p>Nel piccolo villaggio di Auzat, su Les Sommets Blancs, presso la sponda di un lago e all’ombra dei picchi innevati si trova uno <em>château</em> chiamato Mont de Vore, quartier generale della scuola di scherma omonima. Qui gli studenti affinano le proprie abilità, apprendendo la postura corretta e l’innata superiorità di tutto ciò che è Montaigne. Si dice che un Duellante de Vore somigli a una statua: la testa sempre eretta e movimenti minimi durante lo scontro, vera epitome dell’efficienza. È interessante notare come questi spadaccini tengano l’arma più alta del normale e parallela al terreno, sostenendo di stare “alzando l’asticella” dello scontro.</p>\n<p>,</p>\n<p>Mont de Vore dona a tutti i diplomati un frustino per ricordare loro la necessità di una corretta postura e buona educazione. L’attuale capo è Riche la Barrè, un carismatico ex membro della <em>Garde Lumineuse</em>, che perse l’occhio sinistro proteggendo il Re da un tentativo di assassinio. Riche riuscì a uccidere l’attentatore nonostante fosse accecato e sanguinante. La sua carriera nella <em>Garde Lumineuse</em> fu interrotta da uno scandalo che coinvolse una delle figlie dell’Empereur e solo i suoi passati servigi gli salvarono la vita. Si ritirò pacificamente tra le montagne e decise di insegnare lo Stile che tanto bene l’aveva servito.</p>",
+    "bonus": "<p><strong>Cortesia de Vore</strong></p>\n<p>La Gilda proibisce l’uso del Porté negli scontri ufficiali, a meno che ambo i contendenti siano abili nell’uso. Sebbene molti nobili siano stregoni, pochi duellanti possono dire, ufficialmente, di essere esperti. Molti duelli illegali tra <em>sorcier</em> si concludono con uno dei contendenti scomparso nel Passaggio e, per questo, l’idea di scontrarsi regolarmente è considerata una follia.</p>\n<p>Quando impugna una spada da scherma nella mano principale, il personaggio può eseguire una Manovra speciale chiamata Cortesia de Vore. Questa richiede la spesa di tutti gli Incrementi e la scelta di un personaggio presente nella Scena (anche il Duellista stesso). La Cortesia de Vore previene tutte le Ferite inflitte al bersaglio da altri personaggi – non quelle frutto di Conseguenze o effetti ambientali. Questo include anche Ferite normalmente impossibili da prevenire, ad esempio causate dalla Manovra Affondo o da un colpo di pistola. Questa Manovra può essere usata solo una volta per Round.</p>",
+    "infosource": "Nazioni di Théah vol. 1"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!8849738307710a38"
+}

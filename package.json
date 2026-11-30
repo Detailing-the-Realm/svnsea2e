@@ -11,8 +11,8 @@
     "format": "prettier --write \"**\"",
     "lint": "eslint src tools --ext .js,.mjs",
     "check:design": "vite build && node tools/check-design.mjs",
-    "test": "jest",
-    "test:ci": "jest --ci --reporters=jest-junit",
+    "test": "jest && node --test tools/",
+    "test:ci": "jest --ci --reporters=jest-junit && node --test tools/",
     "test:watch": "jest --watch",
     "link-package": "node ./tools/link-package.mjs"
   },

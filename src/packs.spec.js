@@ -43,6 +43,7 @@ const MODELS = {
   Actor: {
     brute: require('./actor/models/bruteModel').BruteModel,
     hero: require('./actor/models/heroModel').HeroModel,
+    monster: require('./actor/models/monsterModel').MonsterModel,
     villain: require('./actor/models/villainModel').VillainModel,
   },
   // Cards packs hold core Cards documents (deck, pile, hand); their cards carry the system subtypes.
@@ -212,7 +213,8 @@ describe('cross references', () => {
     const bad = byType('background').flatMap((b) =>
       (b.system.skills ?? []).filter((s) => !(s in SVNSEA2E.skills)).map((s) => `${b.name}: ${s}`));
     expect(bad).toEqual([]);
-    expect(enumCheck(byType('background'), 'nation', SVNSEA2E.nations)).toEqual([]);
+    // The background sheet offers natTypes: the nations plus the Glamour Isles region (svnsea2e.mjs, init)
+    expect(enumCheck(byType('background'), 'nation', { ...SVNSEA2E.nations, gisles: '' })).toEqual([]);
   });
 
   test('advantage reducedFor are nation keys', () => {

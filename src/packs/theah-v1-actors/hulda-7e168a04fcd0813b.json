@@ -1,0 +1,46 @@
+{
+  "_id": "7e168a04fcd0813b",
+  "name": "Hulda",
+  "type": "monster",
+  "folder": "344d2812cc97931d",
+  "system": {
+    "nation": "vesten",
+    "concept": "<p>Le Hulda appaiono come bellissime donne prive d’ombra, hanno piccole code e sotto i vestiti nascondono schiene cave e piedi rovesciati. Durante le notti di luna piena o luna nuova organizzano baccanali presso fiumi e laghi e, belle come un sogno, invitano i viaggiatori a unirsi alla festa. Svegliarsi il mattino seguente con la bocca che sa di vomito e acqua stagnante non è la cosa peggiore per chi danza e beve il loro vino (fresco e inebriante). Una Hulda che baci qualcuno che ama davvero perderà la coda e diverrà la sua compagna fedele. Se invece bacia qualcuno solo per divertimento, dalla sua bocca sgorgherà un fiotto di acqua di fiume e stringerà la testa del malcapitato fino a farlo annegare. I volti, di chi è rimasto vittima delle Hulda, possono essere visti nelle rocce presso le cascate alla luce della luna. Molti Vesten si rifiutano di bere alcol mentre sono in viaggio, perché temono che ciò attiri le Hulda.</p>\n<h4>La Verità</h4>\n<p>Gran parte del folklore sulle Hulda è assolutamente accurato: tengono festini vicino a fiumi e laghi, creano vino dall’acqua fresca e uccidono con un bacio… a meno che non sia dato a chi amano veramente. Se ciò accade, perdono la coda, ottengono un’ombra e divengono quasi umane. Purtroppo i piedi rovesciati e la schiena cava restano e alcune Hulda che sposano degli umani vengono discriminate per questo. Chi muore affogato però non diviene una roccia, ma si trasforma in una nuova Hulda, dopo circa un millennio.</p>\n<p>Purtroppo, neppure le Hulda innamorate possono avere bambini con gli umani e questo spesso crea tensioni. Ciononostante, alcune vivono giorni felici, mentre altre tornano alle acque solo per scoprire di non essere più le benvenute. Infine, le Hulda non sono tutte donne, ma possono essere di ambo i sessi, anche se prive di barba e con volti estremamente effeminati. Una Hulda ha Forza 5 e le Qualità Acquatica e Notturna.</p>",
+    "traits": {
+      "strength": {
+        "value": 5
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!7e168a04fcd0813b",
+  "items": [
+    {
+      "_id": "20f398af4ea77229",
+      "name": "Acquatico",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>In acqua il Mostro Malvagio tira 5 Dadi Bonus in ogni Rischio; una Squadra infligge Ferite doppie.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "aquatic"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!7e168a04fcd0813b.20f398af4ea77229"
+    },
+    {
+      "_id": "d81b7bf5b53b5ed2",
+      "name": "Notturno",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Di notte o al buio completo il Malvagio tira 5 Dadi Bonus in ogni Rischio; la Squadra infligge Ferite doppie.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "nocturnal"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!7e168a04fcd0813b.d81b7bf5b53b5ed2"
+    }
+  ]
+}

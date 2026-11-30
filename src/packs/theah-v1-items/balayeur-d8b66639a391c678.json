@@ -1,0 +1,27 @@
+{
+  "_id": "d8b66639a391c678",
+  "name": "Balayeur",
+  "type": "background",
+  "folder": "a5677ef5d9954d0d",
+  "system": {
+    "description": "<p>Per lavoro ripulisce le strade con una “scopa” che sputa piombo e divora polvere nera.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "nation": "montaigne",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che mantiene il controllo di una situazione caotica, anche se in inferiorità numerica.</p>",
+    "skills": [
+      "empathy",
+      "intimidate",
+      "aim",
+      "notice",
+      "brawl"
+    ],
+    "advantages": [
+      "Come Pesci in un Barile",
+      "Mira Letale",
+      "Senso dell'Orientamento"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!d8b66639a391c678"
+}

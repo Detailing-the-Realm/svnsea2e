@@ -1,0 +1,14 @@
+{
+  "_id": "30010fefa4465966",
+  "name": "Hallbjorn",
+  "type": "duelstyle",
+  "folder": "19c1e1c2666dda5b",
+  "system": {
+    "description": "<p>Hallbjorn Ulfsen era un leggendario razziatore Vesten che lasciò i mari per unirsi a una Casata dei Duellanti e fondò il proprio stile. I suoi studenti sono maestri nell’uso dello scudo e lo impiegano per l’attacco oltre alla difesa. Un esperto di questo stile è capace, colpendo con lo scudo, di creare aperture di cui altri possono avvantaggiarsi.</p>\n<p>A differenza degli scudi usati nel resto di Théah, quelli Vesten sono realizzati principalmente in legno e, pur avendo rinforzi metallici, risultano più leggeri e fragili. Questo li rende, però, più maneggevoli per permettere ai Duellanti Hallbjorn di attaccare agilmente. È raro che uno scudo resista a molteplici scontri e, per questo, molti praticanti di Hallbjorn sono anche esperti nella loro costruzione.</p>",
+    "bonus": "<p><strong>Urto Hallbjorn</strong></p>\n<p>Quando impugna un’arma pesante (di solito un’ascia, ma a volte un maglio o uno spadone) in una mano e uno scudo nell’altra, il personaggio può usare una manovra speciale detta “Urto Hallbjorn”.</p>\n<p>Questa infligge un numero di Ferite pari al Grado di Vigore del Duellante e, inoltre, se l’avversario subisce altre Ferite entro la fine del Round subirà Ferite aggiuntive pari al Grado di Vigore del Duellante. Questa Manovra può essere eseguita solo una volta per Round.</p>\n<p>Chi impiega questo stile raramente usa scudi costruiti da altri. La convinzione è che chi realizza il proprio scudo possa infondervi parte della sua ferocia. Ogni Duellante decora gli scudi con immagini o rune basate sulla propria vita. Riunendoli in ordine cronologico si potrà leggere la saga di un maestro di Hallbjorn.</p>",
+    "infosource": "Nazioni di Théah vol. 1"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!30010fefa4465966"
+}

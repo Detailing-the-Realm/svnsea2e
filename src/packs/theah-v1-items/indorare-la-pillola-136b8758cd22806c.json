@@ -1,0 +1,16 @@
+{
+  "_id": "136b8758cd22806c",
+  "name": "Indorare la Pillola",
+  "type": "advantage",
+  "folder": "30b743caf3e7c3e5",
+  "system": {
+    "description": "<p>L’Eroe può spendere 1 Ricchezza per corrompere un altro personaggio, durante una Sequenza d’Azione o Drammatica, senza usare Incrementi. Questo vantaggio può essere usato solo una volta per Sequenza.</p>",
+    "infosource": "Nazioni di Théah vol. 1, Appendice",
+    "cost": {
+      "normal": 3
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!136b8758cd22806c"
+}
