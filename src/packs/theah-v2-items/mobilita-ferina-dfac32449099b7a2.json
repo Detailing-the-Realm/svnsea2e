@@ -1,0 +1,16 @@
+{
+  "_id": "dfac32449099b7a2",
+  "name": "Mobilità Ferina",
+  "type": "sorcery",
+  "folder": "2e18e22ef8752e5a",
+  "system": {
+    "description": "<p>Ridurre in polvere un dente di Mostro, una rana essiccata e una piuma di corvo, quindi aggiungere latte di capra. Questo composto, una volta ingerito, conferisce la capacità di correre e saltare come una bestia feroce. Un <em>hexe</em> può sfruttare questo composto per compiere gesti atletici normalmente impossibili come, ad esempio, superare con un balzo un baratro largo 6 metri. Non permette però di compiere azioni che il Mostro originale non è in grado di fare.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "major"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!dfac32449099b7a2"
+}

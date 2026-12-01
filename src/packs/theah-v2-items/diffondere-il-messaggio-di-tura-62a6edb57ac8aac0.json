@@ -1,0 +1,15 @@
+{
+  "_id": "62a6edb57ac8aac0",
+  "name": "Diffondere il Messaggio di Tură",
+  "type": "sorcery",
+  "folder": "2e18e22ef8752e5a",
+  "system": {
+    "description": "<p>Nella versione da un Atto, L’Eroe dovrà narrare un racconto che lodi i <em>Leshiye</em>, ma non è necessario che parli di Tură o metta Matushka in cattiva luce. I Maledetti hanno fama di grandi cantastorie a causa di questo semplice Compito. A 2 Atti, sarà necessario narrare racconti in almeno tre diverse comunità. A 3 atti, l’Eroe dovrà individuare un altro potenziale Maledetto e inviare un messaggio sui monti di Tură. A 4 Atti, l’Eroe deve accompagnare di persona il candidato sul monte. Se questi rifiuta il Dono non si ricorderà di questo viaggio.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "sorctype": "tura",
+    "sorccat": "task"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!62a6edb57ac8aac0"
+}

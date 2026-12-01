@@ -1,0 +1,16 @@
+{
+  "_id": "a28af5df4b44ac7f",
+  "name": "Nato in Sella",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>Spendendo un Punto Eroe, l’Eroe fa eseguire un’azione speciale al proprio cavallo. Può spingerlo a compiere un balzo incredibile, richiamarlo al proprio fianco (sempre che sia in grado di raggiungerlo fisicamente), ordinargli di evitare un attacco nemico o colpire con zoccoli e denti (evitando o causando un numero di Ferite pari al Grado di Cavalcare dell’Eroe).</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 2
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!a28af5df4b44ac7f"
+}

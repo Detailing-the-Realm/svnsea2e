@@ -1,0 +1,14 @@
+{
+  "_id": "baaa217de29c5bb2",
+  "name": "Kummerholt",
+  "type": "duelstyle",
+  "folder": "27b35996dafca734",
+  "system": {
+    "description": "<p>Esistono molte storie ad Eisen su persone comuni che affrontano veri Mostri. Spesso i protagonisti sono Eroi improbabili che si lanciano in azioni impossibili: una madre protegge i propri figli da una creatura che ulula nella notte, armata solo di un coltello da cucina; <em>l’Adel</em> Dietz, pesto e sanguinante, uccide il suo rivale – Blutiger Fürst – pugnalandolo al cuore con un coltello da caccia, mentre l’antagonista si sta beando del proprio successo. Vi sono poi innumerevoli storie di Mostri uccisi con spade spezzate, il cui colpo andava a segno nell’attimo in cui l’Eroe stava per essere schiacciato.</p>\n<p>I Duellanti dibattono su chi abbia codificato lo stile Kummerholt, ma nessuno può negarne l’efficacia. Non si tratta di una vera e propria scuola, ma piuttosto di uno stato mentale: il Duellante si batte senza alcun riguardo per la propria vita, caricando e pugnalando avversari molto superiori. All’ultimo istante, quando tutto sembra perduto, colpirà al cuore il nemico, concludendo lo scontro.</p>",
+    "bonus": "<p><strong>Rintocco di Morte</strong></p>",
+    "infosource": "Nazioni di Théah vol. 2"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!baaa217de29c5bb2"
+}

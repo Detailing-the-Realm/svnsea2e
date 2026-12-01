@@ -1,0 +1,16 @@
+{
+  "_id": "176bd0c0a8e8be9e",
+  "name": "O Capitano, Mio Capitano",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>Quando intraprende un Rischio audace o pericoloso in mare, l’Eroe può spendere un Punto Eroe per ispirare i propri alleati. Ognuno di essi ottiene un numero di Dadi Bonus pari al Grado di Navigazione dell’Eroe.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 2
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!176bd0c0a8e8be9e"
+}

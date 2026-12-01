@@ -1,0 +1,33 @@
+{
+  "_id": "01d116ed364bb58b",
+  "name": "Grundylow",
+  "type": "monster",
+  "folder": "3ebf7f09e2396abc",
+  "system": {
+    "nation": "eisen",
+    "concept": "<p>Sin dalla Guerra della Croce il numero di avvistamenti di Grundylow è aumentato enormemente in tutta Eisen, ma la ragione è sconosciuta. Alcuni credono che i Grundylow siano sempre stati numerosi, ma che la popolazione avesse difficoltà a credere alla loro esistenza finché non sono comparsi altri Orrori.</p>\n<p>La leggenda dei Grundylow è antica quanto Eisen. Sono creature delle paludi, degli acquitrini e di altre zone di acque basse. Molti credevano che questi racconti fossero solo un modo, usato dalle madri, per avvertire i bambini dei pericoli di questi luoghi. Oggi, nessuno può più permettersi di ignorarli e, solo nell’ultimo anno, almeno una dozzina di bambini e animali sono caduti vittime di questi esseri con braccia color osso e volti infossati. Secondo la leggenda, si nutrono della carne dei vivi con una preferenza per quella giovane, sia umana che animale. Si trovano soprattutto negli acquitrini e nelle rovine della Salzsumpf.</p>\n<h4>La Prova</h4>\n<p>Una squadra di Eroi molto avventurosi stava esplorando Ausgeglichene Platz nel tentativo di catalogare gli Orrori che abitano nelle profondità delle rovine e tre di essi caddero vittima dei Mostri. Prima di ritirarsi, la squadra riuscì a catturare un essere orrendo e urlante per studiarlo. Sopravvisse solo sei ore fuori dalla palude, ma i ricercatori confermarono che si trattava di un vero Grundylow.</p>\n<p>Era come se qualcuno avesse preso un essere umano e lo avesse allungato di una trentina di centimetri. Le braccia erano sviluppate quanto le gambe e il corpo era tutto pelle e ossa. Le mani avevano il palmo allungato e sette dita con un’articolazione aggiuntiva per una presa più solida. La bocca presentava una doppia fila di denti aguzzi, chiaramente adatti a strappare la carne dalle ossa. I capelli somigliavano ad alghe e avevano cominciato a seccarsi e a cadere dopo appena un’ora sulla terraferma.</p>\n<p>I Grundylow hanno Forza 5 e la Qualità Acquatico.</p>",
+    "traits": {
+      "strength": {
+        "value": 5
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!01d116ed364bb58b",
+  "items": [
+    {
+      "_id": "3a865f506500e21f",
+      "name": "Acquatico",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>In acqua il Mostro Malvagio tira 5 Dadi Bonus in ogni Rischio; una Squadra infligge Ferite doppie.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "aquatic"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!01d116ed364bb58b.3a865f506500e21f"
+    }
+  ]
+}

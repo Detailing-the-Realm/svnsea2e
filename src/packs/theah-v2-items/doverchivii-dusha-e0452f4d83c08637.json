@@ -1,0 +1,26 @@
+{
+  "_id": "e0452f4d83c08637",
+  "name": "Doverchivii Dusha",
+  "type": "background",
+  "folder": "f7a4166e8a2bfd25",
+  "system": {
+    "description": "<p>Crede a tutte le storie tristi, ma preferisce fidarsi della persona sbagliata, piuttosto che allontanare chi ha davvero bisogno.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "nation": "vodacce",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che un altro personaggio riesce a mentirgli o manipolarlo e questo lo mette nei guai.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "theft",
+      "scholarship",
+      "notice"
+    ],
+    "advantages": [
+      "Fiducioso",
+      "Spirito Valoroso"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!e0452f4d83c08637"
+}

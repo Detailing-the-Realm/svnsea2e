@@ -54,7 +54,7 @@ test('extract: heroes keep defaults, advantages take the cost of their group', (
   assert.deepEqual(docs.actors.map((a) => [a.name, a.type, a.system.nation]), [['Capitano Esempio', 'hero', 'avalon'], ['Dama Fittizia', 'hero', 'avalon']]);
   assert.equal(docs.actors[0].system.traits, undefined);
   assert.deepEqual(docs.items.map((i) => [i.name, i.system.cost.normal]), [['Vantaggio di Prova', 2], ['Altro Vantaggio Finto', 3]]);
-  assert.equal(skipped.length, 3); // Castille, Montaigne, Vesten chapters missing
+  assert.equal(skipped.length, 7); // every nation chapter but Avalon is missing (vol. 1 and vol. 2 chapters)
 });
 
 test('creatures: stats only from a sentence that names a heading; backgrounds: names only when nothing is left over', () => {

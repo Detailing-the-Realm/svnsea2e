@@ -1,0 +1,16 @@
+{
+  "_id": "c50e836774e23ca9",
+  "name": "Olio di Anosmia",
+  "type": "sorcery",
+  "folder": "2e18e22ef8752e5a",
+  "system": {
+    "description": "<p>Ridurre a una pasta oleosa una palla di pelo, un goccio di urina di Mostro, erbe bollite, oli essenziali e acido. Il prodotto dovrà poi essere strofinato sul corpo di una persona per impedire che i Mostri possano fiutarla fino al termine della Scena. Un Mostro dovrà spendere 1 Incremento in più per riuscire a seguire le tracce di questa persona.</p>\n<p>Gli effetti di un Unguento Minore durano sino alla fine del Round a meno che non sia indicato diversamente. Come per gli Unguenti Maggiori, la maggior parte dei Minori può essere adattata all’uso contro Mostri diversi dai non-morti. Per esempio, sostituendo la carne marcia della <em>Sete Rossa</em> con carne fresca, sarà possibile usarla contro Mostri viventi. Il giocatore dovrebbe discutere con il GM per decidere come alterare le ricette.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "minor"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!c50e836774e23ca9"
+}

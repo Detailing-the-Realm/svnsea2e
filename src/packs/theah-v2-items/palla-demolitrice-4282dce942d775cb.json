@@ -1,0 +1,16 @@
+{
+  "_id": "4282dce942d775cb",
+  "name": "Palla Demolitrice",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>Spendendo un Punto Eroe, l’Eroe può sfondare una porta, abbattere una barricata, ribaltare un carro o distruggere in altro modo un oggetto grazie alla propria forza e impeto.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 2
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!4282dce942d775cb"
+}

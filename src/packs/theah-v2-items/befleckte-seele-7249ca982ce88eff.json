@@ -1,0 +1,25 @@
+{
+  "_id": "7249ca982ce88eff",
+  "name": "Befleckte Seele",
+  "type": "background",
+  "folder": "5e2972fc912abcd1",
+  "system": {
+    "description": "<p>Dentro di sé nasconde qualcosa di oscuro e maligno, che attanaglia i margini della sua mente, ma persino questo potere nato dal male può essere usato per il bene.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "nation": "eisen",
+    "quirk": "<p>Ottiene un Punto Eroe quando usa la propria natura Mostruosa per risolvere un problema e altri lo respingono per questo.</p>",
+    "skills": [
+      "athletics",
+      "ride",
+      "empathy",
+      "theft",
+      "hide"
+    ],
+    "advantages": [
+      "Dono Oscuro"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!7249ca982ce88eff"
+}

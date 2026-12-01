@@ -1,0 +1,16 @@
+{
+  "_id": "5e29047847406a86",
+  "name": "Avaro",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>L’Eroe sa come vivere con poco, in modo da risparmiare qualcosa per tempi più bui. Per ogni Grado di questo Vantaggio, può mettere da parte 1 Ricchezza tra un Episodio e l’altro. Questo non permette di creare Ricchezza dal nulla, solo di risparmiarla.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 1
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!5e29047847406a86"
+}

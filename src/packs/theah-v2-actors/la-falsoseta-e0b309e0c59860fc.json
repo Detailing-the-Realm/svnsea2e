@@ -1,0 +1,46 @@
+{
+  "_id": "e0b309e0c59860fc",
+  "name": "La Falsoseta",
+  "type": "monster",
+  "folder": "160c4d68e3cc27bc",
+  "system": {
+    "nation": "vodacce",
+    "concept": "<p>Le Streghe sembrano possedere il potere supremo, la capacità di tirare i fili del Fato e decidere il corso della storia non di singoli, ma di intere comunità. Tuttavia, il Fato è un padrone volubile e ogni Strega degna di questo nome sa di dover stare attenta, perché potrebbe subire un contraccolpo superiore alle sue forze.</p>\n<p>Pochi, oltre alle Streghe, hanno mai sentito parlare della Falsoseta, mostro che divora la fortuna delle Streghe togliendo loro potere e causando disastri ovunque vada.</p>\n<p>Secondo la leggenda, una Strega, all’apice del proprio potere e maestra di tutte le Trame, divenne troppo sicura di sé. Proclamò di essere padrona del Fato e per un po’ sembrò che questo fosse vero: i suoi nemici cadevano, mentre gli alleati divenivano sempre più grandi. Purtroppo, la donna si era dimenticata di non essere il Fato e di esserne solo manipolatrice. A un certo punto smise persino di ripagarlo per ciò che faceva, si attribuì i suoi successi e persino sostenne di essere il Fato incarnato.</p>\n<p>Tutto questo continuò per molti anni, mentre il Fato osservava in attesa del momento perfetto per vendicarsi. Un gruppo di nemici della Strega si riunì nel tentativo di distruggerla assieme al marito. La donna rise dicendo che li avrebbe distrutti tutti in un colpo solo, ma quando tentò di tirare i fili dei loro destini, il Fato non ubbidì e fece apparire un’orribile vecchia con dita lunghe.</p>\n<p>Solo la Strega poteva vederla, perché era un prodotto del Fato. La vecchia afferrò la donna per le spalle e la portò via con sé. Quando il marito la cercò per respingere gli invasori, la moglie era svanita e nessun’altra Strega era disposta ad aiutarlo, temendo di essere vittima della medesima maledizione.</p>\n<p>Gli invasori presero il castello e distrussero il Principe con tutta la sua famiglia. Oggi nessuno osa pronunciarne il nome per timore dell’ira della Falsoseta. Le Streghe della Sorte si mettono in guardia l’un l’altra per evitare di divenire arroganti ed essere rapite dal Fato.</p>\n<h4>Oggi</h4>\n<p>È possibile che la Falsoseta sia una creazione del Fato, ma non è una punizione per l’arroganza o il rifiuto di tributare il dovuto rispetto. Il Fato ha altri modi per occuparsi di chi rifiuta le Staffilate. Le vere origini della creatura sono sconosciute. Alcuni credono che sia sempre esistita, ma che solo le Streghe possano vederla e dunque la associno al Fato.</p>\n<p>La Falsoseta vive intrappolata tra questo mondo e un altro. Ha l’aspetto di una donna vestita di nero, con un velo che le copre il volto. Le Streghe sostengono che sotto quel velo vi sia solo un abisso nero. Ha dita lunghe e affusolate con cui crea falsi fili argentei, identici a quelli del Fato, tesi tra Terra e un altro mondo.</p>\n<p>Questa potrebbe sembrare solo un’incredibile coincidenza, ma non è così. La Falsoseta si è evoluta apposta per intrappolare le proprie prede: le Streghe del Fato. Persino il suo aspetto è pensato per mimetizzarsi tra loro.</p>\n<p>Quando una Strega tira uno dei falsi fili, la Falsoseta lo percepisce e la raggiunge. Quindi, inizia a nutrirsi del potere e della fortuna della vittima. Così facendo ondate di Fato si diffondono a tutti coloro che sono vicini alla Strega.</p>\n<p>La Falsoseta non si nutre solo di Streghe, ma di chiunque tiri, anche involontariamente, uno dei suoi fili. Le persone comuni non sono molto nutrienti, ma ogni Stregone è una preda ambita quanto una praticante della Sorte.</p>\n<p>Al contrario della leggenda, la creatura non è davvero invisibile e non rapisce le persone. Qualsiasi Stregone può vederla grazie alla propria sensibilità per il sovrannaturale. A volte la Falsoseta si ritira nell’altro mondo, dando l’impressione di essere svanita. Di solito, prima di attaccare si pone in piena vista fingendo di essere una comune Strega.</p>\n<p>La Falsoseta è un Mostro con Forza 4 e le Qualità Chitinosa e Teletrasportante.</p>",
+    "traits": {
+      "strength": {
+        "value": 4
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!e0b309e0c59860fc",
+  "items": [
+    {
+      "_id": "a368b844602d160b",
+      "name": "Chitinoso",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo annulla tutte le Ferite di un singolo attacco.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "chitinous"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!e0b309e0c59860fc.a368b844602d160b"
+    },
+    {
+      "_id": "eaf109457da2e67f",
+      "name": "Teletrasportante",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo entra o esce da una Scena anche quando sarebbe impossibile.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "teleporting"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!e0b309e0c59860fc.eaf109457da2e67f"
+    }
+  ]
+}

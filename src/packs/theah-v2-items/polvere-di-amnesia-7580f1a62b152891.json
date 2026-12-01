@@ -1,0 +1,16 @@
+{
+  "_id": "7580f1a62b152891",
+  "name": "Polvere di Amnesia",
+  "type": "sorcery",
+  "folder": "2e18e22ef8752e5a",
+  "system": {
+    "description": "<p>Cuocere a secco corno di demone, funghi e polvere d’osso, ridurre in polvere e aggiungere a un tè. Questo Unguento cancella dalla mente di chi lo consuma il ricordo dell’ultimo giorno. È molto difficile da realizzare perché i corni di demone non crescono sugli alberi. Serve una grande quantità di tè perché il processo funzioni.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "major"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!7580f1a62b152891"
+}

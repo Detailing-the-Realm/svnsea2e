@@ -1,0 +1,14 @@
+{
+  "_id": "cc542da3ea4f4dbc",
+  "name": "Legittimo Ordine del Fiore di Ciliegio",
+  "type": "duelstyle",
+  "folder": "11c63fe442b1110f",
+  "system": {
+    "description": "<p>Uno di questi gruppi è il Legittimo Ordine del Fiore di Ciliegio, che venne fondato nella piccola comunità agricola di Kwiat Wiśni lungo il Fiume Zūpan. Tre abitanti – Tomasz Petrikonis, Jan Kamionka e Luigi Paglianite – giurarono di proteggere la comunità e battezzarono l’Ordine in onore della locale Festa dei Fiori di Ciliegio.</p>\n<p>Paglianite, pur essendo di ascendenze Vodacce, era nato e cresciuto a Sarmatia. La sua famiglia allevava una razza di cagnolini da compagnia detti Pom-pon, molto popolari tra le élite della Confederazione e di Montaigne. Kamionka era un carismatico oste, piccolo di statura ma immensamente coraggioso e con una lingua velenosa, capace di innervosire anche l’uomo più stoico. Petrikonis era un orgoglioso Curioniano con un talento per il comando e un temperamento calmo, anche se a volte Jan riusciva a provocarlo.</p>\n<p>vantaggio sul campo, sfruttando qualsiasi posizione sopraelevata – non solo l’essere in sella – per portare un colpo potente detto Picchiata dell’Aquila. I praticanti dello Szybowanie si muovono costantemente sul campo per trovare le posizioni più vantaggiose.</p>",
+    "bonus": "<p><strong>Picchiata dell’Aquila</strong></p>\n<p>Quando il personaggio si trova in posizione sopraelevata (in sella, ma non solo) può eseguire una Manovra speciale detta Picchiata dell’Aquila. Il Duellante si avventa sul proprio avversario menando un colpo molto potente che infligge un numero di Ferite pari al suo Grado di Mischia + Cavalcare. Per eseguire questa Manovra è necessario spendere 1 Punto Eroe e può essere eseguita solo una volta per Round.</p>\n<p>La ricchezza di Luigi, derivata dai canili, permise la costruzione di una sala per l’Ordine, dove i membri potevano allenarsi e studiare. Il Legittimo Ordine del Fiore di Ciliegio si preoccupa della difesa di Kwiat Wiśni, sia localmente che nel <em>Sejm</em>. Tutti i membri sono abili Duellanti. Tomasz e Luigi praticano lo stile Sabat, mentre Jan ha appreso il Valroux quando, da giovane, studiava i vini a Montaigne.</p>",
+    "infosource": "Nazioni di Théah vol. 2"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!cc542da3ea4f4dbc"
+}

@@ -1,0 +1,16 @@
+{
+  "_id": "4adbd75035da6458",
+  "name": "Estrazione Rapida",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>Quando compie un Rischio di Mira, l’Eroe può spendere un Punto Eroe per far sì che ogni coppia di risultati identici gli frutti un Incremento aggiuntivo. Questi dadi possono essere usati anche per creare Incrementi come di norma.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 3
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!4adbd75035da6458"
+}

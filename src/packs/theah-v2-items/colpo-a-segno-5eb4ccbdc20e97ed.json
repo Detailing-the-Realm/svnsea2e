@@ -1,0 +1,16 @@
+{
+  "_id": "5eb4ccbdc20e97ed",
+  "name": "Colpo a Segno",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>Quando l’Eroe spende Incrementi per infliggere Ferite o eseguire una Manovra durante un Rischio di Rissa, può spendere Punti Eroe per causare danni aggiuntivi. Ogni Punto Eroe speso provoca 2 Ferite aggiuntive.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 3
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!5eb4ccbdc20e97ed"
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "9e2f8a3a411a47cc",
+  "name": "Camminare nel Vento",
+  "type": "sorcery",
+  "folder": "2e18e22ef8752e5a",
+  "system": {
+    "description": "<p>L’Eroe e tutto ciò che è direttamente a contatto con la sua pelle diviene aria (per questo potrebbe dover chiedere a qualcuno di sorvegliare il suo equipaggiamento). Mentre cammina nel vento l’Eroe è invisibile e intangibile, ma può essere udito se parla o causa rumori e alcuni potrebbero avvertire una lieve brezza quando passa loro accanto. Può muoversi come una corrente d’aria, non può attraversare liquidi e solidi, ma è in grado di fluire attraverso crepe e piccoli fori.</p>\n<p>Camminare nel vento è pericoloso. L’Eroe deve stare attento a non disperdersi, restare intrappolato nei polmoni altrui o in piccoli contenitori ermetici. Se dovesse accadere non potrà tornare alla propria forma corporea. Inoltre, se rimane in forma d’aria per oltre 15 minuti, inizierà a perdere coesione. È possibile mantenere questa forma per una Scena. All’inizio di ogni Scena successiva l’Eroe subirà 2 Ferite automatiche, che non potranno essere guarite finché non sarà tornato corporeo. Se subisce una Ferita Drammatica in questa forma ridiventerà immediatamente corporeo, a meno di non essere intrappolato. In quest’ultimo caso continuerà a subire Ferite finché non riuscirà a uscire. Ridiventerà corporeo appena sarà nuovamente libero.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "sorctype": "tura",
+    "sorccat": "gift"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!9e2f8a3a411a47cc"
+}

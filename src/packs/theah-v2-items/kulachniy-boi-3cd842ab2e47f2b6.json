@@ -1,0 +1,14 @@
+{
+  "_id": "3cd842ab2e47f2b6",
+  "name": "Kulachniy Boi",
+  "type": "duelstyle",
+  "folder": "410bab539ad93419",
+  "system": {
+    "description": "<p>Il <em>Kulachniy Boi</em> (letteralmente: “lotta coi pugni”) è la tecnica a mani nude più diffusa di Ussura. I praticanti si allenano a quest’arte per motivi pratici e cerimoniali. Durante le festività Ussurane, è costume che ci si batta in modo sportivo, senza alcuna intenzione di causare danni permanenti. Si tratta, in fondo, di una festa.</p>\n<p>Il discorso cambia quando le abilità di un duellante possono significare la differenza tra la vita e la morte. In questi casi speciali guanti e vambraci in acciaio, detti <em>rukavitsa</em>, permettono ai duellanti di causare danni molto superiori al normale, pur sembrando ancora disarmati.</p>",
+    "bonus": "<p><strong>Ferro e Velluto</strong></p>\n<p>Quando indossa dei <em>rukavitsa</em> sotto le maniche, il personaggio può usare il proprio Grado di Rissa, invece di quello di Mischia, ai fini delle Manovre. Inoltre ottiene 1 Incremento gratuito per nascondere i propri <em>rukavitsa</em> mentre li indossa.</p>",
+    "infosource": "Nazioni di Théah vol. 2"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!3cd842ab2e47f2b6"
+}

@@ -1,0 +1,59 @@
+{
+  "_id": "2e2bd3a43baad40e",
+  "name": "Mstitel il Persecutore Notturno",
+  "type": "monster",
+  "folder": "626c5b7f832d33c6",
+  "system": {
+    "nation": "ussura",
+    "concept": "<p>Nel blu del crepuscolo si ode lo scricchiolio della neve fresca sotto gli zoccoli di un cavallo, poi il tintinnio degli anelli dei finimenti nel sussurro della brezza e, infine, appare una sagoma silenziosa. È in grado di sentire il denaro che passa di mano per pagare carne e vino alla luce delle torce e può fiutare un boiardo a miglia di distanza. Ben presto lo distruggerà.</p>\n<p>Quella di Mstitel il Persecutore Notturno è una favola che gli adulti raccontano in pieno inverno, mentre sono al sicuro all’interno di comode fortezze, protetti da muri di picchieri. Si parla della sua inumana abilità di individuare i boiardi, della sua natura ingannevole e degli artigli d’acciaio che fanno a pezzi le vittime ignare.</p>\n<p>I mugicchi non hanno nulla da temere da questo incubo, che odia solo i nobili. Nessuno ne conosce il motivo, ma i boiardi della Gallenia sanno di non dover mai viaggiare da soli di notte o, se costretti, che è meglio nascondere le proprie ricchezze e vestirsi di semplice lana per confondere questo grande vendicatore. Persino mentre viaggiano in gruppo, i boiardi non sono al sicuro dal Persecutore, che sembra capace di affrontare molti avversari insieme.</p>\n<p>Mstitel sbuca dalle tenebre per assalire ogni nobile che trovi lungo le strade o nelle campagne. Prima compie un atto maligno e inquietante, come sparpagliare i ceppi del fuoco del bivacco, rovesciare un carro o disturbare un gruppo di pipistrelli affinché sciamino verso il viaggiatore. È capace di seguire un boiardo per ore, terrorizzandolo fino ai limiti della follia.</p>\n<p>Quando l’aristocratico è abbastanza spaventato e fugge a gambe levate o brandisce una lanterna in un ultimo disperato atto di coraggio, Mstitel colpisce. Aggredisce le vittime in fuga con spade abbandonate, cerca di seppellirle scagliando macigni dalle rupi o spaventa le loro cavalcature fino a farle precipitare da dirupi, trascinando con sé cavalieri e carri. I pochi sopravvissuti sostengono di avere visto, prima che la vicenda avesse inizio, due furiosi occhi rossi che li fissavano dalle tenebre.</p>\n<h4>La Verità</h4>\n<p>Un tempo, in Gallenia, c’era una vasta proprietà sulla cima di una montagna, dimora del casato di Lady Kveta Masalsk v’Riasanova, che vi abitava insieme con figli e nipoti, undicesima generazione della famiglia a occupare quelle sale.</p>\n<p>Il <em>domovoi</em> della magione era divenuto ferocemente leale al casato nel corso degli anni. Quando un boiardo rivale divenne un Malvagio e condusse i propri soldati a sterminare i Riasanova, il <em>domovoi</em> si ritrovò solo, in una casa che era ormai una tomba.</p>\n<p>L’enormità del suo dolore per la perdita simultanea della famiglia e del suo scopo di vita, lo portarono a toccare poteri che nessuno spirito dovrebbe mai possedere. Divenne qualcosa di <em>diverso</em>, più grande e oscuro. I suoi istinti di guardiano vennero deformati in un bisogno di “proteggere” la terra dai boiardi che ne abusano. Divenne Mstitel il Persecutore Notturno.</p>\n<p>Quando incontra un viaggiatore, lo spirito lo osserva per determinare se sia nobile o plebeo. Ne ascolta la parlata, valuta quanto sia ricco dagli oggetti che porta con sé e, ogni tanto, pone domande e indovinelli che sembrano portati dal vento all’orecchio della vittima. Se Mstitel vede qualcosa che lo fa infuriare diventa terribile e inizia a giocare con la sua vittima prima di ucciderla, in una orribile parodia del suo vecchio carattere gioioso.</p>\n<p>Se un Eroe dovesse scoprire la storia del Persecutore, potrebbe riuscire a placarlo vendicando Lady Kveta o officiando i giusti riti funebri. Forse potrebbe essere possibile ritrovare un ultimo discendente di Lady Kveta e convincere Mstitel a mettersi al suo servizio. Mstitel è un Mostro con Forza 7 e le Qualità Evanescente, Notturno e Terrificante.</p>",
+    "traits": {
+      "strength": {
+        "value": 7
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!2e2bd3a43baad40e",
+  "items": [
+    {
+      "_id": "b0343bbf188ea836",
+      "name": "Evanescente",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Seguirne le tracce costa 2 Incrementi invece di 1.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "ethereal"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!2e2bd3a43baad40e.b0343bbf188ea836"
+    },
+    {
+      "_id": "c3ed8bb61f8a304d",
+      "name": "Notturno",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Di notte o al buio completo il Malvagio tira 5 Dadi Bonus in ogni Rischio; la Squadra infligge Ferite doppie.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "nocturnal"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!2e2bd3a43baad40e.c3ed8bb61f8a304d"
+    },
+    {
+      "_id": "945c8369d04377c5",
+      "name": "Terrificante",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Ha Paura 1, più 1 ogni 5 punti di Forza; con 1 Punto Pericolo la Paura raddoppia per un Round. Ogni Rischio contro di lui perde 1 dado per Grado di Paura.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "terrifying"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!2e2bd3a43baad40e.945c8369d04377c5"
+    }
+  ]
+}

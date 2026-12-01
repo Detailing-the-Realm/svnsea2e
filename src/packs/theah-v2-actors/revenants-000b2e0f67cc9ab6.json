@@ -1,0 +1,46 @@
+{
+  "_id": "000b2e0f67cc9ab6",
+  "name": "Revenants",
+  "type": "monster",
+  "folder": "3ebf7f09e2396abc",
+  "system": {
+    "nation": "eisen",
+    "concept": "<p>È raro che uno zombi riesca a uccidere una persona a meno che questa non sia completamente sola o molto sfortunata. I revenant, invece, colpiscono con incredibile rapidità e precisione. Si tratta sempre di non-morti (non respirano, il sangue non scorre e sono generati dall’Hexenwerk), ma incredibilmente più veloci, forti e meglio costruiti degli zombi. Molti revenant hanno ancora la pelle e una struttura muscolare, ma ciò che li contraddistingue sono le orbite oculari infossate e la pelle che penzola dalle punte delle dita. Inoltre, mangiano con tale voracità da essersi strappati la pelle dai palmi delle mani, ridotti ossa e tendini, che tuttavia restano pericolosamente forti. Non è chiaro come nasca un revenant: molti ritengono siano solo zombi alimentati con troppa energia; altri credono siano stati realizzati da un <em>hexe</em> intenzionato a rendere gli zombi più efficienti. Pur essendo privi di processi mentali umani, i revenant sembrano capaci di eseguire ordini e concentrarsi su specifici bersagli. Non sono assassini casuali, come gli zombie, ma sono avversari pericolosi e focalizzati.</p>\n<p>Un tipico revenant ha Forza 5 e le Qualità Inarrestabile e Rapido.</p>",
+    "traits": {
+      "strength": {
+        "value": 5
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!000b2e0f67cc9ab6",
+  "items": [
+    {
+      "_id": "f7ede83e1acd52c7",
+      "name": "Inarrestabile",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Nascondersi o fuggire da lui costa 2 Incrementi invece di 1; con 1 Punto Pericolo compare all'improvviso nella Scena, se fisicamente possibile.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "relentless"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!000b2e0f67cc9ab6.f7ede83e1acd52c7"
+    },
+    {
+      "_id": "8f21e7d2e8827269",
+      "name": "Rapido",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo agisce subito, ignorando l'ordine di iniziativa.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "swift"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!000b2e0f67cc9ab6.8f21e7d2e8827269"
+    }
+  ]
+}

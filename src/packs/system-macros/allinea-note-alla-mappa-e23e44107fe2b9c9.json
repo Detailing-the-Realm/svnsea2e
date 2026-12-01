@@ -1,0 +1,15 @@
+{
+  "_id": "e23e44107fe2b9c9",
+  "name": "Allinea note alla mappa",
+  "type": "script",
+  "img": "systems/svnsea2e/icons/macro-globe.svg",
+  "scope": "global",
+  "command": "// Allinea le note della scena attiva aggiungendo l'offset del padding (sceneX/sceneY).\n// Serve solo per le scene importate fino alla 5.8.1: quelle nuove non hanno padding (offset 0).\nconst scene = canvas.scene;\nif (!scene) return ui.notifications.warn(\"Nessuna scena attiva.\");\nif (scene.getFlag(\"world\", \"notesPaddingFixed\")) return ui.notifications.warn(\"Note già allineate su questa scena: non le sposto due volte.\");\nconst { sceneX, sceneY } = canvas.dimensions;\nconst updates = scene.notes.map(n => ({ _id: n.id, x: n.x + sceneX, y: n.y + sceneY }));\n// Il flag prima delle note: se lo spostamento fallisce si rimette a mano, ma non si sposta mai due volte.\nawait scene.setFlag(\"world\", \"notesPaddingFixed\", true);\nawait scene.updateEmbeddedDocuments(\"Note\", updates);\nui.notifications.info(`Spostate ${updates.length} note di +${sceneX}, +${sceneY}.`);",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_key": "!macros!e23e44107fe2b9c9"
+}

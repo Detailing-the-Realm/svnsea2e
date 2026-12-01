@@ -1,0 +1,59 @@
+{
+  "_id": "aa9c215921f54ce2",
+  "name": "Il Biscione",
+  "type": "monster",
+  "folder": "160c4d68e3cc27bc",
+  "system": {
+    "nation": "vodacce",
+    "concept": "<p>A Vodacce il sangue è più denso dell’acqua e tra le sette famiglie rispettate e temute ancora oggi, una è oggetto di molti pettegolezzi e speculazioni. Secondo la leggenda, i Vestini controllano un mostro immortale che possono scatenare contro i loro nemici. Questa bestia appare al centro del loro blasone: il Biscione.</p>\n<p>L’essere rappresentato sulla bandiera dei Vestini è un serpente orribilmente lungo e sproporzionato, con una coda che sembra chilometrica. Ha scaglie azzurre, dure come l’acciaio, e una membrana simile a una pinna lungo la spina dorsale. L’elemento più spaventoso, però, è il capo, tinto di rosso per rappresentare il sangue di un bambino divorato dal mostro, che lo fa a pezzi con le lunghe zanne.</p>\n<p>Sebbene questa rappresentazione sia già memorabile, molti sostengono che non renda giustizia al vero Biscione. Costoro affermano – mai in pubblico – che la ricchezza dei Vestini provenga dall’immenso tesoro della bestia, frutto delle razzie della creatura. Le altre famiglie sono attente a non pestare i piedi ai Vestini per timore del mostro.</p>\n<p>Si dice che il serpente sia assetato di sangue umano, in particolare di bambini, e c’è chi sostiene che i Vestini siano meno influenti delle altre famiglie perché devono sacrificare i propri figli per saziare la bestia.</p>\n<p>I genitori raccontano del Biscione ai bambini per costringerli a ubbidire, minacciando di dire ai Vestini quanto siano stati cattivi e che saranno dati in pasto al mostro.</p>\n<h4>Oggi</h4>\n<p>Come spesso accade, la verità sul Biscione è molto peggiore di tutti i racconti. Si crede che l’associazione del mostro ai Vestini sia recente ma, in realtà, la famiglia ne ha beneficiato sin dalle proprie origini. Questa alleanza, però, ha un prezzo, pagato in sangue.</p>\n<p>Il Biscione si nutre davvero di sangue umano e vive in un lago molto profondo le cui acque lo preservano. Il risultato è che, a tutti gli effetti, è immortale e costringe i Vestini a nutrirlo o subire la sua ira. La famiglia non ha alcun potere sul mostro e si limita a dargli in pasto i propri nemici.</p>\n<p>Per lui età e parentele delle vittime sono irrilevanti, basta che siano fatti di carne e sangue. I Vestini hanno spesso avuto problemi a saziare la sua voracità solo con i propri nemici.</p>\n<p>Un’anima coraggiosa (o disperata) che voglia sconfiggere il Biscione dovrà prima di tutto attirarlo fuori dall’acqua. Solo in questo modo un Eroe avrà una minuscola possibilità. Sulla terraferma è “solo” un serpente gigante con la pelle impenetrabile</p>\n<p>e capace di divorare un cavallo in un boccone.</p>\n<p>Chi, invece, desidera beneficiare delle proprietà curative delle acque del lago dovrà sottomettersi alla medesima dieta del Biscione. Perciò, un individuo che, in passato, abbia mangiato carne umana ne otterrà i benefici, per tutti gli altri queste acque sono un veleno capace di uccidere all’istante.</p>\n<p>Il Biscione è un Mostro con Forza 10 e le Qualità Acquatico, Chitinoso e Possente. Grazie alle proprietà del lago, quando è in acqua ottiene anche la Qualità Rigenerante.</p>",
+    "traits": {
+      "strength": {
+        "value": 10
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!aa9c215921f54ce2",
+  "items": [
+    {
+      "_id": "66fa68df762717c4",
+      "name": "Acquatico",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>In acqua il Mostro Malvagio tira 5 Dadi Bonus in ogni Rischio; una Squadra infligge Ferite doppie.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "aquatic"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!aa9c215921f54ce2.66fa68df762717c4"
+    },
+    {
+      "_id": "63e1df92c6b59afd",
+      "name": "Chitinoso",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo annulla tutte le Ferite di un singolo attacco.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "chitinous"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!aa9c215921f54ce2.63e1df92c6b59afd"
+    },
+    {
+      "_id": "44c4d686431181a1",
+      "name": "Possente",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo raddoppia le Ferite di un colpo andato a segno.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "mighty"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!aa9c215921f54ce2.44c4d686431181a1"
+    }
+  ]
+}

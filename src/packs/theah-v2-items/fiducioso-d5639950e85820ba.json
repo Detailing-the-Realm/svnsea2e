@@ -1,0 +1,16 @@
+{
+  "_id": "d5639950e85820ba",
+  "name": "Fiducioso",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>L’Eroe può attivare questo Vantaggio dopo che il GM ha acquistato i suoi dadi non utilizzati durante un Rischio di Empatia. Ottiene 2 Punti Eroe, invece del normale 1, per ogni dado acquistato. Questo vantaggio può essere attivato solo una volta per Episodio.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 3
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!d5639950e85820ba"
+}

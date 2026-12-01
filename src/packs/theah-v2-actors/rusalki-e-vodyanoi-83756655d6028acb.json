@@ -1,0 +1,33 @@
+{
+  "_id": "83756655d6028acb",
+  "name": "Rusalki e Vodyanoi",
+  "type": "monster",
+  "folder": "626c5b7f832d33c6",
+  "system": {
+    "nation": "ussura",
+    "concept": "<p>Tutti i pescatori e i barcaioli di Ussura sanno che è pericoloso levare gli ormeggi senza qualche protezione dalle belle <em>rusalki</em> e dagli orridi <em>vodyanoi</em>. La sola presenza sul fiume di un umano che non li abbia rabboniti con offerte o promesse li fa infuriare, spingendoli ad affogare persone e rompere oggetti.</p>\n<p>Le <em>rusalki</em> erano, un tempo, donne comuni morte annegate, i cui spiriti infestano le acque, che sono le loro tombe, in cerca di chi ancora osa vivere. I <em>vodyanoi</em>, invece, sono figli nati dall’unione di umani e Leshiye delle profondità; odiano gli umani per la capacità di spostarsi lontano dall’acqua. Secondo molti questi due gruppi possono essere considerati una sola minaccia. C’è chi sostiene che <em>rusalki</em> e <em>vodyanoi</em> rendano schiavi gli umani per creare eserciti di soldati anfibi che, un giorno, emergeranno da laghi e paludi per sommergere l’intera Ussura, permettendo ai loro malefici padroni di regnare su un grande impero subacqueo. I bogatyri e altri soldati uccidono e cacciano queste creature quando possibile, specie ora che gli <em>Ushkuinik</em> sfruttano il proprio rapporto privilegiato con questi esseri per ricattare chiunque osi avventurarsi lungo i fiumi.</p>\n<p>Alcune famiglie, che dipendono da fiumi e laghi per sopravvivere, stringono accordi con questi spiriti. Per esempio, una potrebbe cedere il primogenito di ogni generazione alla <em>rusałka</em> del luogo o permettere a un <em>vodyanoi</em> di trascorrere ogni tredicesimo mese sotto il proprio tetto, come se fosse parte della famiglia.</p>\n<h4>La Verità</h4>\n<p><em>Rusalki</em> e <em>vodyanoi</em> lavorano insieme quando necessario, ma questa cooperazione, frutto di un mutuo accordo dovuto al vivere nello stesso ambiente, è segnata dalla competizione e dai colpi alle spalle. Gli <em>Ushkuinik</em> e gli altri Ussurani l’hanno compreso e sfruttano la cosa a proprio vantaggio, manipolando l’odio reciproco degli spiriti per spingerli a combattersi o allearsi a seconda dei casi.</p>\n<p>Queste creature non hanno grandi piani espansionistici, anche se, a volte, un <em>vodyanoi</em> con manie di grandezza potrebbe tentare di dominare un lago o un’impresa di pesca. Le <em>rusalki</em>, di solito, non hanno l’immaginazione o l’interesse a impicciarsi delle questioni di chi vive oltre le sponde.</p>\n<p>I <em>vodyanoi</em> hanno feudi subacquei, un riflesso distorto della società di superficie. Quando “affogano” qualcuno non lo uccidono, ma lo maledicono a respirare solo acqua e lo costringono a servirli. È raro udire attorno ai fuochi racconti di incredibili salvataggi, perché agli occhi di tutti sembra che la vittima sia annegata. Anche se fosse possibile, come farebbe poi a respirare aria di nuovo? Solo Eroi che riescano a trattare con i <em>vodyanoi</em> la restituzione dei propri cari, oppure ottengano il favore di un potente <em>Leshy</em> delle acque, potrebbero spezzare questa maledizione.</p>\n<p>Le <em>rusalki</em>, da parte loro, hanno scarso interesse nell’ottenere servitori o ricchezze e, al contrario di quanto si crede, non sono non-morte e non sono mai state umane. Sono spiriti delle acque e ciascuna sorveglia una zona particolare che considera sua proprietà. Se seduce, attacca o annega qualcuno è perché questi ha sconfinato nel suo dominio e deve essere punito. Quando una di esse convince un <em>vodyanoi</em> a maledire qualcuno a respirare acqua, significa che lo considera carino e lo vuole solo per sé, come schiavo. Le <em>rusalki</em> sono possessive e gelose, con scarso interesse per i desideri altrui, e questo le rende egocentriche, combattive, ma facili da corrompere. Un Eroe deve prestare attenzione e distinguere una vera <em>rusalka</em> da un fantasma che si finga tale, perché le tattiche per ingannare queste due creature sono assai differenti. <em>Rusalki</em> e <em>vodyanoi</em> sono Mostri con Forza 6 e la Qualità Acquatico.</p>",
+    "traits": {
+      "strength": {
+        "value": 6
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!83756655d6028acb",
+  "items": [
+    {
+      "_id": "ccc3550c00443ec8",
+      "name": "Acquatico",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>In acqua il Mostro Malvagio tira 5 Dadi Bonus in ogni Rischio; una Squadra infligge Ferite doppie.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "aquatic"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!83756655d6028acb.ccc3550c00443ec8"
+    }
+  ]
+}

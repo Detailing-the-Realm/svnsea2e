@@ -1,0 +1,15 @@
+{
+  "_id": "8c9ae4c535378aff",
+  "name": "Fulmine",
+  "type": "sorcery",
+  "folder": "2e18e22ef8752e5a",
+  "system": {
+    "description": "<p>L’Eroe può invocare un fulmine contro i propri nemici. È possibile farlo a prescindere dal clima, ma è necessario farlo avendo un accesso al cielo. Se ci si trova in una stanza con tutte le finestre sbarrate è impossibile. Il fulmine infligge un numero di Ferite pari al Grado d’Istruzione dell’Eroe, che non possono essere evitate o prevenute in alcun modo.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "sorctype": "tura",
+    "sorccat": "gift"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!8c9ae4c535378aff"
+}

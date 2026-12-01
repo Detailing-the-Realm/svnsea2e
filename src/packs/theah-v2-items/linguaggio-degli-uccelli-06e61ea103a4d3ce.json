@@ -1,0 +1,15 @@
+{
+  "_id": "06e61ea103a4d3ce",
+  "name": "Linguaggio degli Uccelli",
+  "type": "sorcery",
+  "folder": "2e18e22ef8752e5a",
+  "system": {
+    "description": "<p>L’Eroe può parlare con qualsiasi volatile per una Scena. Potrà chiedere loro cosa hanno visto o udito prima del suo arrivo o durante i loro viaggi, oppure chiedere loro aiuto nel nome di Tură. Persino uccelli che non sono mai stati a Ussura tenteranno di soddisfare queste richieste. Di fronte a un Rischio, gli uccelli tireranno 5 Dadi, ma sarà l’Eroe a decidere come spenderanno gli Incrementi. In caso di richieste particolarmente adatte a un certo volatile, questi otterrà 2 Dadi Bonus.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "sorctype": "tura",
+    "sorccat": "gift"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!06e61ea103a4d3ce"
+}

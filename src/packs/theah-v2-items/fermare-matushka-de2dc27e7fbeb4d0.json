@@ -1,0 +1,15 @@
+{
+  "_id": "de2dc27e7fbeb4d0",
+  "name": "Fermare Matushka",
+  "type": "sorcery",
+  "folder": "2e18e22ef8752e5a",
+  "system": {
+    "description": "<p>Nella versione da un Atto, Tură incaricherà l’Eroe di un compito specifico che è parte di un piano più vasto che, però, terrà segreto. Questo potrebbe essere consegnare una lettera, restare di guardia fuori da una casa per ore, aprire una certa finestra o cantare a squarciagola una determinata canzone in una particolare taverna. A 2 Atti, saranno necessarie due azioni minori, apparentemente non collegate tra loro. A 3 Atti, Tură chiederà all’Eroe di investigare su qualcosa. A 4 Atti, sarà necessario spiare un <em>Poluchatel</em>, lo Zar, la Zarina o Matushka in persona.</p>\n<p>Ecco due esempi di possibili compiti, uno da 1 Atto, l’altro da 4.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "sorctype": "tura",
+    "sorccat": "task"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!de2dc27e7fbeb4d0"
+}

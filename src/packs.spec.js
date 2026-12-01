@@ -51,10 +51,12 @@ const MODELS = {
     sorte: require('./card/card-sorte-model').SorteCardModel,
   },
 };
-const COLLECTION = { Item: 'items', Actor: 'actors', Cards: 'cards', JournalEntry: 'journal', Scene: 'scenes' };
+const COLLECTION = { Item: 'items', Actor: 'actors', Cards: 'cards', JournalEntry: 'journal', Scene: 'scenes', Macro: 'macros' };
 const TOP_LEVEL = new Set([
   '_id', '_key', 'name', 'type', 'img', 'system', 'effects', 'flags', 'folder', 'sort', 'ownership', '_stats',
   'items', 'prototypeToken', 'cards', 'description', 'pages',
+  // Macro
+  'scope', 'command',
   // Scene
   'navigation', 'navName', 'width', 'height', 'padding', 'initial', 'grid', 'tokenVision', 'levels', 'initialLevel',
   'environment', 'notes', 'drawings',
@@ -166,6 +168,10 @@ describe('compendium documents', () => {
           errors.push(`page "${page.name}" is not an HTML text page`);
       }
       if (!doc.pages?.length) errors.push('no pages');
+    } else if (pack.type === 'Macro') {
+      // Core document: no system data model; "script" runs its command, "chat" posts a message
+      if (!['script', 'chat'].includes(doc.type)) errors.push(`macro type "${doc.type}" is not script or chat`);
+      if (!doc.command?.trim()) errors.push('macro has no command');
     } else if (pack.type === 'Scene') {
       // 7th Sea does not count squares: every scene is gridless, with its v14 Level and keyed embedded docs
       if (doc.grid?.type !== 0) errors.push('scene is not gridless');

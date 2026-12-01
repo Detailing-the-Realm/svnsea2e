@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "7th Sea Game System for the FoundryVTT platform.",
   "scripts": {
-    "build": "vite build && node tools/packs.mjs build",
+    "build": "vite build && node tools/packs.mjs build && node tools/import-theah.mjs --build-private",
     "build:packs": "node tools/packs.mjs build",
     "extract:packs": "node tools/packs.mjs extract",
     "serve": "vite serve",

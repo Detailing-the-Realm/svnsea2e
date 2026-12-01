@@ -1,0 +1,26 @@
+{
+  "_id": "d5a415ccdf0a5201",
+  "name": "Pistola Nascosta",
+  "type": "background",
+  "folder": "f7a4166e8a2bfd25",
+  "system": {
+    "description": "<p>Quando vedono la canna della sua pistola è già troppo tardi. Speriamo non si arrivi a tanto.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "nation": "vodacce",
+    "quirk": "<p>Ottiene un Punto Eroe quando risolve una situazione con la minaccia della violenza, ma senza sfoderare la propria arma.</p>",
+    "skills": [
+      "tempt",
+      "athletics",
+      "empathy",
+      "intimidate",
+      "aim"
+    ],
+    "advantages": [
+      "Estrazione Rapida",
+      "Sguardo di Ghiaccio"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!d5a415ccdf0a5201"
+}
