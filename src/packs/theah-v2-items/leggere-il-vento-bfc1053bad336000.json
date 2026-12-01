@@ -1,0 +1,15 @@
+{
+  "_id": "bfc1053bad336000",
+  "name": "Leggere il Vento",
+  "type": "sorcery",
+  "folder": "2e18e22ef8752e5a",
+  "system": {
+    "description": "<p>La brezza porta all’Eroe rapide impressioni di qualsiasi luogo toccato anche solo da una folata di vento. Può essere un buon modo per controllare se qualcuno stia seguendo l’Eroe, se c’è un’imboscata o qualcosa di interessante nei pressi. Concentrandosi, l’Eroe può visualizzare uno o due eventi vicini o lontani. Questo è un Rischio di Notare e, per ogni Incremento speso, l’Eroe può porre una domanda su quanto sta accadendo nelle scene. Questa può coinvolgere solo un singolo senso alla volta e deve riguardare qualcosa di visibile, udibile o annusabile.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "sorctype": "tura",
+    "sorccat": "gift"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!bfc1053bad336000"
+}

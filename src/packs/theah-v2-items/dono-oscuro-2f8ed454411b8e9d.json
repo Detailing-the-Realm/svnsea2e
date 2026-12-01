@@ -1,0 +1,16 @@
+{
+  "_id": "2f8ed454411b8e9d",
+  "name": "Dono Oscuro",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>Scegliere una Qualità Mostruosa. L’Eroe può spendere un Punto Eroe per attivarla e ottenere gli stessi benefici di un Malvagio per un Round. Ogni volta che attiva il Dono Oscuro, però, guadagna 1 Punto Corruzione, ma non deve tirare per la Corruzione dell’anima. Se questo Vantaggio porta un Eroe a Corruzione 10, questi diventerà un Mostro, ma non un Malvagio. Mentre il Dono Oscuro è attivo, i suoi poteri saranno chiari anche a uno sguardo distratto (occhi che brillano, ali da pipistrello che spuntano dalla schiena, pelle nera e oleosa). Chiunque veda l’Eroe saprà subito che è un Mostro.</p>\n<p>Questo Vantaggio può essere acquistato solo durante la creazione dell’Eroe o vivendo avventure in Eisen.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 5
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!2f8ed454411b8e9d"
+}

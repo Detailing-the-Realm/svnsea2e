@@ -21,3 +21,7 @@ src/card/*.png
 # Playwright run artifacts
 playwright-report/
 test-results/
+
+# Private compendiums built from the user's own books (sources, compiled packs, manifest): never versioned or
+# released. See tools/import-theah.mjs --private.
+packs-private/

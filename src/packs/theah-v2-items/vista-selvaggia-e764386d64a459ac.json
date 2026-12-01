@@ -1,0 +1,16 @@
+{
+  "_id": "e764386d64a459ac",
+  "name": "Vista Selvaggia",
+  "type": "sorcery",
+  "folder": "2e18e22ef8752e5a",
+  "system": {
+    "description": "<p>Annerire sul fuoco un ramo appuntito di legno nero e quindi ricoprirlo di bacche, fango e un pezzo del Mostro bersaglio (pelo, sangue, ecc.). Graffiando una persona con il ramo – e causandole una Ferita Drammatica – questa cadrà in trance e inizierà a vedere con gli occhi del Mostro. Ciò che potrà osservare potrebbe essere completamente fuori contesto o fornire preziose informazioni sul luogo dove si trovi la creatura e cosa stia facendo. La connessione è molto debole e facile da spezzare: se il Mostro si addormenta o subisce una Ferita, oppure se la subisce chi sta avendo la visione, il contatto si interromperà. La Vista Selvaggia dura una Scena. Mentre è sotto i suoi effetti, il personaggio può spendere 1 Punto Eroe per eseguire un Rischio di Notare e ottenere ulteriori informazioni sul Mostro.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "sorctype": "hex",
+    "sorccat": "unguents",
+    "sorcsubcat": "major"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!e764386d64a459ac"
+}

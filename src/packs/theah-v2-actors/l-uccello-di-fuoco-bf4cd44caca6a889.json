@@ -1,0 +1,33 @@
+{
+  "_id": "bf4cd44caca6a889",
+  "name": "L’Uccello di Fuoco",
+  "type": "monster",
+  "folder": "626c5b7f832d33c6",
+  "system": {
+    "nation": "ussura",
+    "concept": "<p>Pochi hanno realmente visto l’Uccello di Fuoco, ma molti sostengono di avere avuto tale onore. Allo stesso modo, pochi possiedono le sue penne magiche, ma vi sono molte imitazioni.</p>\n<p>I racconti sui miracoli di questa creatura variano da regione a regione. Alcuni dicono che possa guarire i malati e far risorgere i morti, altri che realizzi i desideri, ma a prezzo di anni di vita – che accumula nelle penne della coda, per poi distribuirle a chi ritiene degno – altri ancora raccontano favole secondo cui sia in grado di distinguere verità e menzogna e bruci chi usi la propria lingua d’argento per derubare. Tutti i racconti, però, concordano su un punto: è un uccello di incredibile bellezza, con un piumaggio sgargiante dai colori del fuoco, le cui piume danno luce, calore e buona sorte a chi le possiede.</p>\n<p>Ci sono abbastanza persone che hanno incontrato l’Uccello di Fuoco o ritrovato una della sue piume splendenti da spingere dozzine di Eroi, banditi e disperati a cercarlo in lungo e in largo. I boiardi che sentono di dover dimostrare qualcosa inviano campioni per catturarlo. Ladri, mercanti e poveri cercano le piume per rivenderle a prezzi esorbitanti a re e stregoni di tutta Théah. I bambini lo cercano perché curi i genitori da mali inguaribili, mentre amanti con il cuore spezzato sperano che possa riportare in vita i loro cari. Alcuni tentano persino di adorarlo.</p>\n<p>L’Uccello di Fuoco è una preda elusiva e pericolosa, che però attira viaggiatori di ogni sorta, che si aspettano che tenga fede a promesse mai fatte. Secondo alcune leggende lo si può trovare solo tra le montagne ghiacciate vicino a Breslau, secondo altre dimora nella Foresta di Vir’ava insieme ad animali parlanti. Nonostante entrambe queste regioni siano terreno di caccia, pochi hanno anche solo avvistato la creatura.</p>\n<h4>La Verità</h4>\n<p>L’Uccello di Fuoco era, un tempo, una giovane donna chiamata Stasya. La sua famiglia era crudele e oppressiva e la obbligava a lunghe ore di lavoro in miniera senza riposo, cibo o acqua, per estrarre rubini. Quando Koshchei il Senza-morte seppe di questa situazione la salvò, come spesso fa.</p>\n<p>Tuttavia, Stasya ebbe enormi difficoltà ad adattarsi alla vita nel castello. Desiderava essere davvero libera e poter vagare per la campagna Ussurana. Koshchei, però, non poteva lasciarla andare, perché avrebbe messo in pericolo gli altri suoi protetti.</p>\n<p>Così, Stasya fece un patto con un <em>Leshy</em> del fuoco, che la trasformò in un uccello di fuoco e luce e lei volò via dal castello alla ricerca della libertà. Purtroppo scoprì di avere scambiato una prigione con un’altra, perché il <em>Leshy</em> si rifiutò di ridarle forma umana.</p>\n<p>Koshchei iniziò a cercare la giovane, preoccupato che potesse rivelare tutto. I racconti sul suo interesse per l’Uccello di Fuoco hanno attirato altri, convinti che la creatura abbia capacità magiche che interessano al Senza-morte. Da allora, la leggenda ha assunto vita propria e si è ampliata.</p>\n<p>Molti boiardi – compreso Koshchei – offrono regolarmente ricompense a chi riuscirà a trovare e catturare l’Uccello di Fuoco. Stasya, da parte sua, è alla ricerca di qualcuno in grado di renderle la forma umana o, almeno, proteggerla dagli avidi Ussurani. Non intende essere mai più prigioniera di qualcuno, non importa quanto ben intenzionato, ma teme anche di deludere il prossimo quando si scoprirà che il suo unico potere è la luce calda che emana. Finché non troverà qualcuno davvero disposto ad aiutarla, combatterà fino alla morte.</p>\n<p>L’Uccello di Fuoco è un Mostro con Forza 4 e la Qualità Elementale (fuoco).</p>",
+    "traits": {
+      "strength": {
+        "value": 4
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!bf4cd44caca6a889",
+  "items": [
+    {
+      "_id": "faf6f69ef51ff674",
+      "name": "Elementale",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Il GM sceglie un elemento: usandolo o esposto a esso il Malvagio tira 5 Dadi Bonus, la Squadra infligge Ferite doppie. Ignora le Ferite causate dal proprio elemento.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "elemental"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!bf4cd44caca6a889.faf6f69ef51ff674"
+    }
+  ]
+}

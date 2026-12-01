@@ -1,19 +1,37 @@
-// Compendium sources (src/packs/<id>-actors, <id>-items) built at runtime from the user's Markdown conversion of a
-// 7th Sea "Nazioni di Théah" volume; the book text is read from the .md files, never stored in this script.
+// Compendium sources built at runtime from the user's Markdown conversion of a 7th Sea "Nazioni di Théah" volume;
+// the book text is read from the .md files, never stored in this script.
 //   node tools/import-theah.mjs <bookDir> --id theah-v1 --label "Nazioni di Théah vol. 1" [--sample]
-//   then declare the two packs in public/system.json (once) and run `npm run build`.
+//     → src/packs/<id>-actors, <id>-items (published: declare them in public/system.json)
+//   node tools/import-theah.mjs <bookDir> --id theah-v2 --label "Nazioni di Théah vol. 2" --private [--sample]
+//     → packs-private/_source (git-ignored), declared in packs-private/system.private.json
+//   node tools/import-theah.mjs --build-private (part of `npm run build`)
+//     → compiles packs-private/_source into dist/packs-private and declares them in dist/system.json only
 // Mechanical fields are filled only where the book states them; everything else keeps the data model default.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { compilePack } from '@foundryvtt/foundryvtt-cli';
 import { slugify } from './packs.mjs';
 
-const SRC = 'src/packs';
+const PRIVATE = 'packs-private';
+const PRIVATE_SRC = path.join(PRIVATE, '_source');
+const PRIVATE_MANIFEST = path.join(PRIVATE, 'system.private.json');
+const DIST = 'dist';
 
-// Chapter file → nation key of SVNSEA2E.nations.
-const NATION_FILES = { Avalon: 'avalon', Castille: 'castille', Montaigne: 'montaigne', Vestenmennavenjar: 'vesten' };
-const NATION_LABELS = { avalon: 'Avalon', castille: 'Castille', montaigne: 'Montaigne', vesten: 'Vestenmennavenjar' };
+// Chapter file → nation key of SVNSEA2E.nations (vol. 1 and vol. 2 chapters).
+const NATION_FILES = {
+  Avalon: 'avalon', Castille: 'castille', Montaigne: 'montaigne', Vestenmennavenjar: 'vesten',
+  Eisen: 'eisen', 'Confederazione-Sarmatiana': 'sarmatia', Ussura: 'ussura', Vodacce: 'vodacce',
+};
+const NATION_LABELS = {
+  avalon: 'Avalon', castille: 'Castille', montaigne: 'Montaigne', vesten: 'Vestenmennavenjar',
+  eisen: 'Eisen', sarmatia: 'Confederazione Sarmatiana', ussura: 'Ussura', vodacce: 'Vodacce',
+};
+/** The nation chapters present in the book folder, as [file, nation]. */
+const chapters = (files) => Object.entries(NATION_FILES)
+  .map(([key, nation]) => [files.find((f) => f.normalize('NFC').endsWith(`-${key}.md`)), nation])
+  .filter(([f]) => f);
 
 // Hero fields the book never gives for these NPCs: they keep the data model default.
 const HERO_DEFAULTS = ['traits.*', 'skills.*', 'wounds', 'dwounds', 'age', 'religion', 'reputation', 'languages', 'equipment'];
@@ -42,7 +60,7 @@ export function entriesUnder(sections, h2, level) {
   let inside = false;
   let current = null;
   for (const s of sections) {
-    if (s.level === 2) { inside = h2.test(s.title); current = null; continue; }
+    if (s.level <= 2) { inside = h2.test(s.title); current = null; continue; }
     if (!inside || s.level === 0) continue;
     if (s.level < level) current = null;
     else if (s.level === level) { current = { title: s.title, body: [...s.lines] }; out.push(current); }
@@ -98,7 +116,7 @@ const SKILLS = {
   Empatia: 'empathy', Esibirsi: 'perform', Furto: 'theft', Intimidire: 'intimidate', Istruzione: 'scholarship',
   Mira: 'aim', Mischia: 'weaponry', Nascondersi: 'hide', Navigazione: 'sailing', Notare: 'notice', Rissa: 'brawl',
 };
-const NATION_WORDS = { avalon: 'avalon', inismore: 'inismore', highland: 'highland', castille: 'castille', montaigne: 'montaigne', vesten: 'vesten' };
+const NATION_WORDS = { avalon: 'avalon', inismore: 'inismore', highland: 'highland', castille: 'castille', montaigne: 'montaigne', vesten: 'vesten', eisen: 'eisen', sarmatia: 'sarmatia', ussura: 'ussura', vodacce: 'vodacce' };
 const FOLDER_OF = { ...NATION_LABELS, inismore: 'Inismore', highland: 'Marche delle Highland', gisles: 'Isole Incantate' };
 const UNSURE = 'Nazione non certa';
 // Nazioni di Théah vol. 1: backgrounds the page conversion moved away from their "Background di X" heading, with
@@ -133,16 +151,28 @@ export function takeNames(text, names) {
 }
 
 /** Important Personalities → NPC heroes. Group entries (an article or a lone plural noun) are not people. */
+const isGroup = (t) => /^(I|Il|La|Le|Lo|Los|Las|El|Gli)\s/.test(t) || /^\p{Lu}\p{Ll}+i$/u.test(t);
+// Groups whose `####` entries are each one person (names only). Other groups mix people with rules and story hooks.
+const GROUPS_OF_PEOPLE = new Set(['gli eisenfürsten']);
+
 function personalities(files, bookDir, out) {
-  for (const [key, nation] of Object.entries(NATION_FILES)) {
-    const file = files.find((f) => f.normalize('NFC').endsWith(`-${key}.md`));
-    if (!file) { out.skipped.push(`${key}: chapter file not found`); continue; }
+  for (const [file, nation] of chapters(files)) {
+    const hero = (title, body) => out.actors.push({ folder: NATION_LABELS[nation], name: displayName(title), type: 'hero', system: { nation, concept: mdToHtml(body) }, defaults: HERO_DEFAULTS });
     for (const e of entriesUnder(parseSections(read(bookDir, file)), /^Personalit/, 3)) {
-      if (/^(I|Il|La|Le|Lo|Los|Las|El|Gli)\s/.test(e.title) || /^\p{Lu}\p{Ll}+i$/u.test(e.title)) {
-        out.skipped.push(`hero "${e.title}": a group, not one person`);
-        continue;
+      if (!isGroup(e.title)) { hero(e.title, e.body); continue; }
+      out.skipped.push(`hero "${e.title}": a group, not one person`);
+      if (!GROUPS_OF_PEOPLE.has(norm(e.title))) continue;
+      // Its `####` entries are its members; an ALL-CAPS heading belongs to the member above it, a group heading
+      // ends the member.
+      let member = null;
+      const members = [];
+      for (const s of parseSections(e.body.join('\n')).filter((x) => x.level === 4)) {
+        if (isCaps(s.title)) { member?.body.push('', `#### ${s.title}`, '', ...s.lines); continue; }
+        if (isGroup(s.title)) { member = null; out.skipped.push(`hero "${s.title}": a group, not one person`); continue; }
+        member = { title: s.title, body: [...s.lines] };
+        members.push(member);
       }
-      out.actors.push({ folder: NATION_LABELS[nation], name: displayName(e.title), type: 'hero', system: { nation, concept: mdToHtml(e.body) }, defaults: HERO_DEFAULTS });
+      for (const m of members) hero(m.title, m.body);
     }
   }
 }
@@ -158,9 +188,7 @@ function creatures(files, bookDir, out) {
   const qualities = corePack('monster-qualities');
   const stem = (w) => norm(w).replace(/-/g, ' ').replace(/\s*\(.*\)$/, '').replace(/[aoe]$/, '');
   const qualityByStem = new Map(qualities.map((q) => [stem(q.name), q]));
-  for (const [key, nation] of Object.entries(NATION_FILES)) {
-    const file = files.find((f) => f.normalize('NFC').endsWith(`-${key}.md`));
-    if (!file) continue;
+  for (const [file, nation] of chapters(files)) {
     const sections = parseSections(read(bookDir, file));
     let inside = false;
     const heads = [];
@@ -182,10 +210,14 @@ function creatures(files, bookDir, out) {
         const label = `Forza ${m[1]} under "${h.title}"`;
         if (!named) { out.skipped.push(`monster (${label}): the sentence names no heading`); continue; }
         if (/\bMalvagi[oa]\b/.test(sentence) && !/Mostruos/.test(sentence)) { out.skipped.push(`villain (${label}): not a monster`); continue; }
+        if (/\bSquadr[ae]\b(?! di Mostri)/.test(sentence)) { out.skipped.push(`brute squad (${label}): not a monster`); continue; }
         if (taken.has(named.j)) { out.skipped.push(`monster (${label}): "${named.x.title}" already has stats`); continue; }
         taken.add(named.j);
         const influence = /\bInfluenza (\d+)/.exec(sentence);
+        // "da Forza 5 a 7": a range, not a value
+        const ranged = new RegExp(`Forza ${m[1]} a \\d`).test(sentence);
         const defaults = ['wounds', 'dwounds', 'fear (derived only by Terrificante)', 'age', 'religion', 'reputation', 'languages', 'equipment'];
+        if (ranged) defaults.push('traits.strength (the book gives a range)');
         if (!influence) defaults.push('traits.influence');
         const qm = /Qualit[àa]\s+(.*?)(?:\.|$)/.exec(sentence);
         const items = [];
@@ -211,7 +243,7 @@ function creatures(files, bookDir, out) {
           system: {
             nation,
             concept: mdToHtml(body),
-            traits: { strength: { value: Number(m[1]) }, ...(influence ? { influence: { value: Number(influence[1]) } } : {}) },
+            traits: { ...(ranged ? {} : { strength: { value: Number(m[1]) } }), ...(influence ? { influence: { value: Number(influence[1]) } } : {}) },
           },
           items: items.map(({ name, type, system, effects }) => ({ name, type, system, effects: effects ?? [] })),
           defaults,
@@ -225,13 +257,17 @@ function creatures(files, bookDir, out) {
 function societies(files, bookDir, out) {
   const key = (s) => [...new Set(norm(s).split(/[^\p{L}]+/u).filter((w) => w.length > 3))].sort().join(' ');
   const core = new Set(corePack('secret-societies').map((d) => key(d.name)));
-  for (const [chapter, nation] of Object.entries(NATION_FILES)) {
-    const file = files.find((f) => f.normalize('NFC').endsWith(`-${chapter}.md`));
-    if (!file) continue;
+  for (const [file, nation] of chapters(files)) {
     let current = null;
     for (const e of entriesUnder(parseSections(read(bookDir, file)), /^Societ/, 4)) {
       if (/^Favore\b/.test(e.title)) { if (current) current.system.earnfavor = mdToHtml(e.body); continue; }
       if (e.title.split('/').every((part) => core.has(key(part)))) { current = null; continue; }
+      // The same heading twice in a row is one society that the conversion split: its text joins the first.
+      const prev = out.items.at(-1);
+      if (prev?.type === 'secretsociety' && prev.name === displayName(e.title) && prev.folder === NATION_LABELS[nation]) {
+        prev.system.description += mdToHtml(e.body);
+        continue;
+      }
       current = { folder: NATION_LABELS[nation], name: displayName(e.title), type: 'secretsociety', system: { description: mdToHtml(e.body) }, defaults: ['concern', 'callupon', 'favor'] };
       out.items.push(current);
     }
@@ -242,9 +278,7 @@ function societies(files, bookDir, out) {
 /** Duel styles: each "Bonus di Stile: X" pairs with the neighbouring entry X names, else the one before it. */
 function duelStyles(files, bookDir, out, label) {
   const core = new Set(corePack('duel-styles').map((d) => norm(d.name)));
-  for (const [chapter, nation] of Object.entries(NATION_FILES)) {
-    const file = files.find((f) => f.normalize('NFC').endsWith(`-${chapter}.md`));
-    if (!file) continue;
+  for (const [file, nation] of chapters(files)) {
     const entries = entriesUnder(parseSections(read(bookDir, file)), /^Duello\b/, 4);
     entries.forEach((e, i) => {
       const b = /^Bonus di Stile:\s*(.+)$/.exec(e.title);
@@ -258,6 +292,52 @@ function duelStyles(files, bookDir, out, label) {
   }
 }
 
+// Sorcery list headings → [sorctype, sorccat, sorcsubcat]. Sections without such a heading (Sanderis, Dar Matushki,
+// Sorte in vol. 2) only explain rules and give no entries.
+const SORCERY_LISTS = [
+  [/^Unguenti Maggiori$/, ['hex', 'unguents', 'major']],
+  [/^Unguenti Minori$/, ['hex', 'unguents', 'minor']],
+  [/^Doni$/, ['tura', 'gift', '']],
+  [/^Compiti$/, ['tura', 'task', '']],
+];
+const SORCERY_SECTIONS = /^(Hexenwerk|Sanderis|Dar Matushki|Tocco di Tur|Sorte|Glamour|Porte|Alquimia|Galdr)\b/;
+
+/**
+ * Sorcery entries: the `####` after a list heading, until the next list heading, a title seen before (the book's
+ * worked examples repeat them), an italic sub-heading or ALL-CAPS box, or the end of the section.
+ */
+function sorcery(files, bookDir, out, label) {
+  const core = new Set(corePack('sorcery').map((d) => norm(d.name)));
+  for (const [file] of chapters(files)) {
+    let section = null;
+    let list = null;
+    let seen = new Set();
+    let found = 0;
+    const close = () => { if (section && !found) out.skipped.push(`sorcery "${section}": rules only, no list of entries`); };
+    for (const s of parseSections(read(bookDir, file))) {
+      if (s.level <= 2) {
+        close();
+        section = s.level === 2 && SORCERY_SECTIONS.test(s.title) ? s.title : null;
+        list = null; seen = new Set(); found = 0;
+        continue;
+      }
+      if (!section || s.level !== 4) continue;
+      const head = SORCERY_LISTS.find(([re]) => re.test(s.title));
+      if (head) { list = head[1]; found++; continue; }
+      if (!list) continue;
+      if (seen.has(norm(s.title)) || /^_/.test(s.title) || isCaps(s.title)) { list = null; continue; }
+      seen.add(norm(s.title));
+      const name = displayName(s.title);
+      if (core.has(norm(name))) { out.skipped.push(`sorcery "${name}": already in the core pack`); continue; }
+      const [sorctype, sorccat, sorcsubcat] = list;
+      const defaults = ['sorcdur', 'heroPointCost'];
+      if (!sorcsubcat) defaults.push('sorcsubcat');
+      out.items.push({ folder: 'Stregoneria', name, type: 'sorcery', system: { description: mdToHtml(s.lines), infosource: label, sorctype, sorccat, ...(sorcsubcat ? { sorcsubcat } : {}) }, defaults });
+    }
+    close();
+  }
+}
+
 /**
  * Appendix backgrounds. Every `####` is a sibling: "Background di X" opens a nation block, ALL-CAPS titles are
  * backgrounds, Peculiarità opens a quirk of the background before it, and Abilità/Vantaggi belong to that quirk.
@@ -266,11 +346,12 @@ function duelStyles(files, bookDir, out, label) {
  * BACKGROUND_NATIONS names it; the Isole Incantate are the system's Glamour Isles region ("gisles").
  */
 function backgrounds(sections, out, label, knownAdvantages) {
+  const coreBackgrounds = new Set(corePack('backgrounds').map((d) => norm(d.name)));
   let inside = false;
   const entries = [];
   let block = null;
   for (const s of sections) {
-    if (s.level === 2) { inside = /^Nuovi Background/.test(s.title); continue; }
+    if (s.level <= 2) { inside = /^Nuovi Background/.test(s.title); continue; }
     if (!inside || s.level !== 4) continue;
     const g = /^Background (?:di|delle|del|della)\s+(.+)$/.exec(s.title);
     if (g) { block = { title: g[1], entries: [] }; continue; }
@@ -300,7 +381,7 @@ function backgrounds(sections, out, label, knownAdvantages) {
   for (const e of entries) {
     const defaults = [];
     const nation = BACKGROUND_NATIONS[e.title] ?? blockNation.get(e.block);
-    const system = { description: mdToHtml(e.intro.filter((l) => !l.startsWith('|'))), infosource: `${label}, Appendice` };
+    const system = { description: mdToHtml(e.intro.filter((l) => !l.startsWith('|'))), infosource: label };
     if (nation) system.nation = nation; else defaults.push('nation');
     const quirk = e.quirks[0];
     const lines = quirk?.lines ?? [];
@@ -328,7 +409,9 @@ function backgrounds(sections, out, label, knownAdvantages) {
     else defaults.push('skills');
     if (adv && !adv.rest && adv.found.length) system.advantages = adv.found;
     else defaults.push('advantages');
-    out.items.push({ folder: nation ? `Background — ${FOLDER_OF[nation]}` : `Background — ${UNSURE}`, name: displayName(e.title), type: 'background', system, defaults });
+    const name = displayName(e.title);
+    if (coreBackgrounds.has(norm(name))) { out.skipped.push(`background "${name}": already in the core pack`); continue; }
+    out.items.push({ folder: nation ? `Background — ${FOLDER_OF[nation]}` : `Background — ${UNSURE}`, name, type: 'background', system, defaults });
   }
 }
 
@@ -336,21 +419,30 @@ function backgrounds(sections, out, label, knownAdvantages) {
 export function extract(bookDir, label) {
   const files = fs.readdirSync(bookDir);
   const out = { actors: [], items: [], skipped: [] };
+  for (const [key] of Object.entries(NATION_FILES)) {
+    if (!files.some((f) => f.normalize('NFC').endsWith(`-${key}.md`))) out.skipped.push(`${key}: chapter file not found`);
+  }
 
   personalities(files, bookDir, out);
   creatures(files, bookDir, out);
   societies(files, bookDir, out);
   duelStyles(files, bookDir, out, label);
+  sorcery(files, bookDir, out, label);
 
+  // Vol. 1 keeps new backgrounds and advantages in one Appendice; vol. 2 has a file for each.
   const appendix = files.find((f) => /-Appendice\.md$/.test(f));
-  if (appendix) {
-    const sections = parseSections(read(bookDir, appendix));
+  const extras = files.filter((f) => /-Nuovi-(Background|Vantaggi)\.md$/.test(f.normalize('NFC')));
+  const parts = appendix ? [appendix] : extras;
+  if (parts.length) {
+    const source = appendix ? `${label}, Appendice` : label;
+    const sections = parts.flatMap((f) => parseSections(read(bookDir, f)));
     // "Nuovi Vantaggi": `#### Vantaggi da N Punt…` sets the cost of the entries that follow.
     const coreAdv = new Set(corePack('advantages').map((d) => norm(d.name)));
     let cost = null;
     for (const e of entriesUnder(sections, /^Nuovi Vantaggi/, 4)) {
-      const c = /^Vantaggi da (\d+) Punt/i.exec(e.title);
+      const c = /^Vantaggi?o? da (\d+) Punt/i.exec(e.title);
       if (c) { cost = Number(c[1]); continue; }
+      if (/^Nuovi Vantaggi/.test(e.title)) continue; // vol. 2 repeats the chapter title as a `####`
       const name = displayName(e.title);
       if (coreAdv.has(norm(name))) { out.skipped.push(`advantage "${name}": already in the core pack`); continue; }
       const defaults = ['cost.reducecost', 'cost.reducedFor', 'knack', 'innate'];
@@ -359,14 +451,14 @@ export function extract(bookDir, label) {
         folder: 'Vantaggi',
         name,
         type: 'advantage',
-        system: { description: mdToHtml(e.body), infosource: `${label}, Appendice`, ...(cost === null ? {} : { cost: { normal: cost } }) },
+        system: { description: mdToHtml(e.body), infosource: source, ...(cost === null ? {} : { cost: { normal: cost } }) },
         defaults,
       });
     }
     const coreNames = corePack('advantages').map((d) => d.name);
     const newNames = out.items.filter((i) => i.type === 'advantage').map((i) => i.name);
-    backgrounds(sections, out, label, [...coreNames, ...newNames]);
-  } else out.skipped.push('Appendice: chapter file not found');
+    backgrounds(sections, out, source, [...coreNames, ...newNames]);
+  } else out.skipped.push('backgrounds and advantages: no Appendice or Nuovi-Background/Nuovi-Vantaggi file');
 
   const { skipped, ...docs } = out;
   return { docs, skipped };
@@ -394,8 +486,8 @@ export function toSources(pack, docType, entries) {
   return [...folders.values(), ...out];
 }
 
-function writePack(pack, docs) {
-  const dir = path.join(SRC, pack);
+function writePack(root, pack, docs) {
+  const dir = path.join(root, pack);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const seen = new Set();
@@ -410,18 +502,29 @@ function writePack(pack, docs) {
 /** The non-text fields of a system object, for the report (HTML fields hold book text: never printed). */
 const mechanics = (sys) => Object.fromEntries(Object.entries(sys).filter(([, v]) => !(typeof v === 'string' && v.includes('<'))));
 
-function generate(bookDir, id, label, sample) {
-  if (!bookDir || !id || !label) throw new Error('usage: node tools/import-theah.mjs <bookDir> --id <volume-id> --label "<label>" [--sample]');
+function generate(bookDir, id, label, { sample, priv }) {
+  if (!bookDir || !id || !label) throw new Error('usage: node tools/import-theah.mjs <bookDir> --id <volume-id> --label "<label>" [--private] [--sample]');
   const { docs, skipped } = extract(bookDir, label);
   if (sample) {
-    docs.actors = docs.actors.filter((d) => d.folder === 'Avalon').slice(0, 1);
-    docs.items = docs.items.slice(0, 1);
+    // One NPC of the book's first nation chapter and one advantage.
+    docs.actors = docs.actors.filter((d) => d.type === 'hero' && d.folder === docs.actors[0]?.folder).slice(0, 1);
+    docs.items = docs.items.filter((d) => d.type === 'advantage').slice(0, 1);
   }
   const packs = [
-    { name: `${id}-actors`, type: 'Actor', docs: docs.actors },
-    { name: `${id}-items`, type: 'Item', docs: docs.items },
+    { name: `${id}-actors`, label: `${label} — PNG`, type: 'Actor', docs: docs.actors },
+    { name: `${id}-items`, label: `${label} — Oggetti`, type: 'Item', docs: docs.items },
   ];
-  for (const p of packs) writePack(p.name, toSources(p.name, p.type, p.docs));
+  for (const p of packs) writePack(priv ? PRIVATE_SRC : 'src/packs', p.name, toSources(p.name, p.type, p.docs));
+  if (priv) {
+    const manifest = fs.existsSync(PRIVATE_MANIFEST) ? JSON.parse(fs.readFileSync(PRIVATE_MANIFEST, 'utf8')) : { packs: [], packFolders: [] };
+    const names = new Set(packs.map((p) => p.name));
+    manifest.packs = [
+      ...manifest.packs.filter((x) => !names.has(x.name)),
+      ...packs.map((p) => ({ name: p.name, label: p.label, path: `${PRIVATE}/${p.name}`, type: p.type, system: 'svnsea2e', ownership: { PLAYER: 'NONE', ASSISTANT: 'OWNER' } })),
+    ];
+    manifest.packFolders = [...manifest.packFolders.filter((f) => f.name !== label), { name: label, sorting: 'm', packs: [...names] }];
+    fs.writeFileSync(PRIVATE_MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
+  }
 
   // Names, types and numbers only: no book text in the console.
   for (const p of packs) {
@@ -435,7 +538,35 @@ function generate(bookDir, id, label, sample) {
   for (const s of skipped) console.log(`skipped: ${s}`);
 }
 
+/**
+ * Compile the private packs into dist/packs-private and declare them in dist/system.json only (Foundry loads the
+ * system from dist/). public/system.json and the repo never mention them. No manifest (e.g. CI) → nothing to do.
+ */
+async function buildPrivate() {
+  if (!fs.existsSync(PRIVATE_MANIFEST)) return console.log('no private packs');
+  const sysFile = path.join(DIST, 'system.json');
+  if (!fs.existsSync(sysFile)) throw new Error('dist/system.json not found: run "npm run build"');
+  const manifest = JSON.parse(fs.readFileSync(PRIVATE_MANIFEST, 'utf8'));
+  for (const p of manifest.packs) {
+    const out = path.join(PRIVATE, p.name);
+    fs.rmSync(out, { recursive: true, force: true });
+    await compilePack(path.join(PRIVATE_SRC, p.name), out);
+    const dest = path.join(DIST, p.path);
+    fs.rmSync(dest, { recursive: true, force: true });
+    fs.cpSync(out, dest, { recursive: true });
+    console.log(`packed ${p.name} (private)`);
+  }
+  const sys = JSON.parse(fs.readFileSync(sysFile, 'utf8'));
+  const names = new Set(manifest.packs.map((p) => p.name));
+  const labels = new Set(manifest.packFolders.map((f) => f.name));
+  sys.packs = [...sys.packs.filter((p) => !names.has(p.name)), ...manifest.packs];
+  sys.packFolders = [...(sys.packFolders ?? []).filter((f) => !labels.has(f.name)), ...manifest.packFolders];
+  fs.writeFileSync(sysFile, `${JSON.stringify(sys, null, 2)}\n`);
+  console.log(`dist/system.json: ${names.size} private packs declared (restart Foundry to load them)`);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
-  generate(process.argv[2], arg('--id'), arg('--label'), process.argv.includes('--sample'));
+  if (process.argv.includes('--build-private')) await buildPrivate();
+  else generate(process.argv[2], arg('--id'), arg('--label'), { sample: process.argv.includes('--sample'), priv: process.argv.includes('--private') });
 }

@@ -1,0 +1,26 @@
+{
+  "_id": "1c2b3afa2a5be37f",
+  "name": "Eisenblut",
+  "type": "background",
+  "folder": "5e2972fc912abcd1",
+  "system": {
+    "description": "<p>C’è ancora nobiltà a Eisen e ferro nel sangue dei suoi abitanti.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "nation": "eisen",
+    "quirk": "<p>Ottiene un Punto Eroe quando sceglie di sacrificare qualcosa di importante per sé in nome del bene di Eisen e del suo popolo.</p>",
+    "skills": [
+      "warfare",
+      "ride",
+      "empathy",
+      "intimidate",
+      "scholarship"
+    ],
+    "advantages": [
+      "Ricco",
+      "Sguardo Imperioso"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!1c2b3afa2a5be37f"
+}

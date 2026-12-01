@@ -1,0 +1,19 @@
+{
+  "_id": "1bfa61bac0bd15bf",
+  "name": "Borets",
+  "type": "background",
+  "folder": "e296f92f853967cb",
+  "system": {
+    "description": "<p>Celebre per essere un eccezionale praticante di lotta libera Ussurana.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "nation": "ussura",
+    "quirk": "<p>Ottiene un Punto Eroe quando viene riconosciuto a causa della propria fama, ma preferirebbe che non fosse successo.</p>",
+    "advantages": [
+      "Colpo a Segno",
+      "Fama"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!1bfa61bac0bd15bf"
+}

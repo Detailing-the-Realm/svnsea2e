@@ -1,0 +1,29 @@
+{
+  "_id": "e605d86c279d942a",
+  "name": "Orrori Leibewerke",
+  "type": "monster",
+  "folder": "3ebf7f09e2396abc",
+  "system": {
+    "nation": "eisen",
+    "concept": "<p>Una delle prime creazioni Leibewerke liberate per Eisen fu un essere con quattro braccia spaventosamente muscolose, sei gambe magre simili alle zampe di un centopiedi, due teste (cucite alle estremità opposte del corpo) e due torsi uno sopra l’altro per sostenere gli arti aggiuntivi. Prodotti originariamente durante la Guerra della Croce, i Leibewerke sono un tipo di Orrore costruito con parti scelte di diversi cadaveri per creare una singola creatura inarrestabile. Sono</p>\n<p>l’opera di un <em>hexe</em> che cadde in tentazione e provò a spingere il proprio lavoro alle estreme conseguenze.</p>\n<p>La progressiva accettazione dell’Hexenwerk durante il conflitto permise a Stregoni con pochi scrupoli morali di lavorare liberamente. Queste creature sono più grandi, forti e versatili di zombi e revenant. Uno Stregone particolarmente abile può creare Leibewerke adatti a specifiche situazioni: esseri stranamente lunghi e con innumerevoli arti per scalare superfici difficili o bestie potentissime con corpi multipli per attraversare i campi di battaglia. Quando scoprì questi abomini la popolazione di Eisen si rivoltò, ma era ormai troppo tardi e i Leibewerke si unirono ai ranghi degli Orrori.</p>\n<p>I Leibewerke vanno da Forza 5 a 7, a seconda dello scopo per cui sono stati creati, e hanno le Qualità Terrificante e Poderoso.</p>",
+    "traits": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!e605d86c279d942a",
+  "items": [
+    {
+      "_id": "9b67a9b0870afb50",
+      "name": "Terrificante",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Ha Paura 1, più 1 ogni 5 punti di Forza; con 1 Punto Pericolo la Paura raddoppia per un Round. Ogni Rischio contro di lui perde 1 dado per Grado di Paura.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "terrifying"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!e605d86c279d942a.9b67a9b0870afb50"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "_id": "cbb2f1a0ec87a9d9",
+  "name": "Apostata",
+  "type": "background",
+  "folder": "5e2972fc912abcd1",
+  "system": {
+    "description": "<p>Cacciato dalla patria a causa delle sue capacità. Questo non gli impedirà di fare ciò che è giusto.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "nation": "eisen",
+    "quirk": "<p>Ottiene un Punto Eroe quando sceglie di allearsi con qualcuno che trova ripugnante pur di conseguire un obiettivo importante.</p>",
+    "skills": [
+      "athletics",
+      "ride",
+      "empathy",
+      "notice",
+      "brawl"
+    ],
+    "advantages": [
+      "Fama",
+      "Stomaco di Ferro",
+      "Stregoneria"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!cbb2f1a0ec87a9d9"
+}

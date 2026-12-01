@@ -1,0 +1,19 @@
+{
+  "_id": "42007a2f1c5d5e28",
+  "name": "Il Lupo d’Aggobio",
+  "type": "monster",
+  "folder": "160c4d68e3cc27bc",
+  "system": {
+    "nation": "vodacce",
+    "concept": "<p>C’era una volta una città fortificata che non temeva né esercito né armi create dall’uomo. Alcuni avevano tentato di conquistarla, ma le truppe si erano infrante contro le mura e neppure gli strateghi più astuti riuscivano a superarle. La popolazione, arrogante, sosteneva che nulla poteva fare loro del male. Fu allora che apparve il Lupo.</p>\n<p>Era grande quanto un orso, con la pelliccia dura come roccia e denti più affilati di una spada. All’inizio, il Lupo attaccò il bestiame che pascolava attorno alle mura, ma era tanto vorace che in poche notti aveva già divorato tutti gli animali presenti. Gli abitanti furono costretti a comprare carne dai viaggiatori, ma la notizia si diffuse e nessuno volle più tornare trasportando cibo.</p>\n<p>Giunse l’inverno e gli abitanti capirono che sarebbero morti di fame se non avessero agito. Riunirono i migliori guerrieri e li inviarono a caccia della belva. Tutti, tranne uno, caddero e furono divorati. Il Lupo assaggiò per la prima volta la carne umana e scoprì di preferirla a ogni altra.</p>\n<p>La notte successiva, il Lupo balzò oltre le mura a cominciò a sbranare gli abitanti terrorizzati. Urlarono, piansero e cercarono di ragionare con la belva, che ignorò le inutili preghiere. Mangiò fino a sazietà e se ne andò per riposare nei boschi e digerire. Il giorno seguente era di ritorno, affamato.</p>\n<p>Tutto questo continuò per una settimana, fino all’arrivo di una straniera. Gli abitanti, stupiti, le raccontarono subito storie tremende sul Lupo. Ignorando tutti gli avvertimenti, la donna rimase in attesa fuori dalle mura. Quando il Lupo apparve, lei avanzò senza paura, tese una mano e gli accarezzò la testa. Senza dire una parola, la donna e la belva se ne andarono insieme, come vecchi amici.</p>\n<h4>Oggi</h4>\n<p>Quello del Lupo d’Aggobio non è solo un racconto che mette in guardia contro l’arroganza, ma è anche la descrizione di una delle più pericolose creature di Vodacce. Per fortuna questa belva quasi invincibile appare solo quando gli abitanti di un luogo divengono troppo presuntosi.</p>\n<p>Nessuna arma è in grado di causare danni permanenti al Lupo, che è un avversario temibile per forza e dimensioni. Non è indistruttibile, ma solo i migliori combattenti possono sperare di ferirlo. Il Lupo, semplicemente, divora tutti coloro che lo affrontano, terrorizzando per anni un villaggio o territorio prima di spostarsi.</p>\n<p>Cosa si può fare, dunque, quando il Lupo è alle porte?</p>\n<p>Il modo più semplice è domarlo, ma solo una persona dal cuore puro, priva di paura e che non desidera fargli del male può riuscirci. Ovviamente a Vodacce – per non dire a Théah – pochi possono dirsi tali.</p>\n<p>Una popolazione vittima del Lupo dovrebbe inviare messi in lungo e in largo alla ricerca di qualcuno che risponda ai requisiti. Questi individui sono quasi leggendari e affrontare questo nemico indistruttibile è un compito degno di Eroi davvero coraggiosi. Una volta che il Lupo è domato scompare, insieme con il domatore, per trovare pace insieme dall’Altra Parte.</p>\n<p>Il Lupo d’Aggobio è un Malvagio Mostruoso con Forza 10 e le qualità Poderoso e Rigenerante.</p>\n<p>La città fu salva, anche se devastata, e nessuno vide mai più né la donna né il Lupo.</p>",
+    "traits": {
+      "strength": {
+        "value": 10
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!42007a2f1c5d5e28",
+  "items": []
+}

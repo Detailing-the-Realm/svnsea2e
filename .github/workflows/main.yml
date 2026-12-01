@@ -63,6 +63,13 @@ jobs:
       - name: Design gates (listeners, scoping, contrast)
         run: node tools/check-design.mjs
 
+      - name: Private packs must not ship
+        run: |
+          if [ -e dist/packs-private ] || grep -q 'packs-private' dist/system.json public/system.json; then
+            echo "::error::packs-private found in the build, the release archive or the manifest"
+            exit 1
+          fi
+
       - name: Prepare release manifest
         run: |
           node <<'NODE'

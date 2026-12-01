@@ -1,0 +1,13 @@
+{
+  "_id": "f40644af60a65ce2",
+  "name": "Favore Presso Altre Società",
+  "type": "secretsociety",
+  "folder": "11c63fe442b1110f",
+  "system": {
+    "description": "",
+    "earnfavor": "<p>Il Nobile e Antico Ordine della Posta si occupa di riportare in auge il codice della cavalleria nella Confederazione. Alcuni membri lo fanno compiendo il proprio dovere di corrieri con il massimo della discrezione e della riservatezza. Altri richiamano la popolazione a compiere il servizio cavalleresco. Lo scopo finale è dimostrare che l’onore e la cortesia sono ancora vivi a Sarmatia.</p>\n<p>Un Eroe membro dell’Ordine della Posta può guadagnare Favore nei seguenti modi:</p>\n<ul><li>Consegnare rapidamente un messaggio importante vale 3 Favore, in particolare se nessuno – oltre a mittente e destinatario – ne viene informato.</li></ul>\n<ul><li>Assistere un nuovo Ordine Cavalleresco vale 4 Favore. Lo si può aiutare a organizzarsi, a definire il proprio codice, a trovare un luogo sicuro o qualsiasi altra attività che permetta di portare avanti uno scopo.</li></ul>\n<p>Un Eroe membro dell’Ordine della Posta può spendere Favore nei seguenti modi:</p>\n<ul><li>Richiedere l’aiuto di un Cavaliere costa 3 Favore. Il tipico Cavaliere ha Forza 5 e il vantaggio Sala d’Armi in uno Stile a scelta del giocatore. Spendendo 2 Favore in più il Cavaliere avrà un secondo Stile di Duello.</li></ul>\n<ul><li>L’accesso a lettere o missive private costa 2 Favore. Di solito l’onore di un corriere è fondamentale, ma può accadere che le informazioni abbiano la precedenza. Ottenere questo privilegio richiede che l’Eroe si offra di portare la lettera a destinazione, in modo da preservare l’integrità del corriere originale.</li></ul>"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!f40644af60a65ce2"
+}

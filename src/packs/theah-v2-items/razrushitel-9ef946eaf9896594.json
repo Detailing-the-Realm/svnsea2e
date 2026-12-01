@@ -1,0 +1,26 @@
+{
+  "_id": "9ef946eaf9896594",
+  "name": "Razrushitel",
+  "type": "background",
+  "folder": "f7a4166e8a2bfd25",
+  "system": {
+    "description": "<p>Perché aggirare l’ostacolo quando si può sfondarlo?</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "nation": "vodacce",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che sceglie un approccio diretto, roboante e privo di qualsiasi finezza.</p>",
+    "skills": [
+      "warfare",
+      "athletics",
+      "ride",
+      "perform",
+      "brawl"
+    ],
+    "advantages": [
+      "Forte Come Dieci Uomini",
+      "Palla Demolitrice"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!9ef946eaf9896594"
+}

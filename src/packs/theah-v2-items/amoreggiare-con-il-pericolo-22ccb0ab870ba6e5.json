@@ -1,0 +1,16 @@
+{
+  "_id": "22ccb0ab870ba6e5",
+  "name": "Amoreggiare con il Pericolo",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>L’Eroe può attivare questo Vantaggio durante un Rischio di Allettare per obbligare il GM a comprare tutti i suoi dadi inutilizzati. Questo vantaggio può essere attivato solo una volta per Episodio.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 4
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!22ccb0ab870ba6e5"
+}

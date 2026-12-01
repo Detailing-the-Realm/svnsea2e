@@ -1,0 +1,16 @@
+{
+  "_id": "f613056ea52bfeca",
+  "name": "Motto Personale",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>Il Giocatore sceglie un motto, adagio o grido di guerra (come “Ho un gran brutto presentimento” o “Ripaghiamo sempre i nostri debiti”), che l’Eroe ripete spesso. Quando compie un Rischio dopo aver pronunciato il motto in circostanze appropriate, ottiene 1 Dado Bonus.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 1
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!f613056ea52bfeca"
+}

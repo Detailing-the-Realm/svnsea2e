@@ -251,6 +251,12 @@ describe('inflicting Wounds', () => {
     expect(updateInitiative).toHaveBeenCalledWith(hero, 1);
   });
 
+  it('a second click while the dialog is open deals no second set of Wounds', async () => {
+    await Promise.all([inflictWounds(hero), inflictWounds(hero)]);
+    expect(ChatMessage.create).toHaveBeenCalledTimes(1);
+    expect(foundry.applications.api.DialogV2.prompt).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps the Raises when the card cannot be posted', async () => {
     ChatMessage.create.mockRejectedValue(new Error('offline'));
     await expect(inflictWounds(hero)).rejects.toThrow('offline');

@@ -1,0 +1,22 @@
+{
+  "_id": "8e6de31e67ee13c5",
+  "name": "Strega Selvaggia",
+  "type": "background",
+  "folder": "f7a4166e8a2bfd25",
+  "system": {
+    "description": "<p>Possiede una magia grezza, ma non per questo meno potente o pericolosa.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "nation": "vodacce",
+    "quirk": "<p>Ottiene un Punto Eroe quando si mette nei guai per avere deciso di aiutare un altro personaggio usando i propri poteri magici non addestrati.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "perform",
+      "theft",
+      "hide"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!8e6de31e67ee13c5"
+}

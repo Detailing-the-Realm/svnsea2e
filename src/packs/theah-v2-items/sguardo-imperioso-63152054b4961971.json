@@ -1,0 +1,16 @@
+{
+  "_id": "63152054b4961971",
+  "name": "Sguardo Imperioso",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>Spendendo un Punto Eroe, l’Eroe impone la propria autorità (reale o percepita) affinché un altro personaggio lo lasci in pace, se ne vada o consideri le sue azioni come il semplice capriccio di un nobile arrogante.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 2
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!63152054b4961971"
+}

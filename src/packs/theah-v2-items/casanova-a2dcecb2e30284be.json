@@ -1,0 +1,26 @@
+{
+  "_id": "a2dcecb2e30284be",
+  "name": "Casanova",
+  "type": "background",
+  "folder": "f7a4166e8a2bfd25",
+  "system": {
+    "description": "<p>Che senso ha l’amore senza un pizzico – o un bel po' – di pericolo?</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "nation": "vodacce",
+    "quirk": "<p>Ottiene un Punto Eroe quando si mette nei guai per avere lasciato che un altro personaggio la facesse franca perché ne era innamorato.</p>",
+    "skills": [
+      "tempt",
+      "convince",
+      "perform",
+      "theft",
+      "hide"
+    ],
+    "advantages": [
+      "Amoreggiare con il Pericolo",
+      "Orologio Biologico"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!a2dcecb2e30284be"
+}

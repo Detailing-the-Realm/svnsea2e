@@ -1,0 +1,27 @@
+{
+  "_id": "26a985b0cc9c089b",
+  "name": "Maledetto da Tură",
+  "type": "background",
+  "folder": "f7a4166e8a2bfd25",
+  "system": {
+    "description": "<p>Ha scoperto sulla propria pelle che c’è più di una via per il potere.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "nation": "vodacce",
+    "quirk": "<p>Ottiene un Punto Eroe ogni volta che si mette nei guai per aver convinto un altro personaggio a sfidare l’autorità o ad agire contro le comuni convenzioni sociali.</p>",
+    "skills": [
+      "tempt",
+      "convince",
+      "scholarship",
+      "hide",
+      "notice"
+    ],
+    "advantages": [
+      "Senso dell'Orientamento",
+      "Stregoneria",
+      "Stregoneria"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!26a985b0cc9c089b"
+}

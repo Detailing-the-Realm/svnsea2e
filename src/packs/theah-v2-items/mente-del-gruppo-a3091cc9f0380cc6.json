@@ -1,0 +1,16 @@
+{
+  "_id": "a3091cc9f0380cc6",
+  "name": "Mente del Gruppo",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p>Quando spende un Punto Eroe per conferire Dadi Bonus a un alleato durante un Rischio, l’Eroe può spenderne un secondo per conferire ulteriori Dadi Bonus pari al proprio Grado di Istruzione. Il giocatore dovrà spiegare come la propria conoscenza teorica aiuti nel Rischio.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 3
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!a3091cc9f0380cc6"
+}

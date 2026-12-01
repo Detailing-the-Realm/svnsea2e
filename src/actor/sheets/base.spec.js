@@ -1,5 +1,5 @@
 jest.mock('../../apps/language-selector.js', () => jest.fn());
-jest.mock('../../roll/roll.js', () => ({ roll: jest.fn() }));
+jest.mock('../../roll/roll.js', () => ({ roll: jest.fn(async () => {}) }));
 import { woundEffects } from '../rules';
 
 describe('hero rolls', () => {

@@ -1,0 +1,27 @@
+{
+  "_id": "4042258e8438d013",
+  "name": "Comandante",
+  "type": "background",
+  "folder": "f7a4166e8a2bfd25",
+  "system": {
+    "description": "<p>Non c’è nulla che non possa fare con una nave sotto i piedi, il vento alle spalle e un equipaggio.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "nation": "vodacce",
+    "quirk": "<p>Ottiene un Punto Eroe quando intraprende un corso d’azione pericoloso, spinto dal coraggio e dall’ego.</p>",
+    "skills": [
+      "convince",
+      "empathy",
+      "intimidate",
+      "aim",
+      "sailing"
+    ],
+    "advantages": [
+      "O Capitano, Mio Capitano",
+      "Gambe da Marinaio",
+      "Sposato al Mare"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!4042258e8438d013"
+}

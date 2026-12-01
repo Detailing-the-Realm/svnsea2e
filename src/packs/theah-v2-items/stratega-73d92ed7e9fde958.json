@@ -1,0 +1,25 @@
+{
+  "_id": "73d92ed7e9fde958",
+  "name": "Stratega",
+  "type": "background",
+  "folder": "a56f776c6de82ff6",
+  "system": {
+    "description": "<p>Ottimo giocatore di scacchi sin da bambino, ora comprende che tutto il mondo è una scacchiera… e lui è ancora il miglior giocatore.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "quirk": "<p>Ottiene un Punto Eroe quando un errore critico nei suoi piani mette nei guai se stesso o i propri alleati.</p>",
+    "skills": [
+      "warfare",
+      "empathy",
+      "scholarship",
+      "aim",
+      "weaponry"
+    ],
+    "advantages": [
+      "Gioco di Squadra",
+      "Mente del Gruppo"
+    ]
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!73d92ed7e9fde958"
+}

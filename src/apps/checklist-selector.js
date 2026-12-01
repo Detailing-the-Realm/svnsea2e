@@ -14,6 +14,10 @@ export default class ChecklistSelector extends HandlebarsApplicationMixin(
     form: { handler: ChecklistSelector.#onSubmit, closeOnSubmit: true },
   };
 
+  static PARTS = {
+    form: { template: 'systems/svnsea2e/templates/apps/checklist-selector.hbs' },
+  };
+
   /** The system field holding the selected values. */
   static FIELD;
 
@@ -26,21 +30,26 @@ export default class ChecklistSelector extends HandlebarsApplicationMixin(
     this.choices = choices;
   }
 
+  /** Each choice with the value it stores, in display order. */
+  _choices() {
+    return Object.entries(this.choices).map(([key, label]) => ({ label, value: this.constructor.STORE_LABEL ? label : key }));
+  }
+
   /** @override */
   async _prepareContext() {
     const current = this.document.system[this.constructor.FIELD] ?? [];
-    const choices = {};
-    for (const [key, label] of Object.entries(this.choices)) {
-      const value = this.constructor.STORE_LABEL ? label : key;
-      choices[key] = { label, chosen: current.includes(value) };
-    }
-    return { choices };
+    return { choices: this._choices().map((c) => ({ ...c, chosen: current.includes(c.value) })) };
   }
 
   static async #onSubmit(event, form) {
     const chosen = [
       ...form.querySelectorAll('input[type="checkbox"]:checked'),
     ].map((input) => input.name);
-    await this.document.update({ [`system.${this.constructor.FIELD}`]: chosen });
+    // A stored value with no checkbox (a typo, a pack turned off) is kept: Save only changes what was shown
+    const shown = new Set(this._choices().map((c) => c.value));
+    const current = this.document.system[this.constructor.FIELD] ?? [];
+    await this.document.update({
+      [`system.${this.constructor.FIELD}`]: [...current.filter((v) => !shown.has(v)), ...chosen],
+    });
   }
 }

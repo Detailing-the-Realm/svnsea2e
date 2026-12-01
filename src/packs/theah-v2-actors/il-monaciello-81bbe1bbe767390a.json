@@ -1,0 +1,46 @@
+{
+  "_id": "81bbe1bbe767390a",
+  "name": "Il Monaciello",
+  "type": "monster",
+  "folder": "160c4d68e3cc27bc",
+  "system": {
+    "nation": "vodacce",
+    "concept": "<p>Nel profondo sud di Vodacce esiste una leggenda particolare, secondo cui abbazie e monasteri abbandonati sono il rifugio del <em>Monaciello</em>. Questa creatura sovrannaturale, piccola ma robusta, indossa un lungo saio marrone fermato da una cintura di corda e un cappello a tesa larga (che gli sono valsi il nome).</p>\n<p>Ama ingannare le persone, togliendo loro i vestiti, sottraendo piccoli oggetti dalle camere da letto o causando modesti incidenti nei casi più sfortunati. Alcuni li chiamano ladri poiché rubano oggetti lasciati incustoditi durante la notte o portafogli dalle tasche e i proprietari se ne accorgono solo quando è ormai tardi.</p>\n<p>Altri racconti sostengono che il Monaciello appare nel cuor della notte, offrendosi di aiutare persone disperate senza chiedere nulla in cambio. Secondo questa versione, il Monaciello porta cibo e acqua agli ammalati e denaro ai poveri. Altre volte guida gli sfortunati a tesori nascosti.</p>\n<p>Nessuno sa se questi tesori siano il frutto degli inganni del Monaciello o in quale altro modo li abbia ottenuti. Chi viene accompagnato riceve solo denaro o aiuto sufficiente a rimettersi in piedi e non una moneta in più. Chi tenta di appropriarsi di altro sarà vittima dei peggiori scherzi del Monaciello. Non a caso i ricchi e i borghesi sembrano essere le sue vittime preferite.</p>\n<p>Nessuno riesce a capire se il Monaciello sia provvidenziale o dannoso, in ogni caso molti abitanti del sud di Vodacce preferiscono evitarlo del tutto e dicono a bambini e stranieri di fare altrettanto.</p>\n<h4>Oggi</h4>\n<p>La leggenda del Monaciello è caratteristica del mezzogiorno di Vodacce perché le creature che l’hanno ispirata vivono nei cunicoli che collegano le colline della regione. Questi esseri sono piccoli umanoidi con mani e piedi prensili. Si sono adattati alla vita sotterranea, per cui sono infastiditi dalla luce ed escono solo di notte.</p>\n<p>Si vestono come i monaci Vaticini, che furono tra i primi a insediarsi sui colli. Anche l’etica e il comportamento di queste creature sono basati su una strana interpretazione del Credo. I Monacielli sono convinti di dover aiutare le persone “buone” facendo in modo che siano quelle “cattive” ad aiutarle… che ne siano consapevoli o meno.</p>\n<p>Questi piccoli esseri si muovono di casa in casa prendendo nota di chi è buono e chi è cattivo. Le abitazioni di questi ultimi vengono contrassegnate con un marchio invisibile, che è un invito per ogni altro Monaciello a fare gli scherzi peggiori a chi vi abita. In particolare, questi esseri amano rubare oggetti da donare a chi ne ha più bisogno.</p>\n<p>Quando si incontra un Monaciello è possibile farselo amico offrendogli liberamente cibo o denaro. Questi gesti sono molto apprezzati dai Monacielli, che sono disposti a conversare con il donatore. In questo modo è possibile influenzarli e spingerli a perseguitare un cattivo o a proteggere un buono. Non chiedono mai nulla in cambio ma, se qualcuno si offre, accettano richiedendo oggettini o di essere aiutati in piccoli furti. Un Monaciello è un Mostro con Forza 3 e le Qualità Evanescente e Rapido.</p>",
+    "traits": {
+      "strength": {
+        "value": 3
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!81bbe1bbe767390a",
+  "items": [
+    {
+      "_id": "350a3b4146747d32",
+      "name": "Evanescente",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Seguirne le tracce costa 2 Incrementi invece di 1.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "ethereal"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!81bbe1bbe767390a.350a3b4146747d32"
+    },
+    {
+      "_id": "56d07c24323419cb",
+      "name": "Rapido",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo agisce subito, ignorando l'ordine di iniziativa.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "swift"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!81bbe1bbe767390a.56d07c24323419cb"
+    }
+  ]
+}

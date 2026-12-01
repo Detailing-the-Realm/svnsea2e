@@ -385,7 +385,11 @@ export default class CharacterCreatorApp extends HandlebarsApplicationMixin(Appl
     return this.#commit((draft) => {
       if (field === 'advantages') {
         if (delta > 0) draft.advantages.push(key);
-        else draft.advantages.splice(draft.advantages.indexOf(key), 1);
+        else {
+          // A double click runs again before the re-render: indexOf -1 would make splice drop the last advantage
+          const i = draft.advantages.indexOf(key);
+          if (i >= 0) draft.advantages.splice(i, 1);
+        }
       } else if (field === 'traitPoints' || field === 'skillPoints') {
         draft[field][key] = Math.max(0, (draft[field][key] ?? 0) + delta);
       }

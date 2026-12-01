@@ -1,0 +1,12 @@
+{
+  "_id": "a185c67006fb6408",
+  "name": "Confederazione Sarmatiana",
+  "type": "secretsociety",
+  "folder": "11c63fe442b1110f",
+  "system": {
+    "description": "<p>Un Eroe membro dell’Accademia Invisibile può guadagnare Favore a Sarmatia nel seguente modo:</p>\n<ul><li>Aiutare a trasferire uno studioso perseguitato da Castille alla Confederazione vale 5 Favore.</li></ul>\n<p>Un Eroe membro dell’Accademia Invisibile può spendere Favore a Sarmatia nel seguente modo:</p><p>Un Eroe membro della Società degli Esploratori può guadagnare Favore a Sarmatia nei seguenti modi:</p>\n<ul><li>Ottenere un’udienza con la Regina Małgorzata costa 4 Favore.</li></ul>\n<ul><li>Realizzare una mappa delle caverne di cristallo sotto Szablewo vale 3 Favore. Se è particolarmente accurata o include camere finora sconosciute, vale 4 Favore.</li></ul>\n<ul><li>Portare i rifornimenti necessari a Saulės Mūšis vale 4 Favore.</li></ul>"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!a185c67006fb6408"
+}

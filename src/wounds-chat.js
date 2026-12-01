@@ -66,9 +66,21 @@ async function postWoundsCard(actor, target, wounds, dramatic, extra = {}) {
   });
 }
 
+/** Actors whose Inflict dialog is open: a second click would read the same Raises and deal them twice. */
+const inflicting = new Set();
+
 /** The owner of `actor` inflicts Wounds on the one token they target. */
 export async function inflictWounds(actor) {
-  if (!actor?.isOwner) return;
+  if (!actor?.isOwner || inflicting.has(actor)) return;
+  inflicting.add(actor);
+  try {
+    return await inflictOnce(actor);
+  } finally {
+    inflicting.delete(actor);
+  }
+}
+
+async function inflictOnce(actor) {
   const target = pickTarget();
   if (!target?.system.wounds)
     return ui.notifications.warn('SVNSEA2E.WoundCard.PickTarget', { localize: true });

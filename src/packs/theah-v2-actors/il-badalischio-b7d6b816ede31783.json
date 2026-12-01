@@ -1,0 +1,33 @@
+{
+  "_id": "b7d6b816ede31783",
+  "name": "Il Badalischio",
+  "type": "monster",
+  "folder": "160c4d68e3cc27bc",
+  "system": {
+    "nation": "vodacce",
+    "concept": "<p>C’era una volta un villaggio dove gli abitanti si battevano, rubavano e facevano piani gli uni contro gli altri senza alcun rimorso. Il Principe, ormai stanco di udire un vicino che denunciava l’altro, decretò che non avrebbero più potuto accusarsi l’un l’altro e si sarebbero dovuti sopportare senza ricorrere alla violenza, pena la morte.</p>\n<p>Gli abitanti seguirono la lettera di questo editto, ma non lo spirito. Con il passare del tempo, trovarono modi sempre più creativi per recare offesa e vendicarsi dei vicini, fino al punto in cui tutte le persone buone e giuste abbandonarono il villaggio.</p>\n<p>Solo una famiglia rifiutò di arrendersi. Erano i più ricchi possidenti della zona e andarsene non era assolutamente possibile. Avevano sentito leggende sulle fiere della foresta e pensavano di poterle usare per far rinsavire i loro concittadini. Così si avventurarono nei boschi. Ritornarono portando con loro un mostro orrendo con la testa enorme coperta da una specie di pelle di pecora e due minuscole corna collocate accanto a occhi fiammeggianti. L’elemento più bizzarro era, però, la bocca, tanto grande da poter ingoiare un uomo in un sol boccone.</p>\n<h4>Oggi</h4>\n<p>Oggigiorno pochi conoscono questa storia e la considerano un racconto moralizzatore, non qualcosa basato su fatti reali. L’insegnamento è: se stai facendo piani contro il tuo prossimo, egli farà lo stesso, perciò è meglio fidarsi gli uni degli altri.</p>\n<p>Tuttavia, c’è un villaggio nel nordest di Vodacce (vicino a Sedilo o a Fontanelle, a seconda delle versioni) dove un esploratore coraggioso, che si avventuri nella foresta, potrebbe incontrare una creatura capace di rivelare le intenzioni di chi la circonda.</p>\n<p>È un essere sfuggente e difficile da domare; per farlo è necessario fissarlo negli occhi per un’ora intera, dimostrando di non avere paura. Una volta domata, la creatura insegnerà il suo linguaggio e sarà felice di seguire il proprio vincitore. Tuttavia, dopo aver fatto uso della propria abilità tornerà magicamente nella foresta.</p>\n<p>Il badalischio è ferocemente territoriale e attacca chiunque si avvicini alla sua tana. Se l’intruso non lo fissa subito negli occhi, il mostro combatterà finché tutti gli avversari non saranno sconfitti o, se gravemente ferito, tenterà di fuggire (se impossibilitato si batterà sino alla morte). La creatura non ha alcun interesse in doni o possedimenti e solo chi l’ha sottomessa può comprenderne il linguaggio.</p>\n<p>Il badalischio è un Mostro con Forza 6 e la Qualità Teletrasportante.</p>\n<p>Il resto degli abitanti pensò che la famiglia avesse perso il senno e si prepararono al peggio. Prima che avessero la possibilità di scappare, però, la creatura iniziò a parlare in una lingua innaturale e la giovane figlia della famiglia tradusse. Il mostro sorprese tutti rivelando i segreti più oscuri di ciascuno. Inizialmente ne rimasero sconvolti e si infuriarono ma, alla fine, risero: tutto l'odio e le macchinazioni furono rese inutili dalle parole della creatura.</p>\n<p>Così il villaggio e il patrimonio della famiglia furono salvi.</p>",
+    "traits": {
+      "strength": {
+        "value": 6
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!actors!b7d6b816ede31783",
+  "items": [
+    {
+      "_id": "f4da89d97cd2a5ac",
+      "name": "Teletrasportante",
+      "type": "monsterquality",
+      "system": {
+        "description": "<p>Con 1 Punto Pericolo entra o esce da una Scena anche quando sarebbe impossibile.</p>",
+        "infosource": "Manuale Base, cap. 4",
+        "key": "teleporting"
+      },
+      "effects": [],
+      "flags": {},
+      "_key": "!actors.items!b7d6b816ede31783.f4da89d97cd2a5ac"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_id": "49bd3bc350fa2344",
+  "name": "Bussola Morale",
+  "type": "advantage",
+  "folder": "47bd703ada1ada7f",
+  "system": {
+    "description": "<p><strong>requisito:</strong> L’Eroe deve aver completato almeno una Storia di Redenzione e non avere Corruzione. L’Eroe sa che le persone sono migliori di quanto sembrino, lui stesso ne è la prova vivente. Ogni volta che aiuta un altro Eroe a completare un Atto di una Storia di Redenzione, questi rimuove 2 Punti Corruzione invece di 1.</p>",
+    "infosource": "Nazioni di Théah vol. 2",
+    "cost": {
+      "normal": 4
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!49bd3bc350fa2344"
+}

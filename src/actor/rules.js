@@ -1,4 +1,5 @@
 // Pure 7th Sea 2e rules used by the actor data models (Manuale Base, cap. 4).
+import { ActorType } from '../enums.js';
 
 /** Villain/Monster: Villainy, wound track size and the Skill/Trait rank they count as. */
 export function villainDerived(strength, influence, dwoundsMax) {
@@ -90,7 +91,7 @@ export function computePool({
   );
 }
 
-const VILLAINOUS = ['villain', 'monster', 'brute'];
+const VILLAINOUS = [ActorType.VILLAIN, ActorType.MONSTER, ActorType.BRUTE];
 
 /** Combat order: most raises first, Villains win ties against Heroes (cap. 4). */
 export function compareInitiative(a, b) {

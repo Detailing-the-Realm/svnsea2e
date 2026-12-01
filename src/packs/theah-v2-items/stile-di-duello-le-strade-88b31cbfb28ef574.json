@@ -1,0 +1,14 @@
+{
+  "_id": "88b31cbfb28ef574",
+  "name": "Stile di Duello: Le Strade",
+  "type": "duelstyle",
+  "folder": "133fab872fd53af6",
+  "system": {
+    "description": "<p>Finora nessuno è stato in grado di rintracciare l’inventore di questo stile, anche se molti maestri reclamano tale onore. La scuola prende nome dai vicoli dove è nata e si adatta perfettamente alle vie tortuose e le torri delle città di Vodacce.</p>\n<p>Gli studenti di Le Strade imparano a considerare l’ambiente come un percorso a ostacoli e un aiuto. Impiegano una spada molto agile nella mano dominante e l’altra viene lasciata libera per aiutarsi a superare muri, dondolare da ponti, saltare tra gli edifici o rotolare sotto saracinesche.</p>\n<p>I praticanti prendono molto seriamente il proprio addestramento e, quando arrivano in una nuova città, la percorrono per valutare le distanze tra gli edifici, l’altezza dei muri da scalare e il peso che un ponteggio può sostenere: tutte informazioni che è bene conoscere in anticipo. Quando due Duellanti Le Strade si incontrano tendono a fare sfoggio dei propri trucchi più recenti e, se si trovano in una Sede della Gilda, questo spettacolo può dare adito a varie scommesse.</p>",
+    "bonus": "<p><strong>La Furia delle Strade</strong></p>\n<p>Quando il personaggio impugna una spada da scherma in una mano, nulla nell’altra e si trova in un ambiente dove ci sono numerosi ostacoli da scalare, saltare o da cui lanciarsi (come una città o una nave) può eseguire una Manovra Speciale chiamata Furia delle Strade, che previene un numero di Ferite pari al suo Grado di Atletica e crea una Conseguenza ambientale per l’avversario. La Conseguenza richiede 1 Incremento per essere evitata e infligge un numero di Ferite pari al Grado di Grazia del Duellante alla fine del Round. Questa Manovra può essere eseguita solo una volta per Round.</p>",
+    "infosource": "Nazioni di Théah vol. 2"
+  },
+  "effects": [],
+  "flags": {},
+  "_key": "!items!88b31cbfb28ef574"
+}
