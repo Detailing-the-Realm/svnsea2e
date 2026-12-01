@@ -1,9 +1,9 @@
 <div autocomplete="off">
-    <ol class="language-list">
-        {{#each choices as |choice key|}}
+    <ol class="checklist">
+        {{#each choices as |choice|}}
         <li>
             <label class="checkbox">
-                <input type="checkbox" name="{{key}}" data-dtype="Boolean" {{checked choice.chosen}}>
+                <input type="checkbox" name="{{choice.value}}" data-dtype="Boolean" {{checked choice.chosen}}>
                 {{choice.label}}
             </label>
         </li>

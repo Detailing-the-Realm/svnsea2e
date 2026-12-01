@@ -57,7 +57,8 @@ export function sceneData({ name, src, width, height, preset = 'world', attribut
     name: name.trim(),
     width,
     height,
-    padding: 0.1,
+    // No border: notes and drawings are placed in image coordinates, which match the canvas only without padding
+    padding: 0,
     navigation: true,
     grid: { type: GRIDLESS },
     tokenVision: false,

@@ -402,7 +402,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     if (actorData.wounds.value == 1 && target.dataset.value == 1)
       updateObj['system.wounds.value'] = 0;
 
-    actor.update(updateObj);
+    return actor.update(updateObj);
   }
 
   /* -------------------------------------------- */
@@ -453,7 +453,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     updateObj['system.wounds.value'] = wounds;
     if (edata.type !== 'wounds') updateObj['system.dwounds.value'] = dwounds;
 
-    actor.update(updateObj);
+    return actor.update(updateObj);
   }
 
   _clearNormalWounds() {
@@ -904,7 +904,7 @@ function rollDialog(title, content, onRoll, onFail = null) {
       icon: 'fa-solid fa-dice-d10',
       label: game.i18n.localize('SVNSEA2E.Roll'),
       callback: (event, button) => {
-        onRoll(button.form);
+        onRoll(button.form).catch(saveFailed);
       },
     },
   ];
@@ -914,7 +914,7 @@ function rollDialog(title, content, onRoll, onFail = null) {
       icon: 'fa-solid fa-heart-crack',
       label: game.i18n.localize('SVNSEA2E.IFail'),
       callback: () => {
-        onFail();
+        onFail().catch(saveFailed);
       },
     });
   return foundry.applications.api.DialogV2.wait({

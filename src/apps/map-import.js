@@ -1,6 +1,7 @@
 // GM tool: turns any image (2-Minute Tabletop, Dyson Logos, BirdieMaps, r/battlemaps, the Chaosium map
 // downloaded by the GM) into a gridless 7th Sea scene with its attribution, and installs the Théah atlas.
 // No image ships with the system: Chaosium's Fan Material Policy does not cover VTTs.
+import { saveFailed } from '../helpers.js';
 import { ATLAS_PACK, LEVEL_ID, LICENSES, MAP_PDF_URL, PRESETS, SCENES_PACK, attributionDrawing, sceneData } from '../maps/scene-data.js';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -70,9 +71,13 @@ export class MapImportApp extends HandlebarsApplicationMixin(ApplicationV2) {
       return ui.notifications.error('SVNSEA2E.Maps.BadImage', { localize: true });
     }
     const licenseLabel = v.license ? game.i18n.localize(`SVNSEA2E.Maps.License.${v.license}`) : '';
-    const scene = await Scene.create(sceneData({ ...v, ...size, licenseLabel }));
-    ui.notifications.info(game.i18n.format('SVNSEA2E.Maps.Created', { name: scene.name }));
-    await scene.view();
+    try {
+      const scene = await Scene.create(sceneData({ ...v, ...size, licenseLabel }));
+      ui.notifications.info(game.i18n.format('SVNSEA2E.Maps.Created', { name: scene.name }));
+      await scene.view();
+    } catch (err) {
+      saveFailed(err);
+    }
   }
 
   /** Imports the atlas and the Théah scene keeping their ids, since Note pins reference pages by id. */
