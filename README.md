@@ -154,8 +154,9 @@ The deck is generated from the rulebook PDF in three steps. Each step needs the 
 The E2E tests use Playwright against a running Foundry instance at `http://localhost:30000`, with the `svnsea2e-test` world already launched.
 
 1. Run `npm run build` and reload Foundry: the server serves the `dist` folder, so a stale build makes the tests fail.
-2. If the world asks for a password, set it in `FOUNDRY_PASSWORD`.
-3. Run the naval battle test with `npx playwright test tests/e2e/naval-combat.e2e.js --headed --project=chromium`. `SLOWMO` (default 250 ms) slows the actions down: use `SLOWMO=0` for a fast run.
+2. If the world asks for a password, set it in `FOUNDRY_PASSWORD`. For another address, set `FOUNDRY_URL`.
+3. Log out of the Gamemaster account in your own browser: the tests log in as Gamemaster, and Foundry disables a user who is already connected.
+4. Run every E2E test with `npm run test:e2e`, or only the naval battle test with `npm run test:e2e -- tests/e2e/naval-combat.e2e.js --headed`. `SLOWMO` (default 250 ms) slows the actions down: use `SLOWMO=0` for a fast run.
 
 The tests create temporary documents (scenes, actors, combats) and delete them at the end of the run. Screenshots go to `tests/screenshots/`. The `*.e2e.js` files are not run by Jest, which looks for `*.spec.js`.
 

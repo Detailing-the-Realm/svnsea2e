@@ -1,4 +1,4 @@
-import { actorFromRef, updateInitiative, resetRaisesForRound, spendRaise, hudCombatants, setRaisesFromRoll, clearRaisesAfterCombat } from './combat.js';
+import { actorFromRef, updateInitiative, resetRaisesForRound, spendRaise, hudCombatants, hudCrews, setRaisesFromRoll, clearRaisesAfterCombat } from './combat.js';
 
 describe('clearRaisesAfterCombat', () => {
   const fight = () => {
@@ -146,6 +146,30 @@ describe('hudCombatants', () => {
 
   it('shows nothing without an active fight', () => {
     expect(hudCombatants(null, { isGM: false })).toEqual([]);
+  });
+});
+
+describe('hudCrews', () => {
+  const ship = (system) => ({
+    type: 'ship',
+    system: { damaged: false, sunk: false, crews: [{ name: 'Cannonieri', strength: 6 }, { name: '', strength: 0 }, { name: '', strength: 3 }], ...system },
+  });
+
+  it('gives a ship one entry per Crew that still has Strength, keeping its index', () => {
+    expect(hudCrews(ship())).toEqual([
+      { index: 0, name: 'Cannonieri' },
+      { index: 2, name: '' },
+    ]);
+  });
+
+  it('gives none to a Damaged or sunk ship, which cannot fire (cap. 7)', () => {
+    expect(hudCrews(ship({ damaged: true }))).toEqual([]);
+    expect(hudCrews(ship({ sunk: true }))).toEqual([]);
+  });
+
+  it('gives none to anyone but a ship', () => {
+    expect(hudCrews({ type: 'playercharacter', system: {} })).toEqual([]);
+    expect(hudCrews(null)).toEqual([]);
   });
 });
 

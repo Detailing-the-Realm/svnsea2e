@@ -1,4 +1,5 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
-npx pretty-quick --staged
+# node, not npx: npm 11 under Git's sh resolves the .bin shim one folder too high
+node node_modules/pretty-quick/bin/pretty-quick.js --staged

@@ -31,6 +31,7 @@ Il sistema richiede Foundry v14 (ApplicationV2, `CONFIG.queries`, DialogV2).
 
 ### Scenario E2E Obbligatorio: Battaglie Navali (regole native 7th Sea 2e)
 - **File Target:** `tests/e2e/naval-combat.e2e.js` (Playwright usa `*.e2e.js`: il suffisso `*.spec.js` è di Jest).
+- **Esecuzione:** `npm run test:e2e -- tests/e2e/naval-combat.e2e.js`. Il mondo `svnsea2e-test` deve essere già avviato (`FOUNDRY_URL`, `FOUNDRY_PASSWORD`). Nessuno deve essere collegato come Gamemaster. Foundry serve `dist`: ricompila prima di lanciare il test.
 - **Setup Ambiente di Test (Isolato e Pulito):**
   - Creare via API Foundry (`page.evaluate`) una Scena temporanea di test (es. `Test Naval Battle Scene`), due attori Nave (`Actor` di tipo `ship`, es. *Galeone Castigliano* e *Brigantino della Fratellanza*) con relativi Token posizionati sulla scena, e almeno un Personaggio assegnato come Capitano/Cannoniere.
   - Al termine del test (`test.afterAll` / `finally`), eliminare tutti gli attori, token, combattimenti e la scena temporanea per non sporcare il mondo Foundry locale.

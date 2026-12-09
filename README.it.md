@@ -168,8 +168,9 @@ Il mazzo viene generato dal PDF del manuale in tre passaggi. Ogni passaggio usa 
 I test end-to-end usano Playwright contro un'istanza Foundry in esecuzione su `http://localhost:30000`, con il mondo `svnsea2e-test` già avviato.
 
 1. Esegui `npm run build` e ricarica Foundry: il server serve la cartella `dist`, quindi una build vecchia fa fallire i test.
-2. Se il mondo richiede una password, impostala in `FOUNDRY_PASSWORD`.
-3. Lancia il test delle battaglie navali con `npx playwright test tests/e2e/naval-combat.e2e.js --headed --project=chromium`. `SLOWMO` (predefinito 250 ms) rallenta le azioni: `SLOWMO=0` per un run rapido.
+2. Se il mondo richiede una password, impostala in `FOUNDRY_PASSWORD`. Per un altro indirizzo, imposta `FOUNDRY_URL`.
+3. Esci dall'account Gamemaster nel tuo browser: i test entrano come Gamemaster, e Foundry disabilita un utente già collegato.
+4. Lancia tutti i test E2E con `npm run test:e2e`, o solo quello delle battaglie navali con `npm run test:e2e -- tests/e2e/naval-combat.e2e.js --headed`. `SLOWMO` (predefinito 250 ms) rallenta le azioni: `SLOWMO=0` per un run rapido.
 
 I test creano documenti temporanei (scene, attori, combattimenti) e li eliminano a fine run. Screenshot in `tests/screenshots/`. I file `*.e2e.js` non sono eseguiti da Jest, che cerca `*.spec.js`.
 

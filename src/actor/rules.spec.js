@@ -124,6 +124,12 @@ describe('compareInitiative', () => {
   test('no initiative goes last', () => {
     expect(order(c('a', null, 'villain'), c('b', 0, 'playercharacter'))).toEqual(['b', 'a']);
   });
+
+  test('a ship has no Raises of its own, so it follows every captain who rolled (cap. 7)', () => {
+    expect(
+      order(c('ship', null, 'ship'), c('a', 2, 'playercharacter'), c('b', 5, 'playercharacter'), c('c', 0, 'hero')),
+    ).toEqual(['b', 'a', 'c', 'ship']);
+  });
 });
 
 describe('stepCounter', () => {

@@ -33,10 +33,15 @@ const sweepTempDocuments = () =>
     await Scene.deleteDocuments(sceneIds);
   }, TEMP);
 
-/** Hides what is not under test (toasts such as the headless "no hardware acceleration" warning). */
+/** Hides what is not under test: toasts (such as the headless "no hardware acceleration" warning), sheets and dialogs. */
 async function cleanScreen() {
   await page.evaluate(async () => {
     ui.notifications.clear();
+    const { api, instances } = foundry.applications;
+    const covering = [...instances.values()].filter(
+      (app) => app instanceof api.DocumentSheetV2 || app instanceof api.DialogV2,
+    );
+    await Promise.all(covering.map((app) => app.close({ animate: false })));
     const finite = (a) => a.effect?.getComputedTiming().endTime !== Infinity;
     await Promise.all(document.getAnimations().filter(finite).map((a) => a.finished.catch(() => {})));
   });
@@ -108,12 +113,12 @@ test.afterAll(async () => {
   await page?.close();
 });
 
-test('world loads on Foundry 14.370 with the svnsea2e system active', async () => {
+test('world loads on Foundry v14 with the svnsea2e system active', async () => {
   const runtime = await page.evaluate(() => ({
-    foundry: game.version,
+    foundry: game.release.generation,
     system: game.system.id,
   }));
-  expect(runtime.foundry).toBe('14.370');
+  expect(runtime.foundry).toBe(14);
   expect(runtime.system).toBe('svnsea2e');
 });
 
@@ -161,20 +166,20 @@ test('setup: scene, two ships with origin and crew, captain, tokens and combat',
     await captainA.setCrewMemberRole(isabella.id, 'captain');
     await captainB.setCrewMemberRole(vendetta.id, 'captain');
 
-    const [tokenA, tokenB, captainTokenA, captainTokenB] = await scene.createEmbeddedDocuments('Token', [
+    const tokens = await scene.createEmbeddedDocuments('Token', [
       { name: isabella.name, actorId: isabella.id, x: 400, y: 400, actorLink: true },
       { name: vendetta.name, actorId: vendetta.id, x: 1000, y: 400, actorLink: true },
       { name: captainA.name, actorId: captainA.id, x: 550, y: 550, actorLink: true },
       { name: captainB.name, actorId: captainB.id, x: 1150, y: 550, actorLink: true },
     ]);
 
+    // Pair each token with its own actor by id, not by position: the returned order is not guaranteed, and a
+    // combatant whose actorId differs from its token's actor gets its Raises under one name and shows another.
     const combat = await Combat.create({ scene: scene.id, active: true, flags: { svnsea2e: { e2e: true } } });
-    await combat.createEmbeddedDocuments('Combatant', [
-      { tokenId: tokenA.id, actorId: isabella.id, sceneId: scene.id },
-      { tokenId: tokenB.id, actorId: vendetta.id, sceneId: scene.id },
-      { tokenId: captainTokenA.id, actorId: captainA.id, sceneId: scene.id },
-      { tokenId: captainTokenB.id, actorId: captainB.id, sceneId: scene.id },
-    ]);
+    await combat.createEmbeddedDocuments(
+      'Combatant',
+      tokens.map((t) => ({ tokenId: t.id, actorId: t.actorId, sceneId: scene.id })),
+    );
   }, TEMP);
 
   const state = await page.evaluate((prefix) => {
@@ -182,12 +187,14 @@ test('setup: scene, two ships with origin and crew, captain, tokens and combat',
     return {
       scene: game.scenes.active?.name,
       combatants: game.combat?.combatants.size,
+      mismatched: game.combat?.combatants.filter((c) => c.actorId !== c.token?.actorId).map((c) => c.name),
       origins: ships.map((a) => a.system.origin),
       track: ships.map((a) => a.system.wounds.max),
     };
   }, TEMP);
   expect(state.scene, 'the temporary scene is active').toBe(`${TEMP} Naval Battle`);
   expect(state.combatants, 'both ships and their captains are in the Combat Tracker').toBe(4);
+  expect(state.mismatched, 'every combatant stands for its own token').toEqual([]);
   expect(state.origins).toEqual(['castille', 'eisen']);
   // Castille: 6 Hits per Critical, 4 Criticals = 24 Hits. Other origins: 5 x 4 = 20.
   expect(state.track.sort((a, b) => a - b)).toEqual([20, 24]);
@@ -262,6 +269,40 @@ test('initiative: both captains roll an Approach and the Combat Tracker orders t
     expect(await d10.count()).toBeGreaterThanOrEqual(10);
     await expect(card.locator('.svnsea2e-roll .dice-rolls .roll.d20')).toHaveCount(0);
   }
+
+  // The rows the GM sees in the Combat Tracker: captains by Raises, then the ships, which have no Raises of their own.
+  const expected = await page.evaluate(
+    ({ captainIds, prefix }) => {
+      const ofActor = (id) => game.combat.combatants.find((c) => c.actorId === id);
+      const captainRows = captainIds
+        .map(ofActor)
+        // Two Heroes tied on Raises keep the tracker's stable order, by id (compareInitiative).
+        .sort((a, b) => b.initiative - a.initiative || (a.id > b.id ? 1 : -1))
+        .map((c) => c.id);
+      const shipRows = game.combat.combatants
+        .filter((c) => c.actor?.type === 'ship' && c.actor.name.startsWith(prefix))
+        .map((c) => c.id);
+      return { captainRows, shipRows };
+    },
+    { captainIds: captains, prefix: TEMP },
+  );
+  await openSidebar('combat');
+  const rows = page.locator('#sidebar li.combatant[data-combatant-id]');
+  await expect(async () => {
+    const shown = await rows.evaluateAll((els) => els.map((el) => el.dataset.combatantId));
+    // On failure, name every row and every combatant: a bare id says nothing.
+    const why = await page.evaluate(
+      (ids) =>
+        JSON.stringify({
+          shown: ids.map((id) => `${id} ${game.combat.combatants.get(id)?.name ?? '(not in game.combat)'}`),
+          combat: game.combat.combatants.map((c) => `${c.id} ${c.name} ${c.actor?.type} ${c.initiative}`),
+        }),
+      shown,
+    );
+    expect(shown.slice(0, 2), `captains ordered by Raises in the tracker ${why}`).toEqual(expected.captainRows);
+    expect(shown.slice(2).sort(), `ships after the captains ${why}`).toEqual([...expected.shipRows].sort());
+  }).toPass({ timeout: 10_000 });
+  await openSidebar();
   expect(errors, errors.join('\n')).toEqual([]);
 });
 
@@ -289,7 +330,8 @@ test('HUD: the naval combat HUD opens with no overlapping controls', async () =>
   expect(overlaps, `overlapping controls: ${overlaps.join(', ')}`).toEqual([]);
 
   await cleanScreen();
-  await hud.screenshot({ path: `${SHOTS}/naval-combat-hud.png` });
+  // Centre the view on the four tokens placed in setup (x 400–1150, y 400–550).
+  await page.evaluate(() => canvas.pan({ x: 800, y: 500, scale: 1 }));
   await page.screenshot({ path: `${SHOTS}/naval-combat-scene.png` });
   expect(errors, errors.join('\n')).toEqual([]);
 });
@@ -309,17 +351,14 @@ test('broadside: crew act posts a Chat Card; taking the Hits updates the target 
   }, vendetta);
   expect(before).toMatchObject({ hits: 18, criticals: 3 });
 
-  // Target Vendetta, then the first crew of La Isabella acts from the ship's own sheet.
+  // Target Vendetta: the first crew of La Isabella acts from the HUD, then from the ship's own sheet.
   await page.evaluate((id) => {
     const token = canvas.tokens.placeables.find((t) => t.actor?.id === id);
     token.setTarget(true, { user: game.user, releaseOthers: true });
   }, vendetta);
-  await page.evaluate((id) => game.actors.get(id).sheet.render({ force: true }), isabella);
-  const sheet = page.locator(`[id$="${isabella}"].sheet`).first();
-  await expect(sheet).toBeVisible();
 
-  const attack = async (apply) => {
-    await sheet.locator('[data-action="crewAct"][data-index="0"]').click();
+  const attack = async (apply, button) => {
+    await button.click();
     const dialog = page.locator('.application.dialog');
     await expect(dialog).toBeVisible();
     if (apply !== 'hull') await dialog.locator('select[name="apply"]').selectOption(apply);
@@ -352,8 +391,19 @@ test('broadside: crew act posts a Chat Card; taking the Hits updates the target 
     return { card, flag };
   };
 
-  // Apply Wounds to an enemy Crew first, verifying that each Wound removes one Strength.
-  const crewStrike = await attack('0');
+  // On La Isabella's turn the HUD offers one Crew Act per Crew with Strength, and no Raises to spend.
+  await page.evaluate((id) => {
+    const turn = game.combat.turns.findIndex((c) => c.actorId === id);
+    return game.combat.update({ turn });
+  }, isabella);
+  const hud = page.locator('#svnsea-combat-hud');
+  await expect(hud.locator('[data-action="crewAct"]')).toHaveCount(2);
+  await expect(hud.locator('[data-action="spendRaise"], [data-action="inflict"]')).toHaveCount(0);
+  await cleanScreen();
+  await hud.screenshot({ path: `${SHOTS}/naval-combat-hud.png` });
+
+  // Apply Wounds to an enemy Crew first, from the HUD, verifying that each Wound removes one Strength.
+  const crewStrike = await attack('0', hud.locator('[data-action="crewAct"][data-index="0"]'));
   expect(crewStrike.flag.apply).toBe('0');
   const afterCrewStrike = await page.evaluate(
     (id) => game.actors.get(id).system.crews.map((c) => c.strength),
@@ -364,8 +414,18 @@ test('broadside: crew act posts a Chat Card; taking the Hits updates the target 
     before.crews[1],
   ]);
 
-  // Then fire on the hull from 18 Hits: the next Critical makes Vendetta Damaged.
-  const broadside = await attack('hull');
+  // Vendetta del Mare's turn: her two Crews still have Strength, so the HUD offers both.
+  await page.evaluate((id) => {
+    const turn = game.combat.turns.findIndex((c) => c.actorId === id);
+    return game.combat.update({ turn });
+  }, vendetta);
+  await expect(hud.locator('[data-action="crewAct"]')).toHaveCount(2);
+
+  // Then fire on the hull from 18 Hits, this time from the ship's own sheet: the next Critical makes Vendetta Damaged.
+  await page.evaluate((id) => game.actors.get(id).sheet.render({ force: true }), isabella);
+  const sheet = page.locator(`[id$="${isabella}"].sheet`).first();
+  await expect(sheet).toBeVisible();
+  const broadside = await attack('hull', sheet.locator('[data-action="crewAct"][data-index="0"]'));
   expect(broadside.flag.apply).toBe('hull');
 
   const after = await page.evaluate(
@@ -392,6 +452,32 @@ test('broadside: crew act posts a Chat Card; taking the Hits updates the target 
 
   const attackerCrews = await page.evaluate((id) => game.actors.get(id).system.crews.map((c) => c.strength), isabella);
   expect(attackerCrews, 'the attacking crew keeps its Strength').toEqual([6, 4]);
+
+  // A Damaged ship can't fire (cap. 7): still on her turn, the HUD drops her Crews and her sheet disables them.
+  await expect(hud.locator('[data-action="crewAct"]'), 'no Crew Act for a Damaged ship').toHaveCount(0);
+  await page.evaluate((id) => game.actors.get(id).sheet.render({ force: true }), vendetta);
+  const vendettaSheet = page.locator(`[id$="${vendetta}"].sheet`).first();
+  await expect(vendettaSheet.locator('[data-action="crewAct"]')).toHaveCount(2);
+  await expect(vendettaSheet.locator('[data-action="crewAct"]:enabled')).toHaveCount(0);
+  await page.evaluate((id) => game.actors.get(id).sheet.close({ animate: false }), vendetta);
+
+  // ...and can't prevent Hits: a new card against her has no Prevent field, only Take.
+  const lastWoundsId = () =>
+    page.evaluate(() => game.messages.contents.findLast((m) => m.getFlag('svnsea2e', 'wounds'))?.id);
+  const broadsideId = await lastWoundsId();
+  await sheet.locator('[data-action="crewAct"][data-index="1"]').click();
+  const marinaiDialog = page.locator('.application.dialog');
+  await expect(marinaiDialog).toBeVisible();
+  await marinaiDialog.locator('input[name="bonus"]').check();
+  await marinaiDialog.locator('button[data-action="ok"]').click();
+  let followUpId;
+  await expect(async () => {
+    followUpId = await lastWoundsId();
+    expect(followUpId).not.toBe(broadsideId);
+  }).toPass({ timeout: 20_000 });
+  const followUp = chatMessage(followUpId);
+  await expect(followUp.locator('[data-wounds-action="take"]')).toBeVisible();
+  await expect(followUp.locator('input[name="prevent"]'), 'nobody prevents Hits on a Damaged ship').toHaveCount(0);
 
   await broadside.card.scrollIntoViewIfNeeded();
   await cleanScreen();

@@ -32,7 +32,7 @@ function renderWoundsCard(state) {
   });
 }
 
-const crewName = (crew, index) => crew?.name || `${game.i18n.localize('SVNSEA2E.Crew')} ${index + 1}`;
+export const crewName = (crew, index) => crew?.name || `${game.i18n.localize('SVNSEA2E.Crew')} ${index + 1}`;
 
 /** Valid Crew index of `ship` that `apply` names, or null for the hull. */
 function crewIndex(ship, apply) {

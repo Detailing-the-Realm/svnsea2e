@@ -14,6 +14,7 @@
     "test": "jest && node --test tools/*.test.mjs",
     "test:ci": "jest --ci --reporters=jest-junit && node --test tools/*.test.mjs",
     "test:watch": "jest --watch",
+    "test:e2e": "playwright test",
     "link-package": "node ./tools/link-package.mjs"
   },
   "browserslist": [

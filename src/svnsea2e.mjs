@@ -229,6 +229,10 @@ for (const hook of ['createCombat', 'updateCombat', 'deleteCombat', 'createComba
 Hooks.on('updateToken', (token, changes) => {
   if (['name', 'texture', 'actorId', 'actorLink', 'delta'].some((key) => key in changes)) refreshCombatHud();
 });
+// A fighter's own state shapes the HUD too: a ship that becomes Damaged or sinks can no longer send her Crews
+Hooks.on('updateActor', (actor) => {
+  if (game.combat?.combatants.some((c) => c.actorId === actor.id)) refreshCombatHud();
+});
 
 /* -------------------------------------------- */
 

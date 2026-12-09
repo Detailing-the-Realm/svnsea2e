@@ -85,3 +85,9 @@ export function hudCombatants(combat, user) {
   if (user.isGM) return combat.combatant ? [combat.combatant] : [];
   return combat.combatants.filter((c) => c.isOwner);
 }
+
+/** The Crews a ship can send into action from the HUD: those with Strength left, none once she is Damaged or sunk (cap. 7). */
+export function hudCrews(actor) {
+  if (actor?.type !== 'ship' || actor.system.damaged || actor.system.sunk) return [];
+  return actor.system.crews.flatMap((crew, index) => (crew.strength > 0 ? [{ index, name: crew.name }] : []));
+}

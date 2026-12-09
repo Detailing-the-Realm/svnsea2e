@@ -4,11 +4,18 @@
   <div class="hud-combatant">
     <img src="{{c.img}}" alt="">
     <span class="name">{{c.name}}</span>
+    {{#if c.ship}}
+    {{#each c.crews as |crew|}}
+    <button type="button" class="crew-act" data-action="crewAct" data-combatant-id="{{c.id}}" data-index="{{crew.index}}"
+      data-tooltip="SVNSEA2E.WoundCard.CrewActHint"><i class="fas fa-bomb"></i> {{crew.label}}</button>
+    {{/each}}
+    {{else}}
     <span class="raises" data-tooltip="SVNSEA2E.Initiative"><i class="fas fa-star-of-life"></i> {{c.initiative}}</span>
     <button type="button" data-action="spendRaise" data-combatant-id="{{c.id}}" {{#unless c.initiative}}disabled{{/unless}}
       data-tooltip="SVNSEA2E.SpendRaise" aria-label="{{localize 'SVNSEA2E.SpendRaise'}}"><i class="fa-solid fa-bolt"></i></button>
     <button type="button" data-action="inflict" data-combatant-id="{{c.id}}"
       data-tooltip="SVNSEA2E.WoundCard.Inflict" aria-label="{{localize 'SVNSEA2E.WoundCard.Inflict'}}"><i class="fa-solid fa-burst"></i></button>
+    {{/if}}
   </div>
   {{/each}}
 </section>
