@@ -167,6 +167,12 @@ describe('hudCrews', () => {
     expect(hudCrews(ship({ sunk: true }))).toEqual([]);
   });
 
+  it('hides a Crew that already acted this Round, and shows it again next Round', () => {
+    const acted = { ...ship(), flags: { svnsea2e: { crewActed: { 0: 'c1:2' } } } };
+    expect(hudCrews(acted, 'c1:2')).toEqual([{ index: 2, name: '' }]);
+    expect(hudCrews(acted, 'c1:3')).toHaveLength(2);
+  });
+
   it('gives none to anyone but a ship', () => {
     expect(hudCrews({ type: 'playercharacter', system: {} })).toEqual([]);
     expect(hudCrews(null)).toEqual([]);

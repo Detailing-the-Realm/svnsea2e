@@ -48,7 +48,8 @@ export const NATION_TRAITS = {
 // shortcut: Sorcery is recognised by name (en/it), add names here if a pack translates it differently.
 const STACKABLE = new Set(['sorcery', 'stregoneria']);
 
-const key = (name) => String(name ?? '').trim().toLowerCase();
+/** An item name as a match key: names, not ids, tie Backgrounds to their advantages. */
+export const key = (name) => String(name ?? '').trim().toLowerCase();
 export const isStackable = (name) => STACKABLE.has(key(name));
 const sum = (values) => values.reduce((a, b) => a + (Number(b) || 0), 0);
 const byUuid = (list = [], uuid) => list.find((e) => e.uuid === uuid);

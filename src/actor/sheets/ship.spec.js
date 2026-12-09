@@ -30,7 +30,14 @@ describe('ship crew add and delete', () => {
       }),
     };
     ship.system = { toObject: () => ({ crews: ship.crewList.map((c) => ({ ...c })) }) };
-    sheet = { actor: ship };
+    sheet = { actor: ship, isEditable: true };
+  });
+
+  it('an Observer, who cannot edit the sheet, changes nothing', async () => {
+    sheet.isEditable = false;
+    await actions.crewAdd.call(sheet, {}, {});
+    await actions.crewDelete.call(sheet, {}, { dataset: { index: '0' } });
+    expect(ship.update).not.toHaveBeenCalled();
   });
 
   it('a second Add click during the save does not drop the first crew', async () => {

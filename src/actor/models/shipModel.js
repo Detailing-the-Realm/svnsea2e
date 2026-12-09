@@ -49,7 +49,6 @@ export class ShipModel extends foundry.abstract.TypeDataModel {
     this.wounds.value = Math.min(this.wounds.value, track.hitsMax);
     this.dwounds.max = track.criticalsMax;
     this.dwounds.value = Math.min(this.dwounds.value, track.criticalsMax);
-    this.hitsPerCritical = track.hitsPerCritical;
     Object.assign(this, shipDerived(this.dwounds.value, this.dwounds.max, this.crews));
   }
 }

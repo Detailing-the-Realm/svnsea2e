@@ -12,7 +12,7 @@ const ids = OFFICIAL_PACKS.map((name) => `svnsea2e.${name}`);
 function world({ enabled, config = {}, activeGM = true }) {
   const packs = new Map([...ids, 'svnsea2e.advantages'].map((id) => [id, {}]));
   packs.initializeTree = jest.fn();
-  const set = jest.fn();
+  const set = jest.fn(async () => {});
   global.foundry = { utils: { deepClone: (o) => JSON.parse(JSON.stringify(o)) } };
   global.game = {
     packs,
@@ -59,6 +59,16 @@ describe('ready: the active GM stores the players’ access on the server', () =
     const [, , saved] = set.mock.calls[0];
     expect(saved[ids[0]]).toEqual({ ownership: { PLAYER: 'NONE', TRUSTED: 'NONE', ASSISTANT: 'OWNER' }, locked: true });
     expect(config[ids[0]].ownership.PLAYER).toBe('OBSERVER'); // the live value is untouched until the save
+  });
+
+  test('a refused save is shown to the GM, not lost in the console', async () => {
+    const { set } = world({ enabled: false, config: { [ids[0]]: { ownership: { PLAYER: 'OBSERVER' } } } });
+    set.mockRejectedValue(new Error('refused'));
+    global.ui = { notifications: { error: jest.fn() } };
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    await hooks.ready();
+    expect(ui.notifications.error).toHaveBeenCalled();
+    console.error.mockRestore();
   });
 
   test('already aligned, or not the active GM: nothing is saved', () => {

@@ -1,3 +1,5 @@
+import { saveFailed } from './helpers.js';
+
 export const registerSystemSettings = function () {
   /**
    * Track the system version upon which point a migration was last applied
@@ -62,7 +64,8 @@ Hooks.once('ready', () => {
   const stale = OFFICIAL_PACKS.map((name) => `svnsea2e.${name}`).filter((id) => config[id]?.ownership?.PLAYER !== level);
   if (!stale.length) return;
   for (const id of stale) config[id] = { ...config[id], ownership };
-  game.settings.set('core', 'compendiumConfiguration', config);
+  // A refused save would leave the players' old access: the GM must see it
+  return game.settings.set('core', 'compendiumConfiguration', config).catch(saveFailed);
 });
 
 // Ask before the checkbox is saved: No, or a closed dialog, unchecks it

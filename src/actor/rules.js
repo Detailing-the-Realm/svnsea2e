@@ -150,6 +150,12 @@ export function shipHitsUpdate(system, hits) {
   return update;
 }
 
+/** A started fight's Round as "<combatId>:<round>", or null out of one. */
+export const roundKey = (combat) => (combat?.started ? `${combat.id}:${combat.round}` : null);
+
+/** A Crew acts once per Round of a fight (cap. 7): true when `ship` already sent Crew `index` in Round `round`. */
+export const crewActed = (ship, index, round) => round !== null && ship?.flags?.svnsea2e?.crewActed?.[index] === round;
+
 /** Actor update for `wounds` Wounds on one Crew: each Wound is a point of Strength lost, as for a Brute squad. */
 export function crewWoundsUpdate(crews, index, wounds) {
   const next = crews.map((c, i) => (i === index ? { ...c, strength: Math.max((c.strength ?? 0) - wounds, 0) } : c));

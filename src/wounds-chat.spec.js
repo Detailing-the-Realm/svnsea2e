@@ -266,6 +266,23 @@ describe('a Crew acting at the end of the Round', () => {
     expect(ChatMessage.create).toHaveBeenCalledTimes(1);
   });
 
+  it('in a fight, a Crew acts once per Round: a second order is refused until the next Round', async () => {
+    ship.setFlag = jest.fn(async (scope, key, value) => {
+      ship.flags = { [scope]: { crewActed: { [key.split('.')[1]]: value } } };
+    });
+    game.combat = { id: 'c1', round: 2, started: true };
+    await crewAttack(ship, 0);
+    expect(ship.setFlag).toHaveBeenCalledWith('svnsea2e', 'crewActed.0', 'c1:2');
+
+    await crewAttack(ship, 0);
+    expect(ChatMessage.create).toHaveBeenCalledTimes(1);
+    expect(ui.notifications.warn).toHaveBeenCalledWith('SVNSEA2E.WoundCard.CrewActed', { localize: true });
+
+    game.combat.round = 3;
+    await crewAttack(ship, 0);
+    expect(ChatMessage.create).toHaveBeenCalledTimes(2);
+  });
+
   it('posts nothing when the dialog is closed', async () => {
     prompt.mockResolvedValue(null);
     await crewAttack(ship, 0);

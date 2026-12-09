@@ -36,7 +36,7 @@
       <div class="flexrow crews-header">
         <h3>{{localize "SVNSEA2E.Crews"}} ({{crewTotal}})</h3>
         <label>{{localize "SVNSEA2E.CrewMax"}} <input type="number" name="system.crewMax" value="{{crewMax}}" min="0" step="1" class="twodigit" /></label>
-        <a class="item-control" data-action="crewAdd" title="{{localize 'SVNSEA2E.Add'}}"><i class="fas fa-plus"></i> {{localize "SVNSEA2E.Add"}}</a>
+        {{#if editable}}<a class="item-control" data-action="crewAdd" title="{{localize 'SVNSEA2E.Add'}}"><i class="fas fa-plus"></i> {{localize "SVNSEA2E.Add"}}</a>{{/if}}
       </div>
       <ol class="items-list">
       {{#each crews as |crew i|}}
@@ -46,7 +46,7 @@
           {{#if @root.editable}}
             <button type="button" class="crew-act" data-action="crewAct" data-index="{{i}}" title="{{localize 'SVNSEA2E.WoundCard.CrewActHint'}}" {{#unless (and @root.canFire crew.strength)}}disabled{{/unless}}><i class="fas fa-bomb"></i> {{localize "SVNSEA2E.WoundCard.CrewAct"}}</button>
           {{/if}}
-          <a class="item-control" data-action="crewDelete" data-index="{{i}}" title="{{localize 'SVNSEA2E.Delete'}}"><i class="fas fa-trash"></i></a>
+          {{#if @root.editable}}<a class="item-control" data-action="crewDelete" data-index="{{i}}" title="{{localize 'SVNSEA2E.Delete'}}"><i class="fas fa-trash"></i></a>{{/if}}
         </li>
       {{/each}}
       </ol>

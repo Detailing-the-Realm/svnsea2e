@@ -441,6 +441,7 @@
   "SVNSEA2E.WoundCard.Hull": "Scafo (Colpi)",
   "SVNSEA2E.WoundCard.CrewAct": "Agisci",
   "SVNSEA2E.WoundCard.CrewActHint": "La Ciurma agisce a fine Round: tira dadi pari alla Forza e spende tutti gli Incrementi sul token bersaglio",
+  "SVNSEA2E.WoundCard.CrewActed": "Questa Ciurma ha già agito in questo Round",
   "SVNSEA2E.WoundCard.AdventureBonus": "+1 da un'Avventura (prima volta nel Round)",
   "SVNSEA2E.ReducedCostFor": "Costo ridotto per",
   "SVNSEA2E.PersonalStory.Title": "Storia Personale (Trama Verticale)",

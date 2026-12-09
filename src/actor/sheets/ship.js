@@ -55,11 +55,14 @@ export class ActorSheetSS2eShip extends ActorSheetSS2e {
     return crewAttack(this.actor, Number(target.dataset.index));
   }
 
+  // An Observer's change would only be refused by the server
   static #onCrewAdd() {
+    if (!this.isEditable) return;
     return changeCrews(this.actor, (crews) => [...crews, { name: '', strength: 0 }]);
   }
 
   static #onCrewDelete(event, target) {
+    if (!this.isEditable) return;
     return changeCrews(this.actor, (crews) => crews.filter((_, i) => i !== Number(target.dataset.index)));
   }
 

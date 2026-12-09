@@ -20,6 +20,7 @@ import {
   traitTotals,
   advantageCost,
   isStackable,
+  key,
   validate,
 } from './rules.js';
 
@@ -57,7 +58,6 @@ export const ARCHETYPE_IDS = Object.keys(ARCHETYPES);
 // Sorcery needs the matching Background: it is only ever given by one, never bought as a filler.
 const NOT_FILLER = new Set(['stregoneria', 'sorcery', 'seidr']);
 
-const key = (name) => String(name ?? '').trim().toLowerCase();
 const sum = (values) => values.reduce((a, b) => a + (Number(b) || 0), 0);
 const unique = (list) => [...new Set(list)];
 

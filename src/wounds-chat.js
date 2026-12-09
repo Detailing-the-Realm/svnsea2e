@@ -6,7 +6,7 @@
 import { actorFromRef, updateInitiative } from './combat.js';
 import { registerGmQuery, requestGm } from './gm-query.js';
 import { ActorType, isHero } from './enums.js';
-import { crewWoundsUpdate, heroWoundsUpdate, shipHitsUpdate, takeWounds, woundsUpdate } from './actor/rules.js';
+import { crewActed, crewWoundsUpdate, heroWoundsUpdate, roundKey, shipHitsUpdate, takeWounds, woundsUpdate } from './actor/rules.js';
 import { findBestPartition } from './roll/partition.js';
 
 const TEMPLATE = 'systems/svnsea2e/templates/chats/wounds-card.hbs';
@@ -132,6 +132,8 @@ export function crewAttack(ship, index) {
 async function crewAttackOnce(ship, index) {
   const crew = ship?.system.crews[index];
   if (!ship?.isOwner || !crew?.strength || ship.system.damaged || ship.system.sunk) return;
+  const round = roundKey(game.combat);
+  if (crewActed(ship, index, round)) return ui.notifications.warn('SVNSEA2E.WoundCard.CrewActed', { localize: true });
   const target = pickTarget();
   if (!target?.system.wounds) return ui.notifications.warn('SVNSEA2E.WoundCard.PickTarget', { localize: true });
   const order = await askCrewOrder(target);
@@ -142,7 +144,9 @@ async function crewAttackOnce(ship, index) {
   const dice = roll.dice[0].results.map((r) => r.result).sort((a, b) => b - a);
   const { raises } = findBestPartition(dice, 10);
   const extra = { dice, crew: crewName(crew, index), ...(isShip(target) && { apply: order.apply }) };
-  return postWoundsCard(ship, target, raises + order.bonus, 0, extra);
+  const message = await postWoundsCard(ship, target, raises + order.bonus, 0, extra);
+  if (message && round) await ship.setFlag('svnsea2e', `crewActed.${index}`, round);
+  return message;
 }
 
 const applyOf = (form) => form.elements.apply?.value ?? 'hull';

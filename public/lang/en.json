@@ -450,6 +450,7 @@
   "SVNSEA2E.WoundCard.Hull": "Hull (Hits)",
   "SVNSEA2E.WoundCard.CrewAct": "Act",
   "SVNSEA2E.WoundCard.CrewActHint": "The Crew acts at the end of the Round: it rolls its Strength and spends every Raise on the targeted token",
+  "SVNSEA2E.WoundCard.CrewActed": "This Crew has already acted this Round",
   "SVNSEA2E.WoundCard.AdventureBonus": "+1 from an Adventure (first time this Round)",
   "SVNSEA2E.ReducedCostFor": "Reduced cost for",
   "SVNSEA2E.PersonalStory.Title": "Personal Story (Vertical Plot)",
