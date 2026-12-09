@@ -1,173 +1,161 @@
-# 7th Sea Second Edition System (Unofficial)
+# 7th Sea Second Edition for Foundry VTT (unofficial)
 
-## Roleplaying System
-[7th Sea](https://www.chaosium.com/7th-sea/) is a tabletop roleplaying game of swashbuckling and intrigue, exploration and adventure, taking place on the continent of Théah, a land of magic and mystery inspired by our own Europe.
+Italiano: [README.it.md](README.it.md)
 
-Players take on the roles of heroes thrown into global conspiracies and sinister plots, exploring ancient ruins of a race long vanished and protecting the rightful kings and queens of Théah from murderous villains. It is a world of sharp blades and sharp wits, where a cutting retort can be just as deadly as a sword’s point.
+A game system for playing [7th Sea Second Edition](https://www.chaosium.com/7th-sea/) in Foundry Virtual Tabletop: hero sheets, dice pools grouped into Raises, Wounds and Dramatic Wounds, duels, naval battles and the Sorte deck. It follows the core rulebook: where the book leaves something to the GM, the system leaves it to the GM too.
 
-## Usage
+![Hero sheet, light theme](tests/screenshots/character-sheet-light.png)
 
-The system ships compendiums of advantages, backgrounds, Arcana, sorcery, duel styles, secret societies, ship items, monster qualities and brutes, plus the NPCs, monsters and items of *Eroi & Malvagi* and *Nazioni di Théah vol. 1*. GMs can create any other item they want to use for character creation.
+## Installation
 
-### Rolling
+The system needs **Foundry VTT v14**. In Foundry, open *Game Systems → Install System* and paste this manifest URL:
 
-When an eligible skill roll is made, choose a die to reroll or keep the original roll.
-The system then suggests groups that maximize raises. Edit the groups before confirming:
-separate dice with `+` and groups with commas (for example, `9 + 1, 8 + 2`).
-Dice omitted from the groups remain unused. Closing a choice dialog after rolling posts the
-roll with the suggested groups; Hero Points are spent when the roll is made. For blind rolls,
-players choose whether to reroll the first die before rolling, and groups are chosen automatically.
-Closing that pre-roll choice cancels the roll without spending Hero Points.
+```text
+https://github.com/digennarot/svnsea2e/releases/latest/download/system.json
+```
 
-### Item Creation
-Items will make character, villain and ship creation simpler because each sheet supports drag and drop items. Some items have interdependance on each other and some are more complex to create than others. Below each item is described.
+The interface is translated into English, Italian, German, French, Spanish and Brazilian Portuguese. The compendium content (advantages, backgrounds, NPCs) is in Italian.
 
-Each item has an image associated with the item, that can be changed, a name, source location for reference, and a description.
+## Heroes
 
-#### Advantages
-![advantages description tab](https://user-images.githubusercontent.com/1393032/97647625-1ac48480-1a29-11eb-9ee3-01993bf3ee72.png)
-![advantage details tab](https://user-images.githubusercontent.com/1393032/97647671-3d569d80-1a29-11eb-9b35-5e214177619a.png)
-The majority of the information about an advantage is stored in the description. The attributes tab helps to identify advantage's cost, when they have a reduced cost, if they are a knack or innate. The 7th Sea books will contain this information.
+The hero sheet shows Traits and Skills as dots. Hero Points, Wealth and Raises sit in the header, with −/+ buttons. The wound track shows normal and Dramatic Wounds in order: every fifth heart is a Dramatic Wound, and *Duro da Uccidere* (Hard to Kill) adds a fifth one. Dramatic Wounds change the rolls by themselves: a bonus die from the first, extra dice for Villains who target the hero from the second, exploding tens from the third. At the fourth the hero is Helpless, and the token shows it. The button next to the track clears the normal Wounds at the end of a scene and keeps the Dramatic ones.
 
-#### Backgrounds
+The sheet follows Foundry's own light or dark theme.
 
-![background details tab](https://user-images.githubusercontent.com/1393032/97647872-b0f8aa80-1a29-11eb-9c3a-e258934582a7.png)
-Backgrounds are more complex because they have skills and advantages associated with them. The description and quirks tabs contain text fields to enter the text from the books into. The Details tab is where a GM would select the skills a hero gains when taking the background as well as the advantages. A GM clicks on the edit icon on the right side to bring up the list of skills or advantages.
+![Hero sheet, dark theme](tests/screenshots/character-sheet-dark.png)
 
-![background advantage selector](https://user-images.githubusercontent.com/1393032/97647999-0765e900-1a2a-11eb-8b2f-084999403cda.png)
+### Creating a hero
 
-The advantage list is based on the advantages created in the item directory or in compendiums. I recommend taking the time and adding as many advantages as you have in your books before creating backgrounds. A background stores the **names** of its advantages. When the background is dropped on a hero, each name is looked up in the item directory first, then in the compendiums, ignoring upper and lower case. Renaming or deleting an advantage therefore unlinks it from every background that gives it: update those backgrounds too. If a background has already been assigned it may not deleted.
+**Create a Hero**, at the top of the Actors sidebar, opens a guided creator. Its steps are concept, nation, Traits, Backgrounds, Skills, Advantages, Arcana, Story, and a final summary. The nation comes before the Traits, so its bonus shows at once, and changing nation removes the Backgrounds that no longer fit. On the Arcana step you can draw an upright card for the Virtue and a reversed one for the Hubris, or pick them by hand. Drawing here does not touch the shared Sorte deck.
 
-When a background is dragged to a character (player, hero, or villain) all associated advantages are looked up and copied to the character. All skills selected with the background are also increased by 1. If a background is removed then the system attempts to remove the associated advantages and decrease all skills associated with the background by 1.
+On a sheet that is already started, **Suggest Values** proposes a build. It keeps the nation, the Backgrounds and the Advantages already there, and spends what is left. Without Backgrounds it first asks for an archetype: Duelist, Courtier, Explorer or Scholar. Before anything changes, a preview shows the current and suggested values. **Apply to Sheet** overwrites Traits and Skills and only adds Backgrounds and Advantages. **Regenerate Variant** tries another build.
 
-#### Dueling Styles
+<p>
+  <img src="tests/screenshots/suggest-build-preview.png" alt="Suggested build preview" width="360">
+  <img src="tests/screenshots/suggest-build-applied.png" alt="Sheet after applying the suggestion" width="480">
+</p>
 
-![dueling styles descrioption tab](https://user-images.githubusercontent.com/1393032/97648346-e0f47d80-1a2a-11eb-8bc2-e3c4504135f8.png)
+### Backgrounds and Advantages
 
-Dueling styles uses two fields to describe the style.
+Dropping a Background on a hero raises its Skills by 1 and adds its Advantages, looked up by name in the Items directory first, then in the compendiums. Removing the Background takes back only what that drop added. An Advantage that another Background still gives stays on the hero.
 
-#### Monster Qualities
-![monster qualities](https://user-images.githubusercontent.com/1393032/97648414-0ed9c200-1a2b-11eb-88b0-fa35b402e18b.png)
-Monster qualities are a basic description that can be used to make creating monster quicker.
+### Stories
 
-#### Secret Society
-![isecret society](https://user-images.githubusercontent.com/1393032/97648469-3761bc00-1a2b-11eb-97d9-b74d06094440.png)
-The Secret Society has tabs for the descripton of each aspect of a secret society. There is also a favor field in the header the is used by the players to track how much favor they have with the secret society.
+Stories live on the Fate tab. Pick the reward and the system counts the Acts: the next rank for a Trait or a Skill, the cost of an Advantage, 2 for Sorcery, 1 to 5 for a narrative goal. A hero has one active Story, two with *In Balia degli Eventi*. A completed Story goes to the Logbook and frees the slot. The reward is marked as redeemed, but you apply it to the sheet yourself.
 
-#### Ships Adventures and Ships Backgrounds
-These are both simple descriptions of what the benefit is to the ship and are intended to make it easier to add to ships.
+## Rolling dice
 
-#### Sorcery
-![sorcery sheet](https://user-images.githubusercontent.com/1393032/97648590-8b6ca080-1a2b-11eb-8c13-d765882544df.png)
+A roll from the sheet builds the pool from Trait + Skill, bonus dice, Hero Points spent and help dice (worth 3 each). Each rank of Fear removes one die. With a Skill of 3 or more you can reroll one die after the roll. The system then proposes the groups that give the most Raises, and you can edit them before confirming: separate dice with `+` and groups with commas, for example `9 + 1, 8 + 2`. Skill 4 allows sums of 15 for two Raises, and at Skill 5 tens explode.
 
-Sorcery is a difficult item to deal with because each sorcery is different. I focused sorcery on the major and minor effects that a sorcery can perform based on what they choose. Sorceries have the following attributes:
+The chat card shows the Raises, the groups and the unused dice. From the card:
 
-* Type: the overall name for the sorcery used to group that the major or minor effects.
-* Category: the grouping of effects used in the sorcery description in the books.
-* Sub-category: the secondary term if used to describe the effect in the books.
-* Duration: how long the effect lasts if it is specificed.
+- **Add to initiative tracker** sets the hero's Raises in the current fight;
+- **Inflict Wounds** spends Raises on the targeted token;
+- **GM buys the unused dice** gives the hero 1 Hero Point per unused die and adds as many Danger Points (only the GM sees this button);
+- a hero with a Duel Style also gets the duel Maneuvers: Slash, Parry, Feint, Lunge, Bash and Riposte. The same Maneuver can't be used twice in a row in one Round.
 
-#### Stories
-![story sheet](https://user-images.githubusercontent.com/1393032/97648968-7e03e600-1a2c-11eb-985f-1203d9fd6ac1.png)
+![Roll card](tests/screenshots/chat-roll-card.png)
 
-Stories are a type best created in the player character sheet and not added to the Item directory. Each story is personal to the character and typically not generic. Each story has a status to let players create stories before they are started and retain them after they are completed.
+Closing a choice dialog after the roll posts it with the suggested groups. Hero Points are spent when the roll is made. In a blind roll the player decides before rolling whether to reroll, and the groups are chosen automatically.
 
-In the Story step and Fate tab, select a reward to calculate Acts: the next rank for Traits and Skills, the cost of a non-innate Advantage, 2 for Sorcery, or 1–5 for a narrative goal. Mark progress with the ticks and explicitly complete the Story to add it to the Logbook and free its slot. The reward is marked redeemed but must be applied to the Hero sheet manually. A Hero has one active slot, or two with In Balia degli Eventi. Existing Stories remain available, including future and abandoned ones.
+## Combat
 
-Editing a Story's notes does not change its selected reward: if a sheet change makes that reward invalid, choose the advancement again before completing it. Logbook entries can be edited, deleted, or reopened when a slot is free. Reopening or deleting a Story does not undo already applied advancements.
+A fight is a normal Action Sequence: initiative is the number of Raises, never a d20. In combat the first Approach roll of the Round sets the Raises by itself. Villains win ties against Heroes. A new Round clears all Raises, and so does the end of the fight.
 
-### Player Character Creation
-![Example character sheet](https://user-images.githubusercontent.com/1393032/97647289-3ed39600-1a28-11eb-8d1b-cd56bba8b168.png)
+While a fight is running, a bar at the bottom of the screen shows each player their own combatants, and the GM whoever is acting now. From the bar you can spend a Raise or inflict Wounds. The same actions are in the combat tracker's context menu.
 
-The guided creator chooses a nation before allocating Traits, so its bonus is visible immediately. Changing nations recalculates the bonus and removes incompatible Backgrounds and swaps; other choices that exceed their limits remain visible for correction. National Backgrounds are offered alongside the general Backgrounds.
+To inflict Wounds, target one token, press **Inflict Wounds** and choose how many Raises to spend. A firearm adds a Dramatic Wound that can't be prevented. The target's owner sees **Take the Wounds** on the card and can prevent Wounds one for one with their own Raises. The GM's client applies them, so the GM must be connected. Brute squads have no Raises: they deal Wounds equal to the Strength they have left.
 
-On the Arcana step, draw an upright card for a Virtue or a reversed card for a Hubris, independently, or choose either manually. The draw uses the 20 hero Arcana associations in the catalog without changing the shared Sorte deck; missing associations are reported.
+## Naval battles
 
-The sheet's build suggestion keeps existing Backgrounds and Advantages. It requires at most two Backgrounds and counts owned copies beyond those granted for free against the Advantage budget.
+Naval battles use the rules of chapter 7 of the core rulebook, implemented in the system itself, without external combat engines.
 
-The Sarmatia Backgrounds include four options from *Nazioni di Théah, volume 2*. Their descriptions record the fixed Hide specialization and Senat patron where applicable; the associated Advantages use the existing general items.
+![Naval battle scene](tests/screenshots/naval-combat-scene.png)
 
-Hero sheets show normal and Dramatic Wounds in track order: each fifth heart is a Dramatic Wound, not an additional normal wound. At the end of a scene, use the reset button beside the track to clear normal wounds while keeping Dramatic Wounds. Existing Hero tracks are converted on migration; `system.wounds.value` and the derived `system.wounds.max` count normal wounds, while the stored maximum and derived `system.woundTrackSize` represent the total track length.
+- A battle is a normal Action Sequence. Heroes roll with their own Traits and Skills, and initiative counts Raises.
+- The ship's track: 5 Hits make 1 Critical Hit (6 for a Castillian ship). With 4 Critical Hits (5 with the *Battaglia Famosa* background) the ship is Damaged: she can't fire and can't prevent Hits. The next Hit sinks her.
+- The crew is 10 (15 for an Eisen ship), split into Crews that act like Brute squads at the end of the Round. On the ship's turn the bar shows one button per Crew that can still act.
 
-Increasing `system.wounds.value` alone applies the increase as incoming wounds, including any Dramatic Wounds reached. To set the normal and Dramatic Wound counts directly from a macro, update both `system.wounds.value` and `system.dwounds.value` together.
+  ![Crew buttons on the combat bar](tests/screenshots/naval-combat-hud.png)
 
-### Brute Creation
-![brute sheet](https://user-images.githubusercontent.com/1393032/97649087-d33ff780-1a2c-11eb-8475-3b1a5cdc53c0.png)
+- A Crew rolls as many dice as its Strength and spends every Raise on one target: 1 Raise is 1 Hit on the hull or 1 Wound on an enemy Crew. Each Wound costs that Crew 1 Strength. The order dialog has a +1 for combat Adventures, the first time in the Round.
 
-### Villan Creation
-![villain sheet](https://user-images.githubusercontent.com/1393032/97649247-3a5dac00-1a2d-11eb-9979-5fa8fabec7d7.png)
+  ![A Crew's broadside in chat](tests/screenshots/naval-combat-chat.png)
 
-### Monster creation
-![monster sheet](https://user-images.githubusercontent.com/1393032/97649150-f8346a80-1a2c-11eb-8945-73e0da7f8eef.png)
+- Hits on a ship are prevented with the Raises of the player's own hero.
 
-### Ship Creation
-![ship sheet](https://user-images.githubusercontent.com/1393032/97649212-231ebe80-1a2d-11eb-927f-e304dcce6b9b.png)
+Shipboard roles (Captain, Bosun, Master Gunner…) are narrative, and so are rudder, mast and grapeshot: they are Consequences the GM describes. Origins, Backgrounds and Adventures are bonuses the GM grants. Ramming, critical damage tables, movement and wind are not implemented, because chapter 7 does not have them.
 
-### Naval Battles
+The *Guida al Combattimento & Battaglie Navali* compendium sums all this up as a journal.
 
-Naval battles (core rulebook, cap. 07) use the rulebook's rules, implemented natively, with no external combat engine.
+## The Sorte deck
 
-* **Action Sequence:** a battle is a normal Action Sequence: approaches, Trait + Skill and initiative by number of Raises (10+). There is no d20 initiative.
-* **Ship track:** 5 Hits make 1 Critical Hit (6 for a Castillian origin). 4 Critical Hits (5 with the Battaglia Famosa background) make the ship **Damaged**: it can't fire or prevent Hits. The next Hit **sinks** her.
-* **Crews:** the Crew totals 10 (+5 for Eisen), split into Crews that act as Brute squads at the end of the Round. A Crew rolls dice equal to its Strength and spends all its Raises on one target: 1 Raise = 1 Hit or 1 Wound. Each Wound taken costs 1 Strength.
-* **Shipboard roles** (Captain, Bosun, Gunner…) and **consequences** (rudder, mast, grapeshot) are narrative. Origins, backgrounds and adventures are situational bonuses decided by the GM. Only the track and the +1 of combat adventures are automated.
-* **Out of scope:** ramming, critical damage tables, movement and wind are not implemented, because cap. 07 does not cover them.
+The system ships the 78 cards of the Sorte, the fate magic of Vodacce, as a Foundry Cards compendium: 22 Arcana and four suits of 14 minor cards.
 
-### Danger Points
-![danger points](https://user-images.githubusercontent.com/1393032/97649281-53665d00-1a2d-11eb-8b9c-c629d51a025d.png)
+In the Cards sidebar, **Reading of Fate** opens a reading of 1, 3 or 5 cards (the number of positions is a house rule: the book does not fix it). The same window draws a single card to chat. On the chat card, the card's owner and the GM can reveal it, discard it or pass it, and the GM can reshuffle the discards into the deck. **Interpret** shows the card's meaning, the Virtue upright or the Hubris reversed, on the screen of whoever presses it. A Major Arcana glows when revealed and, if enabled in the settings, plays a sound.
 
-### Carte della Sorte (Fate Cards)
+<p>
+  <img src="tests/screenshots/sorte-back.png" alt="A face-down Sorte card in chat" width="260">
+  <img src="tests/screenshots/sorte-major-revealed.png" alt="The Fool, revealed" width="260">
+</p>
 
-The Sorte is the magic of fate practised by the witches of Vodacce. The system ships the 78-card deck (22 Arcani and 4 suits of 14 minor cards) as a native Cards compendium, the **Carte della Sorte** pack.
+Actions on the shared deck and on other players' hands run on the GM's client: the GM must be connected.
 
-* **Sidebar:** open the Cards tab and click **Reading of Fate**. Pick a spread of 1, 3 or 5 positions, draw, flip the cards and publish the reading to chat. The spread sizes are a house rule: the rulebook does not fix them.
-* **Draw to chat:** the same app draws one card into your hand and posts it to chat as an interactive card.
-* **Chat cards:** the card author and the GM can reveal, discard or pass the card; the GM can reshuffle the discards into the deck. Anyone can use **Interpret** to show the meaning on their own screen.
-* **Who can do what:** actions on the shared deck, the discard pile and other players' hands run on the GM's client. Players need the GM to be connected for them to work.
-* **Meanings:** an Arcano has a Virtue (upright) and a Hubris (reversed). The trait names are stored in `src/card/sorte-meanings.json`. Where the source text was unclear, the entry is `null`, and the card shows no meaning until it is filled in.
+## Maps
 
-The card images are WebP (quality 90) in `public/assets/cards/sorte/`. The originals are JPEGs extracted from the rulebook PDF. See *Rebuilding the Fate deck* below.
+**Import Map**, in the Scenes sidebar, turns an image into a scene with a preset environment, the author's credit and the license. The Map of Théah is not included, because Chaosium's Fan Material Policy does not cover virtual tabletops. You download it from Chaosium and convert it with `tools/convert-map.py`. Then **Install the Atlas of Théah** adds the scene with pins for capitals, cities, ports and seas, linked to the *Atlante di Théah* journal. [docs/map-sources.md](docs/map-sources.md) lists sources and licenses.
+
+![Import Map window](tests/screenshots/maps-theah-scene.png)
+
+## Compendiums
+
+Advantages, Backgrounds, Arcana (Virtues and Hubris), Sorcery, Duel Styles, Secret Societies, ship Backgrounds and Adventures, Monstrous Qualities, Brute squads, the NPCs and items of *Eroi & Malvagi* and of *Nazioni di Théah* volumes 1 and 2, the Sorte deck, the combat guide, the Atlas of Théah, and a macro that realigns the notes of scenes imported up to version 5.8.1.
+
+The *Eroi & Malvagi* and *Nazioni di Théah* compendia are hidden from everyone, the GM included. They show up once the GM turns on **Enable official compendia** in the system settings and confirms owning the original books.
+
+The GM also has a **Toolbox** (button in the Actors sidebar): drop actors on it to keep their Raises, Hero Points and Danger Points in view. Danger Points live on their own actor, of type *Danger Points*.
+
+## For macro writers
+
+On a hero, `system.wounds.value` counts normal Wounds only. Raising it alone counts as incoming Wounds, Dramatic Wounds included. To set both counts directly, update `system.wounds.value` and `system.dwounds.value` together. On a ship, `wounds` are Hits and `dwounds` Critical Hits.
 
 ## Contributing
 
-This project uses the Vite build tool and Yarn. If you want to get started contributing you can follow these steps:
+The project uses Vite and Yarn.
 
-1. Run `yarn install` to install dependencies.
-2. Run `yarn build` to build the project, this will bundle the system up into the `dist` folder.
-3. Copy `foundryconfig.json.example` to `foundryconfig.json` and edit the `dataPath` to point to your, for example on Windows it might be: `C:\\Users\\Me\\AppData\\Local\\FoundryVTT`
-4. Run `yarn link-package` to link the compiled `dist` folder to your Foundry installation.
-5. Run `yarn serve` to start the Dev Server up.
-6. Now you should be able to go to `http://localhost:30001` which proxies the Foundry port 30000 to do reloading while you edit.
+1. `yarn install` installs the dependencies.
+2. `yarn build` builds the system into `dist`.
+3. Copy `foundryconfig.json.example` to `foundryconfig.json` and set `dataPath` to your Foundry data folder, for example `C:\\Users\\Me\\AppData\\Local\\FoundryVTT` on Windows.
+4. `yarn link-package` links `dist` into your Foundry installation.
+5. `yarn serve` starts the dev server on `http://localhost:30001`, which proxies Foundry on port 30000 and reloads while you edit.
 
-### Rebuilding the Fate deck
-
-The deck is generated from the rulebook PDF in three steps. Each step needs the output of the one before it.
-
-1. `python tools/extract-sorte-cards.py "<PDF>" "<back image>"` extracts the 78 JPEGs and the card back, and writes `src/card/sorte-manifest.json`. It refuses to run unless the PDF has 22 Arcani and 4 x 14 minor cards. Requires PyMuPDF.
-2. `python tools/convert-sorte-webp.py` converts the images to WebP and points the manifest at them. Requires Pillow.
-3. `node tools/build-sorte-deck.mjs` writes the compendium `src/packs/sorte-deck/sorte-deck.json` and syncs the `SORTE.*` keys in `public/lang/en.json` and `it.json`. Then run `npm test` to check the deck and the locale keys.
-
-`npm run build` then compiles every compendium, Sorte included.
+Before a pull request, run `yarn test` (Jest and the tool tests), `yarn lint` and `yarn check:design`. The last one checks that the styles use only the `--ss-*` design tokens and that the colors have enough contrast. Game rules go in pure functions (`src/actor/rules.js` and the modules next to it), each with its test.
 
 ### End-to-end tests
 
-The E2E tests use Playwright against a running Foundry instance at `http://localhost:30000`, with the `svnsea2e-test` world already launched.
+The Playwright tests run against a live Foundry at `http://localhost:30000`, with the `svnsea2e-test` world already launched.
 
-1. Run `npm run build` and reload Foundry: the server serves the `dist` folder, so a stale build makes the tests fail.
-2. If the world asks for a password, set it in `FOUNDRY_PASSWORD`. For another address, set `FOUNDRY_URL`.
-3. Log out of the Gamemaster account in your own browser: the tests log in as Gamemaster, and Foundry disables a user who is already connected.
-4. Run every E2E test with `npm run test:e2e`, or only the naval battle test with `npm run test:e2e -- tests/e2e/naval-combat.e2e.js --headed`. `SLOWMO` (default 250 ms) slows the actions down: use `SLOWMO=0` for a fast run.
+1. Run `yarn build` and reload Foundry: it serves `dist`, so an old build makes the tests fail.
+2. Set `FOUNDRY_PASSWORD` if the world has one, and `FOUNDRY_URL` for another address.
+3. Log out of the Gamemaster account in your browser: the tests log in as Gamemaster, and Foundry turns away a user who is already connected.
+4. `yarn test:e2e` runs them all; `yarn test:e2e tests/e2e/naval-combat.e2e.js --headed` runs only the naval battle. `SLOWMO` (250 ms by default) slows the actions down, and `SLOWMO=0` runs at full speed.
 
-The tests create temporary documents (scenes, actors, combats) and delete them at the end of the run. Screenshots go to `tests/screenshots/`. The `*.e2e.js` files are not run by Jest, which looks for `*.spec.js`.
+The tests create scenes, actors and combats and delete them at the end. The screenshots in this README come from these runs and are saved in `tests/screenshots/`.
+
+### Rebuilding the Sorte deck
+
+The deck is generated from the rulebook PDF in three steps, each using the output of the one before.
+
+1. `python tools/extract-sorte-cards.py "<PDF>" "<back image>"` extracts the 78 cards and the back and writes `src/card/sorte-manifest.json`. It stops unless the PDF has 22 Arcana and 4 × 14 minor cards. Needs PyMuPDF.
+2. `python tools/convert-sorte-webp.py` converts the images to WebP and updates the manifest. Needs Pillow.
+3. `node tools/build-sorte-deck.mjs` writes the compendium and syncs the `SORTE.*` keys in `public/lang/en.json` and `it.json`. Then `yarn test` checks the deck and the keys.
 
 ### Releases
 
-Publishing a GitHub release runs the release workflow, which tests and builds the tagged
-version and uploads `system.json` and `system.zip`. To retry a missed or failed run, use
-**Actions → Release Creation → Run workflow** and enter the existing release tag. The retry
-replaces those two assets without changing the release notes.
+Publishing a GitHub release runs the release workflow: it tests and builds the tagged version and uploads `system.json` and `system.zip`. To retry a failed run, use *Actions → Release Creation → Run workflow* with the existing tag. It replaces the two files and leaves the release notes alone.
 
 ## Credits
-Developed from then [FoundryVTT System Tutorial](https://gitlab.com/asacolips-projects/foundry-mods/foundryvtt-system-tutorial). With code and ideas from DnD5E System also by Atropos.
 
-This FoundryVTT System uses trademarks and/or copyrights owned by Chaosium Inc/Moon Design Publications LLC, which are used under Chaosium Inc’s Fan Material Policy. We are expressly prohibited from charging you to use or access this content. This FoundryVTT system is not published, endorsed, or specifically approved by Chaosium Inc. For more information about Chaosium Inc’s products, please visit [www.chaosium.com](www.chaosium.com).
+Started from the [FoundryVTT System Tutorial](https://gitlab.com/asacolips-projects/foundry-mods/foundryvtt-system-tutorial), with code and ideas from Atropos's D&D 5e system. Authors: psychoph, mattraykowski, schmurtz, digennarot.
+
+This Foundry VTT system uses trademarks and/or copyrights owned by Chaosium Inc/Moon Design Publications LLC, which are used under Chaosium Inc's Fan Material Policy. We are expressly prohibited from charging you to use or access this content. This system is not published, endorsed, or specifically approved by Chaosium Inc. For more information about Chaosium Inc's products, please visit [www.chaosium.com](https://www.chaosium.com).
