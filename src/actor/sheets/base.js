@@ -1,6 +1,6 @@
 import LanguageSelector from '../../apps/language-selector.js';
 import { updateInitiative } from '../../combat.js';
-import { ActorType } from '../../enums.js';
+import { ActorType, isHero } from '../../enums.js';
 import { cleanRichText, getAllPackAdvantages, saveFailed } from '../../helpers.js';
 import { heroWoundTrack, normalHeroWounds, spendHeroPoints, stepCounter } from '../rules.js';
 import { backgroundAllowedFor } from '../../apps/character-creator/rules.js';
@@ -147,7 +147,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     const context = await super._prepareContext(options);
     const actor = this.document;
     const actorData = actor.system;
-    const isHeroWoundTrack = [ActorType.PLAYER, ActorType.HERO].includes(actor.type);
+    const isHeroWoundTrack = isHero(actor.type);
     const woundSlots = isHeroWoundTrack ? heroWoundTrack(actorData) : [];
     const normalSlots = woundSlots.filter((slot) => !slot.dramatic);
     const items = actor.items.contents.sort((a, b) => a.sort - b.sort);
@@ -167,7 +167,7 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
       isVillain: actor.type === ActorType.VILLAIN,
       isMonster: actor.type === ActorType.MONSTER,
       isNotBrute: actor.type !== ActorType.BRUTE,
-      canDrawArcana: this.isEditable && [ActorType.PLAYER, ActorType.HERO].includes(actor.type),
+      canDrawArcana: this.isEditable && isHero(actor.type),
       hasSkills: typeof actorData.skills !== 'undefined',
       hasLanguages: typeof actorData.languages !== 'undefined',
       config: CONFIG.SVNSEA2E,
@@ -417,14 +417,14 @@ export default class ActorSheetSS2e extends HandlebarsApplicationMixin(
     const actorData = actor.system;
     const edata = target.dataset;
     let updateObj = {};
-    let wounds = [ActorType.PLAYER, ActorType.HERO].includes(actor.type)
+    let wounds = isHero(actor.type)
       ? normalHeroWounds(actorData) : actorData.wounds.value;
     let dwounds = actorData.dwounds.value;
 
     const eValue = +edata.value;
     const nWoundByStep = Math.ceil((actorData.woundTrackSize ?? actorData.wounds.max) / actorData.dwounds.max);
 
-    if ([ActorType.PLAYER, ActorType.HERO].includes(actor.type)) {
+    if (isHero(actor.type)) {
       if (edata.type === 'dwounds') {
         return actor.update({ 'system.dwounds.value': eValue === dwounds ? eValue - 1 : eValue });
       }

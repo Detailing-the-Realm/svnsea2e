@@ -3,6 +3,7 @@
 // on her turn the HUD shows one button per Crew that can act instead (cap. 7).
 import { hudCombatants, hudCrews, spendRaise } from './combat.js';
 import { crewAttack, crewName, inflictWounds } from './wounds-chat.js';
+import { ActorType } from './enums.js';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -34,7 +35,7 @@ export class CombatHud extends HandlebarsApplicationMixin(ApplicationV2) {
       img: c.img,
       name: c.name,
       initiative: c.initiative,
-      ship: c.actor?.type === 'ship',
+      ship: c.actor?.type === ActorType.SHIP,
       crews: hudCrews(c.actor).map(({ index, name }) => ({ index, label: crewName({ name }, index) })),
     }));
     return { round: game.combat?.round, combatants };

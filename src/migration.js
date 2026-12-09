@@ -1,4 +1,4 @@
-import { ActorType } from './enums';
+import { ActorType, isHero } from './enums';
 import { legacyHeroWounds } from './actor/rules';
 
 /**
@@ -155,7 +155,7 @@ export const migrateCompendium = async function (pack) {
 export const migrateActorData = function (actor) {
   const updateData = {};
 
-  if ([ActorType.PLAYER, ActorType.HERO].includes(actor.type) &&
+  if (isHero(actor.type) &&
       actor.system.wounds && actor.system.dwounds && !actor.system.woundTrackVersion) {
     updateData['system.wounds.value'] = legacyHeroWounds(actor.system);
     updateData['system.woundTrackVersion'] = 1;

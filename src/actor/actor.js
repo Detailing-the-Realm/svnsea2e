@@ -1,7 +1,5 @@
-import { ActorType } from "../enums";
+import { ActorType, isHero } from "../enums";
 import { dramaticFromWounds, heroWoundsUpdate, legacyHeroWounds, normalHeroWounds } from "./rules";
-
-const isHero = (type) => [ActorType.PLAYER, ActorType.HERO].includes(type);
 
 /**
  * Extend the base Actor entity by definin`g` a custom roll data structure which is ideal for the Simple system.
@@ -18,7 +16,7 @@ export class SvnSea2EActor extends Actor {
 
     // Make separate methods for each Actor type (character, npc, etc.) to keep
     // things organized.
-    if (this.type === ActorType.PLAYER || this.type === ActorType.HERO)
+    if (isHero(this.type))
       this._prepareHeroData(actorData);
     if (this.type === ActorType.VILLAIN || this.type === ActorType.MONSTER)
       this._prepareVillainData(actorData);

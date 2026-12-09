@@ -5,7 +5,7 @@
 // At sea (cap. 7) the target can be a ship: Wounds become Hits on her, or Wounds on one of her Crews.
 import { actorFromRef, updateInitiative } from './combat.js';
 import { registerGmQuery, requestGm } from './gm-query.js';
-import { ActorType } from './enums.js';
+import { ActorType, isHero } from './enums.js';
 import { crewWoundsUpdate, heroWoundsUpdate, shipHitsUpdate, takeWounds, woundsUpdate } from './actor/rules.js';
 import { findBestPartition } from './roll/partition.js';
 
@@ -59,6 +59,9 @@ const pickTarget = () => (game.user.targets.size === 1 ? game.user.targets.first
 
 async function postWoundsCard(actor, target, wounds, dramatic, extra = {}) {
   const state = { target: target.uuid, wounds, dramatic, result: null, ...extra };
+  // The Crew is aimed at by its place in the list: keep its name and the count, so a later change is caught
+  const index = isShip(target) ? crewIndex(target, extra.apply) : null;
+  if (index !== null) state.aimCrew = { name: target.system.crews[index].name, count: target.system.crews.length };
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     content: await renderWoundsCard(state),
@@ -66,18 +69,23 @@ async function postWoundsCard(actor, target, wounds, dramatic, extra = {}) {
   });
 }
 
-/** Actors whose Inflict dialog is open: a second click would read the same Raises and deal them twice. */
-const inflicting = new Set();
+/** Attackers (an actor, or a ship's Crew) whose dialog is open: a second click would attack twice. */
+const attacking = new Set();
+
+async function once(key, attack) {
+  if (attacking.has(key)) return;
+  attacking.add(key);
+  try {
+    return await attack();
+  } finally {
+    attacking.delete(key);
+  }
+}
 
 /** The owner of `actor` inflicts Wounds on the one token they target. */
-export async function inflictWounds(actor) {
-  if (!actor?.isOwner || inflicting.has(actor)) return;
-  inflicting.add(actor);
-  try {
-    return await inflictOnce(actor);
-  } finally {
-    inflicting.delete(actor);
-  }
+export function inflictWounds(actor) {
+  if (!actor?.isOwner) return;
+  return once(actor, () => inflictOnce(actor));
 }
 
 async function inflictOnce(actor) {
@@ -94,10 +102,13 @@ async function inflictOnce(actor) {
     if (raises < 1) return ui.notifications.warn('SVNSEA2E.NotEnoughRaises', { localize: true });
     const choice = await askRaises(raises, target);
     if (!choice) return;
-    wounds = Math.min(Math.max(choice.raises || 1, 1), raises);
+    // Read again: a Raise spent from the HUD while the dialog was open must stay spent
+    const left = raisesOf(actor);
+    if (left < 1) return ui.notifications.warn('SVNSEA2E.NotEnoughRaises', { localize: true });
+    wounds = Math.min(Math.max(choice.raises || 1, 1), left);
     dramatic = choice.firearm ? 1 : 0;
     apply = choice.apply;
-    raisesLeft = raises - wounds;
+    raisesLeft = left - wounds;
   } else if (isShip(target)) {
     // A Brute squad has no dialog: ask only where it strikes the ship
     const choice = await askApply(target);
@@ -114,7 +125,11 @@ async function inflictOnce(actor) {
  * A ship's Crew acts at the end of the Round (cap. 7): it rolls its Strength in dice and spends every Raise
  * on one target, as Hits with the cannons or as Wounds. A Damaged or sunk ship can't fire.
  */
-export async function crewAttack(ship, index) {
+export function crewAttack(ship, index) {
+  return once(`${ship?.uuid}:${index}`, () => crewAttackOnce(ship, index));
+}
+
+async function crewAttackOnce(ship, index) {
   const crew = ship?.system.crews[index];
   if (!ship?.isOwner || !crew?.strength || ship.system.damaged || ship.system.sunk) return;
   const target = pickTarget();
@@ -232,54 +247,53 @@ function preventerOf(target, requester) {
   return target.type === ActorType.BRUTE ? null : target;
 }
 
-/** The ship update for the Wounds taken: Hits on the hull, or Strength lost by a valid Crew index. */
-function shipUpdate(target, apply, wounds) {
+/**
+ * The ship update for the Wounds taken: Hits on the hull, or Strength lost by a valid Crew index. A Crew
+ * renamed, added or deleted since the card was posted (`aimCrew`) is refused: the index may name another one.
+ */
+function shipUpdate(target, apply, wounds, aimCrew) {
+  const crews = target.system.toObject?.().crews ?? target.system.crews;
+  if (aimCrew && (crews.length !== aimCrew.count || crews[Number(apply)]?.name !== aimCrew.name))
+    throw new Error('crew changed');
   const index = crewIndex(target, apply);
   if (index === null) return { update: shipHitsUpdate(target.system, wounds), crew: null };
-  const crews = target.system.toObject?.().crews ?? target.system.crews;
   return { update: crewWoundsUpdate(crews, index, wounds), crew: index };
 }
 
-/** Message ids being resolved right now: a second click (or player) can't apply the Wounds twice. */
-const resolving = new Set();
-
-/** Runs on the GM's client. Exported for tests. */
+/**
+ * Runs on the GM's client, one request at a time (gm-query): a second click on a taken card finds its result
+ * and stops, and two cards on one target read her Wounds one after the other. Exported for tests.
+ */
 export async function resolveWounds({ messageId, prevent, userId }) {
   const requester = game.users.get(userId);
   const message = game.messages.get(messageId);
   const state = message && stateOf(message);
-  if (!requester || !state || state.result || resolving.has(messageId)) throw new Error('nothing to resolve');
-  // Lock before the first await: a second request arriving during it must see the lock.
-  resolving.add(messageId);
-  try {
-    const target = await fromUuid(state.target);
-    if (!target?.testUserPermission(requester, 'OWNER')) throw new Error('not allowed');
-    const preventer = preventerOf(target, requester);
-    const raises = preventer ? raisesOf(preventer) : 0;
-    const result = takeWounds({ ...state, prevent: Number(prevent) || 0, raises });
-    let update;
-    if (isShip(target)) {
-      // The attacker chose where on the card; the target's owner only takes it
-      const shipChange = shipUpdate(target, String(state.apply ?? 'hull'), result.wounds);
-      result.crew = shipChange.crew;
-      update = shipChange.update;
-    } else {
-      update = [ActorType.PLAYER, ActorType.HERO].includes(target.type) && target.system.dwounds
-        ? heroWoundsUpdate(target.system, result.wounds, result.dramatic)
-        : woundsUpdate(target.system, result.wounds, result.dramatic);
-    }
-    // Mark the card first. If the target's save fails, the card is reopened, so a retry cannot apply the Wounds twice.
-    const next = { ...state, result };
-    await message.update({ content: await renderWoundsCard(next), 'flags.svnsea2e.wounds': next });
-    try {
-      await target.update(update);
-    } catch (err) {
-      await message.update({ content: await renderWoundsCard(state), 'flags.svnsea2e.wounds': state });
-      throw err;
-    }
-    // Awaited: a failed save must reach the requester, not leave the prevention unpaid in silence
-    if (result.spent) await updateInitiative(preventer, raises - result.spent);
-  } finally {
-    resolving.delete(messageId);
+  if (!requester || !state || state.result) throw new Error('nothing to resolve');
+  const target = await fromUuid(state.target);
+  if (!target?.testUserPermission(requester, 'OWNER')) throw new Error('not allowed');
+  const preventer = preventerOf(target, requester);
+  const raises = preventer ? raisesOf(preventer) : 0;
+  const result = takeWounds({ ...state, prevent: Number(prevent) || 0, raises });
+  let update;
+  if (isShip(target)) {
+    // The attacker chose where on the card; the target's owner only takes it
+    const shipChange = shipUpdate(target, String(state.apply ?? 'hull'), result.wounds, state.aimCrew);
+    result.crew = shipChange.crew;
+    update = shipChange.update;
+  } else {
+    update = isHero(target.type) && target.system.dwounds
+      ? heroWoundsUpdate(target.system, result.wounds, result.dramatic)
+      : woundsUpdate(target.system, result.wounds, result.dramatic);
   }
+  // Mark the card first. If the target's save fails, the card is reopened, so a retry cannot apply the Wounds twice.
+  const next = { ...state, result };
+  await message.update({ content: await renderWoundsCard(next), 'flags.svnsea2e.wounds': next });
+  try {
+    await target.update(update);
+  } catch (err) {
+    await message.update({ content: await renderWoundsCard(state), 'flags.svnsea2e.wounds': state });
+    throw err;
+  }
+  // Awaited: a failed save must reach the requester, not leave the prevention unpaid in silence
+  if (result.spent) await updateInitiative(preventer, raises - result.spent);
 }

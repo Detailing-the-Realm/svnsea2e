@@ -130,19 +130,7 @@ export function sorteChatHandler() {
 
 /** Registers the query that the GM's client answers for player requests. Call once in `init`. */
 export function registerSorteQuery() {
-  registerGmQuery(QUERY, queued);
-}
-
-let queue = Promise.resolve();
-
-/**
- * The GM runs one operation at a time: two first draws arriving together would otherwise both find
- * "no deck yet" (or "no hand yet") and create two.
- */
-function queued(payload) {
-  const run = queue.then(() => runSorteOperation(payload));
-  queue = run.catch(() => {}); // one failed operation must not block the next ones
-  return run;
+  registerGmQuery(QUERY, runSorteOperation);
 }
 
 /** Draws one card from the deck into the requester's hand and posts it to chat. */
@@ -170,7 +158,7 @@ async function onSorteAction(event, button) {
 
 /** Runs on the requester's client. The GM runs the operation itself; a player asks the active GM. */
 async function request(data) {
-  return requestGm(QUERY, data, queued, {
+  return requestGm(QUERY, data, runSorteOperation, {
     label: 'Sorte operation',
     // Errors meant for the user carry a translation key; anything else reads as a permission problem.
     warn: (err) => game.i18n.localize(game.i18n.has(err?.message) ? err.message : 'SORTE.Permission.Denied'),

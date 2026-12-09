@@ -3,9 +3,21 @@
 
 const TIMEOUT = 15000;
 
+let queue = Promise.resolve();
+
+/**
+ * The GM runs one request at a time: two that change the same document (two Wounds cards on one Hero, two
+ * first Sorte draws) would otherwise both read it before either saves, and one change would be lost.
+ */
+function serial(run, payload) {
+  const result = queue.then(() => run(payload));
+  queue = result.catch(() => {}); // one failed request must not block the next ones
+  return result;
+}
+
 /** Call once at startup: the GM's client answers the players' requests with `handler`. */
 export function registerGmQuery(name, handler) {
-  CONFIG.queries[name] = (data, { user }) => handler({ ...data, userId: user.id });
+  CONFIG.queries[name] = (data, { user }) => serial(handler, { ...data, userId: user.id });
 }
 
 /**
@@ -13,7 +25,7 @@ export function registerGmQuery(name, handler) {
  * goes through that one client, so its locks and queues also hold when a second GM clicks.
  */
 export function askGm(name, payload, runHere) {
-  if (game.users.activeGM?.isSelf) return runHere(payload);
+  if (game.users.activeGM?.isSelf) return serial(runHere, payload);
   return game.users.activeGM.query(name, payload, { timeout: TIMEOUT });
 }
 

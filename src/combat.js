@@ -1,4 +1,5 @@
 import { raiseAfterSpend } from './actor/rules.js';
+import { ActorType } from './enums.js';
 import { saveFailed } from './helpers.js';
 
 /**
@@ -88,6 +89,6 @@ export function hudCombatants(combat, user) {
 
 /** The Crews a ship can send into action from the HUD: those with Strength left, none once she is Damaged or sunk (cap. 7). */
 export function hudCrews(actor) {
-  if (actor?.type !== 'ship' || actor.system.damaged || actor.system.sunk) return [];
+  if (actor?.type !== ActorType.SHIP || actor.system.damaged || actor.system.sunk) return [];
   return actor.system.crews.flatMap((crew, index) => (crew.strength > 0 ? [{ index, name: crew.name }] : []));
 }

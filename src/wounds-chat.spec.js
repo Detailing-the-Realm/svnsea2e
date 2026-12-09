@@ -4,6 +4,17 @@ import { crewAttack, hideWoundsControls, inflictWounds, registerWoundsQuery, res
 describe('taking Wounds on the GM client', () => {
   let target;
   let message;
+  const owner = { user: { id: 'owner' } };
+  // A card whose flag changes when it is saved, as in Foundry
+  const cardMessage = (wounds) => {
+    let state = { target: 'Actor.a1', wounds, dramatic: 0, result: null };
+    return {
+      getFlag: () => state,
+      update: jest.fn(async (data) => {
+        state = data['flags.svnsea2e.wounds'] ?? state;
+      }),
+    };
+  };
 
   beforeEach(() => {
     const users = new Map([
@@ -18,10 +29,7 @@ describe('taking Wounds on the GM client', () => {
       testUserPermission: (user) => user.id === 'owner',
       update: jest.fn(async () => {}),
     };
-    message = {
-      getFlag: () => ({ target: 'Actor.a1', wounds: 3, dramatic: 0, result: null }),
-      update: jest.fn(async () => {}),
-    };
+    message = cardMessage(3);
     global.game = { users, messages: new Map([['m1', message]]), actors: new Map([['a1', target]]) };
     global.CONFIG = { queries: {} };
     global.fromUuid = jest.fn(async () => target);
@@ -39,13 +47,26 @@ describe('taking Wounds on the GM client', () => {
   });
 
   it('applies the Wounds once when two requests arrive together', async () => {
+    registerWoundsQuery();
+    const query = CONFIG.queries['svnsea2e.wounds'];
     const results = await Promise.allSettled([
-      resolveWounds({ messageId: 'm1', prevent: 0, userId: 'owner' }),
-      resolveWounds({ messageId: 'm1', prevent: 0, userId: 'owner' }),
+      query({ messageId: 'm1', prevent: 0 }, owner),
+      query({ messageId: 'm1', prevent: 0 }, owner),
     ]);
     expect(results.map((r) => r.status)).toEqual(['fulfilled', 'rejected']);
     expect(target.update).toHaveBeenCalledTimes(1);
     expect(target.update).toHaveBeenCalledWith({ 'system.wounds.value': 3 });
+  });
+
+  it('adds up the Wounds of two cards on the same target taken together', async () => {
+    game.messages.set('m2', cardMessage(2));
+    target.update.mockImplementation(async (data) => {
+      target.system.wounds.value = data['system.wounds.value'];
+    });
+    registerWoundsQuery();
+    const query = CONFIG.queries['svnsea2e.wounds'];
+    await Promise.all([query({ messageId: 'm1', prevent: 0 }, owner), query({ messageId: 'm2', prevent: 0 }, owner)]);
+    expect(target.system.wounds.value).toBe(5);
   });
 
   it('applies the fifth wound as a dramatic heart, without adding a normal wound', async () => {
@@ -128,6 +149,21 @@ describe('taking Hits on a ship', () => {
     aimAt('hull');
     await resolveWounds({ messageId: 'm1', prevent: 0, apply: '0', userId: 'owner' });
     expect(ship.update).toHaveBeenCalledWith({ 'system.wounds.value': 3, 'system.dwounds.value': 0 });
+  });
+
+  it('refuses a card whose Crew was deleted or renamed after it was posted', async () => {
+    const aimedAt = (aimCrew) =>
+      (message.getFlag = () => ({ target: 'Actor.s1', wounds: 3, dramatic: 0, result: null, apply: '0', aimCrew }));
+    aimedAt({ name: 'Poppa', count: 1 }); // renamed
+    await expect(resolveWounds({ messageId: 'm1', prevent: 0, userId: 'owner' })).rejects.toThrow('crew changed');
+    aimedAt({ name: 'Prua', count: 2 }); // one Crew deleted, the others moved up
+    await expect(resolveWounds({ messageId: 'm1', prevent: 0, userId: 'owner' })).rejects.toThrow('crew changed');
+    expect(ship.update).not.toHaveBeenCalled();
+    expect(message.update).not.toHaveBeenCalled();
+
+    aimedAt({ name: 'Prua', count: 1 });
+    await resolveWounds({ messageId: 'm1', prevent: 0, userId: 'owner' });
+    expect(ship.update).toHaveBeenCalledWith({ 'system.crews': [{ name: 'Prua', strength: 2 }] });
   });
 
   it('falls back to the hull for an unknown Crew index', async () => {
@@ -218,6 +254,18 @@ describe('a Crew acting at the end of the Round', () => {
     expect(ChatMessage.create).not.toHaveBeenCalled();
   });
 
+  it('remembers which Crew of the enemy ship it aimed at, so the GM can check it is still there', async () => {
+    enemy.system.crews = [{ name: 'Ponte', strength: 3 }];
+    await crewAttack(ship, 0);
+    expect(ChatMessage.create.mock.calls[0][0].flags.svnsea2e.wounds.aimCrew).toEqual({ name: 'Ponte', count: 1 });
+  });
+
+  it('a double click rolls the Crew once', async () => {
+    await Promise.all([crewAttack(ship, 0), crewAttack(ship, 0)]);
+    expect(prompt).toHaveBeenCalledTimes(1);
+    expect(ChatMessage.create).toHaveBeenCalledTimes(1);
+  });
+
   it('posts nothing when the dialog is closed', async () => {
     prompt.mockResolvedValue(null);
     await crewAttack(ship, 0);
@@ -255,6 +303,28 @@ describe('inflicting Wounds', () => {
     await Promise.all([inflictWounds(hero), inflictWounds(hero)]);
     expect(ChatMessage.create).toHaveBeenCalledTimes(1);
     expect(foundry.applications.api.DialogV2.prompt).toHaveBeenCalledTimes(1);
+  });
+
+  it('reads the Raises again after the dialog: one spent meanwhile stays spent', async () => {
+    foundry.applications.api.DialogV2.prompt.mockImplementationOnce(async () => {
+      hero.system.initiative = 2; // spent from the HUD while the dialog was open
+      return { raises: 2, firearm: false, apply: 'hull' };
+    });
+    await inflictWounds(hero);
+    hero.system.initiative = 3;
+    expect(ChatMessage.create.mock.calls[0][0].flags.svnsea2e.wounds.wounds).toBe(2);
+    expect(updateInitiative).toHaveBeenCalledWith(hero, 0);
+  });
+
+  it('posts nothing when every Raise was spent while the dialog was open', async () => {
+    foundry.applications.api.DialogV2.prompt.mockImplementationOnce(async () => {
+      hero.system.initiative = 0;
+      return { raises: 2, firearm: false, apply: 'hull' };
+    });
+    await inflictWounds(hero);
+    hero.system.initiative = 3;
+    expect(ChatMessage.create).not.toHaveBeenCalled();
+    expect(updateInitiative).not.toHaveBeenCalled();
   });
 
   it('keeps the Raises when the card cannot be posted', async () => {
