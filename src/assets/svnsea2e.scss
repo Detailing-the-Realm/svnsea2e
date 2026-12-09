@@ -83,6 +83,10 @@
   @import 'components/maps';
 }
 
+.svnsea2e.pack-builder-app {
+  @import 'components/pack-builder';
+}
+
 #svnsea-combat-hud {
   @import 'components/combat-hud';
 }

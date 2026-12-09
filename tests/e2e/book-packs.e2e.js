@@ -44,6 +44,9 @@ test.beforeAll(async ({ browser }) => {
   await page.waitForURL(/\/game/);
   await page.waitForFunction(() => window.game?.ready === true, null, { timeout: 90_000 });
   expect(await page.evaluate(() => game.user.isGM), 'logged in user must be a GM').toBe(true);
+  // Off, the book packs are taken out of game.packs (src/settings.js)
+  const enabled = await page.evaluate(() => game.settings.get('svnsea2e', 'officialCompendia'));
+  expect(enabled, 'turn on "Abilita compendi ufficiali" in the world settings first').toBe(true);
 });
 
 test.afterAll(async () => {

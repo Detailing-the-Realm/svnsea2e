@@ -65,6 +65,7 @@ import { Toolbox } from './toolbox/toolbox.js';
 import { CombatHud } from './combat-hud.js';
 import CharacterCreatorApp from './apps/character-creator/creator-app.js';
 import { MapImportApp } from './apps/map-import.js';
+import { PackBuilderApp } from './apps/pack-builder/pack-builder-app.js';
 
 
 Hooks.once('init', async function () {
@@ -138,6 +139,15 @@ Hooks.once('init', async function () {
 
   // Register System Settings
   registerSystemSettings();
+  // Here, not in settings.js: the app needs foundry.applications at import time
+  game.settings.registerMenu('svnsea2e', 'packBuilder', {
+    name: 'SVNSEA2E.PackBuilder.Title',
+    label: 'SVNSEA2E.PackBuilder.Open',
+    hint: 'SVNSEA2E.PackBuilder.Hint',
+    icon: 'fa-solid fa-boxes-packing',
+    type: PackBuilderApp,
+    restricted: true,
+  });
 
   // Register sheet application classes
   const { DocumentSheetConfig } = foundry.applications.apps;
@@ -378,6 +388,10 @@ Hooks.on('renderActorDirectory', (app, html) => {
 
 Hooks.on('renderSceneDirectory', (app, html) => {
   if (game.user.isGM) addDirectoryButtons(html, [['SVNSEA2E.Maps.Open', () => new MapImportApp().render({ force: true })]]);
+});
+
+Hooks.on('renderCompendiumDirectory', (app, html) => {
+  if (game.user.isGM) addDirectoryButtons(html, [['SVNSEA2E.PackBuilder.Open', () => new PackBuilderApp().render({ force: true })]]);
 });
 
 /** Full width buttons between the default header actions and the directory search box. */
